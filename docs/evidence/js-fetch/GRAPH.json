@@ -1,0 +1,64 @@
+{
+ "https://mope.io/": [
+  "https://mope.io/c/BgSVSR2j.js",
+  "https://mope.io/c/CUMOyocg.js",
+  "https://mope.io/c/CswzMxVU.js",
+  "https://mope.io/c/D75-94uo.js",
+  "https://mope.io/c/DUSNHywr.js",
+  "https://mope.io/c/DVpe_pLQ.js",
+  "https://mope.io/c/EK7z_hDz.js",
+  "https://mope.io/c/HclGiUj8.js",
+  "https://mope.io/c/SM_-3EyS.js",
+  "https://mope.io/c/YFpnlfgm.css",
+  "https://mope.io/c/hePW80VL.js",
+  "https://mope.io/c/mtORsf7j.js",
+  "https://mope.io/packages/Cs-Pi3NN.js",
+  "https://mope.io/packages/DbjfEvP5.js"
+ ],
+ "https://mope.io/c/BgSVSR2j.js": [],
+ "https://mope.io/c/CUMOyocg.js": [
+  "https://mope.io/packages/DbjfEvP5.js"
+ ],
+ "https://mope.io/c/CswzMxVU.js": [
+  "https://mope.io/packages/DbjfEvP5.js"
+ ],
+ "https://mope.io/c/D75-94uo.js": [
+  "https://mope.io/c/DVpe_pLQ.js"
+ ],
+ "https://mope.io/c/DUSNHywr.js": [],
+ "https://mope.io/c/DVpe_pLQ.js": [
+  "https://mope.io/c/B7Vc21o5.js",
+  "https://mope.io/c/BgSVSR2j.js",
+  "https://mope.io/c/CA3dcZ8e.js",
+  "https://mope.io/c/DUSNHywr.js",
+  "https://mope.io/c/HclGiUj8.js",
+  "https://mope.io/c/SM_-3EyS.js",
+  "https://mope.io/c/hePW80VL.js",
+  "https://mope.io/packages/Cs-Pi3NN.js",
+  "https://mope.io/packages/DbjfEvP5.js"
+ ],
+ "https://mope.io/c/EK7z_hDz.js": [
+  "https://mope.io/packages/DbjfEvP5.js"
+ ],
+ "https://mope.io/c/HclGiUj8.js": [],
+ "https://mope.io/c/SM_-3EyS.js": [],
+ "https://mope.io/c/YFpnlfgm.css": [],
+ "https://mope.io/c/hePW80VL.js": [],
+ "https://mope.io/c/mtORsf7j.js": [
+  "https://mope.io/packages/DbjfEvP5.js"
+ ],
+ "https://mope.io/packages/Cs-Pi3NN.js": [
+  "https://mope.io/c/hePW80VL.js"
+ ],
+ "https://mope.io/packages/DbjfEvP5.js": [
+  "https://mope.io/c/HclGiUj8.js",
+  "https://mope.io/packages/Cs-Pi3NN.js"
+ ],
+ "https://mope.io/c/B7Vc21o5.js": [
+  "https://mope.io/c/DVpe_pLQ.js",
+  "https://mope.io/packages/Cs-Pi3NN.js"
+ ],
+ "https://mope.io/c/CA3dcZ8e.js": [
+  "https://mope.io/packages/Cs-Pi3NN.js"
+ ]
+}

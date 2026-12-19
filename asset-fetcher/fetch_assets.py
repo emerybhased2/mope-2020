@@ -44,6 +44,9 @@ class Fetcher:
         kw["t"] = time.strftime("%Y-%m-%dT%H:%M:%S")
         with self.lock: self.log.write(json.dumps(kw) + "\n")
 
+    def on_retry(self, url, attempt, reason):
+        self._log(event="retry", url=url, attempt=attempt + 1, reason=reason)
+
     def get(self, url):
         """Returns (status, body, content_type). Never raises."""
         for attempt in range(self.retries + 1):
@@ -54,17 +57,20 @@ class Fetcher:
                     return r.status, r.read(), r.headers.get("Content-Type", "")
             except urllib.error.HTTPError as e:
                 if e.code == 429 or e.code >= 500:
+                    self.on_retry(url, attempt, e.code)
                     ra = e.headers.get("Retry-After", "")
                     time.sleep(int(ra) if ra.isdigit() else 2 ** attempt * 2)
                     last = (e.code, b"", "")
                     continue
                 return e.code, b"", e.headers.get("Content-Type", "")  # 403/404: respect, no retry
             except Exception as e:  # network error
+                self.on_retry(url, attempt, "network-error")
                 last = (0, str(e).encode(), "")
                 time.sleep(2 ** attempt)
         return last
 
-    def fetch(self, base, path):
+    def fetch(self, base, path, subdir=""):
+        """subdir: optional folder under --out (e.g. "live") so live/archive output never mix."""
         url = f"{base}/{path.lstrip('/')}"
         ext = pathlib.PurePosixPath(urllib.parse.urlparse(path).path).suffix.lower()
         st, body, ct = self.get(url)
@@ -74,13 +80,16 @@ class Fetcher:
         rec = {"url": url, "status": st, "type": ct, "bytes": len(body) if ok else 0}
         if ok:
             rel = urllib.parse.urlparse(path).path.lstrip("/") or "index.html"
-            dest = (self.out / urllib.parse.urlparse(base).netloc / norm(rel)).resolve() if norm(rel) else None
+            dest = (self.out / subdir / urllib.parse.urlparse(base).netloc / norm(rel)).resolve() if norm(rel) else None
             if dest is None or self.out.resolve() not in dest.parents:
                 rec["status"], rec["bytes"] = "unsafe-path", 0
                 self._log(**rec); return rec, b""
+            rec["sha256"] = hashlib.sha256(body).hexdigest()
+            if dest.exists() and hashlib.sha256(dest.read_bytes()).hexdigest() != rec["sha256"]:
+                rec["status"], rec["bytes"] = "conflict", 0  # never overwrite a different existing file
+                self._log(**{k: v for k, v in rec.items() if k != "path"}); return rec, b""
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(body)
-            rec["sha256"] = hashlib.sha256(body).hexdigest()
             rec["path"] = str(dest.relative_to(self.out))
         self._log(**{k: v for k, v in rec.items() if k != "path"})
         return rec, (body if ok else b"")
