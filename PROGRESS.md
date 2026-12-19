@@ -16,4 +16,5 @@
 | 12b | Live tier XP / food extraction | **Done (live data)** — `asset-fetcher/extract_live_game_data.py` + evidence + `shared/data/tier-xp.json`; 17 tier thresholds and 45 foods with eater tiers; per-food XP not in client; see docs/TASK-12b-LIVE-TIER-XP.md |
 | 13 | Game server | **Partial** — `server/` (TS, `ws`, 25 Hz authoritative sim: movement, eating, XP, AI, predator/prey kills), 7 tests + real-client↔real-server E2E (`tests/client-vs-server.mjs`) pass; no per-tick world updates yet (Task 14); see docs/TASK-13-SERVER.md |
 | 14 | Protocol & sync | **Partial** — 2018 world-update/object/HUD/18/14/24/8/10 protocol decoded + implemented (`server/`), 11 server tests incl. exact-consumption client-parser port; real client renders our world (screenshot-verified); 2020 wire format unrecoverable; abilities/chat/status effects missing; see docs/TASK-14-PROTOCOL.md |
-| 15–30 | — | Not started |
+| 15 | Account server | **Partial** — `account-server/` register/login/logout/profile/password/delete, scrypt + hashed session tokens, lockout, rate limit, JSON persistence, internal verify/record endpoints; 6 unit tests + Chromium e2e (`tests/client-account.mjs`); client login UI reconstructed (delta #27). Not linked to game server yet; social login/shop/coins rules absent; see docs/TASK-15-ACCOUNTS.md |
+| 16–30 | — | Not started |
