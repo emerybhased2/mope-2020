@@ -33,3 +33,19 @@ The 2020 gameplay code cannot be recovered from Arquivo.pt. Options:
 2. Find a 2019–2020 client.js in the approved repos (imarealmexican/Mope.io, aasb13/mope-io) — Task 4/5.
 3. Use another archive (needs network allowlisting for web.archive.org / archive.ph).
 Any of these changes what "exact 2020" can mean; the choice is the owner's.
+
+## Update — option 2 result (approved repos checked for a 2019–2020 client.js)
+Neither approved repo contains a 2020 client:
+
+| Repo | HEAD | Content | Verdict |
+|---|---|---|---|
+| imarealmexican/Mope.io | 8ca225e (2017-04-14) | `client.js` 104 KB + beautified copy, `index.html`, skins, audio; `master1.mope.io`; changelog top entry "April 10" | **2017** client. Not identical to Arquivo's 2018-04-21 capture. No license file. |
+| aasb13/mope-io | e8992da (2026-06-25) | Userscript/packet-logger (~64 packets reverse engineered), `assets/deobf.js` 1.7 MB, gameVersion `0x12a`; has LICENSE | **2026** client. Useful for protocol research (Task 14) only; its packets are not guaranteed to match 2020. |
+
+Shallow clones live in `repositories/` locally (untracked for now; provenance + licensing review is Task 4/5).
+
+### Resulting situation
+No recovered code is dated 2020. Archived client code brackets 2020: 2017-04 (GitHub), 2017-02 and 2018-04 (Arquivo), 2025/2026 (Arquivo, GitHub). Remaining options:
+- A. Use the 2018-04-21 Arquivo client.js as the code baseline; the 2020 page/assets as the visual baseline; document every 2018→2020 delta as reconstructed.
+- B. Allow web.archive.org / archive.ph in the environment network settings and search for a real 2020 client.js.
+- C. Investigate the other approved sources (itch.io mopeio-local, Roams/BetterMope, private servers) for a 2019–2020 client.
