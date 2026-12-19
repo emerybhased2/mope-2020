@@ -12,4 +12,5 @@
 | 9 | Abilities | **Partial** — `shared/data/abilities-2020.json` (76 animals: key, tags, cooldown where known, descriptions) + generator + 4 tests; all numeric values (damage/duration/range) unknown → null; see docs/TASK-09-ABILITIES.md |
 | 10 | World generation | **Partial** — `world-generation/` TS generator (seeded, 5 tests pass) + 2018 map-block encoder; desert at bottom (owner-confirmed, exact size unsourced); river/object parameters reconstructed; see docs/TASK-10-WORLD.md |
 | 11 | Food & AI creatures | **Partial** — 33 food types + 5 AI creatures (data from wiki, linked to 2018 ids where possible), TS spawn/XP/AI-step module, 4 tests; densities/AI constants reconstructed; Snail/Duck/Lemming reclassified as AI; see docs/TASK-11-FOOD-AI.md |
-| 12–30 | — | Not started |
+| 12 | Core mechanics | **Partial** — sourced XP thresholds, upgrade edges, predator/prey windows (`shared/data/progression-2020.json`) + `gameplay/` TS rules (relation, XP/evolve, bites, tail bite, respawn), 7 tests; HP/damage and death-XP rule unsourced; see docs/TASK-12-MECHANICS.md |
+| 13–30 | — | Not started |

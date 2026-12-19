@@ -1,0 +1,2242 @@
+{
+ "tierWindows": {
+  "1": {
+   "prey": null,
+   "predators": [
+    2,
+    5
+   ]
+  },
+  "2": {
+   "prey": [
+    1,
+    1
+   ],
+   "predators": [
+    3,
+    7
+   ]
+  },
+  "3": {
+   "prey": [
+    1,
+    2
+   ],
+   "predators": [
+    4,
+    9
+   ]
+  },
+  "4": {
+   "prey": [
+    1,
+    3
+   ],
+   "predators": [
+    5,
+    11
+   ]
+  },
+  "5": {
+   "prey": [
+    1,
+    4
+   ],
+   "predators": [
+    6,
+    13
+   ]
+  },
+  "6": {
+   "prey": [
+    2,
+    5
+   ],
+   "predators": [
+    7,
+    15
+   ]
+  },
+  "7": {
+   "prey": [
+    2,
+    6
+   ],
+   "predators": [
+    8,
+    17
+   ]
+  },
+  "8": {
+   "prey": [
+    3,
+    7
+   ],
+   "predators": [
+    9,
+    17
+   ]
+  },
+  "9": {
+   "prey": [
+    3,
+    8
+   ],
+   "predators": [
+    10,
+    17
+   ]
+  },
+  "10": {
+   "prey": [
+    4,
+    9
+   ],
+   "predators": [
+    11,
+    17
+   ]
+  },
+  "11": {
+   "prey": [
+    4,
+    10
+   ],
+   "predators": [
+    12,
+    17
+   ]
+  },
+  "12": {
+   "prey": [
+    5,
+    11
+   ],
+   "predators": [
+    13,
+    17
+   ]
+  },
+  "13": {
+   "prey": [
+    5,
+    12
+   ],
+   "predators": [
+    14,
+    17
+   ]
+  },
+  "14": {
+   "prey": [
+    6,
+    13
+   ],
+   "predators": [
+    15,
+    17
+   ]
+  },
+  "15": {
+   "prey": [
+    6,
+    14
+   ],
+   "predators": [
+    16,
+    17
+   ]
+  },
+  "16": {
+   "prey": [
+    7,
+    15
+   ],
+   "predators": [
+    17,
+    17
+   ]
+  },
+  "17": {
+   "prey": [
+    7,
+    16
+   ],
+   "predators": null,
+   "note": "tier 17 windows ASSUMED (wiki gives none)"
+  }
+ },
+ "_about": "Per-animal XP thresholds, explicit upgrade edges, prey/predator tier windows from the Fandom animal pages (modern game; 2020 values may differ). Evolve targets may name animals outside the 2020 roster; filter with roster-2020.json at use.",
+ "animals": [
+  {
+   "animal": "Mouse",
+   "tier": 1,
+   "xpToEnter": null,
+   "upgradesFrom": null,
+   "xpToEvolve": 150,
+   "evolvesInto": [
+    "Rabbit",
+    "Pigeon",
+    "Trout",
+    "Arctic Hare",
+    "Desert Chipmunk"
+   ],
+   "prey": null,
+   "predators": {
+    "minTier": 2,
+    "maxTier": 5
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Rabbit",
+   "tier": 2,
+   "xpToEnter": null,
+   "upgradesFrom": null,
+   "xpToEvolve": 400,
+   "evolvesInto": [
+    "Mole",
+    "Chicken",
+    "Crab",
+    "Penguin",
+    "Meerkat"
+   ],
+   "prey": null,
+   "predators": {
+    "minTier": 3,
+    "maxTier": 7
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Pig",
+   "tier": 4,
+   "xpToEnter": 1000,
+   "upgradesFrom": [
+    "Mole",
+    "Chicken",
+    "Penguin",
+    "Meerkat",
+    "Crab"
+   ],
+   "xpToEvolve": 2000,
+   "evolvesInto": [
+    "Deer",
+    "Gazelle",
+    "Flamingo",
+    "Reindeer",
+    "Squid"
+   ],
+   "prey": {
+    "minTier": 1,
+    "maxTier": 3
+   },
+   "predators": {
+    "minTier": 5,
+    "maxTier": 11
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Fox",
+   "tier": 6,
+   "xpToEnter": 5000,
+   "upgradesFrom": [
+    "Deer",
+    "Squid",
+    "Flamingo",
+    "Reindeer",
+    "Gazelle"
+   ],
+   "xpToEvolve": 12000,
+   "evolvesInto": [
+    "Zebra",
+    "Turtle",
+    "Donkey",
+    "Muskox",
+    "Warthog"
+   ],
+   "prey": {
+    "minTier": 2,
+    "maxTier": 5
+   },
+   "predators": {
+    "minTier": 7,
+    "maxTier": 15
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Mole",
+   "tier": 3,
+   "xpToEnter": 400,
+   "upgradesFrom": [
+    "Rabbit",
+    "Pigeon",
+    "Trout",
+    "Arctic Hare",
+    "Desert Chipmunk"
+   ],
+   "xpToEvolve": 1000,
+   "evolvesInto": [
+    "Pig",
+    "Woodpecker",
+    "Seahorse",
+    "Seal",
+    "Armadillo"
+   ],
+   "prey": {
+    "minTier": 1,
+    "maxTier": 2
+   },
+   "predators": {
+    "minTier": 4,
+    "maxTier": 8
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Zebra",
+   "tier": 7,
+   "xpToEnter": 12000,
+   "upgradesFrom": [
+    "Fox",
+    "Hedgehog",
+    "Peacock",
+    "Jellyfish",
+    "Arctic Fox",
+    "Fennec Fox"
+   ],
+   "xpToEvolve": 25000,
+   "evolvesInto": [
+    "Cobra",
+    "Giraffe",
+    "Stingray",
+    "Walrus",
+    "Snowy Owl",
+    "Camel"
+   ],
+   "prey": {
+    "minTier": 2,
+    "maxTier": 6
+   },
+   "predators": {
+    "minTier": 8,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Lion",
+   "tier": 10,
+   "xpToEnter": 60000,
+   "upgradesFrom": [
+    "Gorilla",
+    "Toucan",
+    "Pufferfish",
+    "Snow Leopard",
+    "Rattlesnake"
+   ],
+   "xpToEvolve": 90000,
+   "evolvesInto": [
+    "Crocodile",
+    "Tiger",
+    "Falcon",
+    "Octopus",
+    "Wolverine",
+    "Markhor",
+    "Vulture"
+   ],
+   "prey": {
+    "minTier": 4,
+    "maxTier": 9
+   },
+   "predators": {
+    "minTier": 11,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Cheetah",
+   "tier": 8,
+   "xpToEnter": 25000,
+   "upgradesFrom": [
+    "Zebra",
+    "Donkey",
+    "Macaw",
+    "Turtle",
+    "Muskox",
+    "Warthog"
+   ],
+   "xpToEvolve": 40000,
+   "evolvesInto": [
+    "Gorilla",
+    "Toucan",
+    "Pufferfish",
+    "Snow Leopard",
+    "Rattlesnake"
+   ],
+   "prey": {
+    "minTier": 3,
+    "maxTier": 7
+   },
+   "predators": {
+    "minTier": 9,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Bear",
+   "tier": 10,
+   "xpToEnter": 60000,
+   "upgradesFrom": [
+    "Cheetah",
+    "Gorilla",
+    "Toucan",
+    "Pufferfish",
+    "Snow Leopard",
+    "Rattlesnake"
+   ],
+   "xpToEvolve": 90000,
+   "evolvesInto": [
+    "Crocodile",
+    "Lion",
+    "Falcon",
+    "Octopus",
+    "Polar Bear",
+    "Vulture"
+   ],
+   "prey": {
+    "minTier": 3,
+    "maxTier": 8
+   },
+   "predators": {
+    "minTier": 11,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Croc",
+   "tier": 11,
+   "xpToEnter": 90000,
+   "upgradesFrom": [
+    "Bear",
+    "Lion",
+    "Swordfish",
+    "Pelican",
+    "Hyena",
+    "Gobi Bear",
+    "Walrus"
+   ],
+   "xpToEvolve": 145000,
+   "evolvesInto": [
+    "Rhino",
+    "Eagle",
+    "Shark",
+    "Giraffe",
+    "Polar Bear",
+    "Bison"
+   ],
+   "prey": {
+    "minTier": 4,
+    "maxTier": 10
+   },
+   "predators": {
+    "minTier": 12,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Rhino",
+   "tier": 12,
+   "xpToEnter": 145000,
+   "upgradesFrom": [
+    "Crocodile",
+    "Tiger",
+    "Falcon",
+    "Octopus",
+    "Wolverine",
+    "Markhor",
+    "Vulture"
+   ],
+   "xpToEvolve": 350000,
+   "evolvesInto": [
+    "Hippo",
+    "Boa Constrictor",
+    "Ostrich",
+    "Killer Whale",
+    "Sabertooth Tiger",
+    "Komodo Dragon"
+   ],
+   "prey": null,
+   "predators": null,
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Hippo",
+   "tier": 13,
+   "xpToEnter": 350000,
+   "upgradesFrom": [
+    "Rhino",
+    "Eagle",
+    "Shark",
+    "Markhor",
+    "Wolverine",
+    "Bison"
+   ],
+   "xpToEvolve": 650000,
+   "evolvesInto": [
+    "Elephant",
+    "Cassowary",
+    "Giant Spider",
+    "Blue Whale",
+    "Mammoth",
+    "Blackwidow Spider"
+   ],
+   "prey": {
+    "minTier": 5,
+    "maxTier": 12
+   },
+   "predators": {
+    "minTier": 14,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Dragon",
+   "tier": 15,
+   "xpToEnter": 1000000,
+   "upgradesFrom": [
+    "Elephant",
+    "Blue Whale",
+    "Cassowary",
+    "Mammoth",
+    "Blackwidow Spider"
+   ],
+   "xpToEvolve": 5000000,
+   "evolvesInto": [
+    "Dino Monster",
+    "Giant Scorpion",
+    "Sea Monster",
+    "Ice Monster"
+   ],
+   "prey": {
+    "minTier": 6,
+    "maxTier": 14
+   },
+   "predators": {
+    "minTier": 16,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Shrimp",
+   "tier": 1,
+   "xpToEnter": null,
+   "upgradesFrom": null,
+   "xpToEvolve": 150,
+   "evolvesInto": [
+    "Rabbit",
+    "Trout",
+    "Pigeon",
+    "Desert Chipmunk",
+    "Arctic Hare"
+   ],
+   "prey": null,
+   "predators": {
+    "minTier": 2,
+    "maxTier": 5
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Trout",
+   "tier": 2,
+   "xpToEnter": 150,
+   "upgradesFrom": [
+    "Mouse",
+    "Shrimp",
+    "Chipmunk",
+    "Desert Rat"
+   ],
+   "xpToEvolve": 400,
+   "evolvesInto": [
+    "Crab",
+    "Mole",
+    "Chicken",
+    "Meerkat",
+    "Penguin"
+   ],
+   "prey": null,
+   "predators": {
+    "minTier": 3,
+    "maxTier": 7
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Crab",
+   "tier": 3,
+   "xpToEnter": 400,
+   "upgradesFrom": [
+    "Trout",
+    "Rabbit",
+    "Pigeon",
+    "Arctic Hare",
+    "Desert Chipmunk"
+   ],
+   "xpToEvolve": 1000,
+   "evolvesInto": [
+    "Seahorse",
+    "Pig",
+    "Woodpecker",
+    "Seal",
+    "Armadillo"
+   ],
+   "prey": {
+    "minTier": 1,
+    "maxTier": 2
+   },
+   "predators": {
+    "minTier": 4,
+    "maxTier": 9
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Squid",
+   "tier": 5,
+   "xpToEnter": 2000,
+   "upgradesFrom": [
+    "Pig",
+    "Woodpecker",
+    "Seal",
+    "Seahorse",
+    "Armadillo"
+   ],
+   "xpToEvolve": 5000,
+   "evolvesInto": [
+    "Hedgehog",
+    "Peacock",
+    "Fox",
+    "Arctic Fox",
+    "Fennec Fox"
+   ],
+   "prey": {
+    "minTier": 1,
+    "maxTier": 4
+   },
+   "predators": {
+    "minTier": 6,
+    "maxTier": 13
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Shark",
+   "tier": 12,
+   "xpToEnter": 145000,
+   "upgradesFrom": [
+    "Crocodile",
+    "Falcon",
+    "Tiger",
+    "Octopus",
+    "Vulture",
+    "Wolverine",
+    "Markhor"
+   ],
+   "xpToEvolve": 350000,
+   "evolvesInto": [
+    "Hippo",
+    "Boa Constrictor",
+    "Ostrich",
+    "Killer Whale",
+    "Sabertooth Tiger",
+    "Komodo Dragon"
+   ],
+   "prey": {
+    "minTier": 5,
+    "maxTier": 11
+   },
+   "predators": null,
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Stringray",
+   "tier": 8,
+   "xpToEnter": 25000,
+   "upgradesFrom": [
+    "Turtle",
+    "Zebra",
+    "Donkey",
+    "Macaw",
+    "Muskox",
+    "Warthog"
+   ],
+   "xpToEvolve": 40000,
+   "evolvesInto": [
+    "Pufferfish",
+    "Gorilla",
+    "Toucan",
+    "Snow Leopard",
+    "Rattlesnake"
+   ],
+   "prey": {
+    "minTier": 3,
+    "maxTier": 7
+   },
+   "predators": {
+    "minTier": 9,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Turtle",
+   "tier": 7,
+   "xpToEnter": 12000,
+   "upgradesFrom": [
+    "Jellyfish",
+    "Fox",
+    "Hedgehog",
+    "Peacock",
+    "Arctic Fox",
+    "Fennec Fox"
+   ],
+   "xpToEvolve": 25000,
+   "evolvesInto": [
+    "Stingray",
+    "Cobra",
+    "Giraffe",
+    "Walrus",
+    "Snowy Owl",
+    "Camel"
+   ],
+   "prey": {
+    "minTier": 2,
+    "maxTier": 6
+   },
+   "predators": {
+    "minTier": 8,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Sea-horse",
+   "tier": 4,
+   "xpToEnter": 1000,
+   "upgradesFrom": [
+    "Crab",
+    "Mole",
+    "Chicken",
+    "Meerkat",
+    "Penguin"
+   ],
+   "xpToEvolve": 2000,
+   "evolvesInto": [
+    "Squid",
+    "Flamingo",
+    "Deer",
+    "Gazelle",
+    "Reindeer"
+   ],
+   "prey": {
+    "minTier": 1,
+    "maxTier": 3
+   },
+   "predators": {
+    "minTier": 5,
+    "maxTier": 11
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Jellyfish",
+   "tier": 6,
+   "xpToEnter": 5000,
+   "upgradesFrom": [
+    "Deer",
+    "Squid",
+    "Flamingo",
+    "Reindeer",
+    "Gazelle"
+   ],
+   "xpToEvolve": 12000,
+   "evolvesInto": [
+    "Donkey",
+    "Zebra",
+    "Macaw",
+    "Turtle",
+    "Muskox",
+    "Warthog"
+   ],
+   "prey": {
+    "minTier": 2,
+    "maxTier": 5
+   },
+   "predators": {
+    "minTier": 7,
+    "maxTier": 15
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "The Kraken",
+   "tier": 15,
+   "xpToEnter": 1000000,
+   "upgradesFrom": [
+    "Blue Whale",
+    "Elephant",
+    "Cassowary",
+    "Giant Spider",
+    "Mammoth",
+    "Blackwidow Spider"
+   ],
+   "xpToEvolve": 5000000,
+   "evolvesInto": [
+    "Sea Monster",
+    "Dino Monster",
+    "Ice Monster",
+    "Giant Scorpion",
+    "Lava Monster"
+   ],
+   "prey": null,
+   "predators": null,
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Pufferfish",
+   "tier": 9,
+   "xpToEnter": 40000,
+   "upgradesFrom": [
+    "Cobra",
+    "Giraffe",
+    "Walrus",
+    "Snowy Owl",
+    "Stingray",
+    "Camel"
+   ],
+   "xpToEvolve": 60000,
+   "evolvesInto": [
+    "Bear",
+    "Tiger",
+    "Wolf",
+    "Swordfish",
+    "Pelican",
+    "Gobi Bear",
+    "Hyena"
+   ],
+   "prey": {
+    "minTier": 3,
+    "maxTier": 8
+   },
+   "predators": {
+    "minTier": 10,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Killer Whale",
+   "tier": 13,
+   "xpToEnter": 350000,
+   "upgradesFrom": [
+    "Rhino",
+    "Eagle",
+    "Shark",
+    "Wolverine",
+    "Markhor",
+    "Bison"
+   ],
+   "xpToEvolve": 650000,
+   "evolvesInto": [
+    "Elephant",
+    "Giant Spider",
+    "Cassowary",
+    "Blue Whale",
+    "Mammoth",
+    "Blackwidow Spider"
+   ],
+   "prey": {
+    "minTier": 5,
+    "maxTier": 12
+   },
+   "predators": {
+    "minTier": 14,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Swordfish",
+   "tier": 10,
+   "xpToEnter": 60000,
+   "upgradesFrom": [
+    "Pufferfish",
+    "Cheetah",
+    "Gorilla",
+    "Toucan",
+    "Snow Leopard",
+    "Rattlesnake"
+   ],
+   "xpToEvolve": 90000,
+   "evolvesInto": [
+    "Octopus",
+    "Crocodile",
+    "Falcon",
+    "Lion",
+    "Polar Bear",
+    "Vulture"
+   ],
+   "prey": {
+    "minTier": 4,
+    "maxTier": 9
+   },
+   "predators": {
+    "minTier": 11,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Gorilla",
+   "tier": 9,
+   "xpToEnter": 40000,
+   "upgradesFrom": [
+    "Cobra",
+    "Giraffe",
+    "Stingray",
+    "Walrus",
+    "Snowy Owl",
+    "Camel"
+   ],
+   "xpToEvolve": 60000,
+   "evolvesInto": [
+    "Bear",
+    "Tiger",
+    "Swordfish",
+    "Pelican",
+    "Wolf",
+    "Gobi bear",
+    "Hyena"
+   ],
+   "prey": null,
+   "predators": null,
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Octopus",
+   "tier": 11,
+   "xpToEnter": 90000,
+   "upgradesFrom": [
+    "Bear",
+    "Swordfish",
+    "Lion",
+    "Walrus",
+    "Gobi Bear",
+    "Hyena"
+   ],
+   "xpToEvolve": 145000,
+   "evolvesInto": [
+    "Shark",
+    "Rhino",
+    "Eagle",
+    "Bison",
+    "Giraffe",
+    "Polar Bear"
+   ],
+   "prey": {
+    "minTier": 4,
+    "maxTier": 10
+   },
+   "predators": {
+    "minTier": 12,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Wolf",
+   "tier": 8,
+   "xpToEnter": 25000,
+   "upgradesFrom": [
+    "Zebra",
+    "Donkey",
+    "Macaw",
+    "Turtle",
+    "Muskox",
+    "Warthog"
+   ],
+   "xpToEvolve": 40000,
+   "evolvesInto": [
+    "Gorilla",
+    "Toucan",
+    "Pufferfish",
+    "Snow Leopard",
+    "Rattlesnake"
+   ],
+   "prey": {
+    "minTier": 4,
+    "maxTier": 7
+   },
+   "predators": {
+    "minTier": 9,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Arctic Hare",
+   "tier": 2,
+   "xpToEnter": 150,
+   "upgradesFrom": [
+    "Chipmunk",
+    "Mouse",
+    "Shrimp",
+    "Desert Rat"
+   ],
+   "xpToEvolve": 400,
+   "evolvesInto": [
+    "Penguin",
+    "Crab",
+    "Mole",
+    "Chicken",
+    "Meerkat"
+   ],
+   "prey": null,
+   "predators": null,
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "The Yeti!",
+   "tier": 15,
+   "xpToEnter": 1000000,
+   "upgradesFrom": [
+    "Mammoth",
+    "Elephant",
+    "Giant Spider",
+    "Cassowary",
+    "Blue Whale",
+    "Blackwidow Spider"
+   ],
+   "xpToEvolve": 5000000,
+   "evolvesInto": [
+    "Ice Monster",
+    "Dino Monster",
+    "Sea Monster",
+    "Giant Scorpion",
+    "Lava Monster"
+   ],
+   "prey": {
+    "minTier": 6,
+    "maxTier": 14
+   },
+   "predators": {
+    "minTier": 16,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Chipmunk",
+   "tier": 1,
+   "xpToEnter": null,
+   "upgradesFrom": null,
+   "xpToEvolve": 150,
+   "evolvesInto": [
+    "Arctic Hare",
+    "Rabbit",
+    "Pigeon",
+    "Trout",
+    "Desert Chipmunk"
+   ],
+   "prey": null,
+   "predators": {
+    "minTier": 2,
+    "maxTier": 5
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Muskox",
+   "tier": 7,
+   "xpToEnter": 12000,
+   "upgradesFrom": [
+    "Arctic Fox",
+    "Fox",
+    "Hedgehog",
+    "Peacock",
+    "Jellyfish",
+    "Fennec Fox"
+   ],
+   "xpToEvolve": 25000,
+   "evolvesInto": [
+    "Walrus",
+    "Snowy Owl",
+    "Cobra",
+    "Giraffe",
+    "Stingray",
+    "Camel"
+   ],
+   "prey": {
+    "minTier": 2,
+    "maxTier": 6
+   },
+   "predators": {
+    "minTier": 10,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Penguin",
+   "tier": 3,
+   "xpToEnter": 400,
+   "upgradesFrom": [
+    "Arctic Hare",
+    "Rabbit",
+    "Trout",
+    "Desert Chipmunk"
+   ],
+   "xpToEvolve": 1000,
+   "evolvesInto": [
+    "Seal",
+    "Pig",
+    "Seahorse",
+    "Armadillo"
+   ],
+   "prey": {
+    "minTier": 1,
+    "maxTier": 2
+   },
+   "predators": {
+    "minTier": 4,
+    "maxTier": 9
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Polar Bear",
+   "tier": 12,
+   "xpToEnter": 145000,
+   "upgradesFrom": [
+    "Wolverine",
+    "Markhor",
+    "Crocodile",
+    "Tiger",
+    "Falcon",
+    "Octopus",
+    "Vulture"
+   ],
+   "xpToEvolve": 350000,
+   "evolvesInto": [
+    "Sabertooth Tiger",
+    "Hippo",
+    "Boa Constrictor",
+    "Ostrich",
+    "Killer Whale",
+    "Komodo Dragon"
+   ],
+   "prey": {
+    "minTier": 5,
+    "maxTier": 11
+   },
+   "predators": {
+    "minTier": 13,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Seal",
+   "tier": 4,
+   "xpToEnter": 1000,
+   "upgradesFrom": [
+    "Penguin",
+    "Chicken",
+    "Mole",
+    "Crab",
+    "Meerkat"
+   ],
+   "xpToEvolve": 2000,
+   "evolvesInto": [
+    "Reindeer",
+    "Deer",
+    "Squid",
+    "Flamingo",
+    "Gazelle"
+   ],
+   "prey": {
+    "minTier": 5,
+    "maxTier": 12
+   },
+   "predators": {
+    "minTier": 5,
+    "maxTier": 12
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Snow leopard",
+   "tier": 9,
+   "xpToEnter": 40000,
+   "upgradesFrom": [
+    "Wolf",
+    "Snowy Owl",
+    "Cobra",
+    "Cheetah",
+    "Stingray",
+    "Camel"
+   ],
+   "xpToEvolve": 60000,
+   "evolvesInto": [
+    "Walrus",
+    "Bear",
+    "Lion",
+    "Swordfish",
+    "Pelican",
+    "Gobi Bear",
+    "Hyena"
+   ],
+   "prey": {
+    "minTier": 3,
+    "maxTier": 8
+   },
+   "predators": {
+    "minTier": 10,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Walrus",
+   "tier": 10,
+   "xpToEnter": 60000,
+   "upgradesFrom": [
+    "Gorilla",
+    "Toucan",
+    "Pufferfish",
+    "Snow Leopard",
+    "Rattlesnake"
+   ],
+   "xpToEvolve": 90000,
+   "evolvesInto": [
+    "Crocodile",
+    "Tiger",
+    "Falcon",
+    "Octopus",
+    "Wolverine",
+    "Markhor",
+    "Vulture"
+   ],
+   "prey": {
+    "minTier": 3,
+    "maxTier": 9
+   },
+   "predators": {
+    "minTier": 11,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Reindeer",
+   "tier": 5,
+   "xpToEnter": 2000,
+   "upgradesFrom": [
+    "Seal",
+    "Pig",
+    "Woodpecker",
+    "Seahorse",
+    "Armadillo"
+   ],
+   "xpToEvolve": 5000,
+   "evolvesInto": [
+    "Arctic Fox",
+    "Fox",
+    "Hedgehog",
+    "Peacock",
+    "Jellyfish",
+    "Fennec Fox"
+   ],
+   "prey": null,
+   "predators": null,
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Arctic Fox",
+   "tier": 6,
+   "xpToEnter": 5000,
+   "upgradesFrom": [
+    "Deer",
+    "Squid",
+    "Flamingo",
+    "Reindeer",
+    "Gazelle"
+   ],
+   "xpToEvolve": 12000,
+   "evolvesInto": [
+    "Zebra",
+    "Donkey",
+    "Turtle",
+    "Muskox"
+   ],
+   "prey": {
+    "minTier": 2,
+    "maxTier": 5
+   },
+   "predators": {
+    "minTier": 7,
+    "maxTier": 15
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Wolverine",
+   "tier": 11,
+   "xpToEnter": 90000,
+   "upgradesFrom": [
+    "Walrus",
+    "Bear",
+    "Lion",
+    "Swordfish",
+    "Pelican",
+    "Walrus",
+    "Gobi Bear",
+    "Hyena"
+   ],
+   "xpToEvolve": 145000,
+   "evolvesInto": [
+    "Polar Bear",
+    "Rhino",
+    "Giraffe",
+    "Eagle",
+    "Shark",
+    "Bison"
+   ],
+   "prey": {
+    "minTier": 4,
+    "maxTier": 10
+   },
+   "predators": {
+    "minTier": 12,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Mammoth",
+   "tier": 14,
+   "xpToEnter": 650000,
+   "upgradesFrom": [
+    "Sabertooth Tiger",
+    "Hippo",
+    "Boa Constrictor",
+    "Ostrich",
+    "Killer Whale",
+    "Komodo Dragon"
+   ],
+   "xpToEvolve": 1000000,
+   "evolvesInto": [
+    "Yeti",
+    "Dragon",
+    "T-Rex",
+    "Kraken",
+    "King Crab",
+    "Pterodactyl",
+    "Phoenix"
+   ],
+   "prey": {
+    "minTier": 6,
+    "maxTier": 13
+   },
+   "predators": {
+    "minTier": 15,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Donkey",
+   "tier": 7,
+   "xpToEnter": 12000,
+   "upgradesFrom": [
+    "Fox",
+    "Hedgehog",
+    "Peacock",
+    "Jellyfish",
+    "Arctic Fox",
+    "Fennec Fox"
+   ],
+   "xpToEvolve": 25000,
+   "evolvesInto": [
+    "Cobra",
+    "Giraffe",
+    "Stingray",
+    "Walrus",
+    "Snowy Owl",
+    "Camel"
+   ],
+   "prey": null,
+   "predators": null,
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Black Dragon",
+   "tier": 17,
+   "xpToEnter": 10000000,
+   "upgradesFrom": [
+    "Lava Monster",
+    "Sea Monster",
+    "Ice Monster",
+    "Dino Monster",
+    "Giant Scorpion"
+   ],
+   "xpToEvolve": null,
+   "evolvesInto": null,
+   "prey": null,
+   "predators": null,
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Sabertooth Tiger",
+   "tier": 13,
+   "xpToEnter": 350000,
+   "upgradesFrom": [
+    "Wolverine",
+    "Markhor",
+    "Rhino",
+    "Eagle",
+    "Shark",
+    "Bison"
+   ],
+   "xpToEvolve": 650000,
+   "evolvesInto": [
+    "Mammoth",
+    "Elephant",
+    "Giant Spider",
+    "Cassowary",
+    "Blue Whale",
+    "Blackwidow Spider"
+   ],
+   "prey": null,
+   "predators": {
+    "minTier": 14,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Elephant",
+   "tier": 14,
+   "xpToEnter": 650000,
+   "upgradesFrom": [
+    "Hippo",
+    "Killer Whale",
+    "Sabertooth Tiger",
+    "Komodo Dragon",
+    "Boa Constrictor"
+   ],
+   "xpToEvolve": 1000000,
+   "evolvesInto": [
+    "Dragon",
+    "Kraken",
+    "Yeti",
+    "T-Rex",
+    "King Crab",
+    "Phoenix",
+    "Pterodactyl"
+   ],
+   "prey": {
+    "minTier": 6,
+    "maxTier": 13
+   },
+   "predators": {
+    "minTier": 15,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Blue Whale",
+   "tier": 14,
+   "xpToEnter": 650000,
+   "upgradesFrom": [
+    "Killer Whale",
+    "Hippo",
+    "Boa Constrictor",
+    "Sabertooth Tiger"
+   ],
+   "xpToEvolve": 1000000,
+   "evolvesInto": [
+    "Kraken",
+    "King Crab",
+    "Dragon",
+    "T-REX",
+    "Yeti",
+    "Pterodactyl"
+   ],
+   "prey": {
+    "minTier": 6,
+    "maxTier": 13
+   },
+   "predators": {
+    "minTier": 15,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Cobra",
+   "tier": 8,
+   "xpToEnter": 25000,
+   "upgradesFrom": [
+    "Zebra",
+    "Donkey",
+    "Macaw",
+    "Turtle",
+    "Muskox",
+    "Warthog"
+   ],
+   "xpToEvolve": 40000,
+   "evolvesInto": [
+    "Cheetah",
+    "Gorilla",
+    "Toucan",
+    "Rattlesnake",
+    "Snow Leopard"
+   ],
+   "prey": null,
+   "predators": null,
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Boa Constrictor",
+   "tier": 13,
+   "xpToEnter": 350000,
+   "upgradesFrom": [
+    "Rhino",
+    "Eagle",
+    "Giraffe",
+    "Shark",
+    "Polar Bear",
+    "Bison"
+   ],
+   "xpToEvolve": 650000,
+   "evolvesInto": [
+    "Elephant",
+    "Giant Spider",
+    "Cassowary",
+    "Blue Whale",
+    "Mammoth",
+    "Blackwidow Spider"
+   ],
+   "prey": null,
+   "predators": {
+    "minTier": 14,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Giant Spider",
+   "tier": 14,
+   "xpToEnter": 650000,
+   "upgradesFrom": [
+    "Hippo",
+    "Boa Constrictor",
+    "Ostrich",
+    "Killer Whale",
+    "Sabertooth Tiger",
+    "Komodo Dragon"
+   ],
+   "xpToEvolve": 1000000,
+   "evolvesInto": [
+    "Dragon",
+    "T-Rex",
+    "Kraken",
+    "King Crab",
+    "Yeti",
+    "Pterodactyl",
+    "Phoenix"
+   ],
+   "prey": {
+    "minTier": 6,
+    "maxTier": 13
+   },
+   "predators": {
+    "minTier": 15,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "T-REX",
+   "tier": 15,
+   "xpToEnter": 1000000,
+   "upgradesFrom": [
+    "Elephant",
+    "Blue Whale",
+    "Giant Spider",
+    "Cassowary",
+    "Mammoth",
+    "Blackwidow Spider"
+   ],
+   "xpToEvolve": 5000000,
+   "evolvesInto": [
+    "Dino Monster",
+    "Ice Monster",
+    "Lava Monster",
+    "Sea Monster",
+    "Giant Scorpion"
+   ],
+   "prey": {
+    "minTier": 6,
+    "maxTier": 14
+   },
+   "predators": {
+    "minTier": 16,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Tiger",
+   "tier": 11,
+   "xpToEnter": 60000,
+   "upgradesFrom": [
+    "Cheetah",
+    "Gorilla",
+    "Toucan",
+    "Pufferfish",
+    "Snow Leopard",
+    "Rattlesnake"
+   ],
+   "xpToEvolve": 90000,
+   "evolvesInto": [
+    "Crocodile",
+    "Lion",
+    "Falcon",
+    "Octopus",
+    "Polar Bear",
+    "Vulture"
+   ],
+   "prey": {
+    "minTier": 3,
+    "maxTier": 9
+   },
+   "predators": null,
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Giraffe",
+   "tier": 12,
+   "xpToEnter": 145000,
+   "upgradesFrom": [
+    "Crocodile",
+    "Tiger",
+    "Falcon",
+    "Octopus",
+    "Wolverine",
+    "Markhor",
+    "Vulture"
+   ],
+   "xpToEvolve": 350000,
+   "evolvesInto": [
+    "Hippo",
+    "Ostrich",
+    "Boa Constrictor",
+    "Killer Whale",
+    "Sabertooth Tiger",
+    "Komodo Dragon"
+   ],
+   "prey": {
+    "minTier": 4,
+    "maxTier": 11
+   },
+   "predators": {
+    "minTier": 13,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Eagle",
+   "tier": 12,
+   "xpToEnter": 145000,
+   "upgradesFrom": [
+    "Crocodile",
+    "Tiger",
+    "Falcon",
+    "Octopus",
+    "Wolverine",
+    "Markhor",
+    "Vulture"
+   ],
+   "xpToEvolve": 350000,
+   "evolvesInto": [
+    "Ostrich",
+    "Hippo",
+    "Boa Constrictor",
+    "Sabertooth Tiger",
+    "Komodo Dragon"
+   ],
+   "prey": {
+    "minTier": 5,
+    "maxTier": 11
+   },
+   "predators": {
+    "minTier": 13,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Hedgehog",
+   "tier": 6,
+   "xpToEnter": 5000,
+   "upgradesFrom": [
+    "Deer",
+    "Squid",
+    "Flamingo",
+    "Gazelle",
+    "Reindeer"
+   ],
+   "xpToEvolve": 12000,
+   "evolvesInto": [
+    "Zebra",
+    "Donkey",
+    "Muskox",
+    "Warthog"
+   ],
+   "prey": {
+    "minTier": 2,
+    "maxTier": 5
+   },
+   "predators": {
+    "minTier": 7,
+    "maxTier": 15
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "King Crab",
+   "tier": 15,
+   "xpToEnter": 1000000,
+   "upgradesFrom": [
+    "Blue Whale",
+    "Elephant",
+    "Giant Spider",
+    "Cassowary",
+    "Mammoth",
+    "Blackwidow Spider"
+   ],
+   "xpToEvolve": 5000000,
+   "evolvesInto": [
+    "Sea Monster",
+    "Lava Monster",
+    "Dino Monster",
+    "Ice Monster",
+    "Giant Scorpion"
+   ],
+   "prey": null,
+   "predators": {
+    "minTier": 16,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Desert Rat",
+   "tier": 1,
+   "xpToEnter": null,
+   "upgradesFrom": null,
+   "xpToEvolve": 150,
+   "evolvesInto": [
+    "Desert Chipmunk",
+    "Rabbit",
+    "Arctic Hare",
+    "Pigeon",
+    "Trout"
+   ],
+   "prey": null,
+   "predators": {
+    "minTier": 2,
+    "maxTier": 5
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Desert Chipmunk",
+   "tier": 2,
+   "xpToEnter": 150,
+   "upgradesFrom": [
+    "Mouse",
+    "Desert Rat",
+    "Shrimp",
+    "Chipmunk"
+   ],
+   "xpToEvolve": 400,
+   "evolvesInto": [
+    "Meerkat",
+    "Mole",
+    "Chicken",
+    "Penguin",
+    "Crab"
+   ],
+   "prey": null,
+   "predators": {
+    "minTier": 3,
+    "maxTier": 7
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Meerkat",
+   "tier": 3,
+   "xpToEnter": 400,
+   "upgradesFrom": [
+    "Desert Chipmunk",
+    "Rabbit",
+    "Arctic Hare",
+    "Trout"
+   ],
+   "xpToEvolve": 1000,
+   "evolvesInto": [
+    "Armadillo",
+    "Pig",
+    "Woodpecker",
+    "Seahorse",
+    "Seal"
+   ],
+   "prey": {
+    "minTier": 1,
+    "maxTier": 2
+   },
+   "predators": {
+    "minTier": 4,
+    "maxTier": 7
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Armadillo",
+   "tier": 4,
+   "xpToEnter": 1000,
+   "upgradesFrom": [
+    "Mole",
+    "Chicken",
+    "Meerkat",
+    "Crab",
+    "Penguin"
+   ],
+   "xpToEvolve": 2000,
+   "evolvesInto": [
+    "Deer",
+    "Reindeer",
+    "Gazelle",
+    "Flamingo",
+    "Squid"
+   ],
+   "prey": {
+    "minTier": 1,
+    "maxTier": 3
+   },
+   "predators": {
+    "minTier": 5,
+    "maxTier": 11
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Gazelle",
+   "tier": 5,
+   "xpToEnter": 2000,
+   "upgradesFrom": [
+    "Pig",
+    "Woodpecker",
+    "Seahorse",
+    "Seal",
+    "Armadillo"
+   ],
+   "xpToEvolve": 5000,
+   "evolvesInto": [
+    "Fox",
+    "Peacock",
+    "Hedgehog",
+    "Jellyfish",
+    "Arctic Fox"
+   ],
+   "prey": {
+    "minTier": 1,
+    "maxTier": 4
+   },
+   "predators": {
+    "minTier": 6,
+    "maxTier": 13
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Fennec Fox",
+   "tier": 6,
+   "xpToEnter": 5000,
+   "upgradesFrom": [
+    "Gazelle",
+    "Deer",
+    "Reindeer",
+    "Squid",
+    "Flamingo"
+   ],
+   "xpToEvolve": 12000,
+   "evolvesInto": [
+    "Warthog",
+    "Donkey",
+    "Zebra",
+    "Muskox",
+    "Turtle"
+   ],
+   "prey": {
+    "minTier": 1,
+    "maxTier": 5
+   },
+   "predators": {
+    "minTier": 7,
+    "maxTier": 15
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Warthog",
+   "tier": 7,
+   "xpToEnter": 12000,
+   "upgradesFrom": [
+    "Fennec Fox",
+    "Fox",
+    "Hedgehog",
+    "Peacock",
+    "Jellyfish",
+    "Arctic Fox"
+   ],
+   "xpToEvolve": 25000,
+   "evolvesInto": [
+    "Camel",
+    "Cobra",
+    "Giraffe",
+    "Stingray",
+    "Walrus",
+    "Snowy Owl"
+   ],
+   "prey": {
+    "minTier": 2,
+    "maxTier": 6
+   },
+   "predators": {
+    "minTier": 8,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Camel",
+   "tier": 8,
+   "xpToEnter": 25000,
+   "upgradesFrom": [
+    "Warthog",
+    "Donkey",
+    "Zebra",
+    "Turtle",
+    "Muskox"
+   ],
+   "xpToEvolve": 40000,
+   "evolvesInto": [
+    "Rattlesnake",
+    "Gorilla",
+    "Toucan",
+    "Pufferfish",
+    "Snow Leopard"
+   ],
+   "prey": {
+    "minTier": 3,
+    "maxTier": 7
+   },
+   "predators": {
+    "minTier": 9,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Rattlesnake",
+   "tier": 9,
+   "xpToEnter": 40000,
+   "upgradesFrom": [
+    "Camel",
+    "Cobra",
+    "Cheetah",
+    "Stingray",
+    "Snowy Owl",
+    "Wolf"
+   ],
+   "xpToEvolve": 60000,
+   "evolvesInto": [
+    "Gobi Bear",
+    "Hyena",
+    "Bear",
+    "Lion",
+    "Swordfish",
+    "Pelican",
+    "Walrus"
+   ],
+   "prey": {
+    "minTier": 5,
+    "maxTier": 8
+   },
+   "predators": {
+    "minTier": 10,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Gobi Bear",
+   "tier": 10,
+   "xpToEnter": 60000,
+   "upgradesFrom": [
+    "Rattlesnake",
+    "Cheetah",
+    "Toucan",
+    "Gorilla",
+    "Pufferfish",
+    "Snow Leopard"
+   ],
+   "xpToEvolve": 90000,
+   "evolvesInto": [
+    "Vulture",
+    "Crocodile",
+    "Lion",
+    "Falcon",
+    "Octopus",
+    "Polar Bear"
+   ],
+   "prey": {
+    "minTier": 4,
+    "maxTier": 9
+   },
+   "predators": {
+    "minTier": 11,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Hyena",
+   "tier": 10,
+   "xpToEnter": 60000,
+   "upgradesFrom": [
+    "Rattlesnake",
+    "Cheetah",
+    "Gorilla",
+    "Toucan",
+    "Pufferfish",
+    "Snow Leopard"
+   ],
+   "xpToEvolve": 90000,
+   "evolvesInto": [
+    "Vulture",
+    "Crocodile",
+    "Falcon",
+    "Lion",
+    "Octopus",
+    "Polar Bear"
+   ],
+   "prey": {
+    "minTier": 4,
+    "maxTier": 9
+   },
+   "predators": {
+    "minTier": 11,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Vulture",
+   "tier": 11,
+   "xpToEnter": 90000,
+   "upgradesFrom": [
+    "Gobi Bear",
+    "Hyena",
+    "Bear",
+    "Lion",
+    "Swordfish",
+    "Pelican",
+    "Walrus"
+   ],
+   "xpToEvolve": 145000,
+   "evolvesInto": [
+    "Bison",
+    "Rhino",
+    "Eagle",
+    "Giraffe",
+    "Shark",
+    "Polar Bear"
+   ],
+   "prey": {
+    "minTier": 4,
+    "maxTier": 10
+   },
+   "predators": {
+    "minTier": 12,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Bison",
+   "tier": 12,
+   "xpToEnter": 145000,
+   "upgradesFrom": [
+    "Vulture",
+    "Crocodile",
+    "Falcon",
+    "Lion",
+    "Octopus",
+    "Polar Bear"
+   ],
+   "xpToEvolve": 350000,
+   "evolvesInto": [
+    "Komodo Dragon",
+    "Hippo",
+    "Boa Constrictor",
+    "Ostrich",
+    "Killer Whale",
+    "Sabertooth Tiger"
+   ],
+   "prey": {
+    "minTier": 5,
+    "maxTier": 11
+   },
+   "predators": {
+    "minTier": 13,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Komodo Dragon",
+   "tier": 13,
+   "xpToEnter": 350000,
+   "upgradesFrom": [
+    "Bison",
+    "Eagle",
+    "Rhino",
+    "Shark",
+    "Wolverine",
+    "Markhor"
+   ],
+   "xpToEvolve": 650000,
+   "evolvesInto": [
+    "Blackwidow Spider",
+    "Elephant",
+    "Cassowary",
+    "Blue Whale",
+    "Mammoth"
+   ],
+   "prey": {
+    "minTier": 5,
+    "maxTier": 12
+   },
+   "predators": {
+    "minTier": 14,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Blackwidow Spider",
+   "tier": 14,
+   "xpToEnter": 650000,
+   "upgradesFrom": [
+    "Komodo Dragon",
+    "Hippo",
+    "Boa Constrictor",
+    "Ostrich",
+    "Sabertooth Tiger",
+    "Killer Whale"
+   ],
+   "xpToEvolve": 1000000,
+   "evolvesInto": [
+    "Pterodactyl",
+    "Dragon",
+    "T-Rex",
+    "Kraken",
+    "King Crab",
+    "Yeti"
+   ],
+   "prey": {
+    "minTier": 6,
+    "maxTier": 13
+   },
+   "predators": {
+    "minTier": 15,
+    "maxTier": 17
+   },
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Pterodactyl",
+   "tier": 15,
+   "xpToEnter": 1000000,
+   "upgradesFrom": [
+    "Blackwidow Spider",
+    "Elephant",
+    "Cassowary",
+    "Blue Whale",
+    "Mammoth"
+   ],
+   "xpToEvolve": 5000000,
+   "evolvesInto": [
+    "Giant Scorpion",
+    "Dino Monster",
+    "Sea Monster",
+    "Ice Monster"
+   ],
+   "prey": null,
+   "predators": null,
+   "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Giant Scorpion",
+   "tier": 16,
+   "xpToEnter": 5000000,
+   "upgradesFrom": [
+    "Pterodactyl",
+    "Dragon",
+    "T-Rex",
+    "Kraken",
+    "King Crab",
+    "Yeti",
+    "Phoenix"
+   ],
+   "xpToEvolve": 10000000,
+   "evolvesInto": [
+    "Black Dragon",
+    "King Dragon"
+   ],
+   "prey": {
+    "minTier": 7,
+    "maxTier": 15
+   },
+   "predators": null,
+   "source": "fandom-wiki-animal-page"
+  }
+ ]
+}
