@@ -32,3 +32,8 @@ test("a spectate spawn request after world updates makes the next world update r
     ws.close();
   } finally { await s.stop(); }
 });
+
+import { menuBiome } from "../src/session.js";
+test("upgrade menu: the variant byte is the button colour (0 land / 1 ocean / 2 arctic), decoded from the client", () => {
+  assert.deepEqual(["Zebra", "Shark", "Polar Bear", "Blue Whale"].map(menuBiome), [0, 1, 2, 1]);
+});

@@ -33,11 +33,13 @@ export function animalChangedPacket(e: Entity, downgraded = false): Buffer {
 const xpPct = (e: Entity) => { const p = progOf.get(canon(e.prog.name)); const lo = p?.xpToEnter ?? 0, hi = p?.xpToEvolve; return !hi ? 100 : Math.max(0, Math.min(100, Math.round(((e.prog.xp - lo) / (hi - lo)) * 100))); };
 
 /** Build this tick's packets for one connection (world update first, then any event packets). */
+/** upgrade-menu button colour = the "variant" byte the 2018 client reads as biomeNum: 0 green (land), 1 blue (ocean), 2 grey (arctic). Decoded from the client, delta #47. */
+export const menuBiome = (name: string): 0 | 1 | 2 => { const b = byName.get(canon(name))?.biome; return b === "ocean" ? 1 : b === "arctic" ? 2 : 0; };
 export function buildTick(game: Game, e: Entity, s: Session): Buffer[] {
   const out: Buffer[] = [], R = game.gameplay.viewRadius, near = (x: number, y: number, pad = 0, id = -1) => (x - e.x) ** 2 + (y - e.y) ** 2 <= ((s.known.has(id) ? R * VIEW_HYSTERESIS : R) + pad) ** 2;   // already-known objects leave at 1.15R: no flicker at the edge
   if (e.alive && s.lastAnimal !== e.prog.name) { out.push(animalChangedPacket(e)); s.lastAnimal = e.prog.name; }
   if (e.alive && e.prog.pendingChoices && !s.menuOpen) {
-    const ch = e.prog.pendingChoices.filter(CLIENT_COMPATIBLE).map(n => ({ animal: clientAnimalId(n)!, variant: 0 }));
+    const ch = e.prog.pendingChoices.filter(CLIENT_COMPATIBLE).map(n => ({ animal: clientAnimalId(n)!, variant: menuBiome(n) }));
     if (ch.length) { out.push(encodeUpgradeMenu(0, 15, ch)); s.menuOpen = true; }
   }
   if (s.menuOpen && !e.prog.pendingChoices) { out.push(encodeUpgradeMenu(5, 0, [])); s.menuOpen = false; }
