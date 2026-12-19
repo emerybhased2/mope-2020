@@ -1,0 +1,17 @@
+{
+ "name": "@mopeio-2020/modern-protocol",
+ "version": "0.1.0",
+ "private": true,
+ "type": "module",
+ "scripts": {
+  "extract": "node tools/extract-schema.mjs",
+  "test": "tsc -p . && node --test dist/test/roundtrip.test.js"
+ },
+ "devDependencies": {
+  "acorn": "^8.12.0",
+  "prettier": "^3.3.0",
+  "@types/node": "^22.0.0",
+  "typescript": "^5.6.0"
+ },
+ "license": "UNLICENSED"
+}
