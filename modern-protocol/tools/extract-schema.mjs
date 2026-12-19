@@ -74,9 +74,20 @@ function schemaOf(fn) {
   named.forEach(resolve);
   return { names: Object.values(byVar), fields: named };
 }
-function schemaOfEncoder(fn) {   // client->server: field order from `e.<name>` reads, kinds from the write idioms
-  const t = T(fn); const names = [...t.matchAll(/= e\.(\$?\w+);/g)].map(m => m[1]);
-  return { names, text: undefined };
+function schemaOfEncoder(fn) {   // client->server: opcode byte first, then the same bit layout; fields in WRITE order
+  const P = fn.params[0].name; let t = T(fn).replace(new RegExp(`\\b${P}\\.(\\$?\\w+)`, "g"), "e.$1"); const op = t.search(/\[\w+\+\+\] = \d+;/); t = t.slice(op).replace(/let (\w+) = l\(e\.(\$?\w+)/g, 'let $1x = e.$2;let $1 = l('); const fields = [];
+  const parts = t.split(/(?=let \w+ = e\.\$?\w+(?: \?\? void 0 \?\? [^;,]+)?[;,])/).slice(1);
+  for (const seg of parts) {
+    const name = seg.match(/^let \w+ = e\.(\$?\w+)/)[1], opt = /!== void 0/.test(seg.slice(0, 90));
+    let f;
+    if (/for \(let \w+ = \d+; \w+ > 0;\)/.test(seg)) f = { name, k: "uint", bits: Number(seg.match(/for \(let \w+ = (\d+); \w+ > 0;\)/)[1]), xor: Number(seg.match(/\^ (\d+)\) >>> 0/)?.[1] ?? 0) };
+    else if (/\bl\(/.test(seg)) f = { name, k: "string" };
+    else if (/\? 1 : 0/.test(seg)) f = { name, k: "bool" };
+    else if (/\[0\] = \w+ \?\? void 0 \?\? 0/.test(seg)) f = { name, k: "f32" };
+    else f = { name, k: "unknown" };
+    fields.push(opt ? { name, k: "opt", of: { ...f, name: undefined } } : f);
+  }
+  return { names: fields.map(f => f.name), fields };
 }
 const out = { source: path.relative(path.resolve(here, "../.."), proto), tables: {} };
 for (const [label, ex] of [["outer", "i"], ["update", "o"], ["clientEncode", "n"]]) {

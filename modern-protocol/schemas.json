@@ -939,64 +939,331 @@
   },
   "clientEncode": {
    "0": {
-    "names": []
+    "names": [
+     "minutes"
+    ],
+    "fields": [
+     {
+      "name": "minutes",
+      "k": "uint",
+      "bits": 16,
+      "xor": 16499
+     }
+    ]
    },
    "15": {
-    "names": []
+    "names": [
+     "Yy"
+    ],
+    "fields": [
+     {
+      "name": "Yy",
+      "k": "uint",
+      "bits": 16,
+      "xor": 54353
+     }
+    ]
    },
    "30": {
-    "names": []
+    "names": [
+     "nameColor",
+     "slot",
+     "skinOverride"
+    ],
+    "fields": [
+     {
+      "name": "nameColor",
+      "k": "opt",
+      "of": {
+       "k": "uint",
+       "bits": 32,
+       "xor": 375155536
+      }
+     },
+     {
+      "name": "slot",
+      "k": "uint",
+      "bits": 8,
+      "xor": 91
+     },
+     {
+      "name": "skinOverride",
+      "k": "opt",
+      "of": {
+       "k": "string"
+      }
+     }
+    ]
    },
    "34": {
-    "names": []
+    "names": [
+     "reason",
+     "accountId",
+     "durationMinutes"
+    ],
+    "fields": [
+     {
+      "name": "reason",
+      "k": "string"
+     },
+     {
+      "name": "accountId",
+      "k": "string"
+     },
+     {
+      "name": "durationMinutes",
+      "k": "uint",
+      "bits": 16,
+      "xor": 50786
+     }
+    ]
    },
    "50": {
-    "names": []
+    "names": [
+     "reason"
+    ],
+    "fields": [
+     {
+      "name": "reason",
+      "k": "uint",
+      "bits": 8,
+      "xor": 141
+     }
+    ]
    },
    "60": {
     "names": [
      "yn"
+    ],
+    "fields": [
+     {
+      "name": "yn",
+      "k": "bool"
+     }
     ]
    },
    "61": {
-    "names": []
+    "names": [
+     "Qj",
+     "$i",
+     "Pu"
+    ],
+    "fields": [
+     {
+      "name": "Qj",
+      "k": "uint",
+      "bits": 16,
+      "xor": 46626
+     },
+     {
+      "name": "$i",
+      "k": "uint",
+      "bits": 16,
+      "xor": 16706
+     },
+     {
+      "name": "Pu",
+      "k": "uint",
+      "bits": 16,
+      "xor": 26162
+     }
+    ]
    },
    "74": {
-    "names": []
+    "names": [
+     "Ix"
+    ],
+    "fields": [
+     {
+      "name": "Ix",
+      "k": "uint",
+      "bits": 8,
+      "xor": 192
+     }
+    ]
    },
    "77": {
-    "names": []
+    "names": [
+     "mode",
+     "id"
+    ],
+    "fields": [
+     {
+      "name": "mode",
+      "k": "uint",
+      "bits": 8,
+      "xor": 124
+     },
+     {
+      "name": "id",
+      "k": "uint",
+      "bits": 16,
+      "xor": 4016
+     }
+    ]
    },
    "78": {
-    "names": []
+    "names": [
+     "Zj"
+    ],
+    "fields": [
+     {
+      "name": "Zj",
+      "k": "string"
+     }
+    ]
    },
    "88": {
-    "names": []
+    "names": [
+     "Gj"
+    ],
+    "fields": [
+     {
+      "name": "Gj",
+      "k": "uint",
+      "bits": 16,
+      "xor": 18270
+     }
+    ]
    },
    "98": {
-    "names": []
+    "names": [
+     "Uz",
+     "Hs"
+    ],
+    "fields": [
+     {
+      "name": "Uz",
+      "k": "opt",
+      "of": {
+       "k": "string"
+      }
+     },
+     {
+      "name": "Hs",
+      "k": "string"
+     }
+    ]
    },
    "99": {
-    "names": []
+    "names": [
+     "accountId"
+    ],
+    "fields": [
+     {
+      "name": "accountId",
+      "k": "opt",
+      "of": {
+       "k": "string"
+      }
+     }
+    ]
    },
    "114": {
-    "names": []
+    "names": [
+     "Jb",
+     "zd"
+    ],
+    "fields": [
+     {
+      "name": "Jb",
+      "k": "uint",
+      "bits": 16,
+      "xor": 8114
+     },
+     {
+      "name": "zd",
+      "k": "uint",
+      "bits": 16,
+      "xor": 17698
+     }
+    ]
    },
    "116": {
-    "names": []
+    "names": [
+     "Oj",
+     "xB"
+    ],
+    "fields": [
+     {
+      "name": "Oj",
+      "k": "uint",
+      "bits": 16,
+      "xor": 19581
+     },
+     {
+      "name": "xB",
+      "k": "uint",
+      "bits": 16,
+      "xor": 30116
+     }
+    ]
    },
    "138": {
-    "names": []
+    "names": [
+     "jd"
+    ],
+    "fields": [
+     {
+      "name": "jd",
+      "k": "uint",
+      "bits": 16,
+      "xor": 13716
+     }
+    ]
    },
    "148": {
-    "names": []
+    "names": [
+     "Oi"
+    ],
+    "fields": [
+     {
+      "name": "Oi",
+      "k": "uint",
+      "bits": 16,
+      "xor": 38934
+     }
+    ]
    },
    "218": {
-    "names": []
+    "names": [
+     "Jw",
+     "hw",
+     "rm"
+    ],
+    "fields": [
+     {
+      "name": "Jw",
+      "k": "opt",
+      "of": {
+       "k": "f32"
+      }
+     },
+     {
+      "name": "hw",
+      "k": "opt",
+      "of": {
+       "k": "f32"
+      }
+     },
+     {
+      "name": "rm",
+      "k": "opt",
+      "of": {
+       "k": "f32"
+      }
+     }
+    ]
    },
    "230": {
     "names": [
      "$b"
+    ],
+    "fields": [
+     {
+      "name": "$b",
+      "k": "bool"
+     }
     ]
    }
   }

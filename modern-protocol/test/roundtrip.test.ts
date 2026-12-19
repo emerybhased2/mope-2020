@@ -40,3 +40,16 @@ for (const table of ["outer", "update"] as const) for (const [id, s] of Object.e
     }
   });
 }
+
+// client -> server: the client's own encoders produce [opcode, body...]; our decoder must read them back.
+for (const [id, s] of Object.entries<Schema>(schemas.tables.clientEncode)) {
+  test(`clientEncode ${id}: client encoder -> our decoder`, () => {
+    for (let n = 0; n < 100; n++) {
+      const obj: Record<string, V> = {}; for (const f of s.fields) obj[f.name!] = gen(f, obj);
+      const bytes: Uint8Array = real.n[id].encode(strip(obj));
+      assert.equal(bytes[0], Number(id), "opcode byte");
+      assert.deepEqual(strip(decodeBody(s, bytes.subarray(1))), strip(obj), `c2s ${id} #${n}`);
+      assert.deepEqual(encodeBody(s, obj), bytes.subarray(1), "our encoder is byte-identical");
+    }
+  });
+}
