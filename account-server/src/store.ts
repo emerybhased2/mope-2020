@@ -14,6 +14,7 @@ export interface Account {
   failedLogins: number;
   lockedUntil: number;
   profile: Profile;
+  banned?: { reason: string; at: number };
 }
 export interface Profile {
   nickname: string;

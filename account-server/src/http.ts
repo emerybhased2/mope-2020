@@ -2,7 +2,7 @@ import http from "node:http";
 import { timingSafeEqual } from "node:crypto";
 import { Accounts, AccountError } from "./accounts.js";
 
-export interface HttpOpts { internalSecret: string; allowedOrigins: string[]; rateLimit?: { windowMs: number; max: number }; }
+export interface HttpOpts { internalSecret: string; adminSecret?: string; allowedOrigins: string[]; rateLimit?: { windowMs: number; max: number }; }
 
 export function createHttpServer(acc: Accounts, opts: HttpOpts): http.Server {
   const hits = new Map<string, { n: number; reset: number }>();
@@ -46,6 +46,21 @@ export function createHttpServer(acc: Accounts, opts: HttpOpts): http.Server {
         const b = await body(req);
         if (url.pathname === "/internal/verify") { const a = acc.authenticate(b.token); return send(200, { account: { id: a.id, nickname: a.profile.nickname, skin: a.profile.skin } }); }
         if (url.pathname === "/internal/record") return send(200, { account: await acc.recordGame(String(b.accountId), b) });
+        throw new AccountError(404, "not_found");
+      }
+      if (url.pathname.startsWith("/admin/")) {
+        if (!opts.adminSecret || !bearer || !eq(bearer, opts.adminSecret)) throw new AccountError(401, "unauthenticated");
+        const p = url.pathname.split("/").filter(Boolean), b = req.method === "POST" ? await body(req) : {};
+        if (route === "GET /admin/stats") return send(200, acc.stats());
+        if (route === "GET /admin/accounts") return send(200, acc.adminList(url.searchParams.get("q") ?? "", Math.max(0, Number(url.searchParams.get("offset")) || 0), Math.min(200, Math.max(1, Number(url.searchParams.get("limit")) || 50))));
+        if (p[1] === "accounts" && p[2]) {
+          if (req.method === "GET" && !p[3]) return send(200, acc.adminGet(p[2]));
+          if (req.method === "POST" && p[3] === "ban") return send(200, await acc.adminBan(p[2], b.reason));
+          if (req.method === "POST" && p[3] === "unban") return send(200, await acc.adminUnban(p[2]));
+          if (req.method === "POST" && p[3] === "revoke-sessions") return send(200, await acc.adminRevokeSessions(p[2]));
+          if (req.method === "POST" && p[3] === "coins") return send(200, await acc.adminSetCoins(p[2], b.coins));
+          if (req.method === "DELETE" && !p[3]) return send(200, await acc.adminDelete(p[2]));
+        }
         throw new AccountError(404, "not_found");
       }
       if (limited(ip)) throw new AccountError(429, "rate_limited");

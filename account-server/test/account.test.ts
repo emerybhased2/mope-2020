@@ -11,7 +11,7 @@ import { createHttpServer } from "../src/http.js";
 async function boot(file: string | null = null, rateLimit?: { windowMs: number; max: number }) {
   const store = new Store(file); await store.load();
   const acc = new Accounts(store);
-  const srv = createHttpServer(acc, { internalSecret: "s3cret", allowedOrigins: ["http://ok.test"], rateLimit });
+  const srv = createHttpServer(acc, { internalSecret: "s3cret", adminSecret: "adm1n", allowedOrigins: ["http://ok.test"], rateLimit });
   await new Promise<void>((r) => srv.listen(0, "127.0.0.1", r));
   const base = `http://127.0.0.1:${(srv.address() as AddressInfo).port}`;
   const call = async (method: string, p: string, body?: unknown, token?: string, extra: Record<string, string> = {}) => {
@@ -104,4 +104,19 @@ test("delete account, CORS allowlist, rate limit", async () => {
   assert.equal((await s.call("DELETE", "/api/account", { password: "password1" }, token)).status, 200);
   assert.equal((await s.call("POST", "/api/login", { username: "gus", password: "password1" })).status, 429); // 7th request in window
   s.close();
+});
+
+test("admin API: auth, list/search, ban blocks login and kills sessions, unban, coins, revoke, delete", async () => {
+  const s = await boot(); try {
+    await s.call("POST", "/api/register", { username: "alice", password: "password1" }); await s.call("POST", "/api/register", { username: "bobby", password: "password2" });
+    const tok = (await s.call("POST", "/api/login", { username: "alice", password: "password1" })).json.token; const adm = (m: string, p: string, b?: unknown) => s.call(m, p, b, "adm1n");
+    assert.equal((await s.call("GET", "/admin/accounts")).status, 401); assert.equal((await s.call("GET", "/admin/accounts", undefined, "s3cret")).status, 401, "internal secret is not an admin secret"); assert.equal((await s.call("GET", "/admin/accounts", undefined, tok)).status, 401, "player tokens are not admin");
+    const l = await adm("GET", "/admin/accounts?q=ali"); assert.equal(l.json.total, 1); const id = l.json.accounts[0].id; assert.equal(l.json.accounts[0].passwordHash, undefined, "no hashes leak"); assert.equal((await adm("GET", "/admin/stats")).json.accounts, 2);
+    const b = await adm("POST", `/admin/accounts/${id}/ban`, { reason: "cheating <b>" }); assert.equal(b.json.banned.reason, "cheating b"); assert.equal((await s.call("GET", "/api/me", undefined, tok)).status, 401, "ban revoked the session");
+    const lg = await s.call("POST", "/api/login", { username: "alice", password: "password1" }); assert.equal(lg.status, 403); assert.equal(lg.json.error, "banned");
+    assert.equal((await adm("POST", `/admin/accounts/${id}/unban`)).json.banned, null); assert.equal((await s.call("POST", "/api/login", { username: "alice", password: "password1" })).status, 200);
+    assert.equal((await adm("POST", `/admin/accounts/${id}/coins`, { coins: 250 })).json.profile.coins, 250); assert.equal((await adm("POST", `/admin/accounts/${id}/coins`, { coins: -1 })).status, 400);
+    const t2 = (await s.call("POST", "/api/login", { username: "alice", password: "password1" })).json.token; await adm("POST", `/admin/accounts/${id}/revoke-sessions`); assert.equal((await s.call("GET", "/api/me", undefined, t2)).status, 401);
+    assert.equal((await adm("DELETE", `/admin/accounts/${id}`)).status, 200); assert.equal((await adm("GET", `/admin/accounts/${id}`)).status, 404); assert.equal((await adm("GET", "/admin/nope")).status, 404);
+  } finally { s.close(); }
 });

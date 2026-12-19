@@ -40,7 +40,7 @@ export class Manager {
     this.instances.delete(id); this.ids.delete(id); this.ports.delete(i.cfg.port); if (i.cfg.wssPort) this.ports.delete(i.cfg.wssPort);
   }
   get(id: string): Instance { const i = this.instances.get(id); if (!i) throw new ConfigError(`unknown instance ${id}`); return i; }
-  list() { return [...this.instances.values()].map(i => ({ id: i.cfg.id, region: i.region, state: i.state, pid: i.pid, port: i.cfg.port, restarts: i.restarts, startedAt: i.startedAt, lastExit: i.lastExit })); }
+  list() { return [...this.instances.values()].map(i => ({ id: i.cfg.id, region: i.region, state: i.state, pid: i.pid, port: i.cfg.port, name: i.cfg.name ?? i.cfg.id, mode: i.cfg.mode ?? "normal", controlPort: i.cfg.mode === "sandbox" ? (i.cfg.controlPort ?? i.cfg.port + 100) : null, capacity: i.cfg.capacity, seed: i.cfg.seed, restarts: i.restarts, startedAt: i.startedAt, lastExit: i.lastExit })); }
 
   private env(i: Instance): NodeJS.ProcessEnv {
     const c = i.cfg;

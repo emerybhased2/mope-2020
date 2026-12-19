@@ -27,4 +27,5 @@
 | 21 | Sandbox world admin | **Done** — world info/generate (size, desert, counts, seed), environment settings, per-biome food density, food spawn/clear, AI population; 35 server tests + integration. `docs/TASK-21-SANDBOX-WORLD.md` |
 | 22 | Sandbox player admin | **Done** — XP, health (display), kill/revive, god, freeze, teleport, kick, text commands, audit log; 41 server tests + integration. `docs/TASK-22-SANDBOX-PLAYERS.md` |
 | 23 | Sandbox settings | **Done** (abilities stored, not enforced) — unified validated settings document, presets, autosave/restore, gameplay/animal/food/server tunables; 49 server tests + integration. `docs/TASK-23-SANDBOX-SETTINGS.md` |
-| 24–30 | — | Not started |
+| 24 | Admin dashboard | **Done** — `admin-dashboard/`: authenticated web UI over master, region manager, account server and sandbox control APIs (servers, instances, sandbox, accounts, audit); account-server admin API + bans; 6 unit tests + real-browser integration. `docs/TASK-24-DASHBOARD.md` |
+| 25–30 | — | Not started |

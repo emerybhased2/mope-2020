@@ -66,6 +66,7 @@ export class Accounts {
     const a = this.store.byKey(username.toLowerCase());
     const t = this.now();
     if (!a) { await verifyPassword(password, await DUMMY); throw new AccountError(401, "invalid_credentials"); }
+    if (a.banned) { await verifyPassword(password, a.passwordHash); throw new AccountError(403, "banned", a.banned.reason); }
     if (a.lockedUntil > t) throw new AccountError(429, "locked", "too many failed attempts");
     if (!(await verifyPassword(password, a.passwordHash))) {
       a.failedLogins++;
@@ -86,9 +87,23 @@ export class Accounts {
     const s = this.store.session(sha(token));
     if (!s || s.expiresAt <= this.now()) throw new AccountError(401, "unauthenticated");
     const a = this.store.byId(s.accountId);
-    if (!a) throw new AccountError(401, "unauthenticated");
+    if (!a || a.banned) throw new AccountError(401, "unauthenticated");
     return a;
   }
+  // ---- administration (dashboard, Task 24) ----
+  private adminView(a: Account) { return { id: a.id, username: a.username, createdAt: a.createdAt, lastLoginAt: a.lastLoginAt, locked: a.lockedUntil > this.now(), banned: a.banned ?? null, profile: a.profile }; }
+  adminList(q: string, offset: number, limit: number) {
+    const k = q.toLowerCase(), all = this.store.all().filter(a => !k || a.usernameKey.includes(k) || a.profile.nickname.toLowerCase().includes(k)).sort((a, b) => b.createdAt - a.createdAt);
+    return { total: all.length, accounts: all.slice(offset, offset + limit).map(a => this.adminView(a)) };
+  }
+  private target(id: string) { const a = this.store.byId(id); if (!a) throw new AccountError(404, "unknown_account"); return a; }
+  adminGet(id: string) { return this.adminView(this.target(id)); }
+  async adminBan(id: string, reason: unknown) { const a = this.target(id); a.banned = { reason: String(reason ?? "banned").replace(/[\u0000-\u001f<>]/g, "").slice(0, 100) || "banned", at: this.now() }; await this.store.putAccount(a); await this.store.delSessionsFor(a.id); return this.adminView(a); }
+  async adminUnban(id: string) { const a = this.target(id); delete a.banned; a.lockedUntil = 0; a.failedLogins = 0; await this.store.putAccount(a); return this.adminView(a); }
+  async adminRevokeSessions(id: string) { const a = this.target(id); await this.store.delSessionsFor(a.id); return { ok: true }; }
+  async adminDelete(id: string) { const a = this.target(id); await this.store.delSessionsFor(a.id); await this.store.deleteAccount(a.id); return { ok: true }; }
+  async adminSetCoins(id: string, coins: unknown) { const a = this.target(id); if (!Number.isInteger(coins) || (coins as number) < 0 || (coins as number) > 1e9) throw new AccountError(400, "bad_coins"); a.profile.coins = coins as number; await this.store.putAccount(a); return this.adminView(a); }
+  stats() { const all = this.store.all(); return { accounts: all.length, banned: all.filter(a => a.banned).length, activeLastDay: all.filter(a => a.lastLoginAt && a.lastLoginAt > this.now() - 86400_000).length }; }
   async logout(token: string | undefined) { if (token) await this.store.delSession(sha(token)); }
 
   async updateProfile(a: Account, patch: { nickname?: unknown; skin?: unknown }): Promise<PublicAccount> {
