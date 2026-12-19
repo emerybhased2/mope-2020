@@ -7,6 +7,7 @@
    "xpWiki": 0,
    "agree": true,
    "xpUsedFor2020": 0,
+   "ownerConfirmed": false,
    "foodsLive2026": [
     "berry",
     "honeycomb",
@@ -24,6 +25,7 @@
    "xpWiki": 150,
    "agree": false,
    "xpUsedFor2020": 150,
+   "ownerConfirmed": true,
    "foodsLive2026": [
     "berry",
     "honeycomb",
@@ -43,6 +45,7 @@
    "xpWiki": 400,
    "agree": true,
    "xpUsedFor2020": 400,
+   "ownerConfirmed": false,
    "foodsLive2026": [
     "berry",
     "duck_egg",
@@ -66,6 +69,7 @@
    "xpWiki": 1000,
    "agree": true,
    "xpUsedFor2020": 1000,
+   "ownerConfirmed": false,
    "foodsLive2026": [
     "berry",
     "mushroom",
@@ -93,6 +97,7 @@
    "xpWiki": 2000,
    "agree": true,
    "xpUsedFor2020": 2000,
+   "ownerConfirmed": false,
    "foodsLive2026": [
     "berry",
     "mushroom",
@@ -125,6 +130,7 @@
    "xpWiki": 5000,
    "agree": false,
    "xpUsedFor2020": 5000,
+   "ownerConfirmed": false,
    "foodsLive2026": [
     "berry",
     "mushroom",
@@ -161,6 +167,7 @@
    "xpWiki": 12000,
    "agree": true,
    "xpUsedFor2020": 12000,
+   "ownerConfirmed": false,
    "foodsLive2026": [
     "berry",
     "mushroom",
@@ -200,6 +207,7 @@
    "xpWiki": 25000,
    "agree": true,
    "xpUsedFor2020": 25000,
+   "ownerConfirmed": false,
    "foodsLive2026": [
     "berry",
     "mushroom",
@@ -240,6 +248,7 @@
    "xpWiki": 40000,
    "agree": true,
    "xpUsedFor2020": 40000,
+   "ownerConfirmed": false,
    "foodsLive2026": [
     "mushroom",
     "red_mushroom",
@@ -283,6 +292,7 @@
    "xpWiki": 60000,
    "agree": true,
    "xpUsedFor2020": 60000,
+   "ownerConfirmed": false,
    "foodsLive2026": [
     "mushroom",
     "red_mushroom",
@@ -323,6 +333,7 @@
    "xpWiki": 90000,
    "agree": true,
    "xpUsedFor2020": 90000,
+   "ownerConfirmed": false,
    "foodsLive2026": [
     "mushroom",
     "red_mushroom",
@@ -368,6 +379,7 @@
    "xpWiki": 145000,
    "agree": true,
    "xpUsedFor2020": 145000,
+   "ownerConfirmed": false,
    "foodsLive2026": [
     "mushroom",
     "red_mushroom",
@@ -415,6 +427,7 @@
    "xpWiki": 350000,
    "agree": true,
    "xpUsedFor2020": 350000,
+   "ownerConfirmed": false,
    "foodsLive2026": [
     "mushroom",
     "red_mushroom",
@@ -462,6 +475,7 @@
    "xpWiki": 650000,
    "agree": true,
    "xpUsedFor2020": 650000,
+   "ownerConfirmed": false,
    "foodsLive2026": [
     "mushroom",
     "red_mushroom",
@@ -509,6 +523,7 @@
    "xpWiki": 1000000,
    "agree": true,
    "xpUsedFor2020": 1000000,
+   "ownerConfirmed": false,
    "foodsLive2026": [
     "mushroom",
     "red_mushroom",
@@ -556,6 +571,7 @@
    "xpWiki": 5000000,
    "agree": true,
    "xpUsedFor2020": 5000000,
+   "ownerConfirmed": false,
    "foodsLive2026": [
     "mushroom",
     "red_mushroom",
@@ -603,6 +619,7 @@
    "xpWiki": 10000000,
    "agree": true,
    "xpUsedFor2020": 10000000,
+   "ownerConfirmed": false,
    "foodsLive2026": [
     "mushroom",
     "red_mushroom",

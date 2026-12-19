@@ -28,6 +28,13 @@
    "regex": "function te\\(\\)\\{var e;",
    "replace": "function te(){return!1;var e;",
    "reason": "Disable the pre-roll video-ad gate (te()). The 2020 page's ad stack (dfp.js, adplayer) is not archived/reproduced; Play spawns directly."
+  },
+  {
+   "id": "C5-first-evolve-xp",
+   "count": 1,
+   "regex": "var nr=100,",
+   "replace": "var nr=150,",
+   "reason": "Initial 'xp to next animal' shown before the first server update: tier 2 needs 150 XP (owner-confirmed for 2020; live 2026 client uses 100). The server sends the real value afterwards."
   }
  ],
  "index.html": [
