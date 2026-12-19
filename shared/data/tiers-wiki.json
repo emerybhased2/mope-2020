@@ -1,0 +1,582 @@
+{
+ "_about": "Animal tiers per https://mopeio.fandom.com/wiki/Tiers (+ subpages Tiers/Tier 1..17), fetched via the public MediaWiki API; raw wikitext in docs/evidence/fandom-tiers/. Fandom text is CC BY-SA 3.0; only facts (names/tier/biome) are extracted. This is the MODERN game (17 tiers, 2021+). Era caveat: the page does not date animals; Sept-2020 trivia confirms tiers 15/16 existed in 2020, tier 17 and many animals (e.g. Pigeon, Chicken, Black/King Dragon) are probably later. id2018 links to the 2018 client roster.",
+ "source_revisions": {
+  "1": 130934,
+  "2": 130936,
+  "3": 130937,
+  "4": 130938,
+  "5": 130939,
+  "6": 112721,
+  "7": 112722,
+  "8": 130941,
+  "9": 130933,
+  "10": 130942,
+  "11": 130947,
+  "12": 130946,
+  "13": 132045,
+  "14": 112729,
+  "15": 132046,
+  "16": 131156,
+  "17": 112732
+ },
+ "animals": [
+  {
+   "name": "Mouse",
+   "tier": 1,
+   "biome": "land",
+   "id2018": 1
+  },
+  {
+   "name": "Shrimp",
+   "tier": 1,
+   "biome": "ocean",
+   "id2018": 15
+  },
+  {
+   "name": "Chipmunk",
+   "tier": 1,
+   "biome": "arctic",
+   "id2018": 33
+  },
+  {
+   "name": "Desert Rat",
+   "tier": 1,
+   "biome": "desert",
+   "id2018": null
+  },
+  {
+   "name": "Rabbit",
+   "tier": 2,
+   "biome": "land",
+   "id2018": 2
+  },
+  {
+   "name": "Pigeon",
+   "tier": 2,
+   "biome": "land",
+   "id2018": null
+  },
+  {
+   "name": "Trout",
+   "tier": 2,
+   "biome": "ocean",
+   "id2018": 16
+  },
+  {
+   "name": "Arctic Hare",
+   "tier": 2,
+   "biome": "arctic",
+   "id2018": 31
+  },
+  {
+   "name": "Desert Chipmunk",
+   "tier": 2,
+   "biome": "desert",
+   "id2018": null
+  },
+  {
+   "name": "Mole",
+   "tier": 3,
+   "biome": "land",
+   "id2018": 6
+  },
+  {
+   "name": "Chicken",
+   "tier": 3,
+   "biome": "land",
+   "id2018": null
+  },
+  {
+   "name": "Crab",
+   "tier": 3,
+   "biome": "ocean",
+   "id2018": 17
+  },
+  {
+   "name": "Penguin",
+   "tier": 3,
+   "biome": "arctic",
+   "id2018": 35
+  },
+  {
+   "name": "Meerkat",
+   "tier": 3,
+   "biome": "desert",
+   "id2018": null
+  },
+  {
+   "name": "Pig",
+   "tier": 4,
+   "biome": "land",
+   "id2018": 3
+  },
+  {
+   "name": "Woodpecker",
+   "tier": 4,
+   "biome": "land",
+   "id2018": null
+  },
+  {
+   "name": "Seal",
+   "tier": 4,
+   "biome": "arctic",
+   "id2018": 37
+  },
+  {
+   "name": "Seahorse",
+   "tier": 4,
+   "biome": "ocean",
+   "id2018": 22
+  },
+  {
+   "name": "Armadillo",
+   "tier": 4,
+   "biome": "desert",
+   "id2018": null
+  },
+  {
+   "name": "Deer",
+   "tier": 5,
+   "biome": "land",
+   "id2018": null
+  },
+  {
+   "name": "Squid",
+   "tier": 5,
+   "biome": "ocean",
+   "id2018": 18
+  },
+  {
+   "name": "Flamingo",
+   "tier": 5,
+   "biome": "ocean",
+   "id2018": null
+  },
+  {
+   "name": "Reindeer",
+   "tier": 5,
+   "biome": "arctic",
+   "id2018": 40
+  },
+  {
+   "name": "Gazelle",
+   "tier": 5,
+   "biome": "desert",
+   "id2018": null
+  },
+  {
+   "name": "Fox",
+   "tier": 6,
+   "biome": "land",
+   "id2018": 4
+  },
+  {
+   "name": "Hedgehog",
+   "tier": 6,
+   "biome": "land",
+   "id2018": 57
+  },
+  {
+   "name": "Peacock",
+   "tier": 6,
+   "biome": "land",
+   "id2018": null
+  },
+  {
+   "name": "Jellyfish",
+   "tier": 6,
+   "biome": "ocean",
+   "id2018": 23
+  },
+  {
+   "name": "Arctic Fox",
+   "tier": 6,
+   "biome": "arctic",
+   "id2018": 41
+  },
+  {
+   "name": "Fennec Fox",
+   "tier": 6,
+   "biome": "desert",
+   "id2018": null
+  },
+  {
+   "name": "Zebra",
+   "tier": 7,
+   "biome": "land",
+   "id2018": 7
+  },
+  {
+   "name": "Donkey",
+   "tier": 7,
+   "biome": "land",
+   "id2018": 44
+  },
+  {
+   "name": "Macaw",
+   "tier": 7,
+   "biome": "land",
+   "id2018": null
+  },
+  {
+   "name": "Turtle",
+   "tier": 7,
+   "biome": "ocean",
+   "id2018": 21
+  },
+  {
+   "name": "Muskox",
+   "tier": 7,
+   "biome": "arctic",
+   "id2018": 34
+  },
+  {
+   "name": "Warthog",
+   "tier": 7,
+   "biome": "desert",
+   "id2018": null
+  },
+  {
+   "name": "Cobra",
+   "tier": 8,
+   "biome": "land",
+   "id2018": 50
+  },
+  {
+   "name": "Cheetah",
+   "tier": 8,
+   "biome": "land",
+   "id2018": 9
+  },
+  {
+   "name": "Stingray",
+   "tier": 8,
+   "biome": "ocean",
+   "id2018": 20
+  },
+  {
+   "name": "Wolf",
+   "tier": 8,
+   "biome": "arctic",
+   "id2018": 30
+  },
+  {
+   "name": "Snowy Owl",
+   "tier": 8,
+   "biome": "arctic",
+   "id2018": null
+  },
+  {
+   "name": "Camel",
+   "tier": 8,
+   "biome": "desert",
+   "id2018": null
+  },
+  {
+   "name": "Gorilla",
+   "tier": 9,
+   "biome": "land",
+   "id2018": 28
+  },
+  {
+   "name": "Toucan",
+   "tier": 9,
+   "biome": "land",
+   "id2018": null
+  },
+  {
+   "name": "Snow Leopard",
+   "tier": 9,
+   "biome": "arctic",
+   "id2018": 38
+  },
+  {
+   "name": "Pufferfish",
+   "tier": 9,
+   "biome": "ocean",
+   "id2018": 25
+  },
+  {
+   "name": "Rattlesnake",
+   "tier": 9,
+   "biome": "desert",
+   "id2018": null
+  },
+  {
+   "name": "Bear",
+   "tier": 10,
+   "biome": "land",
+   "id2018": 10
+  },
+  {
+   "name": "Lion",
+   "tier": 10,
+   "biome": "land",
+   "id2018": 8
+  },
+  {
+   "name": "Swordfish",
+   "tier": 10,
+   "biome": "ocean",
+   "id2018": 27
+  },
+  {
+   "name": "Pelican",
+   "tier": 10,
+   "biome": "ocean",
+   "id2018": null
+  },
+  {
+   "name": "Walrus",
+   "tier": 10,
+   "biome": "arctic",
+   "id2018": 39
+  },
+  {
+   "name": "Gobi Bear",
+   "tier": 10,
+   "biome": "desert",
+   "id2018": null
+  },
+  {
+   "name": "Hyena",
+   "tier": 10,
+   "biome": "desert",
+   "id2018": null
+  },
+  {
+   "name": "Crocodile",
+   "tier": 11,
+   "biome": "land",
+   "id2018": 11
+  },
+  {
+   "name": "Tiger",
+   "tier": 11,
+   "biome": "land",
+   "id2018": 54
+  },
+  {
+   "name": "Falcon",
+   "tier": 11,
+   "biome": "land",
+   "id2018": null
+  },
+  {
+   "name": "Octopus",
+   "tier": 11,
+   "biome": "ocean",
+   "id2018": 29
+  },
+  {
+   "name": "Wolverine",
+   "tier": 11,
+   "biome": "arctic",
+   "id2018": 42
+  },
+  {
+   "name": "Markhor",
+   "tier": 11,
+   "biome": "arctic",
+   "id2018": null
+  },
+  {
+   "name": "Vulture",
+   "tier": 11,
+   "biome": "desert",
+   "id2018": null
+  },
+  {
+   "name": "Rhino",
+   "tier": 12,
+   "biome": "land",
+   "id2018": 12
+  },
+  {
+   "name": "Giraffe",
+   "tier": 12,
+   "biome": "land",
+   "id2018": 55
+  },
+  {
+   "name": "Eagle",
+   "tier": 12,
+   "biome": "land",
+   "id2018": 56
+  },
+  {
+   "name": "Shark",
+   "tier": 12,
+   "biome": "ocean",
+   "id2018": 19
+  },
+  {
+   "name": "Polar Bear",
+   "tier": 12,
+   "biome": "arctic",
+   "id2018": 36
+  },
+  {
+   "name": "Bison",
+   "tier": 12,
+   "biome": "desert",
+   "id2018": null
+  },
+  {
+   "name": "Hippo",
+   "tier": 13,
+   "biome": "land",
+   "id2018": 13
+  },
+  {
+   "name": "Boa Constrictor",
+   "tier": 13,
+   "biome": "land",
+   "id2018": 51
+  },
+  {
+   "name": "Ostrich",
+   "tier": 13,
+   "biome": "land",
+   "id2018": null
+  },
+  {
+   "name": "Killer Whale",
+   "tier": 13,
+   "biome": "ocean",
+   "id2018": 26
+  },
+  {
+   "name": "Sabertooth Tiger",
+   "tier": 13,
+   "biome": "arctic",
+   "id2018": 47
+  },
+  {
+   "name": "Komodo Dragon",
+   "tier": 13,
+   "biome": "desert",
+   "id2018": null
+  },
+  {
+   "name": "Elephant",
+   "tier": 14,
+   "biome": "land",
+   "id2018": 48
+  },
+  {
+   "name": "Giant Spider",
+   "tier": 14,
+   "biome": "land",
+   "id2018": 52
+  },
+  {
+   "name": "Cassowary",
+   "tier": 14,
+   "biome": "land",
+   "id2018": null
+  },
+  {
+   "name": "Mammoth",
+   "tier": 14,
+   "biome": "arctic",
+   "id2018": 43
+  },
+  {
+   "name": "Blue Whale",
+   "tier": 14,
+   "biome": "ocean",
+   "id2018": 49
+  },
+  {
+   "name": "Blackwidow Spider",
+   "tier": 14,
+   "biome": "desert",
+   "id2018": null
+  },
+  {
+   "name": "Dragon",
+   "tier": 15,
+   "biome": "land",
+   "id2018": 14
+  },
+  {
+   "name": "T-Rex",
+   "tier": 15,
+   "biome": "land",
+   "id2018": 53
+  },
+  {
+   "name": "Kraken",
+   "tier": 15,
+   "biome": "ocean",
+   "id2018": 24
+  },
+  {
+   "name": "King Crab",
+   "tier": 15,
+   "biome": "ocean",
+   "id2018": 61
+  },
+  {
+   "name": "Yeti",
+   "tier": 15,
+   "biome": "arctic",
+   "id2018": 32
+  },
+  {
+   "name": "Pterodactyl",
+   "tier": 15,
+   "biome": "desert",
+   "id2018": null
+  },
+  {
+   "name": "Phoenix",
+   "tier": 15,
+   "biome": null,
+   "id2018": null
+  },
+  {
+   "name": "Dino Monster",
+   "tier": 16,
+   "biome": "land",
+   "id2018": null
+  },
+  {
+   "name": "Lava Monster",
+   "tier": 16,
+   "biome": null,
+   "id2018": null
+  },
+  {
+   "name": "Sea Monster",
+   "tier": 16,
+   "biome": "ocean",
+   "id2018": null
+  },
+  {
+   "name": "Ice Monster",
+   "tier": 16,
+   "biome": "arctic",
+   "id2018": null
+  },
+  {
+   "name": "Giant Scorpion",
+   "tier": 16,
+   "biome": "desert",
+   "id2018": null
+  },
+  {
+   "name": "Black Dragon",
+   "tier": 17,
+   "biome": "land",
+   "id2018": 46
+  },
+  {
+   "name": "King Dragon",
+   "tier": 17,
+   "biome": "land",
+   "id2018": null
+  }
+ ]
+}
