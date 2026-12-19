@@ -9,6 +9,7 @@ export class GameServer {
   readonly game: Game; private wss!: WebSocketServer; private timer?: NodeJS.Timeout; private conns = new Map<WebSocket, Session>();
   stats = { packetsIn: 0, badPackets: 0, spawns: 0 };
   constructor(private o: ServerOptions) { this.game = new Game({ seed: o.seed ?? 1 }); }
+  get connectionCount(): number { return this.conns.size; }
   get port(): number { return (this.wss.address() as { port: number }).port; }
   start(): Promise<void> {
     return new Promise(res => {

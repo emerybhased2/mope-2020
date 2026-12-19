@@ -35,6 +35,13 @@
    "regex": "var nr=100,",
    "replace": "var nr=150,",
    "reason": "Initial 'xp to next animal' shown before the first server update: tier 2 needs 150 XP (owner-confirmed for 2020; live 2026 client uses 100). The server sends the real value afterwards."
+  },
+  {
+   "id": "C6-master-hostname-rows",
+   "count": 1,
+   "regex": "masterWs\\.onmessage=function\\(e\\)\\{e=new T\\(new DataView\\(e\\.data\\)\\);if\\(100==e\\.readUInt8\\(\\)\\)\\{",
+   "replace": "masterWs.onmessage=function(e){e=new T(new DataView(e.data));var mop=e.readUInt8();if(101==mop){for(var mn=e.readUInt16(),mk=0;mk<mn;mk++){for(var ml=e.readUInt8(),mh=\"\",mq=0;mq<ml;mq++)mh+=String.fromCharCode(e.readUInt8());var mc=e.readUInt16();for(var mr=0;mr<ce.length;mr++)if(ce[mr].ip==mh){ce[mr].playersCount=6e4==mc?-1:mc;break}}U();E();return}if(100==mop){",
+   "reason": "The 2018 master reply matches servers only by dotted IPv4. Servers configured by hostname (our deployments) never showed player counts. Packet 101 (reconstructed extension, delta #28) carries hostname-keyed rows."
   }
  ],
  "index.html": [

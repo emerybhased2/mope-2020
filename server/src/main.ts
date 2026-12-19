@@ -1,5 +1,11 @@
 import { GameServer } from "./net.js";
-const port = Number(process.env.PORT ?? 7020), seed = Number(process.env.SEED ?? 1);
+import { startRegistration } from "./registration.js";
+const env = process.env, port = Number(env.PORT ?? 7020), seed = Number(env.SEED ?? 1);
 const s = new GameServer({ port, seed });
-s.start().then(() => console.log(`mopeio-2020 game server on :${s.port} (seed ${seed}, 25 Hz)`));
-for (const sig of ["SIGINT", "SIGTERM"] as const) process.on(sig, () => s.stop().then(() => process.exit(0)));
+let reg: { stop(): Promise<void> } | undefined;
+s.start().then(() => {
+  console.log(`mopeio-2020 game server on :${s.port} (seed ${seed}, 25 Hz)`);
+  if (env.MASTER_URL) reg = startRegistration({ url: env.MASTER_URL, secret: env.MASTER_SECRET ?? "", id: env.SERVER_ID ?? "local-1", name: env.SERVER_NAME ?? env.SERVER_ID ?? "Local 1",
+    region: env.SERVER_REGION ?? "USA-East", host: env.PUBLIC_HOST ?? "localhost", port: s.port, wssPort: Number(env.WSS_PORT ?? 7021), capacity: Number(env.MAX_PLAYERS ?? 100) }, () => s.connectionCount);
+});
+for (const sig of ["SIGINT", "SIGTERM"] as const) process.on(sig, async () => { await reg?.stop(); await s.stop(); process.exit(0); });
