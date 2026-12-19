@@ -1,0 +1,11 @@
+{ "name": "mopeio-2020", "version": "1.0.0", "private": true, "type": "module", "license": "UNLICENSED",
+  "description": "Archive reconstruction of 2020 mope.io: client, game/master/account/region servers, sandbox, admin dashboard",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "install:all": "for d in server master-server account-server region-manager admin-dashboard; do (cd $d && npm ci --no-audit --no-fund) || exit 1; done",
+    "build": "for d in server master-server account-server region-manager admin-dashboard; do (cd $d && npx tsc -p .) || exit 1; done && python3 -I client/build.py",
+    "test": "node tests/run-all.mjs unit",
+    "test:integration": "node tests/run-all.mjs integration",
+    "test:all": "node tests/run-all.mjs all",
+    "load": "node tests/load-test.mjs 100 20"
+  } }

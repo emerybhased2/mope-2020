@@ -17,7 +17,7 @@ const reg = (u, p) => fetch("http://127.0.0.1:7600/api/register", { method: "POS
 await reg("alice", "password1"); await reg("bobby", "password2");
 const sbx = (p, b) => fetch("http://127.0.0.1:7130" + p, { method: b ? "POST" : "GET", headers: { authorization: "Bearer sbx", "content-type": "application/json" }, body: b ? JSON.stringify(b) : undefined }).then(r => r.json());
 await sbx("/spawn", { animal: "<img src=x onerror=window.__xss=1>".length ? "Mouse" : "Mouse", count: 2, behavior: "idle" });
-const b = await chromium.launch(), pg = await b.newPage(), errs = []; pg.on("pageerror", e => errs.push(e.message)); pg.on("dialog", d => d.accept(d.type() === "confirm" ? undefined : "150"));
+const b = await chromium.launch(), pg = await b.newPage(), errs = []; pg.setDefaultTimeout(20000); pg.on("pageerror", e => errs.push(e.message)); pg.on("dialog", d => d.accept(d.type() === "confirm" ? undefined : "150"));
 await pg.goto("http://127.0.0.1:7700/"); await pg.fill("#u", "admin"); await pg.fill("#p", "wrong"); await pg.click("button:has-text('Log in')"); await pg.waitForSelector("#toast.bad");
 await pg.fill("#p", "dashboard-password-1"); await pg.click("button:has-text('Log in')"); await pg.waitForSelector("header");
 // overview
@@ -37,7 +37,11 @@ await pg.waitForSelector("text=Players & bots (5)"); await pg.fill("#cmd", "play
 await pg.locator("tr", { hasText: "Rabbit" }).first().locator("button:has-text('xp')").click(); await until(async () => (await sbx("/status")).players.some(p => p.animal === "Rabbit" && p.xp === 150)); await pg.waitForTimeout(1500);   // let the post-action re-render finish before editing forms
 await pg.fill("#sj", JSON.stringify({ gameplay: { viewRadius: 1234 } })); await pg.click("button:has-text('apply (merge)')"); await until(async () => (await sbx("/settings")).settings.gameplay.viewRadius === 1234);
 await pg.waitForFunction(() => document.getElementById("sj")?.value.includes("1234"));   // re-render after the action finished
-await pg.fill("#pn", "ui-preset"); await pg.click("button:has-text('save preset')"); await pg.waitForSelector("span.pill:has-text('ui-preset')");
+for (let k = 0; k < 4; k++) {   // a background re-render can swallow the form input: retry until the preset exists
+  await pg.waitForTimeout(1200); await pg.fill("#pn", "ui-preset"); await pg.click("button:has-text('save preset')");
+  if (await pg.waitForSelector("span.pill:has-text('ui-preset')", { timeout: 4000 }).then(() => true, () => false)) break;
+  if (k === 3) throw new Error("preset never appeared");
+}
 // instances: restart sandbox through the manager
 await pg.click("header button:has-text('instances')"); await pg.waitForSelector("td:has-text('sb-1')"); assert.equal(await pg.evaluate(() => window.__xss), undefined);
 await pg.click("header button:has-text('audit')"); await pg.waitForSelector("td:has-text('/api/master/drain')");

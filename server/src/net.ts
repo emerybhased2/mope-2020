@@ -40,10 +40,20 @@ export class GameServer {
       this.timer = setInterval(() => this.tick(), 1000 / TICK_HZ);
     });
   }
+  /** tick timing (ms) for load testing / ops; `overruns` = ticks that took longer than the 40 ms budget */
+  perf = { ticks: 0, totalMs: 0, maxMs: 0, stepMs: 0, overruns: 0 };
   tick() {
-    const g = this.game; g.step();
+    const t0 = performance.now(); this.tickInner(); const d = performance.now() - t0, f = this.perf;
+    f.ticks++; f.totalMs += d; if (d > f.maxMs) f.maxMs = d; if (d > 1000 / TICK_HZ) f.overruns++;
+  }
+  private tickInner() {
+    const g = this.game; const s0 = performance.now(); g.step(); this.perf.stepMs += performance.now() - s0;
     const deaths = new Set(g.events.filter(e => e.type === "killed").map(e => (e as { victim: number }).victim));
     const info = g.tick % (TICK_HZ * 2) === 0 ? broadcastInfo(g) : null;
+    // leaderboard computed once per broadcast (was an O(n log n) sort per connection): sorted XP of living players + binary-search rank
+    const board = info ? (() => { const alive = [...g.players.values()].filter(p => p.alive).sort((a, b) => b.prog.xp - a.prog.xp);
+      return { top: alive.slice(0, 10).map((p, i) => ({ rank: i + 1, name: p.name, score: Math.floor(p.prog.xp) })),
+        above(xp: number) { let lo = 0, hi = alive.length; while (lo < hi) { const m = (lo + hi) >> 1; if (alive[m].prog.xp > xp) lo = m + 1; else hi = m; } return lo; } }; })() : null!;
     for (const [ws, s] of this.conns) {
       if (ws.readyState !== ws.OPEN) continue;
       const e = g.players.get(s.id); if (!e) continue;
@@ -51,7 +61,7 @@ export class GameServer {
       // simulation runs at TICK_HZ; world updates go out every `netEvery` ticks (default 4 = 6.25 Hz < the 2018 client's 175 ms interpolation window `Ee`), immediately on death/level-up
       const urgent = deaths.has(s.id) || g.events.some(ev => ev.type === "levelup" && ev.id === s.id) || s.known.size === 0;
       if (urgent || (g.tick + s.id) % (this.o.netEvery ?? 4) === 0) for (const p of buildTick(g, e, s)) ws.send(p);
-      if (info) { ws.send(info[0]); const rank = [...g.players.values()].filter(p => p.alive && p.prog.xp > e.prog.xp).length + 1; ws.send(e.alive ? encodeLeaderboard(rank, [...g.players.values()].filter(p => p.alive).sort((a, b) => b.prog.xp - a.prog.xp).slice(0, 10).map((p, i) => ({ rank: i + 1, name: p.name, score: Math.floor(p.prog.xp) }))) : info[1]); }
+      if (info) { ws.send(info[0]); ws.send(e.alive ? encodeLeaderboard(1 + board.above(e.prog.xp), board.top) : info[1]); }
     }
   }
   stop(): Promise<void> { clearInterval(this.timer); for (const c of this.wss.clients) c.terminate(); return new Promise(r => this.wss.close(() => r())); }

@@ -39,13 +39,15 @@ export const clientAnimalId = (name: string): number | null => { const a = byNam
 export const CLIENT_COMPATIBLE = (name: string) => clientAnimalId(name) !== null;
 export const AI_CLIENT_ID: Record<string, number> = { snail: 45, lemming: 60, chipmunk_ai: 33, duck: 58, duckling: 59 };
 
+/** numeric spatial-hash key (cell indices may be slightly negative near the map edge); avoids per-lookup string building */
+const gridKey = (i: number, j: number) => (i + 1024) * 4096 + (j + 1024);
 export class Game {
   readonly world: World; readonly mode: GameMode; rules: Rules = { ...DEFAULT_RULES }; env: Environment = { ...DEFAULT_ENV, biomeFoodMul: {} }; gameplay: Gameplay = { ...DEFAULT_GAMEPLAY, foodXp: {} };
   /** Per-ability settings keyed by ability id. Stored and exposed; the engine implements no abilities yet, so nothing reads them (documented limitation). */
   abilityCfg = new Map<number, AbilityCfg>(); tick = 0; events: GameEvent[] = [];
   readonly players = new Map<number, Entity>(); food = new Map<number, FoodItem>(); ai: AiCreature[];
   readonly statics: StaticObj[] = [];
-  private nextId = 1; private rng: Rng; private foodRespawn: { atTick: number; type: string; biome: string }[] = []; private grid = new Map<string, number[]>();
+  private nextId = 1; private rng: Rng; private foodRespawn: { atTick: number; type: string; biome: string }[] = []; private grid = new Map<number, number[]>();
   constructor(cfg: Partial<WorldConfig> = {}, mode: GameMode = "normal") {
     this.mode = mode;
     this.world = generateWorld(cfg); this.rng = new Rng((cfg.seed ?? 1) ^ 0xabcdef);
@@ -92,11 +94,11 @@ export class Game {
   mapBlock() { return encodeMapInfo(this.world); }
 
   reindex() { this.rebuildGrid(); }
-  private rebuildGrid() { this.grid.clear(); for (const f of this.food.values()) { const k = `${f.x / 200 | 0},${f.y / 200 | 0}`; (this.grid.get(k) ?? this.grid.set(k, []).get(k)!).push(f.id); } }
+  private rebuildGrid() { this.grid.clear(); for (const f of this.food.values()) { const k = gridKey(f.x / 200 | 0, f.y / 200 | 0); (this.grid.get(k) ?? this.grid.set(k, []).get(k)!).push(f.id); } }
   foodNear(x: number, y: number, r: number): FoodItem[] { return this.nearbyFood(x, y, r); }
   private nearbyFood(x: number, y: number, r: number): FoodItem[] {
     const out: FoodItem[] = []; const cx = x / 200 | 0, cy = y / 200 | 0, n = Math.ceil(r / 200);
-    for (let i = cx - n; i <= cx + n; i++) for (let j = cy - n; j <= cy + n; j++) for (const id of this.grid.get(`${i},${j}`) ?? []) { const f = this.food.get(id); if (f && (f.x - x) ** 2 + (f.y - y) ** 2 <= r * r) out.push(f); }
+    for (let i = cx - n; i <= cx + n; i++) for (let j = cy - n; j <= cy + n; j++) for (const id of this.grid.get(gridKey(i, j)) ?? []) { const f = this.food.get(id); if (f && (f.x - x) ** 2 + (f.y - y) ** 2 <= r * r) out.push(f); }
     return out;
   }
   step(): void {
@@ -167,10 +169,10 @@ export class Game {
   respawnPreview(id: number) { const e = this.players.get(id); return e ? respawn(e.prog) : null; }
 
   award(p: Entity, xp: number, raw = false) { if (!raw) xp *= this.rules.xpMultiplier; const before = p.prog.pendingChoices; gainXp(p.prog, xp); if (p.bot && p.prog.pendingChoices) { const c = p.prog.pendingChoices.find(CLIENT_COMPATIBLE) ?? p.prog.pendingChoices[0]; chooseUpgrade(p.prog, c); p.name = p.prog.name; return; } if (!before && p.prog.pendingChoices) this.events.push({ type: "levelup", id: p.id, choices: p.prog.pendingChoices }); }
-  private eatFood(f: FoodItem) { this.food.delete(f.id); const biome = biomeAt(this.world, f.x, f.y) ?? "land"; if (this.env.foodEnabled && (this.env.biomeFoodMul[biome] ?? 1) > 0) this.foodRespawn.push({ atTick: this.tick + Math.round(this.env.foodRespawnSeconds * TICK_HZ), type: f.type, biome }); const k = `${f.x / 200 | 0},${f.y / 200 | 0}`; this.grid.set(k, (this.grid.get(k) ?? []).filter(i => i !== f.id)); }
+  private eatFood(f: FoodItem) { this.food.delete(f.id); const biome = biomeAt(this.world, f.x, f.y) ?? "land"; if (this.env.foodEnabled && (this.env.biomeFoodMul[biome] ?? 1) > 0) this.foodRespawn.push({ atTick: this.tick + Math.round(this.env.foodRespawnSeconds * TICK_HZ), type: f.type, biome }); const k = gridKey(f.x / 200 | 0, f.y / 200 | 0); this.grid.set(k, (this.grid.get(k) ?? []).filter(i => i !== f.id)); }
   private spawnOne(type: string, biome: string) {
     const b = this.world.biomes.find(x => x.biome === biome); if (!b) return;
     const f: FoodItem = { id: this.nextId++, type, x: this.rng.range(b.x - b.w / 2, b.x + b.w / 2), y: this.rng.range(b.y - b.h / 2, b.y + b.h / 2) };
-    this.food.set(f.id, f); const k = `${f.x / 200 | 0},${f.y / 200 | 0}`; (this.grid.get(k) ?? this.grid.set(k, []).get(k)!).push(f.id);
+    this.food.set(f.id, f); const k = gridKey(f.x / 200 | 0, f.y / 200 | 0); (this.grid.get(k) ?? this.grid.set(k, []).get(k)!).push(f.id);
   }
 }
