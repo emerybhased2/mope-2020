@@ -1,0 +1,560 @@
+[
+ {
+  "id": 1,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Mouse",
+  "description": "",
+  "upgradeText": "",
+  "color": "#9BA9B9",
+  "skin": "mouse"
+ },
+ {
+  "id": 2,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Rabbit",
+  "description": "",
+  "upgradeText": "UPGRADED to RABBIT! \nPress W to burrow a hole to hide in!",
+  "color": "#AA937E",
+  "skin": "rabbit"
+ },
+ {
+  "id": 3,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Pig",
+  "description": "",
+  "upgradeText": "UPGRADED to PIG!\n Pigs move FAST through MUD! (Can use 'stink' on mud/ hiding holes!)",
+  "color": "#DD6BD4",
+  "skin": "pig"
+ },
+ {
+  "id": 4,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Fox",
+  "description": "",
+  "upgradeText": "UPGRADED to FOX! ,\n You can kick players out of hiding holes! (Press W when in one!)\n+ Hide in red berry bushes!",
+  "color": "#FF9D43",
+  "skin": "fox"
+ },
+ {
+  "id": 6,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Mole",
+  "description": "",
+  "upgradeText": "UPGRADED to MOLE!\n Hold W to dig underground!\nGo under anything, do surprise attacks!",
+  "color": "#4C4A45",
+  "skin": "mole"
+ },
+ {
+  "id": 7,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Zebra",
+  "description": "",
+  "upgradeText": "UPGRADED to ZEBRA! \nPress W to kick side ways!",
+  "color": "#FFFFFF",
+  "skin": "zebra"
+ },
+ {
+  "id": 8,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Lion",
+  "description": "",
+  "upgradeText": "UPGRADED to LION!\n Press W to release a mighty ROAR (Rawr!)!",
+  "color": "#f8c923",
+  "skin": "lion"
+ },
+ {
+  "id": 9,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Cheetah",
+  "description": "",
+  "upgradeText": "UPGRADED to CHEETAH!\n Press W to get a speed boost! (Every 8 seconds)!",
+  "color": "#CAC05B",
+  "skin": "cheetah"
+ },
+ {
+  "id": 10,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Bear",
+  "description": "",
+  "upgradeText": "UPGRADED to BEAR!\n Bears climb through green hills! (Press W to use your claw!)",
+  "color": "#99591C",
+  "skin": "bear"
+ },
+ {
+  "id": 11,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Croc",
+  "description": "",
+  "upgradeText": "UPGRADED to CROCODILE!\n Press W to bite and drag around animals! \n+ (Now hide in water spots)+ Swim well in Mud, Lakes & Oceans!",
+  "color": "#30F51C",
+  "skin": "croc"
+ },
+ {
+  "id": 12,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Rhino",
+  "description": "",
+  "upgradeText": "UPGRADED to RHINO!\n Press W to CHARGE with your mighty horn!",
+  "color": "#94a3a9",
+  "skin": "rhino"
+ },
+ {
+  "id": 13,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Hippo",
+  "description": "",
+  "upgradeText": "UPGRADED to HIPPO!\nHippos are great swimmers, dominate the Lakes/Oceans/Mud!",
+  "color": "#945A99",
+  "skin": "hippo"
+ },
+ {
+  "id": 14,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Dragon",
+  "description": "",
+  "color": "#22FF8A",
+  "skin": "dragon",
+  "tierHint": {
+   "tier": "tier14",
+   "biomeList": "land",
+   "source": "GoldenDr/universalmope@2fb3d83 (2021, Apache-2.0) - unverified for 2020"
+  }
+ },
+ {
+  "id": 15,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Shrimp",
+  "description": "",
+  "upgradeText": "",
+  "color": "#f88e37",
+  "skin": "shrimp"
+ },
+ {
+  "id": 16,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Trout",
+  "description": "",
+  "upgradeText": "UPGRADED to TROUT!\nHint: Hold Left-click to RUN! (Uses extra water)",
+  "color": "#ac8686",
+  "skin": "trout"
+ },
+ {
+  "id": 17,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Crab",
+  "description": "",
+  "upgradeText": "UPGRADED to CRAB!\n Crabs can survive on dry land!\n (On land, Press W to go into your shell!)",
+  "color": "#bf2408",
+  "skin": "crab"
+ },
+ {
+  "id": 18,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Squid",
+  "description": "",
+  "upgradeText": "UPGRADED to SQUID!\n Squids can use INK when injured (press W!) \n+ you can hide in plankton bushes!",
+  "color": "#40dda4",
+  "skin": "squid"
+ },
+ {
+  "id": 19,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Shark",
+  "description": "",
+  "upgradeText": "UPGRADED to SHARK!\n A vicious predator of the oceans!",
+  "color": "#999fc6",
+  "skin": "shark"
+ },
+ {
+  "id": 20,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Stringray",
+  "description": "",
+  "upgradeText": "UPGRADED to STINGRAY!\n Use electic shock (Release W key!) to shock animals! \n(Takes time to recharge)",
+  "color": "#164336",
+  "skin": "stingray"
+ },
+ {
+  "id": 21,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Turtle",
+  "description": "",
+  "upgradeText": "UPGRADED to TURTLE!\n Lives well on land & water! (On land, Press W to go into your shell!)",
+  "color": "#502E1A",
+  "skin": "turtle"
+ },
+ {
+  "id": 22,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Sea-horse",
+  "description": "",
+  "upgradeText": "UPGRADED to SEA HORSE!\n An agile hunter!",
+  "color": "#73BE2F",
+  "skin": "seahorse"
+ },
+ {
+  "id": 23,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Jellyfish",
+  "description": "",
+  "upgradeText": "UPGRADED to JELLYFISH!\n A slowly-turning animal that can grow quite large!",
+  "color": "#FDB9BA",
+  "skin": "jellyfish"
+ },
+ {
+  "id": 24,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "The Kraken",
+  "description": "",
+  "upgradeText": "UPGRADED to THE KRAKEN!\n Terrorize the oceans, and be feared by all!\n (Release W to use whirlpool ability!)",
+  "color": "#64a034",
+  "skin": "kraken",
+  "tierHint": {
+   "tier": "tier14",
+   "biomeList": "sea",
+   "source": "GoldenDr/universalmope@2fb3d83 (2021, Apache-2.0) - unverified for 2020"
+  }
+ },
+ {
+  "id": 25,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Pufferfish",
+  "description": "",
+  "upgradeText": "UPGRADED to PUFFERFISH!\n (Hold W to inflate- become spiky, and dangerous to touch!)",
+  "color": "#6C5C2C",
+  "skin": "pufferfish"
+ },
+ {
+  "id": 26,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Killer Whale",
+  "description": "",
+  "upgradeText": "UPGRADED to Killer Whale! \nWhales blow out water when diving! (And sometimes other loot!)",
+  "color": "#141414",
+  "skin": "killerwhale"
+ },
+ {
+  "id": 27,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Swordfish",
+  "description": "",
+  "color": "#689CD7",
+  "skin": "swordfish"
+ },
+ {
+  "id": 28,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Gorilla",
+  "description": "",
+  "color": "#323232",
+  "skin": "gorilla"
+ },
+ {
+  "id": 29,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Octopus",
+  "description": "",
+  "upgradeText": "UPGRADED to Octopus!\nHold W to use your 'Disguise' ability!\n(Hint: wait for prey to bite you- they get stunned!)",
+  "color": "#ff8340",
+  "skin": "octopus"
+ },
+ {
+  "id": 30,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Wolf",
+  "description": "",
+  "color": "#6B6B6B",
+  "skin": "arctic/wolf"
+ },
+ {
+  "id": 31,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Arctic Hare",
+  "description": "",
+  "color": "#D5D5D5",
+  "skin": "arctic/arctichare"
+ },
+ {
+  "id": 32,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "The Yeti!",
+  "description": "",
+  "color": "#839eb5",
+  "skin": "arctic/yeti",
+  "tierHint": {
+   "tier": "tier14",
+   "biomeList": "ice",
+   "source": "GoldenDr/universalmope@2fb3d83 (2021, Apache-2.0) - unverified for 2020"
+  }
+ },
+ {
+  "id": 33,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Chipmunk",
+  "description": "",
+  "upgradeText": "",
+  "color": "#A77C30",
+  "skin": "arctic/chipmunk"
+ },
+ {
+  "id": 34,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Muskox",
+  "description": "",
+  "color": "#231f18",
+  "skin": "arctic/muskox"
+ },
+ {
+  "id": 35,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Penguin",
+  "description": "",
+  "color": "#FFFFFF",
+  "skin": "arctic/penguin"
+ },
+ {
+  "id": 36,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Polar Bear",
+  "description": "",
+  "color": "#e4e4e4",
+  "skin": "arctic/polarbear"
+ },
+ {
+  "id": 37,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Seal",
+  "description": "",
+  "color": "#cfcfcf",
+  "skin": "arctic/seal"
+ },
+ {
+  "id": 38,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Snow leopard",
+  "description": "",
+  "color": "#cfcfcf",
+  "skin": "arctic/snowleopard"
+ },
+ {
+  "id": 39,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Walrus",
+  "description": "",
+  "color": "#633838",
+  "skin": "arctic/walrus"
+ },
+ {
+  "id": 40,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Reindeer",
+  "description": "",
+  "color": "#a68976",
+  "skin": "arctic/reindeer"
+ },
+ {
+  "id": 41,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Arctic Fox",
+  "description": "",
+  "color": "#CFCFCF",
+  "skin": "arctic/arcticfox"
+ },
+ {
+  "id": 42,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Wolverine",
+  "description": "",
+  "color": "#843A0F",
+  "skin": "arctic/wolverine"
+ },
+ {
+  "id": 43,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Mammoth",
+  "description": "",
+  "color": "#9d4717",
+  "skin": "arctic/mammoth",
+  "tierHint": {
+   "tier": "tier13",
+   "biomeList": "ice",
+   "source": "GoldenDr/universalmope@2fb3d83 (2021, Apache-2.0) - unverified for 2020"
+  }
+ },
+ {
+  "id": 44,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Donkey",
+  "description": "",
+  "color": "#8c7c64",
+  "skin": "donkey"
+ },
+ {
+  "id": 45,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Snail",
+  "description": "",
+  "upgradeText": "You're a super slow snail!",
+  "color": "#fcc02b",
+  "skin": "snail"
+ },
+ {
+  "id": 46,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Black Dragon",
+  "description": "",
+  "color": "black",
+  "skin": "blackdragon",
+  "tierHint": {
+   "tier": "tier16",
+   "biomeList": "lava",
+   "source": "GoldenDr/universalmope@2fb3d83 (2021, Apache-2.0) - unverified for 2020"
+  }
+ },
+ {
+  "id": 47,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Sabertooth Tiger",
+  "description": "",
+  "upgradeText": "UPGRADED to Sabertooth Tiger!\nSabertooth Tigers are great swimmers, dominate the Lakes/Oceans/Mud!",
+  "color": "#945A99",
+  "skin": "sabertoothtiger"
+ },
+ {
+  "id": 48,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Elephant",
+  "description": "",
+  "color": "#945A99",
+  "skin": "elephant",
+  "tierHint": {
+   "tier": "tier13",
+   "biomeList": "land",
+   "source": "GoldenDr/universalmope@2fb3d83 (2021, Apache-2.0) - unverified for 2020"
+  }
+ },
+ {
+  "id": 49,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Blue Whale",
+  "description": "",
+  "upgradeText": "UPGRADED to Blue Whale!\n Smash with your powerful tail!",
+  "color": "#945A99",
+  "skin": "bluewhale",
+  "tierHint": {
+   "tier": "tier13",
+   "biomeList": "sea",
+   "source": "GoldenDr/universalmope@2fb3d83 (2021, Apache-2.0) - unverified for 2020"
+  }
+ },
+ {
+  "id": 50,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Cobra",
+  "description": "",
+  "color": "black",
+  "skin": "cobra"
+ },
+ {
+  "id": 51,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Boa Constrictor",
+  "description": "",
+  "color": "black",
+  "skin": "boaConstrictor"
+ },
+ {
+  "id": 52,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Giant Spider",
+  "description": "",
+  "color": "black",
+  "skin": "giantSpider",
+  "tierHint": {
+   "tier": "tier13",
+   "biomeList": "land",
+   "source": "GoldenDr/universalmope@2fb3d83 (2021, Apache-2.0) - unverified for 2020"
+  }
+ },
+ {
+  "id": 53,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "T-REX",
+  "description": "",
+  "color": "#862A2A",
+  "skin": "trex",
+  "tierHint": {
+   "tier": "tier14",
+   "biomeList": "land",
+   "source": "GoldenDr/universalmope@2fb3d83 (2021, Apache-2.0) - unverified for 2020"
+  }
+ },
+ {
+  "id": 54,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Tiger",
+  "description": "",
+  "upgradeText": "UPGRADED to Tiger!\n Tigers can launch an ambush attack (HOLD W to grow a bush)!",
+  "color": "#FF9000",
+  "skin": "tiger"
+ },
+ {
+  "id": 55,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Giraffe",
+  "description": "",
+  "upgradeText": "UPGRADED to Giraffe!\nGiraffe have huge legs and stomp anyone in their way!",
+  "color": "#E9BD23",
+  "skin": "giraffe"
+ },
+ {
+  "id": 56,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Eagle",
+  "description": "",
+  "upgradeText": "UPGRADED to Eagle!\nEagles can fly up other animals in the air! !\nThey can also fly high (double click)",
+  "color": "#5b400d",
+  "skin": "eagle"
+ },
+ {
+  "id": 57,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Hedgehog",
+  "description": "",
+  "upgradeText": "UPGRADED to Hedgehog!\n (Hold W to become spiky, and dangerous to touch!)",
+  "color": "#5b400d",
+  "skin": "hedgehog"
+ },
+ {
+  "id": 58,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Duck",
+  "description": "",
+  "upgradeText": "UPGRADED to a DUCK!",
+  "color": "#FF9000",
+  "skin": "duck"
+ },
+ {
+  "id": 60,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "Lemming",
+  "description": "",
+  "upgradeText": "",
+  "color": "#A77C30",
+  "skin": "arctic/lemming"
+ },
+ {
+  "id": 61,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)",
+  "name": "King Crab",
+  "description": "",
+  "upgradeText": "UPGRADED to a KING CRAB!",
+  "color": "#971f0e",
+  "skin": "kingcrab",
+  "tierHint": {
+   "tier": "tier14",
+   "biomeList": "sea",
+   "source": "GoldenDr/universalmope@2fb3d83 (2021, Apache-2.0) - unverified for 2020"
+  }
+ }
+]

@@ -1,0 +1,368 @@
+[
+ {
+  "typeId": 1,
+  "draw": "procedural",
+  "sprite": null,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 2,
+  "draw": "procedural",
+  "sprite": null,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 3,
+  "draw": "procedural",
+  "sprite": null,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 4,
+  "draw": "procedural",
+  "sprite": null,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 5,
+  "draw": "procedural",
+  "sprite": null,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 6,
+  "draw": "procedural",
+  "sprite": null,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 7,
+  "draw": "procedural",
+  "sprite": null,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 8,
+  "draw": "procedural",
+  "sprite": null,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 9,
+  "draw": "procedural",
+  "sprite": null,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 10,
+  "draw": "procedural",
+  "sprite": null,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 11,
+  "draw": "procedural",
+  "sprite": null,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 12,
+  "draw": "procedural",
+  "sprite": null,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 13,
+  "draw": "procedural",
+  "sprite": null,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 14,
+  "draw": "sprite",
+  "sprite": "img/ability_sabertoothJawAttack.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 15,
+  "draw": "procedural",
+  "sprite": null,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 16,
+  "draw": "procedural",
+  "sprite": null,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 17,
+  "draw": "procedural",
+  "sprite": null,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 18,
+  "draw": "sprite",
+  "sprite": "img/fire.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 19,
+  "draw": "sprite",
+  "sprite": "img/snowball.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 20,
+  "draw": "procedural",
+  "sprite": null,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 21,
+  "draw": "sprite",
+  "sprite": "img/santa/gifts/",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 22,
+  "draw": "procedural",
+  "sprite": null,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 23,
+  "draw": "sprite",
+  "sprite": "img/lillypad",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 24,
+  "draw": "procedural",
+  "sprite": null,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 25,
+  "draw": "procedural",
+  "sprite": null,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 26,
+  "draw": "procedural",
+  "sprite": null,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 27,
+  "draw": "procedural",
+  "sprite": null,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 28,
+  "draw": "procedural",
+  "sprite": null,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 29,
+  "draw": "sprite",
+  "sprite": "img/banana",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 30,
+  "draw": "sprite",
+  "sprite": "img/coconut",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 31,
+  "draw": "sprite",
+  "sprite": "img/rasp",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 32,
+  "draw": "sprite",
+  "sprite": "img/pear",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 33,
+  "draw": "procedural",
+  "sprite": null,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 34,
+  "draw": "procedural",
+  "sprite": null,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 35,
+  "draw": "sprite",
+  "sprite": "img/seaweed",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 36,
+  "draw": "sprite",
+  "sprite": "img/starfish",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 37,
+  "draw": "sprite",
+  "sprite": "img/kelp",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 38,
+  "draw": "sprite",
+  "sprite": "img/clam",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 39,
+  "draw": "sprite",
+  "sprite": "img/conch",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 40,
+  "draw": "sprite",
+  "sprite": "img/riverCurrent",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 42,
+  "draw": "procedural",
+  "sprite": null,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 44,
+  "draw": "procedural",
+  "sprite": null,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 46,
+  "draw": "sprite",
+  "sprite": "img/healingStone",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 47,
+  "draw": "procedural",
+  "sprite": null,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 48,
+  "draw": "sprite",
+  "sprite": "img/arcticNut",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 49,
+  "draw": "sprite",
+  "sprite": "img/carrot",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 50,
+  "draw": "sprite",
+  "sprite": "img/watermelon",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 51,
+  "draw": "sprite",
+  "sprite": "img/watermelonSlice",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 52,
+  "draw": "sprite",
+  "sprite": "img/meat",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 53,
+  "draw": "sprite",
+  "sprite": "img/meat",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 55,
+  "draw": "procedural",
+  "sprite": null,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 56,
+  "draw": "procedural",
+  "sprite": null,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 57,
+  "draw": "sprite",
+  "sprite": "img/spiderWeb.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 58,
+  "draw": "procedural",
+  "sprite": null,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 59,
+  "draw": "procedural",
+  "sprite": null,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 60,
+  "draw": "sprite",
+  "sprite": "img/cloudberry",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 61,
+  "draw": "procedural",
+  "sprite": null,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 62,
+  "draw": "procedural",
+  "sprite": null,
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 63,
+  "draw": "sprite",
+  "sprite": "img/",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 64,
+  "draw": "sprite",
+  "sprite": "img/santa/sleig.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "typeId": 65,
+  "draw": "sprite",
+  "sprite": "img/quill.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ }
+]
