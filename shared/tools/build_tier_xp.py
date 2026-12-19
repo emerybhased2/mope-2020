@@ -10,7 +10,7 @@ live = load("docs/evidence/live-game-data/live-game-data.json"); prog = load("sh
 wiki = collections.defaultdict(list)
 for a in prog:
     if a["xpToEnter"] is not None: wiki[a["tier"]].append(a["xpToEnter"])
-OWNER = {2: 150}   # project owner: "tier 2 should be 150 xp" (live 2026 client says 100)
+OWNER = {2: 150, 6: 5000}   # project owner: tier 2 = 150 (live 2026 says 100); tier 6 = 5000 (live 2026 says 4000)
 rows = []
 for t, pt in zip(live["tiers"], live["perTier"]):
     w = collections.Counter(wiki[t["tier"]]).most_common(1); wv = w[0][0] if w else (0 if t["tier"] == 1 else None)

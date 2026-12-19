@@ -15,7 +15,7 @@ the server (not public) or measuring XP gain in a live game session (not attempt
 
 ## Cross-check with the wiki thresholds
 15 of 17 tier thresholds agree exactly between the live client and the wiki animal pages. Differences: **tier 2** (live 100, wiki 150), **tier 6** (live 4,000, wiki 5,000).
-**Tier 2 = 150 is confirmed by the project owner** (the wiki was right, the 2026 client changed it; client patch C5 sets the pre-server default to 150). Tier 6 (4,000 vs 5,000) is still undated; `tier-xp.json` uses the wiki's 5,000 until someone confirms.
+**Tier 2 = 150 is confirmed by the project owner** (the wiki was right, the 2026 client changed it; client patch C5 sets the pre-server default to 150). **Tier 6 = 5,000 is also confirmed by the owner** (live 2026 says 4,000). All 17 tier thresholds are now settled for 2020.
 
 ## Caveat
 Live data is the 2026 game: it includes foods that postdate 2020 (e.g. cake, cookie, gift, pepper, gem, coin, mango, ostrich egg) and its eater-tier ranges are today's
