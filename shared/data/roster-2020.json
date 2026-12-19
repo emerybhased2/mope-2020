@@ -1,0 +1,709 @@
+{
+ "_about": "2020 build roster (user decision): the 2018-client roster + the desert biome line + Giant Scorpion (desert, tier 16). Excluded on purpose: all other post-2018 wiki animals (Pigeon, Chicken, Peacock, Phoenix, Snowy Owl, Dino/Lava/Sea/Ice Monster, King Dragon\u2026), Snowman. Desert ids >=1000 are PROVISIONAL (real 2020 ids unknown). Tier/biome per Fandom wiki (modern game; era unverified). Snail/Duck/Lemming are AI creatures (Task 11), not player tiers: tier=null, aiCreature=true.",
+ "animals": [
+  {
+   "id": 1,
+   "name": "Mouse",
+   "tier": 1,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 2,
+   "name": "Rabbit",
+   "tier": 2,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 3,
+   "name": "Pig",
+   "tier": 4,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 4,
+   "name": "Fox",
+   "tier": 6,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 6,
+   "name": "Mole",
+   "tier": 3,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 7,
+   "name": "Zebra",
+   "tier": 7,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 8,
+   "name": "Lion",
+   "tier": 10,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 9,
+   "name": "Cheetah",
+   "tier": 8,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 10,
+   "name": "Bear",
+   "tier": 10,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 11,
+   "name": "Croc",
+   "tier": 11,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 12,
+   "name": "Rhino",
+   "tier": 12,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 13,
+   "name": "Hippo",
+   "tier": 13,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 14,
+   "name": "Dragon",
+   "tier": 15,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 15,
+   "name": "Shrimp",
+   "tier": 1,
+   "biome": "ocean",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 16,
+   "name": "Trout",
+   "tier": 2,
+   "biome": "ocean",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 17,
+   "name": "Crab",
+   "tier": 3,
+   "biome": "ocean",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 18,
+   "name": "Squid",
+   "tier": 5,
+   "biome": "ocean",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 19,
+   "name": "Shark",
+   "tier": 12,
+   "biome": "ocean",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 20,
+   "name": "Stringray",
+   "tier": 8,
+   "biome": "ocean",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 21,
+   "name": "Turtle",
+   "tier": 7,
+   "biome": "ocean",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 22,
+   "name": "Sea-horse",
+   "tier": 4,
+   "biome": "ocean",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 23,
+   "name": "Jellyfish",
+   "tier": 6,
+   "biome": "ocean",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 24,
+   "name": "The Kraken",
+   "tier": 15,
+   "biome": "ocean",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 25,
+   "name": "Pufferfish",
+   "tier": 9,
+   "biome": "ocean",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 26,
+   "name": "Killer Whale",
+   "tier": 13,
+   "biome": "ocean",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 27,
+   "name": "Swordfish",
+   "tier": 10,
+   "biome": "ocean",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 28,
+   "name": "Gorilla",
+   "tier": 9,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 29,
+   "name": "Octopus",
+   "tier": 11,
+   "biome": "ocean",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 30,
+   "name": "Wolf",
+   "tier": 8,
+   "biome": "arctic",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 31,
+   "name": "Arctic Hare",
+   "tier": 2,
+   "biome": "arctic",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 32,
+   "name": "The Yeti!",
+   "tier": 15,
+   "biome": "arctic",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 33,
+   "name": "Chipmunk",
+   "tier": 1,
+   "biome": "arctic",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 34,
+   "name": "Muskox",
+   "tier": 7,
+   "biome": "arctic",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 35,
+   "name": "Penguin",
+   "tier": 3,
+   "biome": "arctic",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 36,
+   "name": "Polar Bear",
+   "tier": 12,
+   "biome": "arctic",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 37,
+   "name": "Seal",
+   "tier": 4,
+   "biome": "arctic",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 38,
+   "name": "Snow leopard",
+   "tier": 9,
+   "biome": "arctic",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 39,
+   "name": "Walrus",
+   "tier": 10,
+   "biome": "arctic",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 40,
+   "name": "Reindeer",
+   "tier": 5,
+   "biome": "arctic",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 41,
+   "name": "Arctic Fox",
+   "tier": 6,
+   "biome": "arctic",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 42,
+   "name": "Wolverine",
+   "tier": 11,
+   "biome": "arctic",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 43,
+   "name": "Mammoth",
+   "tier": 14,
+   "biome": "arctic",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 44,
+   "name": "Donkey",
+   "tier": 7,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 45,
+   "name": "Snail",
+   "tier": null,
+   "biome": "land",
+   "source": "2018 client lists it as an animal id, but the Fandom wiki treats it as AI prey (food/ai-creatures-2020.json); not a player tier",
+   "confidence": "medium",
+   "origin": "2018-client",
+   "aiCreature": true
+  },
+  {
+   "id": 46,
+   "name": "Black Dragon",
+   "tier": 17,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 47,
+   "name": "Sabertooth Tiger",
+   "tier": 13,
+   "biome": "arctic",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 48,
+   "name": "Elephant",
+   "tier": 14,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 49,
+   "name": "Blue Whale",
+   "tier": 14,
+   "biome": "ocean",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 50,
+   "name": "Cobra",
+   "tier": 8,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 51,
+   "name": "Boa Constrictor",
+   "tier": 13,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 52,
+   "name": "Giant Spider",
+   "tier": 14,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 53,
+   "name": "T-REX",
+   "tier": 15,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 54,
+   "name": "Tiger",
+   "tier": 11,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 55,
+   "name": "Giraffe",
+   "tier": 12,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 56,
+   "name": "Eagle",
+   "tier": 12,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 57,
+   "name": "Hedgehog",
+   "tier": 6,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 58,
+   "name": "Duck",
+   "tier": null,
+   "biome": "ocean",
+   "source": "2018 client lists it as an animal id, but the Fandom wiki treats it as AI prey (food/ai-creatures-2020.json); not a player tier",
+   "confidence": "medium",
+   "origin": "2018-client",
+   "aiCreature": true
+  },
+  {
+   "id": 60,
+   "name": "Lemming",
+   "tier": null,
+   "biome": "arctic",
+   "source": "2018 client lists it as an animal id, but the Fandom wiki treats it as AI prey (food/ai-creatures-2020.json); not a player tier",
+   "confidence": "medium",
+   "origin": "2018-client",
+   "aiCreature": true
+  },
+  {
+   "id": 61,
+   "name": "King Crab",
+   "tier": 15,
+   "biome": "ocean",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium",
+   "origin": "2018-client"
+  },
+  {
+   "id": 1001,
+   "provisionalId": true,
+   "name": "Desert Rat",
+   "tier": 1,
+   "biome": "desert",
+   "origin": "desert-line (user decision)",
+   "source": "fandom-wiki-tiers",
+   "confidence": "medium"
+  },
+  {
+   "id": 1002,
+   "provisionalId": true,
+   "name": "Desert Chipmunk",
+   "tier": 2,
+   "biome": "desert",
+   "origin": "desert-line (user decision)",
+   "source": "fandom-wiki-tiers",
+   "confidence": "medium"
+  },
+  {
+   "id": 1003,
+   "provisionalId": true,
+   "name": "Meerkat",
+   "tier": 3,
+   "biome": "desert",
+   "origin": "desert-line (user decision)",
+   "source": "fandom-wiki-tiers",
+   "confidence": "medium"
+  },
+  {
+   "id": 1004,
+   "provisionalId": true,
+   "name": "Armadillo",
+   "tier": 4,
+   "biome": "desert",
+   "origin": "desert-line (user decision)",
+   "source": "fandom-wiki-tiers",
+   "confidence": "medium"
+  },
+  {
+   "id": 1005,
+   "provisionalId": true,
+   "name": "Gazelle",
+   "tier": 5,
+   "biome": "desert",
+   "origin": "desert-line (user decision)",
+   "source": "fandom-wiki-tiers",
+   "confidence": "medium"
+  },
+  {
+   "id": 1006,
+   "provisionalId": true,
+   "name": "Fennec Fox",
+   "tier": 6,
+   "biome": "desert",
+   "origin": "desert-line (user decision)",
+   "source": "fandom-wiki-tiers",
+   "confidence": "medium"
+  },
+  {
+   "id": 1007,
+   "provisionalId": true,
+   "name": "Warthog",
+   "tier": 7,
+   "biome": "desert",
+   "origin": "desert-line (user decision)",
+   "source": "fandom-wiki-tiers",
+   "confidence": "medium"
+  },
+  {
+   "id": 1008,
+   "provisionalId": true,
+   "name": "Camel",
+   "tier": 8,
+   "biome": "desert",
+   "origin": "desert-line (user decision)",
+   "source": "fandom-wiki-tiers",
+   "confidence": "medium"
+  },
+  {
+   "id": 1009,
+   "provisionalId": true,
+   "name": "Rattlesnake",
+   "tier": 9,
+   "biome": "desert",
+   "origin": "desert-line (user decision)",
+   "source": "fandom-wiki-tiers",
+   "confidence": "medium"
+  },
+  {
+   "id": 1010,
+   "provisionalId": true,
+   "name": "Gobi Bear",
+   "tier": 10,
+   "biome": "desert",
+   "origin": "desert-line (user decision)",
+   "source": "fandom-wiki-tiers",
+   "confidence": "medium"
+  },
+  {
+   "id": 1011,
+   "provisionalId": true,
+   "name": "Hyena",
+   "tier": 10,
+   "biome": "desert",
+   "origin": "desert-line (user decision)",
+   "source": "fandom-wiki-tiers",
+   "confidence": "medium"
+  },
+  {
+   "id": 1012,
+   "provisionalId": true,
+   "name": "Vulture",
+   "tier": 11,
+   "biome": "desert",
+   "origin": "desert-line (user decision)",
+   "source": "fandom-wiki-tiers",
+   "confidence": "medium"
+  },
+  {
+   "id": 1013,
+   "provisionalId": true,
+   "name": "Bison",
+   "tier": 12,
+   "biome": "desert",
+   "origin": "desert-line (user decision)",
+   "source": "fandom-wiki-tiers",
+   "confidence": "medium"
+  },
+  {
+   "id": 1014,
+   "provisionalId": true,
+   "name": "Komodo Dragon",
+   "tier": 13,
+   "biome": "desert",
+   "origin": "desert-line (user decision)",
+   "source": "fandom-wiki-tiers",
+   "confidence": "medium"
+  },
+  {
+   "id": 1015,
+   "provisionalId": true,
+   "name": "Blackwidow Spider",
+   "tier": 14,
+   "biome": "desert",
+   "origin": "desert-line (user decision)",
+   "source": "fandom-wiki-tiers",
+   "confidence": "medium"
+  },
+  {
+   "id": 1016,
+   "provisionalId": true,
+   "name": "Pterodactyl",
+   "tier": 15,
+   "biome": "desert",
+   "origin": "desert-line (user decision)",
+   "source": "fandom-wiki-tiers",
+   "confidence": "medium"
+  },
+  {
+   "id": 1017,
+   "provisionalId": true,
+   "name": "Giant Scorpion",
+   "tier": 16,
+   "biome": "desert",
+   "origin": "desert-line (user decision)",
+   "source": "fandom-wiki-tiers",
+   "confidence": "medium"
+  }
+ ]
+}

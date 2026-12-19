@@ -1,0 +1,477 @@
+{
+ "_about": "Roster of the 2018 client with tier/biome from the Fandom wiki (shared/data/tiers-wiki.json). Replaces the earlier guessed graph. Upgrade rule (reconstructed, not sourced): on reaching a tier's XP threshold the player is offered animals of tier+1 (any biome); explicit per-animal edges are not recoverable. Snail/Duck/Lemming are not on the wiki tier pages (removed or renamed since 2018) -> unplaced.",
+ "animals": [
+  {
+   "id": 1,
+   "name": "Mouse",
+   "tier": 1,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 2,
+   "name": "Rabbit",
+   "tier": 2,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 3,
+   "name": "Pig",
+   "tier": 4,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 4,
+   "name": "Fox",
+   "tier": 6,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 6,
+   "name": "Mole",
+   "tier": 3,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 7,
+   "name": "Zebra",
+   "tier": 7,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 8,
+   "name": "Lion",
+   "tier": 10,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 9,
+   "name": "Cheetah",
+   "tier": 8,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 10,
+   "name": "Bear",
+   "tier": 10,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 11,
+   "name": "Croc",
+   "tier": 11,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 12,
+   "name": "Rhino",
+   "tier": 12,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 13,
+   "name": "Hippo",
+   "tier": 13,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 14,
+   "name": "Dragon",
+   "tier": 15,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 15,
+   "name": "Shrimp",
+   "tier": 1,
+   "biome": "ocean",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 16,
+   "name": "Trout",
+   "tier": 2,
+   "biome": "ocean",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 17,
+   "name": "Crab",
+   "tier": 3,
+   "biome": "ocean",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 18,
+   "name": "Squid",
+   "tier": 5,
+   "biome": "ocean",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 19,
+   "name": "Shark",
+   "tier": 12,
+   "biome": "ocean",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 20,
+   "name": "Stringray",
+   "tier": 8,
+   "biome": "ocean",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 21,
+   "name": "Turtle",
+   "tier": 7,
+   "biome": "ocean",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 22,
+   "name": "Sea-horse",
+   "tier": 4,
+   "biome": "ocean",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 23,
+   "name": "Jellyfish",
+   "tier": 6,
+   "biome": "ocean",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 24,
+   "name": "The Kraken",
+   "tier": 15,
+   "biome": "ocean",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 25,
+   "name": "Pufferfish",
+   "tier": 9,
+   "biome": "ocean",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 26,
+   "name": "Killer Whale",
+   "tier": 13,
+   "biome": "ocean",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 27,
+   "name": "Swordfish",
+   "tier": 10,
+   "biome": "ocean",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 28,
+   "name": "Gorilla",
+   "tier": 9,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 29,
+   "name": "Octopus",
+   "tier": 11,
+   "biome": "ocean",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 30,
+   "name": "Wolf",
+   "tier": 8,
+   "biome": "arctic",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 31,
+   "name": "Arctic Hare",
+   "tier": 2,
+   "biome": "arctic",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 32,
+   "name": "The Yeti!",
+   "tier": 15,
+   "biome": "arctic",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 33,
+   "name": "Chipmunk",
+   "tier": 1,
+   "biome": "arctic",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 34,
+   "name": "Muskox",
+   "tier": 7,
+   "biome": "arctic",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 35,
+   "name": "Penguin",
+   "tier": 3,
+   "biome": "arctic",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 36,
+   "name": "Polar Bear",
+   "tier": 12,
+   "biome": "arctic",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 37,
+   "name": "Seal",
+   "tier": 4,
+   "biome": "arctic",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 38,
+   "name": "Snow leopard",
+   "tier": 9,
+   "biome": "arctic",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 39,
+   "name": "Walrus",
+   "tier": 10,
+   "biome": "arctic",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 40,
+   "name": "Reindeer",
+   "tier": 5,
+   "biome": "arctic",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 41,
+   "name": "Arctic Fox",
+   "tier": 6,
+   "biome": "arctic",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 42,
+   "name": "Wolverine",
+   "tier": 11,
+   "biome": "arctic",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 43,
+   "name": "Mammoth",
+   "tier": 14,
+   "biome": "arctic",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 44,
+   "name": "Donkey",
+   "tier": 7,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 45,
+   "name": "Snail",
+   "tier": null,
+   "biome": null,
+   "source": "none",
+   "confidence": "none"
+  },
+  {
+   "id": 46,
+   "name": "Black Dragon",
+   "tier": 17,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 47,
+   "name": "Sabertooth Tiger",
+   "tier": 13,
+   "biome": "arctic",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 48,
+   "name": "Elephant",
+   "tier": 14,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 49,
+   "name": "Blue Whale",
+   "tier": 14,
+   "biome": "ocean",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 50,
+   "name": "Cobra",
+   "tier": 8,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 51,
+   "name": "Boa Constrictor",
+   "tier": 13,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 52,
+   "name": "Giant Spider",
+   "tier": 14,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 53,
+   "name": "T-REX",
+   "tier": 15,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 54,
+   "name": "Tiger",
+   "tier": 11,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 55,
+   "name": "Giraffe",
+   "tier": 12,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 56,
+   "name": "Eagle",
+   "tier": 12,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 57,
+   "name": "Hedgehog",
+   "tier": 6,
+   "biome": "land",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  },
+  {
+   "id": 58,
+   "name": "Duck",
+   "tier": null,
+   "biome": null,
+   "source": "none",
+   "confidence": "none"
+  },
+  {
+   "id": 60,
+   "name": "Lemming",
+   "tier": null,
+   "biome": null,
+   "source": "none",
+   "confidence": "none"
+  },
+  {
+   "id": 61,
+   "name": "King Crab",
+   "tier": 15,
+   "biome": "ocean",
+   "source": "fandom-wiki-tiers (modern 17-tier game; era unverified)",
+   "confidence": "medium"
+  }
+ ]
+}

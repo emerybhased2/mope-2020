@@ -1,0 +1,7 @@
+# Only licensed code + our own notes are committed. Everything else here is a local, re-creatable research clone.
+# Re-create with ./fetch_repositories.sh (pinned commits).
+/imarealmexican-mope-io/
+/roams-bettermope/epic43110-epic-modpack/
+# aasb13 (MIT) covers its own code only, NOT Mope's proprietary content it embeds:
+/aasb13-mope-io/assets/deobf.js
+/aasb13-mope-io/assets/gameAssets/downloads/

@@ -1,0 +1,91 @@
+{
+ "_about": "Every deviation from the untouched baselines. client.js patches apply to original/baseline-2018-client/client.js; html patches apply to original/untouched-2020-snapshot/index.html. Each must match exactly `count` times or the build fails.",
+ "client.js": [
+  {
+   "id": "C1-server-list",
+   "count": 1,
+   "regex": "i=\"USA-East\";(?:i=\"[^\"]+\";|s\\(\"[^\"]*\",\"[^\"]*\",i\\);)+",
+   "replace": "ge.length=0;fe={};(window.MOPE_CONFIG.servers||[]).forEach(function(v){fe[v.region]||(fe[v.region]=[],ge.push(v.region));i=v.region;s(v.name,v.host,i)});i=ge[0]||\"USA-East\";",
+   "reason": "Replace the 49 hard-coded production server IPs (4 regions assignments) with the deployment's own list from config.js. Nothing connects to Wolfpack's servers."
+  },
+  {
+   "id": "C2-game-ports",
+   "count": 2,
+   "regex": "\\(\"wss://\"==(\\w)\\?7021:7020\\)",
+   "replace": "(\"wss://\"==\\1?window.MOPE_CONFIG.gameWssPort:window.MOPE_CONFIG.gamePort)",
+   "reason": "Game WebSocket ports (ping tester + game socket) become configurable; defaults stay 7020/7021."
+  },
+  {
+   "id": "C3-master",
+   "count": 1,
+   "regex": "e\\+\"master1\\.mope\\.io:\"\\+\\(\"wss://\"==e\\?7501:7500\\)",
+   "replace": "e+window.MOPE_CONFIG.masterHost+\":\"+(\"wss://\"==e?window.MOPE_CONFIG.masterWssPort:window.MOPE_CONFIG.masterPort)",
+   "reason": "Master server host/ports become configurable (default master1.mope.io:7500/7501 is replaced by our master)."
+  },
+  {
+   "id": "C4-no-video-ads",
+   "count": 1,
+   "regex": "function te\\(\\)\\{var e;",
+   "replace": "function te(){return!1;var e;",
+   "reason": "Disable the pre-roll video-ad gate (te()). The 2020 page's ad stack (dfp.js, adplayer) is not archived/reproduced; Play spawns directly."
+  },
+  {
+   "id": "C5-first-evolve-xp",
+   "count": 1,
+   "regex": "var nr=100,",
+   "replace": "var nr=150,",
+   "reason": "Initial 'xp to next animal' shown before the first server update: tier 2 needs 150 XP (owner-confirmed for 2020; live 2026 client uses 100). The server sends the real value afterwards."
+  },
+  {
+   "id": "C6-master-hostname-rows",
+   "count": 1,
+   "regex": "masterWs\\.onmessage=function\\(e\\)\\{e=new T\\(new DataView\\(e\\.data\\)\\);if\\(100==e\\.readUInt8\\(\\)\\)\\{",
+   "replace": "masterWs.onmessage=function(e){e=new T(new DataView(e.data));var mop=e.readUInt8();if(101==mop){for(var mn=e.readUInt16(),mk=0;mk<mn;mk++){for(var ml=e.readUInt8(),mh=\"\",mq=0;mq<ml;mq++)mh+=String.fromCharCode(e.readUInt8());var mc=e.readUInt16();for(var mr=0;mr<ce.length;mr++)if(ce[mr].ip==mh){ce[mr].playersCount=6e4==mc?-1:mc;break}}U();E();return}if(100==mop){",
+   "reason": "The 2018 master reply matches servers only by dotted IPv4. Servers configured by hostname (our deployments) never showed player counts. Packet 101 (reconstructed extension, delta #28) carries hostname-keyed rows."
+  },
+  {
+   "id": "C7-desert-draw",
+   "count": 1,
+   "regex": "default:console\\.log\\(\"Unhandled obj \"\\+this\\),console\\.log\\(\"rect\\? \"\\+this\\.isRectangle\\+\" pos \"\\+this\\.x\\+\",\"\\+this\\.y\\),this\\.isRectangle\\?\\(Ki\\.fillStyle=\"black\"",
+   "replace": "default:this.isRectangle?(Ki.fillStyle=70==this.oType?\"#E6C86E\":\"black\"",
+   "reason": "RECONSTRUCTED (delta #23/#37): the 2018 client has no desert object type. Server object type 70 is a desert rectangle; unknown rectangles fall into the client's debug 'Unhandled obj' branch (black fill + two console.log per frame). This draws type 70 sand-coloured and drops the per-frame logging."
+  },
+  {
+   "id": "C8-desert-z",
+   "count": 1,
+   "regex": "updateZ=function\\(\\)\\{switch\\(this\\.oType\\)\\{case aa:",
+   "replace": "updateZ=function(){switch(this.oType){case 70:this.z=-221;break;case aa:",
+   "reason": "Draw the desert rectangle (object type 70) below the land rectangle (z -220)."
+  }
+ ],
+ "index.html": [
+  {
+   "id": "H1-no-google-signin-sdk",
+   "count": 2,
+   "regex": "<script src=\"https://apis\\.google\\.com/js/platform\\.js\"></script>\\s*",
+   "replace": "",
+   "reason": "No third-party SDK; login is handled by our account server (Task 15)."
+  },
+  {
+   "id": "H2-no-cloudflare-injected",
+   "count": 1,
+   "regex": "<script src=\"/cdn-cgi/apps/head/[^\"]+\"></script>\\s*",
+   "replace": "",
+   "reason": "Cloudflare-injected script of the archived copy, not part of the game."
+  },
+  {
+   "id": "H3-no-ad-script",
+   "count": 1,
+   "regex": "<script src=\"/dfp.js\" type=\"text/javascript\"></script>\\s*",
+   "replace": "",
+   "reason": "Google ad tag; the reconstruction serves no ads."
+  },
+  {
+   "id": "H4-config-and-compat",
+   "count": 1,
+   "regex": "(<script>\\s*var script = document\\.createElement\\('script'\\);)",
+   "replace": "<script src=\"config.js\"></script>\n<script src=\"mope-compat.js\"></script>\n<script src=\"account-ui.js\"></script>\n\\1",
+   "reason": "Load deployment config and the 2018->2020 DOM compatibility shim right before client.js is injected."
+  }
+ ]
+}

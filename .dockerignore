@@ -1,0 +1,9 @@
+**/node_modules
+**/dist
+.git
+client/public
+sandbox-data
+asset-fetcher/output
+reference
+repositories
+tests

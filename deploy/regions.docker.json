@@ -1,0 +1,12 @@
+{
+  "masterUrl": "http://master:7510",
+  "publicHost": "localhost",
+  "serverEntry": "/app/server/dist/server/src/main.js",
+  "sandboxDataDir": "/data/sandbox",
+  "drainTimeoutMs": 30000,
+  "killTimeoutMs": 5000,
+  "restart": { "maxPerWindow": 5, "windowMs": 60000, "backoffMs": [500, 1000, 2000, 5000] },
+  "regions": [
+    { "id": "USA-East", "instances": [ { "id": "use-1", "name": "USA-East 1", "port": 7020, "wssPort": 7021, "seed": 1, "capacity": 50 } ] }
+  ]
+}

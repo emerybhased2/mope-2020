@@ -1,0 +1,2 @@
+{ "compilerOptions": { "target": "ES2022", "module": "NodeNext", "moduleResolution": "NodeNext", "strict": true, "outDir": "dist", "rootDir": "..", "skipLibCheck": true, "types": ["node"], "typeRoots": ["../world-generation/node_modules/@types"] },
+  "include": ["src", "test", "../world-generation/src"] }

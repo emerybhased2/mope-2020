@@ -1,0 +1,224 @@
+[
+ {
+  "id": 1,
+  "name": "Hold to Dig",
+  "icon": "skins/<skin>.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "id": 2,
+  "name": "Shell",
+  "icon": "skins/<skin>2.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "id": 3,
+  "name": "Shock",
+  "icon": "skins/<skin>.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "id": 4,
+  "name": "Ink",
+  "icon": "skins/<skin>.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "id": 7,
+  "name": "Disguise",
+  "icon": "skins/<skin>.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "id": 8,
+  "name": "Slide on ice",
+  "icon": "skins/<skin>.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "id": 9,
+  "name": "Charge",
+  "icon": "skins/<skin>.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "id": 10,
+  "name": "Inflate",
+  "icon": "skins/<skin>.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "id": 12,
+  "name": "Howl",
+  "icon": "skins/<skin>.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "id": 13,
+  "name": "Throw Snow",
+  "icon": "skins/<skin>.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "id": 14,
+  "name": "Claw Slash",
+  "icon": "img/ability_claw.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "id": 15,
+  "name": "Extra Boost",
+  "icon": "skins/<skin>.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "id": 16,
+  "name": "Drop Snow",
+  "icon": "img/snowball.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "id": 17,
+  "name": "Roll snow",
+  "icon": "img/snowball.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "id": 18,
+  "name": "Loud Noise",
+  "icon": "skins/<skin>.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "id": 19,
+  "name": "Fire",
+  "icon": "img/fire.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "id": 21,
+  "name": "Bite Drag",
+  "icon": "skins/<skin>.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "id": 22,
+  "name": "Burrow Hole",
+  "icon": "skins/<skin>.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "id": 23,
+  "name": "Pull from Hole",
+  "icon": "skins/<skin>.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "id": 24,
+  "name": "Throw Banana",
+  "icon": "skins/<skin>.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "id": 25,
+  "name": "Dig For Food",
+  "icon": "skins/<skin>.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "id": 28,
+  "name": "Cause Wave",
+  "icon": "skins/<skin>.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "id": 30,
+  "name": "Fire",
+  "icon": "img/fire.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "id": 31,
+  "name": "Trunk Hit",
+  "icon": "skins/<skin>.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "id": 32,
+  "name": "Tail Slap",
+  "icon": "skins/<skin>.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "id": 34,
+  "name": "Venom Spit",
+  "icon": "skins/<skin>.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "id": 35,
+  "name": "Spin Web",
+  "icon": "img/spiderWeb.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "id": 36,
+  "name": "Suffocate prey",
+  "icon": "skins/<skin>.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "id": 37,
+  "name": "Jaws Bite",
+  "icon": "skins/<skin>.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "id": 38,
+  "name": "Ambush Attack",
+  "icon": "skins/<skin>.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "id": 42,
+  "name": "Stomp",
+  "icon": "skins/<skin>.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "id": 46,
+  "name": "Jaws Bite",
+  "icon": "skins/<skin>.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "id": 47,
+  "name": "Fly with prey",
+  "icon": "skins/<skin>.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "id": 48,
+  "name": "Stink",
+  "icon": "skins/<skin>.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "id": 49,
+  "name": "Spikes",
+  "icon": "skins/<skin>2.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "id": 51,
+  "name": "Arm Smash",
+  "icon": "img/ability_crabSmashSkin.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ },
+ {
+  "id": 100,
+  "name": "Dive",
+  "icon": "img/ability_dive.png",
+  "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+ }
+]
