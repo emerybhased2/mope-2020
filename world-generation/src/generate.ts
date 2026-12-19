@@ -3,7 +3,7 @@ import type { Biome, BiomeRect, Circle, Rect, River, World, WorldConfig } from "
 
 /** Defaults: 9000x8000 from universalmope (2021 hobbyist server; the 2018 client takes size from the server). */
 export const DEFAULT_CONFIG: WorldConfig = {
-  seed: 1, width: 9000, height: 8000, desert: true,
+  seed: 1, width: 9000, height: 8000, desert: true, layout: "original",
   counts: { hills: 300, mud: 15, lakes: 5, arcticLakes: 3, berrySpots: 300 },
 };
 
@@ -20,8 +20,11 @@ const inside = (r: Rect, x: number, y: number, m = 0) => Math.abs(x - r.x) <= r.
 export function generateWorld(partial: Partial<WorldConfig> = {}): World {
   const config: WorldConfig = { ...DEFAULT_CONFIG, ...partial, counts: { ...DEFAULT_CONFIG.counts, ...partial.counts } };
   const { width: W, height: H } = config, rng = new Rng(config.seed);
-  const oceanW = Math.round(W / (W / 1000)) * 2;                       // 2000 on a 9000 map (universalmope: (W/(W/1000))*2)
-  const arcticH = H / 4, desertH = config.desert ? H / 4 : 0;
+  // "original" layout = this project's own design in the same four-biome spirit: narrower seas, a shorter frozen cap, a deeper desert,
+  // three rivers (not two) and a central mere. "reconstructed" keeps the earlier derived proportions.
+  const orig = config.layout === "original";
+  const oceanW = orig ? Math.round(W * 0.16) : Math.round(W / (W / 1000)) * 2;   // reconstructed: 2000 on a 9000 map
+  const arcticH = orig ? Math.round(H * 0.21) : H / 4, desertH = config.desert ? (orig ? Math.round(H * 0.28) : H / 4) : 0;
   const landTop = arcticH, landBottom = H - desertH;
   const landX0 = oceanW, landX1 = W - oceanW;
 
@@ -34,18 +37,20 @@ export function generateWorld(partial: Partial<WorldConfig> = {}): World {
   if (config.desert) biomes.push({ biome: "desert", x: W / 2, y: H - desertH / 2, w: W, h: desertH });
   const land = biomes.find(b => b.biome === "land")!;
 
-  const beaches: Rect[] = [0, 1].map(i => ({ x: i ? oceanW + 150 : W - oceanW - 150, y: (landTop + landBottom) / 2, w: 300, h: landBottom - landTop }));
+  const bw = orig ? 220 : 300;
+  const beaches: Rect[] = [0, 1].map(i => ({ x: i ? oceanW + bw / 2 : W - oceanW - bw / 2, y: (landTop + landBottom) / 2, w: bw, h: landBottom - landTop }));
 
-  const riverY = [landTop + (landBottom - landTop) * 0.25, landTop + (landBottom - landTop) * 0.75];
-  const rivers: River[] = riverY.map((y, i) => ({ x: W / 2, y, w: W / 2 + 600, h: 300, spec: i as 0 | 1 }));
+  const riverY = orig ? [0.18, 0.5, 0.82].map(f => landTop + (landBottom - landTop) * f) : [landTop + (landBottom - landTop) * 0.25, landTop + (landBottom - landTop) * 0.75];
+  const rivers: River[] = riverY.map((y, i) => ({ x: W / 2, y, w: orig ? Math.round((landX1 - landX0) * 0.7) : W / 2 + 600, h: orig ? 240 : 300, spec: (i % 2) as 0 | 1 }));
 
   const inLand = (m: number): Circle & { } => ({ x: rng.range(land.x - land.w / 2 + m, land.x + land.w / 2 - m), y: rng.range(land.y - land.h / 2 + m, land.y + land.h / 2 - m), r: 0 });
   const clampY = (y: number) => Math.min(land.y + land.h / 2 - 300, Math.max(land.y - land.h / 2 + 300, y));
-  const nearRiver = (): number => { const k = rng.int(0, 4); return clampY(k === 1 ? rng.range(riverY[0] - 1250, riverY[0] - 500) : k === 2 ? rng.range(riverY[1] + 500, riverY[1] + 1250) : rng.range(land.y - 1000, land.y + 1000)); };
+  const nearRiver = (): number => { if (orig) return clampY(riverY[rng.int(0, riverY.length - 1)] + rng.range(-700, 700)); const k = rng.int(0, 4); return clampY(k === 1 ? rng.range(riverY[0] - 1250, riverY[0] - 500) : k === 2 ? rng.range(riverY[1] + 500, riverY[1] + 1250) : rng.range(land.y - 1000, land.y + 1000)); };
   const mud: Circle[] = Array.from({ length: config.counts.mud }, () => ({ ...inLand(500), y: nearRiver(), r: rng.range(60, 140) }));
   const lakes: Circle[] = Array.from({ length: config.counts.lakes }, () => ({ ...inLand(500), y: nearRiver(), r: rng.range(150, 300) }));
+  if (orig) for (let i = 0; i < 3; i++) lakes.push({ x: land.x + (i - 1) * 520, y: land.y + (i === 1 ? -260 : 200), r: rng.range(380, 520) });   // the central mere
   for (let i = 0; i < config.counts.arcticLakes; i++) lakes.push({ x: (i + 1) * 2000 % W, y: rng.range(0, arcticH - 300), r: rng.range(150, 300) });
-  const hills: Circle[] = Array.from({ length: config.counts.hills }, () => ({ x: rng.range(0, W), y: rng.range(0, H), r: rng.range(40, 120) }));
+  const hills: Circle[] = Array.from({ length: config.counts.hills }, () => ({ x: rng.range(0, W), y: rng.range(0, H), r: orig ? rng.range(50, 140) : rng.range(40, 120) }));
   const berrySpots: Circle[] = Array.from({ length: config.counts.berrySpots }, () => ({ ...inLand(300), r: 60 }));
 
   const spawn = {} as Record<Biome, Rect>;

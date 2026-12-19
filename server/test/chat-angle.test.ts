@@ -27,6 +27,6 @@ test("heading: the angle sent in updates follows the movement direction", () => 
 });
 test("desert rectangle is a replicated static (object type 70) below the land and arctic", () => {
   const g = new Game({ seed: 4 }), e = g.join("Z", false), ses = new Session(e.id), objs = new Map<number, any>(); g.step(); for (const p of buildTick(g, e, ses)) if (p[0] === 4) decodeWorldForTest(p, objs);
-  const d = [...objs.values()].find(o => o.otype === OTYPE.desert)!; assert.ok(d && d.rect, "desert sent"); assert.equal(d.y, 7000); assert.deepEqual(d.rect, [9000, 2000]);
+  const d = [...objs.values()].find(o => o.otype === OTYPE.desert)!; assert.ok(d && d.rect, "desert sent"); const dz = g.world.biomes.find(b => b.biome === "desert")!; assert.equal(d.y, dz.y); assert.deepEqual(d.rect, [dz.w, dz.h]);
   const g2 = new Game({ seed: 4, desert: false }); assert.ok(!g2.statics.some(o => o.otype === OTYPE.desert));
 });

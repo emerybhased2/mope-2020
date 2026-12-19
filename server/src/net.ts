@@ -90,6 +90,7 @@ export class GameServer {
       case OP.C2S_SPAWN: {
         const r = decodeSpawn(msg), g = this.game, w = g.world.config;
         if (r.flag === 0) { g.play(id, r.name || sess.accountNick || ""); sess.reset(); this.stats.spawns++; this.reportLife(sess, false); sess.lifeOpen = true; }
+        sess.reset();   // the client drops its whole object table on ANY spawn result (client fn Q), so the server must forget what it sent: otherwise updates reference objects the client no longer has and the stream desyncs
         const e = g.players.get(id)!, spectating = !e.alive;
         ws.send(encodeSpawnResult({ status: 1, spectating, mapW: w.width, mapH: w.height, gameMode: 0, camX: e.x, camY: e.y, zoom: 1, mapBlock: spectating ? undefined : g.mapBlock() }));
         break;
