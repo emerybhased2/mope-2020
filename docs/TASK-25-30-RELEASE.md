@@ -52,3 +52,6 @@ Generate every secret with `openssl rand -hex 24`. The `api.sevalla.com` credent
 
 ## Known limitations (see PROGRESS.md)
 Abilities, status effects, water/oxygen, hit-point damage and exact 2020 numbers (densities, desert extents, death-XP) remain reconstructed or absent because no 2020 source exists; the client is the 2018 build + documented patches (docs/2018-to-2020-deltas.md).
+
+## Single-port mode (`SERVICE=all`) — used for Sevalla
+Sevalla exposes one HTTPS port per app, but the 2018 client dials game servers on dedicated ports. The client takes its ports from `config.js`, so `deploy/all.mjs` runs account + master + region manager (+ a game server on 7020) in one container behind a gateway on `PORT` (8080): static client, `/config.js`, `/account/*` → account server, and WebSocket upgrades → the game server. Env: `GAME_PORT=443 GAME_WSS_PORT=443 PUBLIC_ACCOUNT_URL=same-origin` plus the secrets. Verified locally by `tests/deploy-all.mjs` (real client plays through the gateway). Master binary sockets are not used by the patched client. Admin dashboard is not part of this mode.

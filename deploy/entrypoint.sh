@@ -4,6 +4,7 @@ set -e
 cd "${APP_DIR:-/app}"
 node deploy/check-env.mjs "${SERVICE:-}"
 case "$SERVICE" in
+  all)       exec node deploy/all.mjs ;;
   web)       exec node deploy/web.mjs ;;
   master)    exec node master-server/dist/src/main.js ;;
   account)   exec node account-server/dist/src/main.js ;;
