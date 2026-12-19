@@ -1,0 +1,1804 @@
+{
+ "_about": "Per-animal ability facts for the 2020 roster. 'values' (damage, duration, range, stun time) are null: no archived source has them; the server (Task 14) will use documented reconstructed defaults. Wiki describes the modern game (era unverified).",
+ "abilityIcons2018": [
+  {
+   "id": 1,
+   "name": "Hold to Dig",
+   "icon": "skins/<skin>.png",
+   "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+  },
+  {
+   "id": 2,
+   "name": "Shell",
+   "icon": "skins/<skin>2.png",
+   "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+  },
+  {
+   "id": 3,
+   "name": "Shock",
+   "icon": "skins/<skin>.png",
+   "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+  },
+  {
+   "id": 4,
+   "name": "Ink",
+   "icon": "skins/<skin>.png",
+   "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+  },
+  {
+   "id": 7,
+   "name": "Disguise",
+   "icon": "skins/<skin>.png",
+   "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+  },
+  {
+   "id": 8,
+   "name": "Slide on ice",
+   "icon": "skins/<skin>.png",
+   "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+  },
+  {
+   "id": 9,
+   "name": "Charge",
+   "icon": "skins/<skin>.png",
+   "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+  },
+  {
+   "id": 10,
+   "name": "Inflate",
+   "icon": "skins/<skin>.png",
+   "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+  },
+  {
+   "id": 12,
+   "name": "Howl",
+   "icon": "skins/<skin>.png",
+   "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+  },
+  {
+   "id": 13,
+   "name": "Throw Snow",
+   "icon": "skins/<skin>.png",
+   "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+  },
+  {
+   "id": 14,
+   "name": "Claw Slash",
+   "icon": "img/ability_claw.png",
+   "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+  },
+  {
+   "id": 15,
+   "name": "Extra Boost",
+   "icon": "skins/<skin>.png",
+   "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+  },
+  {
+   "id": 16,
+   "name": "Drop Snow",
+   "icon": "img/snowball.png",
+   "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+  },
+  {
+   "id": 17,
+   "name": "Roll snow",
+   "icon": "img/snowball.png",
+   "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+  },
+  {
+   "id": 18,
+   "name": "Loud Noise",
+   "icon": "skins/<skin>.png",
+   "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+  },
+  {
+   "id": 19,
+   "name": "Fire",
+   "icon": "img/fire.png",
+   "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+  },
+  {
+   "id": 21,
+   "name": "Bite Drag",
+   "icon": "skins/<skin>.png",
+   "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+  },
+  {
+   "id": 22,
+   "name": "Burrow Hole",
+   "icon": "skins/<skin>.png",
+   "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+  },
+  {
+   "id": 23,
+   "name": "Pull from Hole",
+   "icon": "skins/<skin>.png",
+   "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+  },
+  {
+   "id": 24,
+   "name": "Throw Banana",
+   "icon": "skins/<skin>.png",
+   "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+  },
+  {
+   "id": 25,
+   "name": "Dig For Food",
+   "icon": "skins/<skin>.png",
+   "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+  },
+  {
+   "id": 28,
+   "name": "Cause Wave",
+   "icon": "skins/<skin>.png",
+   "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+  },
+  {
+   "id": 30,
+   "name": "Fire",
+   "icon": "img/fire.png",
+   "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+  },
+  {
+   "id": 31,
+   "name": "Trunk Hit",
+   "icon": "skins/<skin>.png",
+   "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+  },
+  {
+   "id": 32,
+   "name": "Tail Slap",
+   "icon": "skins/<skin>.png",
+   "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+  },
+  {
+   "id": 34,
+   "name": "Venom Spit",
+   "icon": "skins/<skin>.png",
+   "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+  },
+  {
+   "id": 35,
+   "name": "Spin Web",
+   "icon": "img/spiderWeb.png",
+   "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+  },
+  {
+   "id": 36,
+   "name": "Suffocate prey",
+   "icon": "skins/<skin>.png",
+   "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+  },
+  {
+   "id": 37,
+   "name": "Jaws Bite",
+   "icon": "skins/<skin>.png",
+   "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+  },
+  {
+   "id": 38,
+   "name": "Ambush Attack",
+   "icon": "skins/<skin>.png",
+   "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+  },
+  {
+   "id": 42,
+   "name": "Stomp",
+   "icon": "skins/<skin>.png",
+   "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+  },
+  {
+   "id": 46,
+   "name": "Jaws Bite",
+   "icon": "skins/<skin>.png",
+   "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+  },
+  {
+   "id": 47,
+   "name": "Fly with prey",
+   "icon": "skins/<skin>.png",
+   "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+  },
+  {
+   "id": 48,
+   "name": "Stink",
+   "icon": "skins/<skin>.png",
+   "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+  },
+  {
+   "id": 49,
+   "name": "Spikes",
+   "icon": "skins/<skin>2.png",
+   "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+  },
+  {
+   "id": 51,
+   "name": "Arm Smash",
+   "icon": "img/ability_crabSmashSkin.png",
+   "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+  },
+  {
+   "id": 100,
+   "name": "Dive",
+   "icon": "img/ability_dive.png",
+   "source": "original/baseline-2018-client/client.js (Arquivo 2018-04-21)"
+  }
+ ],
+ "animals": [
+  {
+   "animalId": 1,
+   "animal": "Mouse",
+   "tier": 1,
+   "triggers": null,
+   "cooldownSec": null,
+   "tags": [
+    "climb"
+   ],
+   "wikiDescription": "The Mouse is the first animal that can be chosen in the Land biome. It has the ability to climb trees, but does so at a slow pace.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 2,
+   "animal": "Rabbit",
+   "tier": 2,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "speed_boost",
+    "dig",
+    "hide",
+    "dive"
+   ],
+   "wikiDescription": "The Rabbit is the second animal that spawns in the Land biome. It can move as fast as a Pig in the mud, although it cannot dive there. They can't be tail-bitten as they do not have a tail, and by pressing W, they create a hiding-hole that lasts for 20 seconds if unused.",
+   "hint2018": "UPGRADED to RABBIT!  Press W to burrow a hole to hide in!",
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers",
+    "2018-client"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 3,
+   "animal": "Pig",
+   "tier": 4,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "speed_boost",
+    "hide",
+    "projectile",
+    "area",
+    "dive",
+    "heal"
+   ],
+   "wikiDescription": "The Pig is a Tier 4 animal that spawns in the land biome, with the passive ability of moving swiftly and being able to dive in mud. It has a 'Stink Cloud' ability, by pressing W on mud or in a hiding hole, a brown cloud that makes animals lose health and say \"YUCK!\" will appear. This works on all animals from to , and also will affect anyone inside a hiding hole/whirlpool.",
+   "hint2018": "UPGRADED to PIG!  Pigs move FAST through MUD! (Can use 'stink' on mud/ hiding holes!)",
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers",
+    "2018-client"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 4,
+   "animal": "Fox",
+   "tier": 6,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "stun",
+    "hide",
+    "area",
+    "climb",
+    "knockback"
+   ],
+   "wikiDescription": "The Fox is one of the Tier 6 animals that spawns in the Land biome. By activating its ability, the Fox can kick animals out of Hiding Holes, causing them to be stunned and exit the hole, unable to enter for a few seconds. The effect works on all animals between the Mouse and Crocodile tiers. It can climb trees, but does so at a slow pace.",
+   "hint2018": "UPGRADED to FOX! ,  You can kick players out of hiding holes! (Press W when in one!) + Hide in red berry bushes!",
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers",
+    "2018-client"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 6,
+   "animal": "Mole",
+   "tier": 3,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "dig",
+    "dive"
+   ],
+   "wikiDescription": "The Mole is one of the two tier 3 Land animals that can be chosen in the Land biome. By holding W, it can dig underground, similarly to diving under water. Moles cannot boost when digging.",
+   "hint2018": "UPGRADED to MOLE!  Hold W to dig underground! Go under anything, do surprise attacks!",
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers",
+    "2018-client"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 7,
+   "animal": "Zebra",
+   "tier": 7,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "stun",
+    "knockback"
+   ],
+   "wikiDescription": "The Zebra is one of the Tier 7 animals that spawns in the Land Biome. By pressing the W key, the Zebra can do a sideways kick that covers the sides of the Zebra. Animals that are affected by the kick will be damaged, stunned and knocked away from it.",
+   "hint2018": "UPGRADED to ZEBRA!  Press W to kick side ways!",
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers",
+    "2018-client"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 8,
+   "animal": "Lion",
+   "tier": 10,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "stun",
+    "area",
+    "climb"
+   ],
+   "wikiDescription": "The Lion is another tier 10 spawning option for the Land Biome. By pressing W, it roars, saying \"ROARRR!\" in the chat and stunning any animal within its radius. Lions can also climb trees.",
+   "hint2018": "UPGRADED to LION!  Press W to release a mighty ROAR (Rawr!)!",
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers",
+    "2018-client"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 9,
+   "animal": "Cheetah",
+   "tier": 8,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": 8.0,
+   "tags": [
+    "speed_boost",
+    "climb"
+   ],
+   "wikiDescription": "The Cheetah is a Tier 8 animal that spawns in the Land biome. When its ability is activated, the Cheetah will receive a quick boost, which has a recharge time of approximately 8 seconds. It can also climb trees.",
+   "hint2018": "UPGRADED to CHEETAH!  Press W to get a speed boost! (Every 8 seconds)!",
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers",
+    "2018-client"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 10,
+   "animal": "Bear",
+   "tier": 10,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "stun",
+    "area",
+    "climb"
+   ],
+   "wikiDescription": "The Bear is a Tier 10 animal that spawns in the Land Biome. By pressing W, the Bear activates its Claw Slash ability, swiping a sharp paw in front of it that damages and stuns all animals hit. The Bear is immune to the Honey Bee stinger's effects, and can climb hills and trees.",
+   "hint2018": "UPGRADED to BEAR!  Bears climb through green hills! (Press W to use your claw!)",
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers",
+    "2018-client"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 11,
+   "animal": "Croc",
+   "tier": 11,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "stun",
+    "hide",
+    "bite_drag"
+   ],
+   "wikiDescription": "The Crocodile is one of the tier 11 spawning options for the Land biome. By pressing W, the Crocodile uses its 'Bite Drag' ability, similar to the T-Rex ability, and stuns and drags any animal in front of it, dragging it from side to side. It can move quickly in lakes and mud, and can eat carcasses.",
+   "hint2018": "UPGRADED to CROCODILE!  Press W to bite and drag around animals!  + (Now hide in water spots)+ Swim well in Mud, Lakes & Oceans!",
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers",
+    "2018-client"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 12,
+   "animal": "Rhino",
+   "tier": 12,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "speed_boost",
+    "charge",
+    "dive",
+    "knockback"
+   ],
+   "wikiDescription": "The Rhino is one of the 12th animals that spawns in the Land biome. It can move fast in water bodies, and is able to move fast/dive in mud too. When the Rhino activates its special ability, it will charge with its horn and damage prey, also causing quite a bit of knockback.",
+   "hint2018": "UPGRADED to RHINO!  Press W to CHARGE with your mighty horn!",
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers",
+    "2018-client"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 13,
+   "animal": "Hippo",
+   "tier": 13,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "stun",
+    "area"
+   ],
+   "wikiDescription": "The Hippo is one of the 13th animals that spawns in the Land biome. By pressing W, it groans saying 'GROANNNNN!' and stuns any animal within its radius for about 3 seconds. It moves quickly in mud and water, and immune to the river's effect.",
+   "hint2018": "UPGRADED to HIPPO! Hippos are great swimmers, dominate the Lakes/Oceans/Mud!",
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers",
+    "2018-client"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 14,
+   "animal": "Dragon",
+   "tier": 15,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": 3.0,
+   "tags": [
+    "projectile",
+    "fly",
+    "area",
+    "bite_drag"
+   ],
+   "wikiDescription": "The Dragon is a Tier 15 animal that spawns in the Land biome. By pressing W, it shoots a single fireball that burns and damages all animals that come into contact with it, also having a fairly quick cooldown of 3 seconds. It has a passive ability allowing it to fly over everything, meaning that the Dragon's movement speed will be consistent over all surfaces/terrains. It is immune to the river's current, Mud, Quicksand and Lava as a result.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 15,
+   "animal": "Shrimp",
+   "tier": 1,
+   "triggers": null,
+   "cooldownSec": null,
+   "tags": [
+    "speed_boost"
+   ],
+   "wikiDescription": "The Shrimp is the first animal that spawns in the Ocean biome. It can move fast in bodies of water, but moves slow on dry land-masses. Shrimps will sprint when injured by a predator.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 16,
+   "animal": "Trout",
+   "tier": 2,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "speed_boost"
+   ],
+   "wikiDescription": "The Trout is the second spawning Ocean animal. It has a sprint ability by pressing W, and will gain some speed momentarily but will lose just a bit of water in the process. Alike most Ocean animals, it moves swiftly in the Ocean but is extremely slow on land.",
+   "hint2018": "UPGRADED to TROUT! Hint: Hold Left-click to RUN! (Uses extra water)",
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers",
+    "2018-client"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 17,
+   "animal": "Crab",
+   "tier": 3,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "hide",
+    "climb"
+   ],
+   "wikiDescription": "The Crab is the third animal that can be chosen in the Ocean biome. Unlike most other ocean animals, crabs can survive on dry land-masses, and thus are able to climb hills and rocks. Their special ability is to hide in a shell, which reduces damage taken but slows movement for the Crab. Additionally, crabs do not have tails, and can't be bitten by prey.",
+   "hint2018": "UPGRADED to CRAB!  Crabs can survive on dry land!  (On land, Press W to go into your shell!)",
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers",
+    "2018-client"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 18,
+   "animal": "Squid",
+   "tier": 5,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "hide",
+    "projectile"
+   ],
+   "wikiDescription": "The Squid is one of the Tier 5 animals that spawns in the Ocean biome. When it is injured by another entity, it squirts ink. It also has the passive ability of being immune to ink.",
+   "hint2018": "UPGRADED to SQUID!  Squids can use INK when injured (press W!)  + you can hide in plankton bushes!",
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers",
+    "2018-client"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 19,
+   "animal": "Shark",
+   "tier": 12,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "bite_drag",
+    "heal"
+   ],
+   "wikiDescription": "The Shark is the 12th Ocean animal. By pressing W, it can inflict a bite attack on prey: the prey will be shaken around, and multiple small meat pieces will drop off. After the Shark lets go, the victim will bleed and lose a little extra health.",
+   "hint2018": "UPGRADED to SHARK!  A vicious predator of the oceans!",
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers",
+    "2018-client"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 20,
+   "animal": "Stringray",
+   "tier": 8,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "stun",
+    "area"
+   ],
+   "wikiDescription": "The Stingray is a Tier 8 animal that spawns in the Ocean biome. By pressing W, the Stingray will let out an electric shock, stunning all animals nearby, also lightly damaging prey and AI animals. The electric shock shows up as a slightly neon-silver color, with a small lightning bolt on one side.",
+   "hint2018": "UPGRADED to STINGRAY!  Use electic shock (Release W key!) to shock animals!  (Takes time to recharge)",
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers",
+    "2018-client"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 21,
+   "animal": "Turtle",
+   "tier": 7,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "speed_boost",
+    "hide",
+    "climb"
+   ],
+   "wikiDescription": "The Turtle is a Tier 7 animal that spawns in the Ocean biome. While holding the W key on dry land, the Turtle hides in its shell, dramatically reducing its damage taken. However, it cannot move very fast while hiding. The Turtle can climb hills and rocks to evade predators, and can live longer on dry land.",
+   "hint2018": "UPGRADED to TURTLE!  Lives well on land & water! (On land, Press W to go into your shell!)",
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers",
+    "2018-client"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 22,
+   "animal": "Sea-horse",
+   "tier": 4,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [],
+   "wikiDescription": "The Seahorse is the fourth animal that can be chosen in the Ocean biome. It has the Extra Boost ability that is activated by pressing W, alike the Trout and Cheetah, giving it a brief increase in movement speed.",
+   "hint2018": "UPGRADED to SEA HORSE!  An agile hunter!",
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers",
+    "2018-client"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 23,
+   "animal": "Jellyfish",
+   "tier": 6,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "stun",
+    "speed_boost",
+    "heal"
+   ],
+   "wikiDescription": "The Jellyfish is a tier 6 animal that spawns in the Ocean biome. Unlike others of its tier, the Jellyfish has no special ability. However, any prey, predators or A.I. animal that touches the Jellyfish's tentacles/tail will be stung, taking away some of its health and XP. Like other Ocean animals, it is fast in water and slow on land.",
+   "hint2018": "UPGRADED to JELLYFISH!  A slowly-turning animal that can grow quite large!",
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers",
+    "2018-client"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 24,
+   "animal": "The Kraken",
+   "tier": 15,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "stun",
+    "dive"
+   ],
+   "wikiDescription": "The Kraken is a Tier 15 animal that spawns in the Ocean biome. By pressing W, it creates a short-lived whirlpool that pulls all lower tier animals, also stunning predators and equivalents. It can't be stung by a Jellyfish, and has the longest dive time in the game.",
+   "hint2018": "UPGRADED to THE KRAKEN!  Terrorize the oceans, and be feared by all!  (Release W to use whirlpool ability!)",
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers",
+    "2018-client"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 25,
+   "animal": "Pufferfish",
+   "tier": 9,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "stun",
+    "speed_boost",
+    "area"
+   ],
+   "wikiDescription": "The Pufferfish is a Tier 9 animal that spawns in the Ocean biome. As with most other ocean creatures, it moves fast in water but is painfully slow on land, quickly losing water there. By holding W, it will inflate to a massive size; also stunning and damaging all animals that come into contact with it. When W is released, it will exhale many water pods.",
+   "hint2018": "UPGRADED to PUFFERFISH!  (Hold W to inflate- become spiky, and dangerous to touch!)",
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers",
+    "2018-client"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 26,
+   "animal": "Killer Whale",
+   "tier": 13,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "stun",
+    "area",
+    "dive"
+   ],
+   "wikiDescription": "The Killer Whale is the 13th animals for the Ocean biome. By pressing W, it uses its 'Cause Wave' ability, which sends 2 shockwaves that stuns any animal that comes in contact with it, also forcing them backwards. It will also slightly damage prey, but not too much.",
+   "hint2018": "UPGRADED to Killer Whale!  Whales blow out water when diving! (And sometimes other loot!)",
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers",
+    "2018-client"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 27,
+   "animal": "Swordfish",
+   "tier": 10,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "stun",
+    "speed_boost",
+    "charge",
+    "knockback"
+   ],
+   "wikiDescription": "The Swordfish is a Tier 10 animal that spawns in the Ocean Biome. By pressing W, the Swordfish activates its Charge ability (an ability that is much alike to the Rhino and the Warthog’s), and sprint for a moderate distance. If the Swordfish hits an animal while it is sprinting, its ability would terminate and the animal would be knocked back, stunned and damaged.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 28,
+   "animal": "Gorilla",
+   "tier": 9,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "stun",
+    "climb"
+   ],
+   "wikiDescription": "The Gorilla is another Tier 9 animal that spawns in the Land biome. It can climb hills and trees, and when on one, can throw a stunning and lightly damaging Banana/Coconut by pressing W. The ability will only work when the Gorilla is on a hill/tree.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 29,
+   "animal": "Octopus",
+   "tier": 11,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "stun",
+    "hide",
+    "projectile",
+    "bite_drag",
+    "heal"
+   ],
+   "wikiDescription": "The Octopus is the eleventh animal spawning option for the Ocean Biome. By pressing W, it disguises as a Healing Stone, hiding hole, snail, or an ocean food. When touched by another animal, it produces ink, stunning them if they aren't immune to it.",
+   "hint2018": "UPGRADED to Octopus! Hold W to use your 'Disguise' ability! (Hint: wait for prey to bite you- they get stunned!)",
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers",
+    "2018-client"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 30,
+   "animal": "Wolf",
+   "tier": 8,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "stun",
+    "area"
+   ],
+   "wikiDescription": "The Wolf is a Tier 8 animal that spawns in the Arctic Biome. By pressing W, it howls, releasing a circular sound wave in the direction of the mouse-pointer, also calling, 'AWOOO!'. All animals that come into contact with the circular sound wave would be stunned and say 'Aaah!' in chat. Wolves also have a good grip on ice, and move normally on it without slipping.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 31,
+   "animal": "Arctic Hare",
+   "tier": 2,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "dig",
+    "hide"
+   ],
+   "wikiDescription": "The Arctic Hare is the second spawning option for the Arctic biome. Alike the Rabbit, its ability is to burrow a small hole by pressing W, which stays for 20 seconds if unoccupied.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 32,
+   "animal": "The Yeti!",
+   "tier": 15,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "stun",
+    "speed_boost",
+    "area",
+    "climb"
+   ],
+   "wikiDescription": "The Yeti is a Tier 15 animal that spawns in the Arctic biome. By pressing W, it activates its \"Snow Roar\" ability, freezing, stunning and damaging all animals in a moderate radius around it. Holding down W disguises the Yeti as a snowball. It can climb Hills, has a good grip on Ice, and is fast in water.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 33,
+   "animal": "Chipmunk",
+   "tier": 1,
+   "triggers": null,
+   "cooldownSec": null,
+   "tags": [
+    "climb"
+   ],
+   "wikiDescription": "The Chipmunk is the first Arctic animal. It can climb trees, albeit at a slow pace.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 34,
+   "animal": "Muskox",
+   "tier": 7,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "charge",
+    "knockback"
+   ],
+   "wikiDescription": "The Muskox is a Tier 7 animal that spawns in the Arctic biome. By pressing the W key, the Muskox can charge, increasing its speed and damaging any animal it comes into contact with. The impacted entity will also experience quite a bit of knockback. However, the Muskox would be unable to turn while using its ability (except when the ability is about to end). They have the advantageous trait of having a good grip on ice.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 35,
+   "animal": "Penguin",
+   "tier": 3,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "speed_boost"
+   ],
+   "wikiDescription": "The Penguin is the third animal that can be chosen in the Arctic biome. When on a patch of ice, Penguins can slide on it by holding W. When sliding, they gain a speed boost and become slightly more agile.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 36,
+   "animal": "Polar Bear",
+   "tier": 12,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "stun",
+    "area",
+    "climb"
+   ],
+   "wikiDescription": "The Polar Bear is the twelfth animal spawning option for the Arctic Biome. By pressing W, it uses its Claw Slash ability, alike the Gobi Bear and the Bear, stunning any animal nearby. It can also climb hills.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 37,
+   "animal": "Seal",
+   "tier": 4,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "climb"
+   ],
+   "wikiDescription": "The Seal is the fourth animal that spawns in the Arctic biome. It can slide swiftly on ice by pressing W, increasing its speed and its grip on ice. Seals can also climb hills and rocks.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 38,
+   "animal": "Snow leopard",
+   "tier": 9,
+   "triggers": null,
+   "cooldownSec": null,
+   "tags": [
+    "speed_boost",
+    "climb"
+   ],
+   "wikiDescription": "The Snow Leopard is a Tier 9 animal that spawns in the Arctic biome. Like the Cheetah, it can climb trees and enjoy a nice speed boost when W is pressed.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 39,
+   "animal": "Walrus",
+   "tier": 10,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "speed_boost",
+    "climb"
+   ],
+   "wikiDescription": "The Walrus is a Tier 10 animal that spawns in the Arctic biome. By holding the W key on ice, the Walrus’s “Slide on Ice” ability would activate, allowing it to move faster and turn slightly better. Walruses are also able to climb hills and rocks.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 40,
+   "animal": "Reindeer",
+   "tier": 5,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "dig"
+   ],
+   "wikiDescription": "The Reindeer is the Tier 5 choice for the Arctic biome. Like its Land counterpart, the Reindeer also has the special ability of digging up food. However, it also has the passive ability of having a good grip on ice, meaning the Reindeer will move as per normal when on patches of ice.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 41,
+   "animal": "Arctic Fox",
+   "tier": 6,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "hide",
+    "area",
+    "climb",
+    "knockback"
+   ],
+   "wikiDescription": "The Arctic Fox is a tier 6 animal that spawns in the Arctic biome. Like its Land counterpart, the Arctic Fox also has the special ability of kicking animals out of hiding holes, with the effect working on all animals from Chipmunk to Polar Bear tier. It can also climb trees, but does so at a slow pace.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 42,
+   "animal": "Wolverine",
+   "tier": 11,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "stun",
+    "speed_boost",
+    "climb"
+   ],
+   "wikiDescription": "The Wolverine is one of the 11th Arctic animals. It can climb trees, has good grip on ice and moves fast in water and on Mud. Like the Lion, it can roar by pressing W, stunning animals for 3 to 5 seconds and slightly damaging prey at the cost of slowing it down drastically for the duration.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 43,
+   "animal": "Mammoth",
+   "tier": 14,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "projectile"
+   ],
+   "wikiDescription": "The Mammoth is one of the tier 14 animals that spawns in the Arctic biome. By pressing W, it will roll a snowball and shoot it, freezing and damaging any animal that gets hit by it. It also has a good grip on ice, being able to more normally on it.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 44,
+   "animal": "Donkey",
+   "tier": 7,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "stun",
+    "speed_boost",
+    "dive",
+    "knockback"
+   ],
+   "wikiDescription": "The Donkey is one of the Tier 7 animals that spawns in the Land Biome. By pressing the W key, the Donkey can kick animals that are close enough to its tail, damaging, stunning and pushing them back strongly. The Donkey can move quite fast in mud, and is capable of diving in it. However, after diving, the Donkey will move much slower.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 45,
+   "animal": "Snail",
+   "tier": 2,
+   "triggers": null,
+   "cooldownSec": null,
+   "tags": [],
+   "wikiDescription": null,
+   "hint2018": "You're a super slow snail!",
+   "triggerInferred": false,
+   "sources": [
+    "2018-client"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 46,
+   "animal": "Black Dragon",
+   "tier": 17,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "projectile",
+    "fly",
+    "bite_drag",
+    "heal"
+   ],
+   "wikiDescription": "The Black Dragon is 17th Lava/Land animal, and one of the final animals to pick. It has the passive ability to fly over everything, meaning movement speed is consistent, no matter what terrain the Black Dragon is on. By pressing W, the Black Dragon can also shoot two large fire balls, which turns into three once the player reaches 20 million XP. However, when two Black Dragons/King Dragons are near each other, they will lose some health and lava periodically, and won't be able to use healing stones.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 47,
+   "animal": "Sabertooth Tiger",
+   "tier": 13,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "stun",
+    "speed_boost",
+    "area",
+    "climb"
+   ],
+   "wikiDescription": "The Sabertooth Tiger is the 13th animal that spawns in the Arctic biome. By pressing W, it uses its Double Slash ability, stunning any animal nearby. It can also climb hills, move fast in mud and water, and go into the Land biome without receiving burn damage.",
+   "hint2018": "UPGRADED to Sabertooth Tiger! Sabertooth Tigers are great swimmers, dominate the Lakes/Oceans/Mud!",
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers",
+    "2018-client"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 48,
+   "animal": "Elephant",
+   "tier": 14,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "stun",
+    "speed_boost",
+    "knockback"
+   ],
+   "wikiDescription": "The Elephant is one of the Tier 14 Land animals. It can move fast in mud, and roam in the Desert without burning. Its special ability is 'Trunk Slap'; animals will be damaged, pushed back and stunned as a result of being slapped. Its ability can also damage food sources, making it the only animal which can do so past the Golden Age update.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 49,
+   "animal": "Blue Whale",
+   "tier": 14,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "stun",
+    "area",
+    "dive"
+   ],
+   "wikiDescription": "The Blue Whale is one of the tier 14 animals that spawns in the Ocean biome. By pressing W, it will activate its Tail Slap, an ability similar to the Elephant's, except coming out from behind rather than in front. 0.5 seconds after the slap, a shockwave that stuns all animals in a large radius will also appear. The Blue Whale’s ability can kill bees, frogs and snails with one single slap. When it dives, it produces food, much like the Killer Whale.",
+   "hint2018": "UPGRADED to Blue Whale!  Smash with your powerful tail!",
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers",
+    "2018-client"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 50,
+   "animal": "Cobra",
+   "tier": 8,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "speed_boost",
+    "projectile",
+    "poison",
+    "area",
+    "climb"
+   ],
+   "wikiDescription": "The Cobra is a Tier 8 animal that spawns in the Land biome. By pressing W, the Cobra will say “HISSSSSS!” and shoot bluish-green venom pellets that poison all animals without an immunity to poison that come into contact with them. The Cobra is also fast in mud and can climb trees.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 51,
+   "animal": "Boa Constrictor",
+   "tier": 13,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "speed_boost",
+    "bite_drag",
+    "dive",
+    "climb"
+   ],
+   "wikiDescription": "The Boa Constrictor is one of the 13th animals that spawns in the Land biome. By pressing W, it suffocates the animal in front of it and drag them side to side like a Crocodile. It moves slowly in water, can climb hills and trees and is able to dive/move fast in mud.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 52,
+   "animal": "Giant Spider",
+   "tier": 14,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "poison",
+    "bite_drag",
+    "climb",
+    "knockback"
+   ],
+   "wikiDescription": "The Giant Spider is one of the tier 14 animals that spawns in the Land biome. It is able to climb hills and trees, also having an extraordinarily poisonous bite. When the W is held, the Giant Spider will spin a web that grows in size the longer the key is held. Once W is pressed again, the Giant Spider drops the web. Webs can go over any surface, and the smaller they are, the more transparent. When prey comes into contact with a web, they will be temporarily immobilized until the web wears off. Higher-tier predators and inedible low tier animals will not be able to climb on webs however, and will instead be pushed back and poisoned, rendering them unable to use their Special Abilities for a certain length of time. Giant Spiders with more XP naturally generate larger webs.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 53,
+   "animal": "T-REX",
+   "tier": 15,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "speed_boost",
+    "bite_drag"
+   ],
+   "wikiDescription": "The T-Rex is a Tier 15 animal that spawns in the Land biome. By pressing W, the T-Rex activates its 'Jaw-Bite' ability, which bites and drags around any animal in front of it, causing the victim to bleed and drop medium chunks of meat. It is fast in Mud, and can eat carcasses and bones.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 54,
+   "animal": "Tiger",
+   "tier": 11,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "stun",
+    "speed_boost",
+    "bite_drag",
+    "climb"
+   ],
+   "wikiDescription": "The Tiger is a Tier 11 animal that spawns in the Land Biome. By pressing W, the Tiger activates its Ambush Attack ability, causing it to sprint and grab the nearest animal in its sprinting path, stunning, dragging and damaging it for a few seconds. If the W key is held, the Tiger will generate a temporary bush that spawns food periodically. Tigers can move fairly fast in water, and can climb hills and trees.",
+   "hint2018": "UPGRADED to Tiger!  Tigers can launch an ambush attack (HOLD W to grow a bush)!",
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers",
+    "2018-client"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 55,
+   "animal": "Giraffe",
+   "tier": 12,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "stun"
+   ],
+   "wikiDescription": "The Giraffe is a Tier 12 animal that spawns in the Land biome. By pressing W, the Giraffe will stomp any animal in front of its path, stunning them for a few seconds and causing damage. There will be about 3 stomps with one foot, and a double stomp with both feet at the end of the ability.",
+   "hint2018": "UPGRADED to Giraffe! Giraffe have huge legs and stomp anyone in their way!",
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers",
+    "2018-client"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 56,
+   "animal": "Eagle",
+   "tier": 12,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "stun",
+    "fly",
+    "climb"
+   ],
+   "wikiDescription": "The Eagle is one of the 12th animals that spawns in the Land biome. It can climb hills and trees. By activating its special ability, it will start flying a short distance above ground. If the Eagle comes into contact with prey, the prey will be carried away into the sky and the Eagle will fly higher. When dropped, prey will receive a slight sliver of damage, be stunned and immobilized for a few seconds.",
+   "hint2018": "UPGRADED to Eagle! Eagles can fly up other animals in the air! ! They can also fly high (double click)",
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers",
+    "2018-client"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 57,
+   "animal": "Hedgehog",
+   "tier": 6,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "stun",
+    "poison",
+    "area"
+   ],
+   "wikiDescription": "The Hedgehog is one of the tier 6 animals that spawns in the Land biome. By holding the W key, the Hedgehog can puff up and stun all animals in the vicinity of it with its poisonous quills, causing them to be kept a distance away from it.",
+   "hint2018": "UPGRADED to Hedgehog!  (Hold W to become spiky, and dangerous to touch!)",
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers",
+    "2018-client"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 58,
+   "animal": "Duck",
+   "tier": 3,
+   "triggers": null,
+   "cooldownSec": null,
+   "tags": [],
+   "wikiDescription": null,
+   "hint2018": "UPGRADED to a DUCK!",
+   "triggerInferred": false,
+   "sources": [
+    "2018-client"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 60,
+   "animal": "Lemming",
+   "tier": 2,
+   "triggers": null,
+   "cooldownSec": null,
+   "tags": [],
+   "wikiDescription": null,
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [],
+   "values": null
+  },
+  {
+   "animalId": 61,
+   "animal": "King Crab",
+   "tier": 15,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "stun",
+    "area",
+    "climb",
+    "knockback"
+   ],
+   "wikiDescription": "The King Crab is a Tier 15 animal that spawns in the Ocean biome. By pressing W, it will smash either one or two of its arms, stunning all animals in front of it, also dealing a moderate amount of damage. In water, the arm smash creates an additional wave that stuns and pushes back all animals hit. The King Crab can climb hills and rocks at a slow speed, and unlike most other ocean animals, can survive on dry land for long periods of time without water.",
+   "hint2018": "UPGRADED to a KING CRAB!",
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers",
+    "2018-client"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 1001,
+   "animal": "Desert Rat",
+   "tier": 1,
+   "triggers": null,
+   "cooldownSec": null,
+   "tags": [
+    "speed_boost"
+   ],
+   "wikiDescription": "The Kangaroo Rat is the first option for the Desert biome. It will automatically start rapidly sprinting when injured by predators.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 1002,
+   "animal": "Desert Chipmunk",
+   "tier": 2,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "stun",
+    "projectile"
+   ],
+   "wikiDescription": "The Desert Chipmunk is the second spawning option for the desert biome. It's ability is a 'Spit Food' ability, which can be activated by pressing W, and it will boost the animal forwards. The Desert Chipmunk's food can be any given combination, and the food can also stun the animal that comes in contact with it.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 1003,
+   "animal": "Meerkat",
+   "tier": 3,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "speed_boost",
+    "dig"
+   ],
+   "wikiDescription": "The Meerkat is the third animal that can be chosen in the Desert biome. Like the Mole, it can dig underground. The dig lasts for a shorter duration of time, but will leave behind small patches of mud that slows down any animal that can't move around swiftly on mud. Meerkats are also fast on quicksand.",
+   "hint2018": null,
+   "triggerInferred": true,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 1004,
+   "animal": "Armadillo",
+   "tier": 4,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "speed_boost",
+    "climb"
+   ],
+   "wikiDescription": "The Armadillo is the fourth animal that spawns in the Desert biome. By pressing W, the Armadillo would curl into a ball and roll forwards at a high speed, making it faster, more agile and gaining the ability to climb hills for the entire duration of its ability.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 1005,
+   "animal": "Gazelle",
+   "tier": 5,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "bite_drag"
+   ],
+   "wikiDescription": "The Gazelle is a Tier 5 animal that spawns in the Desert biome. It can leap over hills and other animals by holding W, which also allows it to damage prey and potentially tail-bite predators.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 1006,
+   "animal": "Fennec Fox",
+   "tier": 6,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "stun",
+    "hide",
+    "area",
+    "climb"
+   ],
+   "wikiDescription": "The Fennec Fox is the sixth animal that can spawns in the Desert biome. It has the “Whine” ability, an ability that creates two slow-travelling spherical sound waves that stun any animal that they touch, also heavily damaging prey. It also has a passive ability that allows it to see all animals that hide inside hiding holes. Like the other fox species, the Fennec Fox can climbs trees at a slow speed.",
+   "hint2018": null,
+   "triggerInferred": true,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 1007,
+   "animal": "Warthog",
+   "tier": 7,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "stun",
+    "charge",
+    "knockback"
+   ],
+   "wikiDescription": "The Warthog is the seventh animal that spawns in the Desert biome. By pressing the W key, the Warthog will immediately enter an easily-manoeuvrable charge, generating a dust cloud that will slightly slow down any animal that enters it. Any prey that is hit by the Warthog while charging will be violently pushed forward, damaged and stunned. If the W key is instead held for a certain amount of time, Aloevera, and/or Oranges will be generated along with a dust cloud.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 1008,
+   "animal": "Camel",
+   "tier": 8,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "stun",
+    "speed_boost",
+    "projectile",
+    "area"
+   ],
+   "wikiDescription": "The Camel is a Tier 8 animal that spawns in the Desert biome. By pressing W, the Camel would spit in the direction of the player’s mouse-pointer, stunning all animals that come into contact with the spittle, also causing them to get slimy and lose their grip, much like the Frog's ability. The Camel can move fast in quicksand too.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 1009,
+   "animal": "Rattlesnake",
+   "tier": 9,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "stun",
+    "speed_boost",
+    "poison",
+    "area",
+    "bite_drag"
+   ],
+   "wikiDescription": "The Rattlesnake is a Tier 9 animal that spawns in the Desert biome. It moves fast on quicksand, has a poisonous bite and is immune to poison. By activating its special ability, the Rattlesnake’s speed would harshly drop and it would produce circular sound waves that stun all animals that come into contact with them; also damaging and pulling prey in a manner similar to the Kraken’s ability. The longer the W key is held for, the more sound-waves will be produced.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 1010,
+   "animal": "Gobi Bear",
+   "tier": 10,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "stun",
+    "area",
+    "climb"
+   ],
+   "wikiDescription": "The Gobi Bear is a Tier 10 animal that spawns in the Desert Biome. By pressing W, the Gobi Bear activates its ‘Bear Attack’ ability, lunging slightly forward and swiping a sharp paw in front of it that damages and stuns all animals hit, also causing them to say ‘Aaah!’ in chat. The Gobi Bear can climb hills and rocks, but unlike its Bear counterparts, is not immune to Honey Bee stings.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 1011,
+   "animal": "Hyena",
+   "tier": 10,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "stun",
+    "area"
+   ],
+   "wikiDescription": "The Hyena is a Tier 10 animal that spawns in the Desert Biome. By pressing W, the Hyena laughs and slowly recoil backwards, going \"Hehehe\" and releasing soundwaves in the shape of arcs. All animals hit by the sound waves would be stunned and receive a message: \"Hehehe, you've been hit by a Hyena laugh!\". The Hyena can also eat carcasses.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 1012,
+   "animal": "Vulture",
+   "tier": 11,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "fly",
+    "bite_drag",
+    "climb"
+   ],
+   "wikiDescription": "The Vulture is the eleventh animal spawning option for the Desert Biome. By pressing W, it grabs any carcass if any, or if not, it flies in the air for a few seconds, landing shortly after or with another press. When W is pressed while holding a carcass, the Vulture will drop it and breaks it into edible bones. It can climb hills and rocks.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 1013,
+   "animal": "Bison",
+   "tier": 12,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [],
+   "wikiDescription": "The Bison is the 12th animal in the Desert biome. By activating its special ability, it can gore animals. The Bison's horns will stick forward and it will form an angry expression, and be able to repeatedly toss prey into the air. When prey lands each time, they are slightly damaged. The more the prey is tossed, the more damage they receive. This effect also works on predators from tiers 13-15. However, they won't take damage, and tier 14-15 animals will only be able to be tossed once.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 1014,
+   "animal": "Komodo Dragon",
+   "tier": 13,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "stun",
+    "speed_boost",
+    "bite_drag",
+    "climb"
+   ],
+   "wikiDescription": "The Komodo Dragon is the 13th animal that spawns in the Desert biome. By pressing W, it uses its Sweat ability, dragging and stunning the animal in front of it, and making it sweat for 30 seconds. It can eat carcasses, move fast through Quicksand and Mud, and climb trees.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 1015,
+   "animal": "Blackwidow Spider",
+   "tier": 14,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "hide",
+    "poison",
+    "climb"
+   ],
+   "wikiDescription": "The Blackwidow Spider is one of the tier 14 animals that spawns in the Desert biome. By pressing W, a white dot will appear on its back, and a few seconds later, a sticky web will be shot from the same spot. By pressing W again, the web will be stuck firmly in place and will capture and “sweat” any animal between the tiers of 5 and 15 that touches it. If the captured animal is prey, by pressing W again, the spider can fish it towards them, making it much easier to eat them. It can also turn invisible on rocks if it uses its ability there, and can climb both rocks and hills. The Blackwidow Spider can also hide in all types of hiding holes and whirlpools. It is also able to climb Giant Spider webs without being poisoned.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 1016,
+   "animal": "Pterodactyl",
+   "tier": 15,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "stun",
+    "speed_boost",
+    "fly",
+    "dive",
+    "climb"
+   ],
+   "wikiDescription": "The Pterodactyl is a Tier 15 animal that spawns in the Desert biome. By pressing W, it will start flying high in the air, and by pressing it again it will dive down from the sky and pick up any prey or equivalent that it comes in contact with. After pressing W again, the animal will be dropped onto the ground, taking stun and damage. The Pterodactyl runs on energy rather than water, which can be gained by eating any source. Additionally, it is able to climb hills and rocks, also being fast in Quicksand (not in the Oasis though!).",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 1017,
+   "animal": "Giant Scorpion",
+   "tier": 16,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "speed_boost",
+    "hide",
+    "climb"
+   ],
+   "wikiDescription": "The Giant Scorpion is the 16th animal that can be chosen in the Desert biome. When activating its special ability, the Giant Scorpion will extend its pincers and sting. On an animal, the sting causes shivering, which will stop the victim from boosting or using special abilities. Shivering can be reduced by going into a hiding hole or whirlpool. The Giant Scorpion is able to climb rocks, is fast in Quicksand, and is immune to lava.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "fandom-wiki-tiers"
+   ],
+   "values": null
+  }
+ ]
+}
