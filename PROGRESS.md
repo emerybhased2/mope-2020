@@ -11,4 +11,5 @@
 | 8 | Animals & evolution | **Partial** — tiers/biomes from Fandom wiki (93 animals, 17 tiers; `shared/data/tiers-wiki.json`, raw in docs/evidence/fandom-tiers) applied to the 2018 roster; 5 tests pass. Roster decided: `shared/data/roster-2020.json` = 59 (2018) + 16 desert + Giant Scorpion = 76 (3 tests pass). Open: upgrade edges (rule only), stats/XP, real desert ids, Snail/Duck/Lemming tiers (guessed) |
 | 9 | Abilities | **Partial** — `shared/data/abilities-2020.json` (76 animals: key, tags, cooldown where known, descriptions) + generator + 4 tests; all numeric values (damage/duration/range) unknown → null; see docs/TASK-09-ABILITIES.md |
 | 10 | World generation | **Partial** — `world-generation/` TS generator (seeded, 5 tests pass) + 2018 map-block encoder; desert position, river/object parameters reconstructed; see docs/TASK-10-WORLD.md |
-| 11–30 | — | Not started |
+| 11 | Food & AI creatures | **Partial** — 33 food types + 5 AI creatures (data from wiki, linked to 2018 ids where possible), TS spawn/XP/AI-step module, 4 tests; densities/AI constants reconstructed; Snail/Duck/Lemming reclassified as AI; see docs/TASK-11-FOOD-AI.md |
+| 12–30 | — | Not started |

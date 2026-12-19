@@ -1,0 +1,731 @@
+{
+ "_about": "Food types for the 2020 build. Facts from the Fandom Food page (modern game; era unverified). XP at a given tier = linear interpolation min..max across the eater tier range — an ASSUMPTION (wiki gives only the ends). hitPoints unknown. Excluded: volcano/lava items, honeycomb/bees, goose/arctic duck/flytrap mango/chicken (not in the 2020 roster scope).",
+ "food": [
+  {
+   "key": "berry",
+   "name": "Berry",
+   "xp": {
+    "min": 1,
+    "max": 6
+   },
+   "eaterTiers": {
+    "min": 1,
+    "max": 7
+   },
+   "biomes": [
+    "land"
+   ],
+   "spawnsFrom": "berry bushes, land",
+   "client2018TypeId": null,
+   "hitPoints": null,
+   "sources": [
+    "fandom-wiki-food"
+   ]
+  },
+  {
+   "key": "arctic_berry",
+   "name": "Arctic Berry",
+   "xp": {
+    "min": 1,
+    "max": 6
+   },
+   "eaterTiers": {
+    "min": 1,
+    "max": 7
+   },
+   "biomes": [
+    "arctic"
+   ],
+   "spawnsFrom": "berry bushes, arctic",
+   "client2018TypeId": null,
+   "hitPoints": null,
+   "sources": [
+    "fandom-wiki-food"
+   ]
+  },
+  {
+   "key": "plankton",
+   "name": "Plankton",
+   "xp": {
+    "min": 1,
+    "max": 6
+   },
+   "eaterTiers": {
+    "min": 1,
+    "max": 17
+   },
+   "biomes": [
+    "ocean"
+   ],
+   "spawnsFrom": "plankton bushes, ocean",
+   "client2018TypeId": null,
+   "hitPoints": null,
+   "sources": [
+    "fandom-wiki-food"
+   ]
+  },
+  {
+   "key": "date",
+   "name": "Date",
+   "xp": {
+    "min": 5,
+    "max": 20
+   },
+   "eaterTiers": {
+    "min": 1,
+    "max": 8
+   },
+   "biomes": [
+    "desert"
+   ],
+   "spawnsFrom": "around hills in desert",
+   "client2018TypeId": null,
+   "hitPoints": null,
+   "sources": [
+    "fandom-wiki-food"
+   ]
+  },
+  {
+   "key": "brown_mushroom",
+   "name": "Brown mushroom",
+   "xp": {
+    "min": 10,
+    "max": 15
+   },
+   "eaterTiers": {
+    "min": 4,
+    "max": 17
+   },
+   "biomes": [
+    "land",
+    "arctic"
+   ],
+   "spawnsFrom": "land, rivers, mud",
+   "client2018TypeId": null,
+   "hitPoints": null,
+   "sources": [
+    "fandom-wiki-food"
+   ]
+  },
+  {
+   "key": "red_mushroom",
+   "name": "Red mushroom",
+   "xp": {
+    "min": 150,
+    "max": 300
+   },
+   "eaterTiers": {
+    "min": 6,
+    "max": 17
+   },
+   "biomes": [
+    "land"
+   ],
+   "spawnsFrom": "land, rivers, mud (150 at tier 7, 300 at tier 8+)",
+   "client2018TypeId": null,
+   "hitPoints": null,
+   "sources": [
+    "fandom-wiki-food"
+   ]
+  },
+  {
+   "key": "mushroom_bush",
+   "name": "Mushroom bush",
+   "xp": {
+    "min": 3400,
+    "max": 12000
+   },
+   "eaterTiers": {
+    "min": 7,
+    "max": 17
+   },
+   "biomes": [
+    "land",
+    "arctic"
+   ],
+   "spawnsFrom": "land, arctic, rivers, lakes",
+   "client2018TypeId": null,
+   "hitPoints": null,
+   "sources": [
+    "fandom-wiki-food"
+   ]
+  },
+  {
+   "key": "raspberry",
+   "name": "Raspberry",
+   "xp": {
+    "min": 20,
+    "max": 50
+   },
+   "eaterTiers": {
+    "min": 3,
+    "max": 17
+   },
+   "biomes": [
+    "land"
+   ],
+   "spawnsFrom": "bushes, mud",
+   "client2018TypeId": 31,
+   "hitPoints": null,
+   "sources": [
+    "fandom-wiki-food",
+    "2018-client"
+   ]
+  },
+  {
+   "key": "seaweed",
+   "name": "Seaweed",
+   "xp": {
+    "min": 12,
+    "max": 12
+   },
+   "eaterTiers": {
+    "min": 6,
+    "max": 17
+   },
+   "biomes": [
+    "ocean"
+   ],
+   "spawnsFrom": "oceans",
+   "client2018TypeId": 35,
+   "hitPoints": null,
+   "sources": [
+    "fandom-wiki-food",
+    "2018-client"
+   ]
+  },
+  {
+   "key": "kelp",
+   "name": "Kelp",
+   "xp": {
+    "min": 200,
+    "max": 1000
+   },
+   "eaterTiers": {
+    "min": 6,
+    "max": 17
+   },
+   "biomes": [
+    "ocean"
+   ],
+   "spawnsFrom": "oceans",
+   "client2018TypeId": 37,
+   "hitPoints": null,
+   "sources": [
+    "fandom-wiki-food",
+    "2018-client"
+   ]
+  },
+  {
+   "key": "cloudberry",
+   "name": "Cloudberry",
+   "xp": {
+    "min": 150,
+    "max": 450
+   },
+   "eaterTiers": {
+    "min": 5,
+    "max": 17
+   },
+   "biomes": [
+    "arctic"
+   ],
+   "spawnsFrom": "arctic bushes",
+   "client2018TypeId": 60,
+   "hitPoints": null,
+   "sources": [
+    "fandom-wiki-food",
+    "2018-client"
+   ]
+  },
+  {
+   "key": "lilypad",
+   "name": "Lilypad",
+   "xp": {
+    "min": 75,
+    "max": 200
+   },
+   "eaterTiers": {
+    "min": 5,
+    "max": 17
+   },
+   "biomes": [
+    "land"
+   ],
+   "spawnsFrom": "lakes",
+   "client2018TypeId": 23,
+   "hitPoints": null,
+   "sources": [
+    "fandom-wiki-food",
+    "2018-client"
+   ]
+  },
+  {
+   "key": "starfish",
+   "name": "Starfish",
+   "xp": {
+    "min": 75,
+    "max": 75
+   },
+   "eaterTiers": {
+    "min": 6,
+    "max": 17
+   },
+   "biomes": [
+    "ocean"
+   ],
+   "spawnsFrom": "oceans, rivers, beaches",
+   "client2018TypeId": 36,
+   "hitPoints": null,
+   "sources": [
+    "fandom-wiki-food",
+    "2018-client"
+   ]
+  },
+  {
+   "key": "arctic_nut",
+   "name": "Arctic nut",
+   "xp": {
+    "min": 1000,
+    "max": 1000
+   },
+   "eaterTiers": {
+    "min": 7,
+    "max": 17
+   },
+   "biomes": [
+    "arctic"
+   ],
+   "spawnsFrom": "arctic, snowballs",
+   "client2018TypeId": 48,
+   "hitPoints": null,
+   "sources": [
+    "fandom-wiki-food",
+    "2018-client"
+   ]
+  },
+  {
+   "key": "pear",
+   "name": "Pear",
+   "xp": {
+    "min": 1200,
+    "max": 1200
+   },
+   "eaterTiers": {
+    "min": 7,
+    "max": 17
+   },
+   "biomes": [
+    "land",
+    "arctic"
+   ],
+   "spawnsFrom": "bushes",
+   "client2018TypeId": 32,
+   "hitPoints": null,
+   "sources": [
+    "fandom-wiki-food",
+    "2018-client"
+   ]
+  },
+  {
+   "key": "banana",
+   "name": "Banana",
+   "xp": {
+    "min": 800,
+    "max": 800
+   },
+   "eaterTiers": {
+    "min": 8,
+    "max": 17
+   },
+   "biomes": [
+    "land"
+   ],
+   "spawnsFrom": "trees",
+   "client2018TypeId": 29,
+   "hitPoints": null,
+   "sources": [
+    "fandom-wiki-food",
+    "2018-client"
+   ]
+  },
+  {
+   "key": "coconut",
+   "name": "Coconut",
+   "xp": {
+    "min": 200,
+    "max": 1500
+   },
+   "eaterTiers": {
+    "min": 8,
+    "max": 17
+   },
+   "biomes": [
+    "land"
+   ],
+   "spawnsFrom": "trees",
+   "client2018TypeId": 30,
+   "hitPoints": null,
+   "sources": [
+    "fandom-wiki-food",
+    "2018-client"
+   ]
+  },
+  {
+   "key": "clam",
+   "name": "Clam",
+   "xp": {
+    "min": 400,
+    "max": 800
+   },
+   "eaterTiers": {
+    "min": 11,
+    "max": 17
+   },
+   "biomes": [
+    "ocean"
+   ],
+   "spawnsFrom": "oceans, rivers",
+   "client2018TypeId": 38,
+   "hitPoints": null,
+   "sources": [
+    "fandom-wiki-food",
+    "2018-client"
+   ]
+  },
+  {
+   "key": "conch",
+   "name": "Conch",
+   "xp": {
+    "min": 3400,
+    "max": 12000
+   },
+   "eaterTiers": {
+    "min": 11,
+    "max": 17
+   },
+   "biomes": [
+    "ocean"
+   ],
+   "spawnsFrom": "oceans",
+   "client2018TypeId": 39,
+   "hitPoints": null,
+   "sources": [
+    "fandom-wiki-food",
+    "2018-client"
+   ]
+  },
+  {
+   "key": "carrot",
+   "name": "Carrot",
+   "xp": {
+    "min": 48,
+    "max": 48
+   },
+   "eaterTiers": {
+    "min": 2,
+    "max": 17
+   },
+   "biomes": [
+    "land"
+   ],
+   "spawnsFrom": "mud",
+   "client2018TypeId": 49,
+   "hitPoints": null,
+   "sources": [
+    "fandom-wiki-food",
+    "2018-client"
+   ]
+  },
+  {
+   "key": "orange",
+   "name": "Orange",
+   "xp": {
+    "min": 110,
+    "max": 350
+   },
+   "eaterTiers": {
+    "min": 10,
+    "max": 17
+   },
+   "biomes": [
+    "desert"
+   ],
+   "spawnsFrom": "hills in desert",
+   "client2018TypeId": null,
+   "hitPoints": null,
+   "sources": [
+    "fandom-wiki-food"
+   ]
+  },
+  {
+   "key": "cactus_pear",
+   "name": "Cactus pear",
+   "xp": {
+    "min": 20,
+    "max": 60
+   },
+   "eaterTiers": {
+    "min": 2,
+    "max": 11
+   },
+   "biomes": [
+    "desert"
+   ],
+   "spawnsFrom": "cacti (wiki lists Chicken as lower bound; Chicken is out of roster)",
+   "client2018TypeId": null,
+   "hitPoints": null,
+   "sources": [
+    "fandom-wiki-food"
+   ]
+  },
+  {
+   "key": "melon",
+   "name": "Melon",
+   "xp": {
+    "min": 1000,
+    "max": 3000
+   },
+   "eaterTiers": {
+    "min": 7,
+    "max": 17
+   },
+   "biomes": [
+    "desert"
+   ],
+   "spawnsFrom": "quicksand",
+   "client2018TypeId": null,
+   "hitPoints": null,
+   "sources": [
+    "fandom-wiki-food"
+   ]
+  },
+  {
+   "key": "melon_slice",
+   "name": "Melon slice",
+   "xp": {
+    "min": 660,
+    "max": 660
+   },
+   "eaterTiers": {
+    "min": 6,
+    "max": 17
+   },
+   "biomes": [
+    "desert"
+   ],
+   "spawnsFrom": "melons",
+   "client2018TypeId": null,
+   "hitPoints": null,
+   "sources": [
+    "fandom-wiki-food"
+   ]
+  },
+  {
+   "key": "aloevera",
+   "name": "Aloevera",
+   "xp": {
+    "min": 18000,
+    "max": 36000
+   },
+   "eaterTiers": {
+    "min": 11,
+    "max": 17
+   },
+   "biomes": [
+    "desert"
+   ],
+   "spawnsFrom": "desert",
+   "client2018TypeId": null,
+   "hitPoints": null,
+   "sources": [
+    "fandom-wiki-food"
+   ]
+  },
+  {
+   "key": "aloevera_leaf",
+   "name": "Aloevera leaf",
+   "xp": {
+    "min": 70,
+    "max": 450
+   },
+   "eaterTiers": {
+    "min": 1,
+    "max": 17
+   },
+   "biomes": [
+    "desert"
+   ],
+   "spawnsFrom": "aloevera",
+   "client2018TypeId": null,
+   "hitPoints": null,
+   "sources": [
+    "fandom-wiki-food"
+   ]
+  },
+  {
+   "key": "cactus",
+   "name": "Cactus",
+   "xp": {
+    "min": 4000,
+    "max": 105000
+   },
+   "eaterTiers": {
+    "min": 12,
+    "max": 17
+   },
+   "biomes": [
+    "desert"
+   ],
+   "spawnsFrom": "desert",
+   "client2018TypeId": null,
+   "hitPoints": null,
+   "sources": [
+    "fandom-wiki-food"
+   ]
+  },
+  {
+   "key": "meat_small",
+   "name": "Small meat",
+   "xp": {
+    "min": 100,
+    "max": 200
+   },
+   "eaterTiers": {
+    "min": 1,
+    "max": 17
+   },
+   "biomes": [
+    "land",
+    "ocean",
+    "arctic",
+    "desert"
+   ],
+   "spawnsFrom": "death of animals (100 t1, 150 t2, 200 t3+)",
+   "client2018TypeId": 53,
+   "hitPoints": null,
+   "sources": [
+    "fandom-wiki-food",
+    "2018-client"
+   ]
+  },
+  {
+   "key": "meat_medium",
+   "name": "Medium meat",
+   "xp": {
+    "min": 1000,
+    "max": 4000
+   },
+   "eaterTiers": {
+    "min": 6,
+    "max": 17
+   },
+   "biomes": [
+    "land",
+    "ocean",
+    "arctic",
+    "desert"
+   ],
+   "spawnsFrom": "death of animals (1K t6, 2K-4K t7+)",
+   "client2018TypeId": 53,
+   "hitPoints": null,
+   "sources": [
+    "fandom-wiki-food",
+    "2018-client"
+   ]
+  },
+  {
+   "key": "meat_big",
+   "name": "Big meat",
+   "xp": {
+    "min": 33000,
+    "max": 44000
+   },
+   "eaterTiers": {
+    "min": 11,
+    "max": 17
+   },
+   "biomes": [
+    "land",
+    "ocean",
+    "arctic",
+    "desert"
+   ],
+   "spawnsFrom": "death of animals (33K t11, 38K t12, 44K t13+)",
+   "client2018TypeId": 53,
+   "hitPoints": null,
+   "sources": [
+    "fandom-wiki-food",
+    "2018-client"
+   ]
+  },
+  {
+   "key": "carcass",
+   "name": "Carcass",
+   "xp": {
+    "min": 3000,
+    "max": 3000
+   },
+   "eaterTiers": {
+    "min": 10,
+    "max": 17
+   },
+   "biomes": [
+    "land",
+    "ocean",
+    "arctic",
+    "desert"
+   ],
+   "spawnsFrom": "anywhere an animal dies (scavengers only: Hyena, Crocodile, Vulture, Komodo Dragon, T-Rex, Pterodactyl)",
+   "client2018TypeId": null,
+   "hitPoints": null,
+   "sources": [
+    "fandom-wiki-food"
+   ]
+  },
+  {
+   "key": "egg",
+   "name": "Egg",
+   "xp": {
+    "min": 30,
+    "max": 30
+   },
+   "eaterTiers": {
+    "min": 3,
+    "max": 17
+   },
+   "biomes": [
+    "land",
+    "arctic"
+   ],
+   "spawnsFrom": "ducks",
+   "client2018TypeId": null,
+   "hitPoints": null,
+   "sources": [
+    "fandom-wiki-food"
+   ]
+  },
+  {
+   "key": "golden_egg",
+   "name": "Golden egg",
+   "xp": {
+    "min": 325,
+    "max": 325
+   },
+   "eaterTiers": {
+    "min": 3,
+    "max": 17
+   },
+   "biomes": [
+    "land",
+    "arctic"
+   ],
+   "spawnsFrom": "ducks",
+   "client2018TypeId": null,
+   "hitPoints": null,
+   "sources": [
+    "fandom-wiki-food"
+   ]
+  }
+ ]
+}

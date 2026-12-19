@@ -13,6 +13,9 @@ class T(unittest.TestCase):
         names = {x["name"] for x in self.r}
         for banned in ("Pigeon", "Chicken", "Phoenix", "King Dragon", "Snowman", "Peacock"): self.assertNotIn(banned, names)
     def test_all_tiered_and_every_tier_populated(self):
+        ai = [x for x in self.r if x.get("aiCreature")]
+        self.assertEqual(sorted(x["name"] for x in ai), ["Duck", "Lemming", "Snail"])
+        self.r = [x for x in self.r if not x.get("aiCreature")]
         self.assertTrue(all(1 <= x["tier"] <= 17 for x in self.r))
         self.assertEqual({x["tier"] for x in self.r}, set(range(1, 18)) - {x for x in range(1, 18) if x not in {y["tier"] for y in self.r}})
         for b in ("land", "ocean", "arctic", "desert"): self.assertTrue(any(x["biome"] == b for x in self.r))

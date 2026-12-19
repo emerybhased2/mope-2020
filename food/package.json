@@ -1,0 +1,3 @@
+{ "name": "@mopeio-2020/food", "version": "0.1.0", "private": true, "type": "module",
+  "scripts": { "test": "../world-generation/node_modules/.bin/tsc -p . && node --test dist/food/test/food.test.js" },
+  "license": "UNLICENSED" }

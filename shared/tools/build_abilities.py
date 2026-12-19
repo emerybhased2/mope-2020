@@ -36,7 +36,7 @@ for a in roster:
     inferred = name in OVERRIDE and not keys
     keys = keys or OVERRIDE.get(name, [])
     if not txt: missing.append(name)
-    out.append({"animalId": a["id"], "animal": name, "tier": a["tier"], "triggers": keys or None, "cooldownSec": cd, "tags": tags,
+    out.append({"animalId": a["id"], "animal": name, "tier": a["tier"], "aiCreature": bool(a.get("aiCreature")), "triggers": keys or None, "cooldownSec": cd, "tags": tags,
                 "wikiDescription": txt or None, "hint2018": hint or None,
                 "triggerInferred": inferred, "sources": [s for s, ok in (("fandom-wiki-tiers", bool(txt)), ("2018-client", bool(hint))) if ok],
                 "values": None})   # damage/duration/range numbers: NOT recoverable from any source; see docs/TASK-09-ABILITIES.md

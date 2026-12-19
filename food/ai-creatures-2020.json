@@ -1,0 +1,129 @@
+{
+ "_about": "AI creatures (prey). Speeds/flee radii/hp are NOT recoverable: null here, reconstructed defaults live in food/src/ai.ts and are labelled. Snail/Duck/Lemming being AI explains their absence from the wiki player tiers (shared/data/roster-2020.json guessed tiers for them: superseded).",
+ "creatures": [
+  {
+   "key": "snail",
+   "name": "Snail",
+   "client2018AnimalId": 45,
+   "biomes": [
+    "ocean"
+   ],
+   "xp": {
+    "min": 4000,
+    "max": 10000
+   },
+   "eaterTiers": {
+    "min": 8,
+    "max": 17
+   },
+   "behaviour": "slow wander",
+   "flees": false,
+   "speed": null,
+   "fleeRadius": null,
+   "hp": null,
+   "sources": [
+    "fandom-wiki-food",
+    "2018-client"
+   ]
+  },
+  {
+   "key": "lemming",
+   "name": "Lemming",
+   "client2018AnimalId": 60,
+   "biomes": [
+    "arctic"
+   ],
+   "xp": {
+    "min": 60,
+    "max": 5000
+   },
+   "eaterTiers": {
+    "min": 2,
+    "max": 5
+   },
+   "behaviour": "wander, flee from larger animals",
+   "flees": true,
+   "speed": null,
+   "fleeRadius": null,
+   "hp": null,
+   "sources": [
+    "fandom-wiki-food",
+    "2018-client"
+   ]
+  },
+  {
+   "key": "chipmunk_ai",
+   "name": "Chipmunk (AI)",
+   "client2018AnimalId": 33,
+   "biomes": [
+    "arctic"
+   ],
+   "xp": {
+    "min": 60,
+    "max": 5000
+   },
+   "eaterTiers": {
+    "min": 2,
+    "max": 5
+   },
+   "behaviour": "wander, flee from larger animals",
+   "flees": true,
+   "speed": null,
+   "fleeRadius": null,
+   "hp": null,
+   "sources": [
+    "fandom-wiki-food",
+    "2018-client"
+   ]
+  },
+  {
+   "key": "duck",
+   "name": "Duck",
+   "client2018AnimalId": 58,
+   "biomes": [
+    "land"
+   ],
+   "xp": {
+    "min": 1000,
+    "max": 15000
+   },
+   "eaterTiers": {
+    "min": 7,
+    "max": 17
+   },
+   "behaviour": "wander near lakes, flee; lays eggs",
+   "flees": true,
+   "speed": null,
+   "fleeRadius": null,
+   "hp": null,
+   "sources": [
+    "fandom-wiki-food",
+    "2018-client"
+   ]
+  },
+  {
+   "key": "duckling",
+   "name": "Duckling",
+   "client2018AnimalId": null,
+   "biomes": [
+    "land"
+   ],
+   "xp": {
+    "min": 73,
+    "max": 73
+   },
+   "eaterTiers": {
+    "min": 4,
+    "max": 10
+   },
+   "behaviour": "follows duck near lakes",
+   "flees": false,
+   "speed": null,
+   "fleeRadius": null,
+   "hp": null,
+   "sources": [
+    "fandom-wiki-food"
+   ]
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 {
- "_about": "2020 build roster (user decision): the 2018-client roster + the desert biome line + Giant Scorpion (desert, tier 16). Excluded on purpose: all other post-2018 wiki animals (Pigeon, Chicken, Peacock, Phoenix, Snowy Owl, Dino/Lava/Sea/Ice Monster, King Dragon\u2026), Snowman. Desert ids >=1000 are PROVISIONAL (real 2020 ids unknown). Tier/biome per Fandom wiki (modern game; era unverified).",
+ "_about": "2020 build roster (user decision): the 2018-client roster + the desert biome line + Giant Scorpion (desert, tier 16). Excluded on purpose: all other post-2018 wiki animals (Pigeon, Chicken, Peacock, Phoenix, Snowy Owl, Dino/Lava/Sea/Ice Monster, King Dragon\u2026), Snowman. Desert ids >=1000 are PROVISIONAL (real 2020 ids unknown). Tier/biome per Fandom wiki (modern game; era unverified). Snail/Duck/Lemming are AI creatures (Task 11), not player tiers: tier=null, aiCreature=true.",
  "animals": [
   {
    "id": 1,
@@ -391,11 +391,12 @@
   {
    "id": 45,
    "name": "Snail",
-   "tier": 2,
+   "tier": null,
    "biome": "land",
-   "source": "GUESS: absent from wiki tiers; tier/biome assumed from 2018 context",
-   "confidence": "low",
-   "origin": "2018-client"
+   "source": "2018 client lists it as an animal id, but the Fandom wiki treats it as AI prey (food/ai-creatures-2020.json); not a player tier",
+   "confidence": "medium",
+   "origin": "2018-client",
+   "aiCreature": true
   },
   {
    "id": 46,
@@ -508,20 +509,22 @@
   {
    "id": 58,
    "name": "Duck",
-   "tier": 3,
+   "tier": null,
    "biome": "ocean",
-   "source": "GUESS: absent from wiki tiers; tier/biome assumed from 2018 context",
-   "confidence": "low",
-   "origin": "2018-client"
+   "source": "2018 client lists it as an animal id, but the Fandom wiki treats it as AI prey (food/ai-creatures-2020.json); not a player tier",
+   "confidence": "medium",
+   "origin": "2018-client",
+   "aiCreature": true
   },
   {
    "id": 60,
    "name": "Lemming",
-   "tier": 2,
+   "tier": null,
    "biome": "arctic",
-   "source": "GUESS: absent from wiki tiers; tier/biome assumed from 2018 context",
-   "confidence": "low",
-   "origin": "2018-client"
+   "source": "2018 client lists it as an animal id, but the Fandom wiki treats it as AI prey (food/ai-creatures-2020.json); not a player tier",
+   "confidence": "medium",
+   "origin": "2018-client",
+   "aiCreature": true
   },
   {
    "id": 61,
