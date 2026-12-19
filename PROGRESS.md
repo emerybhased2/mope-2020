@@ -24,4 +24,5 @@
 | 18 | Multiplayer sync | **Done** — send-rate gating (6.25 Hz vs client 175 ms interpolation), view hysteresis, server-side collisions (hills/mud/peers), replica-consistency tests (18 server tests); fixed a real arctic-berry encoder desync. `docs/TASK-18-SYNC.md` |
 | 19 | Sandbox mode | **Done** — `MODE=sandbox` on the same engine (`Rules`), `Sandbox` command layer + authenticated control API, master mode-aware matchmaking, region-manager sandbox instances; 23 server tests + `tests/sandbox-integration.mjs`. `docs/TASK-19-SANDBOX.md` |
 | 20 | Sandbox animals | **Done** — roster list, bots (spawn/despawn), select/evolve/devolve, per-animal speed/size config; 29 server tests + integration. `docs/TASK-20-SANDBOX-ANIMALS.md` |
-| 21–30 | — | Not started |
+| 21 | Sandbox world admin | **Done** — world info/generate (size, desert, counts, seed), environment settings, per-biome food density, food spawn/clear, AI population; 35 server tests + integration. `docs/TASK-21-SANDBOX-WORLD.md` |
+| 22–30 | — | Not started |

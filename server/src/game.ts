@@ -1,5 +1,5 @@
 import { generateWorld, biomeAt, encodeMapInfo, Rng, type World, type WorldConfig } from "../../world-generation/src/index.js";
-import { spawnFood, canEat, xpFor, type FoodItem } from "../../food/src/food.js";
+import { spawnFood, canEat, xpFor, SPAWNABLE_FOOD, type FoodItem } from "../../food/src/food.js";
 import { FOOD, AI_TYPES } from "../../food/src/data.js";
 import { spawnAi, stepAi, type AiCreature } from "../../food/src/ai.js";
 import { spawnAnimal, gainXp, relation, killReward, respawn, respawnWithXp, chooseUpgrade, type Player as Progress } from "../../gameplay/src/rules.js";
@@ -11,6 +11,9 @@ export const TICK_HZ = 25;
 export const PHYS = { baseSpeed: 6.5, speedPerTier: 0.12, minSpeed: 3, radiusBase: 18, radiusPerTier: 2.6, foodRadius: 12, aiRadius: 18, foodRespawnTicks: TICK_HZ * 30,
   /** Task 18 collision model (reconstructed, NOT sourced): hills are solid for every animal, mud slows, peers (neither can eat the other) push each other apart. */
   mudSpeed: 0.6, bodyOverlap: 0.7 } as const;
+/** World environment settings read by the one engine; defaults equal the PHYS constants. The sandbox may change them (Task 21). */
+export interface Environment { foodRespawnSeconds: number; mudSpeed: number; foodEnabled: boolean; biomeFoodMul: Record<string, number> }
+export const DEFAULT_ENV: Readonly<Environment> = { foodRespawnSeconds: PHYS.foodRespawnTicks / TICK_HZ, mudSpeed: PHYS.mudSpeed, foodEnabled: true, biomeFoodMul: {} };
 export const speedOf = (tier: number) => Math.max(PHYS.minSpeed, PHYS.baseSpeed - PHYS.speedPerTier * tier);
 export const radiusOf = (tier: number) => PHYS.radiusBase + PHYS.radiusPerTier * tier;
 export const modKey = (name: string) => canon(name);
@@ -32,7 +35,7 @@ export const CLIENT_COMPATIBLE = (name: string) => clientAnimalId(name) !== null
 export const AI_CLIENT_ID: Record<string, number> = { snail: 45, lemming: 60, chipmunk_ai: 33, duck: 58, duckling: 59 };
 
 export class Game {
-  readonly world: World; readonly mode: GameMode; rules: Rules = { ...DEFAULT_RULES }; tick = 0; events: GameEvent[] = [];
+  readonly world: World; readonly mode: GameMode; rules: Rules = { ...DEFAULT_RULES }; env: Environment = { ...DEFAULT_ENV, biomeFoodMul: {} }; tick = 0; events: GameEvent[] = [];
   readonly players = new Map<number, Entity>(); food = new Map<number, FoodItem>(); ai: AiCreature[];
   readonly statics: StaticObj[] = [];
   private nextId = 1; private rng: Rng; private foodRespawn: { atTick: number; type: string; biome: string }[] = []; private grid = new Map<string, number[]>();
@@ -50,6 +53,18 @@ export class Game {
     const e = this.join(animal, false), a = byName.get(canon(animal))!; e.prog = { name: a.name, tier: a.tier!, xp: progOf.get(canon(animal))?.xpToEnter ?? 0, pendingChoices: null };
     e.x = e.tx = x; e.y = e.ty = y; e.bot = behavior; e.name = a.name; return e;
   }
+  // ---- world administration primitives (Task 21; used by the sandbox, harmless otherwise) ----
+  addFood(type: string, x: number, y: number): FoodItem {
+    if (!SPAWNABLE_FOOD(type)) throw new Error("unknown_food"); const f: FoodItem = { id: this.nextId++, type, x, y }; this.food.set(f.id, f); this.rebuildGrid(); return f;
+  }
+  removeFoodWhere(pred: (f: FoodItem) => boolean): number { let n = 0; for (const f of [...this.food.values()]) if (pred(f)) { this.food.delete(f.id); n++; } if (n) this.rebuildGrid(); return n; }
+  /** Throw away all food and scatter a fresh set using the biome multipliers; all food gets new ids. */
+  rescatterFood(): number {
+    this.food.clear(); this.foodRespawn = [];
+    for (const f of spawnFood(this.world, this.world.config.seed ^ this.tick, b => this.env.biomeFoodMul[b] ?? 1)) { f.id = this.nextId++; this.food.set(f.id, f); }
+    this.rebuildGrid(); return this.food.size;
+  }
+  setAi(perBiome: Record<string, number>) { this.ai = spawnAi(this.world, perBiome, this.world.config.seed ^ this.tick); }
   get playerCount() { return [...this.players.values()].filter(p => p.alive).length; }
 
   join(name: string, spectating: boolean): Entity {
@@ -77,7 +92,7 @@ export class Game {
     for (const p of live) if (p.bot === "wander" && (this.tick + p.id) % 75 === 0) { const a = this.rng.range(0, Math.PI * 2), d = this.rng.range(200, 900); p.tx = Math.min(W, Math.max(0, p.x + Math.cos(a) * d)); p.ty = Math.min(H, Math.max(0, p.y + Math.sin(a) * d)); }
     for (const p of live) {                                    // movement toward the mouse target, clamped to the map
       const inMud = this.world.mud.some(m => (m.x - p.x) ** 2 + (m.y - p.y) ** 2 <= m.r * m.r);
-      const dx = p.tx - p.x, dy = p.ty - p.y, d = Math.hypot(dx, dy), s = Math.min(d, this.speedFor(p) * (inMud ? PHYS.mudSpeed : 1));
+      const dx = p.tx - p.x, dy = p.ty - p.y, d = Math.hypot(dx, dy), s = Math.min(d, this.speedFor(p) * (inMud ? this.env.mudSpeed : 1));
       if (d > 1) { p.x = Math.min(W, Math.max(0, p.x + (dx / d) * s)); p.y = Math.min(H, Math.max(0, p.y + (dy / d) * s)); }
     }
     this.collide(live, W, H);
@@ -139,7 +154,7 @@ export class Game {
   respawnPreview(id: number) { const e = this.players.get(id); return e ? respawn(e.prog) : null; }
 
   private award(p: Entity, xp: number) { xp *= this.rules.xpMultiplier; const before = p.prog.pendingChoices; gainXp(p.prog, xp); if (p.bot && p.prog.pendingChoices) { const c = p.prog.pendingChoices.find(CLIENT_COMPATIBLE) ?? p.prog.pendingChoices[0]; chooseUpgrade(p.prog, c); p.name = p.prog.name; return; } if (!before && p.prog.pendingChoices) this.events.push({ type: "levelup", id: p.id, choices: p.prog.pendingChoices }); }
-  private eatFood(f: FoodItem) { this.food.delete(f.id); const biome = biomeAt(this.world, f.x, f.y) ?? "land"; this.foodRespawn.push({ atTick: this.tick + PHYS.foodRespawnTicks, type: f.type, biome }); const k = `${f.x / 200 | 0},${f.y / 200 | 0}`; this.grid.set(k, (this.grid.get(k) ?? []).filter(i => i !== f.id)); }
+  private eatFood(f: FoodItem) { this.food.delete(f.id); const biome = biomeAt(this.world, f.x, f.y) ?? "land"; if (this.env.foodEnabled && (this.env.biomeFoodMul[biome] ?? 1) > 0) this.foodRespawn.push({ atTick: this.tick + Math.round(this.env.foodRespawnSeconds * TICK_HZ), type: f.type, biome }); const k = `${f.x / 200 | 0},${f.y / 200 | 0}`; this.grid.set(k, (this.grid.get(k) ?? []).filter(i => i !== f.id)); }
   private spawnOne(type: string, biome: string) {
     const b = this.world.biomes.find(x => x.biome === biome); if (!b) return;
     const f: FoodItem = { id: this.nextId++, type, x: this.rng.range(b.x - b.w / 2, b.x + b.w / 2), y: this.rng.range(b.y - b.h / 2, b.y + b.h / 2) };

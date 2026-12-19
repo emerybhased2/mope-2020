@@ -13,13 +13,15 @@ export interface FoodItem { id: number; type: string; x: number; y: number }
 export const DENSITY: Record<string, number> = { berry: 90, arctic_berry: 60, plankton: 120, date: 25, raspberry: 8, seaweed: 25, starfish: 6, carrot: 4, brown_mushroom: 5, red_mushroom: 2, pear: 6, cloudberry: 6, kelp: 8, clam: 4, conch: 2, lilypad: 4, coconut: 6, banana: 4, arctic_nut: 5, orange: 5, cactus_pear: 10, melon: 3, melon_slice: 2, aloevera_leaf: 5, aloevera: 1, cactus: 1, mushroom_bush: 1, red_mushroom_: 0 };
 const SPAWNABLE = new Set(Object.keys(DENSITY));   // meat/carcass/eggs are created by gameplay, not spawned
 /** Scatter static food over each food type's biomes; deterministic per (world, seed). */
-export function spawnFood(world: World, seed = world.config.seed): FoodItem[] {
+/** `mul(biome, type)` scales the density (default 1 = the reconstructed table); used by the sandbox world tools. */
+export function spawnFood(world: World, seed = world.config.seed, mul: (biome: string, type: string) => number = () => 1): FoodItem[] {
   const rng = new Rng(seed ^ 0x9e3779b9), items: FoodItem[] = []; let id = 1;
   for (const b of world.biomes) for (const f of FOOD as FoodType[]) {
     if (!SPAWNABLE.has(f.key) || !f.biomes.includes(b.biome as Biome)) continue;
-    const n = Math.round((DENSITY[f.key] * b.w * b.h) / 1e6);
+    const n = Math.round((DENSITY[f.key] * mul(b.biome, f.key) * b.w * b.h) / 1e6);
     for (let i = 0; i < n; i++) items.push({ id: id++, type: f.key, x: rng.range(b.x - b.w / 2, b.x + b.w / 2), y: rng.range(b.y - b.h / 2, b.y + b.h / 2) });
   }
   return items;
 }
+export const SPAWNABLE_FOOD = (k: string) => SPAWNABLE.has(k);
 export { biomeAt };

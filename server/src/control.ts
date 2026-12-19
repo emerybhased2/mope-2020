@@ -25,6 +25,15 @@ export function createControl(srv: GameServer, secret: string): http.Server {
       if (key === "POST /animal/devolve") return send(200, sb.devolve(b.id));
       if (key === "POST /animal-config") return send(200, sb.setAnimalConfig(b.animal, b));
       if (key === "POST /animal-config/reset") return send(200, sb.resetAnimalConfig(b.animal));
+      if (key === "GET /world") return send(200, sb.worldInfo());
+      if (key === "POST /world/generate") return send(200, sb.generate(b));
+      if (key === "POST /environment") return send(200, { environment: sb.setEnvironment(b) });
+      if (key === "POST /environment/reset") return send(200, { environment: sb.resetEnvironment() });
+      if (key === "POST /biome/food") return send(200, sb.setBiomeFood(b.biome, b.multiplier));
+      if (key === "POST /food/spawn") return send(201, sb.spawnFood(b));
+      if (key === "POST /food/clear") return send(200, sb.clearFood(b));
+      if (key === "POST /food/rescatter") return send(200, sb.rescatterFood());
+      if (key === "POST /ai/population") return send(200, sb.setAiPopulation(b.perBiome));
       send(404, { error: "not_found" });
     } catch (e) { if (e instanceof SandboxError) return send(e.status, { error: e.message }); if (e instanceof SyntaxError) return send(400, { error: "bad_json" }); console.error(e); send(500, { error: "internal" }); }
   });

@@ -1,7 +1,10 @@
 /** Sandbox command layer (Task 19). It does NOT contain a second game: every command mutates the same `Game` engine instance
  *  that normal servers run, through `game.rules` and the public Game API. Tasks 20-23 add spawning/world/player/config commands here. */
-import { Game, DEFAULT_RULES, CLIENT_COMPATIBLE, modKey, type Rules, type BotBehavior, type Entity } from "./game.js";
+import { Game, DEFAULT_RULES, DEFAULT_ENV, CLIENT_COMPATIBLE, modKey, type Rules, type BotBehavior, type Entity } from "./game.js";
 import { byName, canon, progOf } from "../../gameplay/src/data.js";
+import { FOOD, AI_TYPES } from "../../food/src/data.js";
+import { SPAWNABLE_FOOD } from "../../food/src/food.js";
+import { biomeAt, DEFAULT_CONFIG, type Biome, type WorldConfig } from "../../world-generation/src/index.js";
 import { choicesFor, chooseUpgrade } from "../../gameplay/src/rules.js";
 import type { GameServer } from "./net.js";
 
@@ -27,11 +30,72 @@ export class Sandbox {
     this.game.rules = next; return next;
   }
   resetRules() { this.game.rules = { ...DEFAULT_RULES }; return this.game.rules; }
-  /** New world (optionally new seed). Connected clients are disconnected and reconnect into the fresh world. */
+  /** New world (optionally new seed), same generation config. Connected clients are disconnected and reconnect into the fresh world. */
   resetWorld(seed?: number) {
     if (seed !== undefined && !Number.isInteger(seed)) throw new SandboxError(400, "bad_seed");
-    const s = seed ?? this.game.world.config.seed, rules = this.game.rules, mods = this.game.animalMods;
-    this.srv.kickAll(); this.srv.game = new Game({ seed: s }, "sandbox"); this.srv.game.rules = rules; this.srv.game.animalMods = mods; return { seed: s };
+    const r = this.generate(seed === undefined ? {} : { seed }); return { seed: r.config.seed, ...r };
+  }
+  /** Rebuild the world from a (partial) generation config; rules, per-animal config and environment settings carry over. */
+  generate(patch: Record<string, unknown>) {
+    const cur = this.game.world.config, next: WorldConfig = { ...cur, counts: { ...cur.counts } };
+    for (const [k, v] of Object.entries(patch)) {
+      if (k === "seed") { if (!Number.isInteger(v)) throw new SandboxError(400, "bad_seed"); next.seed = v as number; }
+      else if (k === "width" || k === "height") { if (!Number.isInteger(v) || (v as number) < 3000 || (v as number) > 20000) throw new SandboxError(400, `bad_value:${k}`); next[k] = v as number; }
+      else if (k === "desert") { if (typeof v !== "boolean") throw new SandboxError(400, "bad_value:desert"); next.desert = v; }
+      else if (k === "counts") {
+        if (!v || typeof v !== "object") throw new SandboxError(400, "bad_value:counts");
+        for (const [c, n] of Object.entries(v as object)) { if (!(c in DEFAULT_CONFIG.counts)) throw new SandboxError(400, `unknown_count:${c}`); if (!Number.isInteger(n) || (n as number) < 0 || (n as number) > 2000) throw new SandboxError(400, `bad_value:counts.${c}`); (next.counts as any)[c] = n; }
+      } else throw new SandboxError(400, `unknown_setting:${k}`);
+    }
+    const old = this.game, g = new Game(next, "sandbox"); g.rules = old.rules; g.animalMods = old.animalMods; g.env = old.env; if (Object.keys(g.env.biomeFoodMul).length) g.rescatterFood();
+    this.srv.kickAll(); this.srv.game = g; return { config: next };
+  }
+  // ---- Task 21: world administration ----
+  worldInfo() {
+    const g = this.game, w = g.world, foodBy: Record<string, Record<string, number>> = {}, aiBy: Record<string, number> = {};
+    for (const f of g.food.values()) { const b = biomeAt(w, f.x, f.y) ?? "none"; ((foodBy[b] ??= {})[f.type] = (foodBy[b][f.type] ?? 0) + 1); }
+    for (const c of g.ai) aiBy[c.type] = (aiBy[c.type] ?? 0) + 1;
+    return { config: w.config, biomes: w.biomes, counts: { hills: w.hills.length, mud: w.mud.length, lakes: w.lakes.length, rivers: w.rivers.length, beaches: w.beaches.length, berrySpots: w.berrySpots.length },
+      environment: g.env, food: { total: g.food.size, byBiome: foodBy, types: FOOD.filter(f => SPAWNABLE_FOOD(f.key)).map(f => ({ key: f.key, biomes: f.biomes })) }, ai: { total: g.ai.length, byType: aiBy, types: AI_TYPES.map(a => ({ key: a.key, biomes: a.biomes })) } };
+  }
+  setEnvironment(patch: Record<string, unknown>) {
+    const e = { ...this.game.env, biomeFoodMul: { ...this.game.env.biomeFoodMul } };
+    for (const [k, v] of Object.entries(patch)) {
+      if (k === "foodRespawnSeconds") e.foodRespawnSeconds = this.num(v, 1, 3600, k);
+      else if (k === "mudSpeed") e.mudSpeed = this.num(v, 0.05, 2, k);
+      else if (k === "foodEnabled") { if (typeof v !== "boolean") throw new SandboxError(400, "bad_value:foodEnabled"); e.foodEnabled = v; }
+      else throw new SandboxError(400, `unknown_setting:${k}`);
+    }
+    this.game.env = e; return e;
+  }
+  resetEnvironment() { this.game.env = { ...DEFAULT_ENV, biomeFoodMul: {} }; return this.game.env; }
+  private biomeName(b: unknown): Biome { if (typeof b !== "string" || !this.game.world.biomes.some(x => x.biome === b)) throw new SandboxError(400, "unknown_biome"); return b as Biome; }
+  /** Per-biome food density multiplier (0 = no food and no respawn there). Re-scatters ALL food, so manually placed food is lost. */
+  setBiomeFood(biome: unknown, multiplier: unknown) {
+    const b = this.biomeName(biome), m = this.num(multiplier, 0, 10, "multiplier"); const e = this.game.env; e.biomeFoodMul = { ...e.biomeFoodMul, [b]: m }; if (m === 1) delete e.biomeFoodMul[b];
+    return { biome: b, multiplier: m, food: this.game.rescatterFood() };
+  }
+  rescatterFood() { return { food: this.game.rescatterFood() }; }
+  /** Place food: `count` items of `type` at (x,y) ± radius, or uniformly over `biome`. */
+  spawnFood(o: { type?: unknown; count?: unknown; x?: unknown; y?: unknown; radius?: unknown; biome?: unknown }) {
+    if (typeof o.type !== "string" || !SPAWNABLE_FOOD(o.type)) throw new SandboxError(400, "unknown_food");
+    const n = this.num(o.count, 1, 500, "count", 1), { width: W, height: H } = this.game.world.config, rng = (a: number, b: number) => a + Math.random() * (b - a), ids: number[] = [];
+    if (o.biome !== undefined) { const bs = this.game.world.biomes.filter(x => x.biome === this.biomeName(o.biome)); for (let i = 0; i < n; i++) { const r = bs[i % bs.length]; ids.push(this.game.addFood(o.type, rng(r.x - r.w / 2, r.x + r.w / 2), rng(r.y - r.h / 2, r.y + r.h / 2)).id); } }
+    else { const x = this.num(o.x, 0, W, "x"), y = this.num(o.y, 0, H, "y"), rad = this.num(o.radius, 0, 3000, "radius", n > 1 ? 150 : 0);
+      for (let i = 0; i < n; i++) { const a = rng(0, Math.PI * 2), d = Math.sqrt(Math.random()) * rad; ids.push(this.game.addFood(o.type, Math.min(W, Math.max(0, x + Math.cos(a) * d)), Math.min(H, Math.max(0, y + Math.sin(a) * d))).id); } }
+    return { spawned: ids.length, ids: ids.slice(0, 50) };
+  }
+  clearFood(o: { type?: unknown; biome?: unknown }) {
+    const w = this.game.world, t = o.type === undefined ? undefined : String(o.type), b = o.biome === undefined ? undefined : this.biomeName(o.biome);
+    if (t !== undefined && !SPAWNABLE_FOOD(t)) throw new SandboxError(400, "unknown_food");
+    return { removed: this.game.removeFoodWhere(f => (t === undefined || f.type === t) && (b === undefined || biomeAt(w, f.x, f.y) === b)) };
+  }
+  /** Replace the AI creature population: creatures per biome (0-200 each). */
+  setAiPopulation(perBiome: unknown) {
+    if (!perBiome || typeof perBiome !== "object") throw new SandboxError(400, "bad_value:perBiome");
+    const out: Record<string, number> = { ocean: 0, arctic: 0, land: 0, desert: 0 };
+    for (const [k, v] of Object.entries(perBiome as object)) { if (!(k in out)) throw new SandboxError(400, "unknown_biome"); out[k] = this.num(v, 0, 200, `perBiome.${k}`); }
+    this.game.setAi(out); return { ai: this.game.ai.length, perBiome: out };
   }
 
   // ---- Task 20: animals ----
