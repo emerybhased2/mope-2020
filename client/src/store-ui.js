@@ -8,13 +8,17 @@
   /* in-game renderer hook: client.js asks for the image of a skin (patch C10); returns a loaded Image or null */
   window.MopeStore = { img: function (id) {
     if (!/^[a-z0-9_]{1,64}$/.test(id)) return null; var i = imgs[id];
-    if (!i) { i = imgs[id] = new Image(); i.src = id.indexOf("y2020_") === 0 ? "store/y2020/" + id.slice(6) + ".png" : "store/skins/" + id + ".webp"; }   // y2020_*: archived Dec-2020 art (delta #41)
+    if (!i) { i = imgs[id] = new Image(); i.src = id.indexOf("y2020_") === 0 ? "store/y2020/" + id.slice(6) + ".png" : id.indexOf("frame_") === 0 ? "store/animals/" + id.slice(6) + ".webp" : "store/skins/" + id + ".webp"; }   // y2020_*: archived Dec-2020 art (delta #41)
     return i.complete && i.naturalWidth > 0 ? i : null;
   } };
 
   /* default look for animals whose original sprite files are not in any archive: the modern live `<animal>_classic` art (delta #39) */
   var baseMap = null; fetch("store/base-sprites.json").then(function (r) { return r.json(); }).then(function (m) { baseMap = m; }, function () { baseMap = {}; });
-  window.MopeStore.base = function (aniName) { var id = baseMap && baseMap[String(aniName || "").toLowerCase()]; return id ? window.MopeStore.img(id) : null; };
+  // live mope.io animal frames (delta #43): every 2020-roster animal has its live default frame; the older "classic skin" map is the fallback
+  var frameMap = null, frameImgs = {}; fetch("store/animal-frame-map.json").then(function (r) { return r.json(); }).then(function (m) { frameMap = m; }, function () { frameMap = {}; });
+  window.MopeStore.base = function (aniName) { var n = String(aniName || "").toLowerCase(), f = frameMap && frameMap[n];
+    if (f) { var i = frameImgs[f]; if (!i) { i = frameImgs[f] = new Image(); i.src = "store/animals/" + f; } return i; }
+    var id = baseMap && baseMap[n]; return id ? window.MopeStore.img(id) : null; };
 
   function token() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function api(method, path, body) {

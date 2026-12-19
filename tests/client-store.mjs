@@ -18,6 +18,9 @@ try {
   await pg.route(u => !["127.0.0.1", "localhost"].includes(new URL(u).hostname), r => r.abort()); await pg.addInitScript(t => localStorage.setItem("mope2020.token", t), login.token);
   await pg.goto(`http://127.0.0.1:${web.address().port}/`); await pg.waitForSelector("#mopeShopBar button", { state: "visible", timeout: 8000 });
   assert.match(await pg.locator("#mopeShopBar").innerText(), /5,000[\s\S]*100/, "wallet shows both currencies");
+  // live animal frames (delta #43): all 76 roster animals resolve, including the four that have no classic shop skin
+  await pg.waitForFunction(() => window.MopeStore && window.MopeStore.base("Snail"), null, { timeout: 8000 });
+  assert.deepEqual(await pg.evaluate(async () => { const m = await (await fetch("store/animal-frame-map.json")).json(); const miss = []; for (const k of Object.keys(m)) { const i = window.MopeStore.base(k); await new Promise(r => { if (i.complete) r(); else { i.onload = i.onerror = r; } }); if (!i.naturalWidth) miss.push(k); } return [Object.keys(m).length, miss]; }), [76, []], "every roster animal has a loadable live frame");
   // the 2020 page's own shop controls open the same shop (delta #42)
   assert.match(await pg.locator("#plusCoinsLabel").innerText(), /5,000/, "2020 coin label shows the MopeCoins balance");
   await pg.evaluate(() => document.getElementById("shopbutton2").click()); await pg.waitForSelector("#mopeShop .grid .card", { timeout: 5000 }); assert.equal(await pg.locator("#mopeShop .grid .card").count(), 6, "2020 Shop button -> daily shelf");

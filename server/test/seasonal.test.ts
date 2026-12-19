@@ -11,7 +11,7 @@ test("rollForm: only Giraffe rolls; frequencies match the changelog odds (50/500
 });
 test("coin rewards (Dec 1): White Giraffe 200, Momaffie 50, Girabie 75; art ids resolve to bundled 2020 files", () => {
   assert.deepEqual(["whitegiraffe", "momaffie", "girabie", "nope"].map(formCoins), [200, 50, 75, 0]);
-  assert.equal(formSkin("whitegiraffe"), "y2020_whitegiraffe"); assert.equal(formSkin("momaffie"), null);
+  assert.equal(formSkin("whitegiraffe"), "y2020_whitegiraffe"); assert.equal(formSkin("momaffie"), "frame_momaffie"); assert.equal(formSkin("girabie"), "frame_girabie");
   for (const s of SEASONAL.subspecies) if (s.art) assert.ok(/^[a-z0-9_]{1,64}$/.test(formSkin(s.form)!));
 });
 test("land fruit trees are 1/8 of the old density (Dec 1)", () => { assert.equal(DENSITY.banana, 4 / 8); assert.equal(DENSITY.coconut, 6 / 8); assert.deepEqual(SEASONAL.treeFruitChance, [1, 8]); });

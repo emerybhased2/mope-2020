@@ -13,4 +13,4 @@ export function rollForm(animal: string, rng: () => number): string | null {
 }
 export const formCoins = (form?: string | null) => (form ? SEASONAL.subspecies.find(s => s.form === form)?.coins ?? 0 : 0);
 /** skin item id the client resolves to bundled 2020 art (client/src/store-ui.js); null when the form has no archived art */
-export const formSkin = (form?: string | null) => { const a = form ? SEASONAL.subspecies.find(s => s.form === form)?.art : null; return a ? "y2020_" + a.replace(/\.png$/, "") : null; };
+export const formSkin = (form?: string | null) => { const a = form ? SEASONAL.subspecies.find(s => s.form === form)?.art : null; return !a ? null : a.startsWith("frame:") ? "frame_" + a.slice(6) : "y2020_" + a.replace(/\.png$/, ""); };
