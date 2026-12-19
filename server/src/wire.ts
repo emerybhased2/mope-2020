@@ -2,7 +2,7 @@
  *  opcodes 8/10/14/18/24 handlers, and BitGroup class `_` (bit 0 of each byte = "more bytes follow", bits 1..7 = flags). */
 import { Writer } from "./protocol.js";
 
-export const OTYPE = { land: 1, animal: 2, hill: 3, waterSpot: 4, mud: 7, lake: 10, ocean: 12, arctic: 16, beach: 33, river: 40, berry: 20, mushroom: 22, redMushroom: 24 } as const;
+export const OTYPE = { land: 1, animal: 2, hill: 3, waterSpot: 4, mud: 7, lake: 10, ocean: 12, desert: 70, arctic: 16, beach: 33, river: 40, berry: 20, mushroom: 22, redMushroom: 24 } as const;
 /** food key -> 2018 client object type (sprite-confirmed ids from food/objects-2018.json + universalmope server ids). Foods absent here do not exist in the 2018 client. */
 export const FOOD_OTYPE: Record<string, number> = { berry: 20, arctic_berry: 21, brown_mushroom: 22, red_mushroom: 24, lilypad: 23, banana: 29, coconut: 30, raspberry: 31, pear: 32, seaweed: 35, starfish: 36, kelp: 37, clam: 38, conch: 39, arctic_nut: 48, carrot: 49, cloudberry: 60 };
 
@@ -75,3 +75,6 @@ export function encodeUpgradeMenu(mode: 0 | 1 | 5, timeoutSec: number, choices: 
   const w = new Writer().u8(24).u8(mode); if (mode === 5) return w.done();
   w.u8(timeoutSec).u8(choices.length); for (const c of choices) w.u8(c.animal).u8(c.variant); return w.done();
 }
+
+/** s2c 19: a player's chat bubble `[19][u32 object id][string]` (client: gotChat). */
+export const encodeChat = (id: number, text: string) => new Writer().u8(19).u32(id).string(text).done();

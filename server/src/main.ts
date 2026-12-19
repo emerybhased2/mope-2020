@@ -1,10 +1,11 @@
 import { GameServer } from "./net.js";
 import { startRegistration } from "./registration.js";
+import { AccountLink } from "./accounts-link.js";
 import { createControl } from "./control.js";
 import type { GameMode } from "./game.js";
 const env = process.env, port = Number(env.PORT ?? 7020), seed = Number(env.SEED ?? 1);
 const mode: GameMode = env.MODE === "sandbox" ? "sandbox" : "normal";
-const s = new GameServer({ port, seed, mode, maxPlayers: env.MAX_PLAYERS ? Number(env.MAX_PLAYERS) : undefined, netEvery: env.NET_EVERY ? Number(env.NET_EVERY) : undefined });
+const s = new GameServer({ port, seed, mode, accounts: env.ACCOUNT_URL ? new AccountLink({ url: env.ACCOUNT_URL, secret: env.INTERNAL_SECRET ?? "" }) : undefined, maxPlayers: env.MAX_PLAYERS ? Number(env.MAX_PLAYERS) : undefined, netEvery: env.NET_EVERY ? Number(env.NET_EVERY) : undefined });
 let reg: { stop(): Promise<void> } | undefined;
 s.start().then(() => {
   if (mode === "sandbox") { const cp = Number(env.CONTROL_PORT ?? port + 100); createControl(s, env.SANDBOX_SECRET ?? "", env.SANDBOX_DATA ?? "./sandbox-data").listen(cp, env.CONTROL_BIND ?? "127.0.0.1", () => console.log(`sandbox control API on :${cp}`)); if (!env.SANDBOX_SECRET) console.warn("SANDBOX_SECRET unset: control API rejects everything"); }

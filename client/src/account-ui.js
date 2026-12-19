@@ -25,8 +25,10 @@
   }
   function refresh() {
     if (!token) return render(null);
-    api("GET", "/api/me").then(function (r) { render(r.account); }, function () {
-      token = null; try { localStorage.removeItem(KEY); } catch (e) {} render(null);
+    api("GET", "/api/me").then(function (r) { render(r.account); }, function (err) {
+      // only a definite "not logged in" answer discards the token; a network/CORS failure keeps it
+      if (err && err.error === "unauthenticated") { token = null; try { localStorage.removeItem(KEY); } catch (e) {} }
+      render(err && err.error === "unauthenticated" ? null : (token ? undefined : null));
     });
   }
 

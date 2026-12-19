@@ -28,7 +28,8 @@ Opcode numbers for death (14), animal-changed (18), leaderboard (8), upgrade men
 
 ## Not done / unknown
 - Real 2020 wire format (version number, handshake, 2019–2020 additions such as login, skins, coins, graphics options): **unrecoverable**; the page's 2020-only UI is inert (Task 7, deltas #15–16).
-- Abilities (c2s 20/21/28, HUD ability blocks, status effects, opcode 23 messages), chat (19), tail-bite messages, water/oxygen, hit points, hiding holes, spectator camera updates: not implemented.
+- Implemented since: chat (19, sanitised, 1 msg/s, view-radius delivery), heading angle, desert object (type 70), account handshake (c2s 250), packet rate limit.
+- Abilities (c2s 20/21/28, HUD ability blocks, status effects, opcode 23 messages), tail-bite messages, water/oxygen, hit points, hiding holes, spectator camera updates: not implemented (no recovered 2020 values).
 - Animal angle is sent as 0 (no heading simulation yet); AI creatures are drawn with the client's default "mope.io" label; no per-object hp bars.
 - Interest management is a simple radius; no delta compression, no rate limiting, no auth.
 - Desert biome cannot be displayed by the 2018 object set (delta #23): needs a client extension.

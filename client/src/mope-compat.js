@@ -35,3 +35,25 @@
     sync();
   });
 })();
+
+/* RECONSTRUCTED (delta #37): game-server account handshake. The 2018 protocol has no login; when the player is logged in
+   (token saved by account-ui.js) every game-server socket sends c2s opcode 250 [u16 length][token utf8] right after it opens.
+   The master-server sockets (client config masterPort/masterWssPort) are skipped. */
+(function () {
+  var Native = window.WebSocket, KEY = "mope2020.token";
+  if (!Native || window.__mopeAuthWrap) return; window.__mopeAuthWrap = true;
+  function Wrapped(url, protocols) {
+    var ws = protocols === undefined ? new Native(url) : new Native(url, protocols), cfg = window.MOPE_CONFIG || {};
+    var port = String(url).match(/:(\d+)(?:\/|$)/); port = port ? Number(port[1]) : 0;
+    var isMaster = port === cfg.masterPort || port === cfg.masterWssPort;
+    ws.addEventListener("open", function () {
+      var t = null; try { t = localStorage.getItem(KEY); } catch (e) {}
+      if (!t || isMaster) return;
+      var bytes = new TextEncoder().encode(t), buf = new Uint8Array(3 + bytes.length);
+      buf[0] = 250; buf[1] = bytes.length >> 8; buf[2] = bytes.length & 255; buf.set(bytes, 3); ws.send(buf);
+    });
+    return ws;
+  }
+  Wrapped.prototype = Native.prototype; ["CONNECTING", "OPEN", "CLOSING", "CLOSED"].forEach(function (k) { Wrapped[k] = Native[k]; });
+  window.WebSocket = Wrapped;
+})();

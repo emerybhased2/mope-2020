@@ -30,7 +30,7 @@ export interface Gameplay { spawnInvulnSeconds: number; predationRange: number; 
 export const DEFAULT_GAMEPLAY: Readonly<Gameplay> = { spawnInvulnSeconds: 3, predationRange: 1, bodyOverlap: PHYS.bodyOverlap, viewRadius: 1800, foodXpMultiplier: 1, foodXp: {} };
 export interface AbilityCfg { enabled: boolean; cooldownMul: number; durationMul: number }
 
-export interface Entity { bot?: BotBehavior; /** Sandbox admin state (Task 22): hp is a display percentage (the original damage model is unknown, nothing lowers it in normal play), god = cannot be eaten, frozen = cannot move */ hp: number; god?: boolean; frozen?: boolean; id: number; name: string; prog: Progress; x: number; y: number; tx: number; ty: number; alive: boolean; spectating: boolean; kills: number; invulnUntilTick: number; keptXp: number; deathReason: number; upgradeQueuedTick: number }
+export interface Entity { bot?: BotBehavior; /** heading in degrees (0 = +x), updated while moving */ angle: number; /** Sandbox admin state (Task 22): hp is a display percentage (the original damage model is unknown, nothing lowers it in normal play), god = cannot be eaten, frozen = cannot move */ hp: number; god?: boolean; frozen?: boolean; id: number; name: string; prog: Progress; x: number; y: number; tx: number; ty: number; alive: boolean; spectating: boolean; kills: number; invulnUntilTick: number; keptXp: number; deathReason: number; upgradeQueuedTick: number }
 export type GameEvent = { type: "ate"; id: number; food: string; xp: number } | { type: "killed"; killer: number; victim: number } | { type: "levelup"; id: number; choices: string[] };
 
 export interface StaticObj { id: number; otype: number; x: number; y: number; rad: number; rect?: { w: number; h: number }; riverSpec?: number; biome: number }
@@ -82,11 +82,11 @@ export class Game {
 
   join(name: string, spectating: boolean): Entity {
     const sp = this.world.spawn.land, id = this.nextId++;
-    const e: Entity = { id, name: name.replace(/[<>]/g, "").slice(0, 20) || "Mope", prog: spawnAnimal("Mouse"), x: this.rng.range(sp.x - sp.w / 2, sp.x + sp.w / 2), y: this.rng.range(sp.y - sp.h / 2, sp.y + sp.h / 2), tx: 0, ty: 0, alive: !spectating, spectating, kills: 0, invulnUntilTick: this.tick + Math.round(this.gameplay.spawnInvulnSeconds * TICK_HZ), keptXp: 0, hp: 100, deathReason: 0, upgradeQueuedTick: -1 };
+    const e: Entity = { id, name: name.replace(/[<>]/g, "").slice(0, 20) || "Mope", prog: spawnAnimal("Mouse"), x: this.rng.range(sp.x - sp.w / 2, sp.x + sp.w / 2), y: this.rng.range(sp.y - sp.h / 2, sp.y + sp.h / 2), tx: 0, ty: 0, alive: !spectating, spectating, kills: 0, invulnUntilTick: this.tick + Math.round(this.gameplay.spawnInvulnSeconds * TICK_HZ), keptXp: 0, hp: 100, angle: 0, deathReason: 0, upgradeQueuedTick: -1 };
     e.tx = e.x; e.ty = e.y; this.players.set(id, e); return e;
   }
   /** A spectator who presses Play becomes a live Mouse. */
-  play(id: number, name: string) { const e = this.players.get(id); if (!e) return; if (e.spectating || !e.alive) { e.spectating = false; e.alive = true; e.hp = 100; e.name = name.replace(/[<>]/g, "").slice(0, 20) || e.name; e.prog = e.keptXp > 0 ? respawnWithXp(e.keptXp, "Mouse", CLIENT_COMPATIBLE) : spawnAnimal("Mouse"); e.keptXp = 0; const sp = this.world.spawn.land; e.x = e.tx = this.rng.range(sp.x - sp.w / 2, sp.x + sp.w / 2); e.y = e.ty = this.rng.range(sp.y - sp.h / 2, sp.y + sp.h / 2); e.invulnUntilTick = this.tick + TICK_HZ * 3; } }
+  play(id: number, name: string) { const e = this.players.get(id); if (!e) return; if (e.spectating || !e.alive) { e.spectating = false; e.alive = true; e.hp = 100; e.kills = 0; e.name = name.replace(/[<>]/g, "").slice(0, 20) || e.name; e.prog = e.keptXp > 0 ? respawnWithXp(e.keptXp, "Mouse", CLIENT_COMPATIBLE) : spawnAnimal("Mouse"); e.keptXp = 0; const sp = this.world.spawn.land; e.x = e.tx = this.rng.range(sp.x - sp.w / 2, sp.x + sp.w / 2); e.y = e.ty = this.rng.range(sp.y - sp.h / 2, sp.y + sp.h / 2); e.invulnUntilTick = this.tick + TICK_HZ * 3; } }
   leave(id: number) { this.players.delete(id); }
   setTarget(id: number, x: number, y: number) { const e = this.players.get(id); if (e?.alive) { e.tx = x; e.ty = y; } }
   mapBlock() { return encodeMapInfo(this.world); }
@@ -106,7 +106,7 @@ export class Game {
     for (const p of live) if (!p.frozen) {                     // movement toward the mouse target, clamped to the map
       const inMud = this.world.mud.some(m => (m.x - p.x) ** 2 + (m.y - p.y) ** 2 <= m.r * m.r);
       const dx = p.tx - p.x, dy = p.ty - p.y, d = Math.hypot(dx, dy), s = Math.min(d, this.speedFor(p) * (inMud ? this.env.mudSpeed : 1));
-      if (d > 1) { p.x = Math.min(W, Math.max(0, p.x + (dx / d) * s)); p.y = Math.min(H, Math.max(0, p.y + (dy / d) * s)); }
+      if (d > 1) { p.angle = Math.atan2(dy, dx) * 180 / Math.PI; p.x = Math.min(W, Math.max(0, p.x + (dx / d) * s)); p.y = Math.min(H, Math.max(0, p.y + (dy / d) * s)); }
     }
     this.collide(live, W, H);
     for (const p of live) {                                    // eat food
@@ -150,8 +150,8 @@ export class Game {
   }
   private buildStatics() {
     const add = (o: Omit<StaticObj, "id" | "biome"> & { biome?: number }) => this.statics.push({ id: this.nextId++, biome: 0, ...o });
-    const kind = { land: OTYPE.land, ocean: OTYPE.ocean, arctic: OTYPE.arctic } as Record<string, number>;
-    for (const b of this.world.biomes) if (kind[b.biome]) add({ otype: kind[b.biome], x: b.x, y: b.y, rad: 1, rect: { w: b.w, h: b.h } });   // desert: no 2018 object type (delta #23)
+    const kind = { land: OTYPE.land, ocean: OTYPE.ocean, arctic: OTYPE.arctic, desert: OTYPE.desert } as Record<string, number>;   // desert = reconstructed object type 70, drawn by client patches C7/C8 (delta #37)
+    for (const b of this.world.biomes) if (kind[b.biome]) add({ otype: kind[b.biome], x: b.x, y: b.y, rad: 1, rect: { w: b.w, h: b.h } });
     for (const b of this.world.beaches) add({ otype: OTYPE.beach, x: b.x, y: b.y, rad: 1, rect: { w: b.w, h: b.h } });
     for (const r of this.world.rivers) add({ otype: OTYPE.river, x: r.x, y: r.y, rad: 1, rect: { w: r.w, h: r.h }, riverSpec: r.spec });
     for (const c of this.world.hills) add({ otype: OTYPE.hill, x: c.x, y: c.y, rad: c.r });
