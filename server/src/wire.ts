@@ -36,7 +36,9 @@ export function writeNewObj(w: Writer, o: NewObj) {
   if (o.otype === OTYPE.animal) w.u8(o.animal!.type).string(o.animal!.name);
   if (o.rect) w.u16(o.rect.w).u16(o.rect.h);
   if (o.otype === OTYPE.river) w.u8(o.riverSpec ?? 0);
+  if (o.otype === 56 || o.otype === 57) w.u8(0);                                    // specType (client reads it for oType 56/57)
   w.u8(0);                                                                         // objAngleUpdate = 0
+  if (o.otype === 64 || o.otype === 21) w.u8(0).u8(0);                              // client always reads angle + specType for oType 64/21 (arctic berry): found by Task 18 multiplayer test
 }
 export function writeUpdObj(w: Writer, o: UpdObj) {
   w.u16(o.x * 4).u16(o.y * 4).u16(o.rad * 10);

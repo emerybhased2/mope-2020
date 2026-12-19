@@ -21,4 +21,5 @@
 | — | Modern bundle + protocol | `client-modern/` runs the 2026 bundle (also inside the 2020 index.html). Wire protocol decoded: 50 schemas extracted and verified against the client's own codecs (`modern-protocol/`, 50 tests); a server slice (join, spawn, camera, pointer movement) plays with the real client (`tests/client-modern.mjs`). Not yet: food/scenery, abilities, chat, combat. See docs/MODERN-PROTOCOL.md |
 | 16 | Master server | **Done** — `master-server/`: registration/heartbeat/drain/TTL, matchmaking, 2018 master packet + hostname extension (client patch C6), `/config.js` discovery; 5 unit tests + e2e with real client (`tests/master-integration.mjs`); original master unrecoverable, design reconstructed (delta #28); see docs/TASK-16-MASTER.md |
 | 17 | Regional servers / lifecycle | **Done** — `region-manager/`: JSON region config, one process per instance, crash restart with backoff + crash-loop cap, graceful drain/stop, rolling restart, admin API; 9 unit tests + `tests/region-integration.mjs` pass. `docs/TASK-17-REGIONS.md` |
-| 18–30 | — | Not started |
+| 18 | Multiplayer sync | **Done** — send-rate gating (6.25 Hz vs client 175 ms interpolation), view hysteresis, server-side collisions (hills/mud/peers), replica-consistency tests (18 server tests); fixed a real arctic-berry encoder desync. `docs/TASK-18-SYNC.md` |
+| 19–30 | — | Not started |

@@ -1,7 +1,7 @@
 import { GameServer } from "./net.js";
 import { startRegistration } from "./registration.js";
 const env = process.env, port = Number(env.PORT ?? 7020), seed = Number(env.SEED ?? 1);
-const s = new GameServer({ port, seed });
+const s = new GameServer({ port, seed, maxPlayers: env.MAX_PLAYERS ? Number(env.MAX_PLAYERS) : undefined, netEvery: env.NET_EVERY ? Number(env.NET_EVERY) : undefined });
 let reg: { stop(): Promise<void> } | undefined;
 s.start().then(() => {
   console.log(`mopeio-2020 game server on :${s.port} (seed ${seed}, 25 Hz)`);

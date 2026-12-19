@@ -6,6 +6,7 @@ import { AI_CLIENT_ID, CLIENT_COMPATIBLE, clientAnimalId, radiusOf, type Entity,
 import { FOOD_OTYPE, OTYPE, encodeAnimalChanged, encodeLeaderboard, encodePlayerCount, encodeUpgradeMenu, encodeWorldUpdate, type NewObj, type UpdObj } from "./wire.js";
 import type { Buffer } from "node:buffer";
 
+export const VIEW_HYSTERESIS = 1.15;
 export const VIEW_RADIUS = 1800;   // reconstructed: client viewport at zoom 1 is ~1280x720 world units; margin for the largest animals
 const DYNAMIC = (o: number) => o === OTYPE.animal;
 
@@ -30,7 +31,7 @@ const xpPct = (e: Entity) => { const p = progOf.get(canon(e.prog.name)); const l
 
 /** Build this tick's packets for one connection (world update first, then any event packets). */
 export function buildTick(game: Game, e: Entity, s: Session): Buffer[] {
-  const out: Buffer[] = [], R = VIEW_RADIUS, near = (x: number, y: number, pad = 0) => (x - e.x) ** 2 + (y - e.y) ** 2 <= (R + pad) ** 2;
+  const out: Buffer[] = [], R = VIEW_RADIUS, near = (x: number, y: number, pad = 0, id = -1) => (x - e.x) ** 2 + (y - e.y) ** 2 <= ((s.known.has(id) ? R * VIEW_HYSTERESIS : R) + pad) ** 2;   // already-known objects leave at 1.15R: no flicker at the edge
   if (e.alive && s.lastAnimal !== e.prog.name) { out.push(animalChangedPacket(e)); s.lastAnimal = e.prog.name; }
   if (e.alive && e.prog.pendingChoices && !s.menuOpen) {
     const ch = e.prog.pendingChoices.filter(CLIENT_COMPATIBLE).map(n => ({ animal: clientAnimalId(n)!, variant: 0 }));
@@ -46,12 +47,12 @@ export function buildTick(game: Game, e: Entity, s: Session): Buffer[] {
     void hide;
   };
   for (const o of game.statics) {
-    const big = !!o.rect; if (!big && !near(o.x, o.y, o.rad)) continue;
+    const big = !!o.rect; if (!big && !near(o.x, o.y, o.rad, o.id)) continue;
     visible.add(o.id); if (!s.known.has(o.id)) added.push({ id: o.id, otype: o.otype, x: o.x, y: o.y, rad: o.rad, rect: o.rect, riverSpec: o.riverSpec });
   }
-  for (const f of game.foodNear(e.x, e.y, R)) { const ot = FOOD_OTYPE[f.type]; if (!ot) continue; visible.add(f.id); if (!s.known.has(f.id)) added.push({ id: f.id, otype: ot, x: f.x, y: f.y, rad: 12 }); }
-  for (const p of game.players.values()) if (p.alive && (p.id === e.id || near(p.x, p.y))) animalObj(p.id, p.name, clientAnimalId(p.prog.name) ?? 1, p.x, p.y, p.prog.tier);
-  for (const c of game.ai) if (near(c.x, c.y)) animalObj(1_000_000_000 + c.id, "", AI_CLIENT_ID[c.type] ?? 45, c.x, c.y, 2);
+  for (const f of game.foodNear(e.x, e.y, R * VIEW_HYSTERESIS)) { if (!s.known.has(f.id) && !near(f.x, f.y)) continue; const ot = FOOD_OTYPE[f.type]; if (!ot) continue; visible.add(f.id); if (!s.known.has(f.id)) added.push({ id: f.id, otype: ot, x: f.x, y: f.y, rad: 12 }); }
+  for (const p of game.players.values()) if (p.alive && (p.id === e.id || near(p.x, p.y, 0, p.id))) animalObj(p.id, p.name, clientAnimalId(p.prog.name) ?? 1, p.x, p.y, p.prog.tier);
+  for (const c of game.ai) if (near(c.x, c.y, 0, 1_000_000_000 + c.id)) animalObj(1_000_000_000 + c.id, "", AI_CLIENT_ID[c.type] ?? 45, c.x, c.y, 2);
   const removed = [...s.known].filter(id => !visible.has(id)).map(id => ({ id }));
   s.known = visible;
   out.unshift(encodeWorldUpdate({ camX: e.x, camY: e.y, zoom: 1, hud: e.alive ? { waterPct: 100, xp: Math.floor(e.prog.xp), xpPct: xpPct(e) } : undefined, added, updated, removed }));

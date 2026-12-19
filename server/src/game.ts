@@ -8,7 +8,9 @@ import { OTYPE } from "./wire.js";
 
 export const TICK_HZ = 25;
 /** Reconstructed physics (NOT sourced): world units per tick, body radius by tier, pickup radius of food/AI. */
-export const PHYS = { baseSpeed: 6.5, speedPerTier: 0.12, minSpeed: 3, radiusBase: 18, radiusPerTier: 2.6, foodRadius: 12, aiRadius: 18, foodRespawnTicks: TICK_HZ * 30 } as const;
+export const PHYS = { baseSpeed: 6.5, speedPerTier: 0.12, minSpeed: 3, radiusBase: 18, radiusPerTier: 2.6, foodRadius: 12, aiRadius: 18, foodRespawnTicks: TICK_HZ * 30,
+  /** Task 18 collision model (reconstructed, NOT sourced): hills are solid for every animal, mud slows, peers (neither can eat the other) push each other apart. */
+  mudSpeed: 0.6, bodyOverlap: 0.7 } as const;
 export const speedOf = (tier: number) => Math.max(PHYS.minSpeed, PHYS.baseSpeed - PHYS.speedPerTier * tier);
 export const radiusOf = (tier: number) => PHYS.radiusBase + PHYS.radiusPerTier * tier;
 
@@ -55,9 +57,11 @@ export class Game {
     this.tick++; this.events = []; const { width: W, height: H } = this.world.config;
     const live = [...this.players.values()].filter(p => p.alive);
     for (const p of live) {                                    // movement toward the mouse target, clamped to the map
-      const dx = p.tx - p.x, dy = p.ty - p.y, d = Math.hypot(dx, dy), s = Math.min(d, speedOf(p.prog.tier));
+      const inMud = this.world.mud.some(m => (m.x - p.x) ** 2 + (m.y - p.y) ** 2 <= m.r * m.r);
+      const dx = p.tx - p.x, dy = p.ty - p.y, d = Math.hypot(dx, dy), s = Math.min(d, speedOf(p.prog.tier) * (inMud ? PHYS.mudSpeed : 1));
       if (d > 1) { p.x = Math.min(W, Math.max(0, p.x + (dx / d) * s)); p.y = Math.min(H, Math.max(0, p.y + (dy / d) * s)); }
     }
+    this.collide(live, W, H);
     for (const p of live) {                                    // eat food
       const R = radiusOf(p.prog.tier) + PHYS.foodRadius;
       for (const f of this.nearbyFood(p.x, p.y, R)) {
@@ -80,6 +84,21 @@ export class Game {
       }
     }
     this.foodRespawn = this.foodRespawn.filter(r => { if (r.atTick > this.tick) return true; this.spawnOne(r.type, r.biome); return false; });
+  }
+  /** Server-authoritative collisions; clients only ever see the resulting positions (the 2018 protocol has no client prediction). */
+  private collide(live: Entity[], W: number, H: number) {
+    const clamp = (p: Entity) => { p.x = Math.min(W, Math.max(0, p.x)); p.y = Math.min(H, Math.max(0, p.y)); };
+    for (const p of live) for (const h of this.world.hills) {          // hills: push out to the rim
+      let dx = p.x - h.x, dy = p.y - h.y, d = Math.hypot(dx, dy); const min = h.r + radiusOf(p.prog.tier) * 0.5;
+      if (d < 1e-6) { dx = 1; dy = 0; d = 1; }                              // dead centre: push out along +x
+      if (d < min) { p.x = h.x + (dx / d) * min; p.y = h.y + (dy / d) * min; }
+    }
+    for (let i = 0; i < live.length; i++) for (let j = i + 1; j < live.length; j++) {
+      const a = live[i], b = live[j]; if (relation(a.prog.tier, b.prog.tier) !== "neutral") continue;
+      let dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy); if (d < 1e-6) { dx = 1; dy = 0; d = 1e-6; } const min = (radiusOf(a.prog.tier) + radiusOf(b.prog.tier)) * PHYS.bodyOverlap;
+      if (d < min) { const k = (min - d) / 2 / d; a.x -= dx * k; a.y -= dy * k; b.x += dx * k; b.y += dy * k; }
+    }
+    for (const p of live) clamp(p);
   }
   private buildStatics() {
     const add = (o: Omit<StaticObj, "id" | "biome"> & { biome?: number }) => this.statics.push({ id: this.nextId++, biome: 0, ...o });

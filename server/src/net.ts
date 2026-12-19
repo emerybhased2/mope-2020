@@ -4,7 +4,7 @@ import { OP, decodeMove, decodeSpawn, encodeInfo, encodeSpawnResult } from "./pr
 import { Session, broadcastInfo, buildTick } from "./session.js";
 import { encodeDeath, encodeLeaderboard } from "./wire.js";
 
-export interface ServerOptions { port: number; host?: string; maxPlayers?: number; seed?: number; log?: (m: string) => void }
+export interface ServerOptions { port: number; host?: string; maxPlayers?: number; netEvery?: number; seed?: number; log?: (m: string) => void }
 export class GameServer {
   readonly game: Game; private wss!: WebSocketServer; private timer?: NodeJS.Timeout; private conns = new Map<WebSocket, Session>();
   stats = { packetsIn: 0, badPackets: 0, spawns: 0 };
@@ -26,7 +26,9 @@ export class GameServer {
       if (ws.readyState !== ws.OPEN) continue;
       const e = g.players.get(s.id); if (!e) continue;
       if (deaths.has(s.id)) ws.send(encodeDeath(e.deathReason || 1, e.keptXp));
-      for (const p of buildTick(g, e, s)) ws.send(p);
+      // simulation runs at TICK_HZ; world updates go out every `netEvery` ticks (default 4 = 6.25 Hz < the 2018 client's 175 ms interpolation window `Ee`), immediately on death/level-up
+      const urgent = deaths.has(s.id) || g.events.some(ev => ev.type === "levelup" && ev.id === s.id) || s.known.size === 0;
+      if (urgent || (g.tick + s.id) % (this.o.netEvery ?? 4) === 0) for (const p of buildTick(g, e, s)) ws.send(p);
       if (info) { ws.send(info[0]); const rank = [...g.players.values()].filter(p => p.alive && p.prog.xp > e.prog.xp).length + 1; ws.send(e.alive ? encodeLeaderboard(rank, [...g.players.values()].filter(p => p.alive).sort((a, b) => b.prog.xp - a.prog.xp).slice(0, 10).map((p, i) => ({ rank: i + 1, name: p.name, score: Math.floor(p.prog.xp) }))) : info[1]); }
     }
   }
