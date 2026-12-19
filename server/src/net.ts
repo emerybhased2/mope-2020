@@ -1,14 +1,16 @@
 import { WebSocketServer, type WebSocket } from "ws";
-import { Game, TICK_HZ } from "./game.js";
+import { Game, TICK_HZ, type GameMode } from "./game.js";
 import { OP, decodeMove, decodeSpawn, encodeInfo, encodeSpawnResult } from "./protocol.js";
 import { Session, broadcastInfo, buildTick } from "./session.js";
 import { encodeDeath, encodeLeaderboard } from "./wire.js";
 
-export interface ServerOptions { port: number; host?: string; maxPlayers?: number; netEvery?: number; seed?: number; log?: (m: string) => void }
+export interface ServerOptions { port: number; host?: string; maxPlayers?: number; netEvery?: number; seed?: number; mode?: GameMode; log?: (m: string) => void }
 export class GameServer {
-  readonly game: Game; private wss!: WebSocketServer; private timer?: NodeJS.Timeout; private conns = new Map<WebSocket, Session>();
+  game: Game; private wss!: WebSocketServer; private timer?: NodeJS.Timeout; private conns = new Map<WebSocket, Session>();
   stats = { packetsIn: 0, badPackets: 0, spawns: 0 };
-  constructor(private o: ServerOptions) { this.game = new Game({ seed: o.seed ?? 1 }); }
+  constructor(private o: ServerOptions) { this.game = new Game({ seed: o.seed ?? 1 }, o.mode ?? "normal"); }
+  /** Disconnect everybody (sandbox reset); clients reconnect to a fresh world. */
+  kickAll() { for (const ws of this.conns.keys()) ws.close(); }
   get connectionCount(): number { return this.conns.size; }
   get port(): number { return (this.wss.address() as { port: number }).port; }
   start(): Promise<void> {

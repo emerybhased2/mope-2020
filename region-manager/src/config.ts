@@ -1,5 +1,5 @@
 // Region/instance configuration (JSON). Secrets are never in the file: MASTER_SECRET / ADMIN_SECRET come from the environment.
-export interface InstanceCfg { id: string; name?: string; port: number; wssPort?: number; seed?: number; capacity?: number; env?: Record<string, string> }
+export interface InstanceCfg { id: string; name?: string; port: number; wssPort?: number; seed?: number; capacity?: number; mode?: "normal" | "sandbox"; controlPort?: number; env?: Record<string, string> }
 export interface RegionCfg { id: string; instances: InstanceCfg[] }
 export interface ManagerCfg {
   masterUrl?: string;                 // e.g. http://127.0.0.1:7510 ; without it instances run unregistered
@@ -41,5 +41,7 @@ export function checkInstance(i: any, ids: Set<string>, ports: Set<number>): Ins
   const cap = Number(i.capacity ?? 50); if (!Number.isInteger(cap) || cap < 1 || cap > 1000) bad(`${i.id}: capacity 1-1000`);
   const seed = Number(i.seed ?? 1); if (!Number.isInteger(seed)) bad(`${i.id}: seed must be an integer`);
   ids.add(i.id); ports.add(port); if (wss) ports.add(wss);
-  return { id: i.id, name: i.name, port, wssPort: wss || undefined, seed, capacity: cap, env: i.env };
+  if (i.mode !== undefined && i.mode !== "normal" && i.mode !== "sandbox") bad(`${i.id}: mode must be normal|sandbox`);
+  const cp = Number(i.controlPort ?? 0); if (cp) { if (i.mode !== "sandbox") bad(`${i.id}: controlPort only for sandbox`); if (!Number.isInteger(cp) || cp < 1 || cp > 65535 || ports.has(cp) || cp === port || cp === wss) bad(`${i.id}: bad controlPort`); ports.add(cp); }
+  return { id: i.id, name: i.name, port, wssPort: wss || undefined, seed, capacity: cap, mode: i.mode ?? "normal", controlPort: cp || undefined, env: i.env };
 }

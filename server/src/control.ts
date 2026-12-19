@@ -1,0 +1,23 @@
+/** Authenticated HTTP control port of a sandbox game server (env CONTROL_PORT + SANDBOX_SECRET). Never exposed on normal servers. */
+import http from "node:http"; import { timingSafeEqual } from "node:crypto";
+import { Sandbox, SandboxError } from "./sandbox.js"; import type { GameServer } from "./net.js";
+const eq = (a: string, b: string) => a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b));
+export function createControl(srv: GameServer, secret: string): http.Server {
+  const sb = new Sandbox(srv);     // throws unless the server runs in sandbox mode
+  return http.createServer(async (req, res) => {
+    const send = (st: number, o: unknown) => { res.writeHead(st, { "content-type": "application/json", "cache-control": "no-store" }); res.end(JSON.stringify(o)); };
+    try {
+      const u = new URL(req.url ?? "/", "http://x"), tok = (req.headers.authorization ?? "").replace(/^Bearer /i, "");
+      if (!secret || !tok || !eq(tok, secret)) return send(401, { error: "unauthorized" });
+      let b: any = {}; if (req.method === "POST") { let s = ""; for await (const c of req) { s += c; if (s.length > 65536) return send(413, { error: "too_large" }); } if (s) b = JSON.parse(s); }
+      const key = `${req.method} ${u.pathname}`;
+      if (key === "GET /status") return send(200, sb.status());
+      if (key === "POST /rules") return send(200, { rules: sb.setRules(b) });
+      if (key === "POST /rules/reset") return send(200, { rules: sb.resetRules() });
+      if (key === "POST /pause") return send(200, { rules: sb.setRules({ paused: true }) });
+      if (key === "POST /resume") return send(200, { rules: sb.setRules({ paused: false }) });
+      if (key === "POST /reset") return send(200, sb.resetWorld(b.seed));
+      send(404, { error: "not_found" });
+    } catch (e) { if (e instanceof SandboxError) return send(e.status, { error: e.message }); if (e instanceof SyntaxError) return send(400, { error: "bad_json" }); console.error(e); send(500, { error: "internal" }); }
+  });
+}

@@ -4,7 +4,7 @@ import { Registry, RegistryError, GameServer } from "./registry.js";
 
 export interface MasterOpts { secret: string; adminSecret: string; allowedOrigins: string[]; clientConfig: Record<string, unknown>; }
 const eq = (a: string, b: string) => a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b));
-const view = (r: Registry, s: GameServer) => ({ id: s.id, name: s.name, region: s.region, host: s.host, ipv4: s.ipv4, port: s.port, wssPort: s.wssPort,
+const view = (r: Registry, s: GameServer) => ({ id: s.id, name: s.name, region: s.region, mode: s.mode, host: s.host, ipv4: s.ipv4, port: s.port, wssPort: s.wssPort,
   players: s.players, capacity: s.capacity, status: s.status, joinable: r.joinable(s) });
 
 export function createMasterHttp(reg: Registry, o: MasterOpts): http.Server {
@@ -26,7 +26,7 @@ export function createMasterHttp(reg: Registry, o: MasterOpts): http.Server {
       reg.sweep();
       if (key === "GET /health") return send(200, { ok: true, servers: reg.servers.size });
       if (key === "GET /servers") return send(200, { total: reg.totalPlayers(), servers: reg.list().map(s => view(reg, s)) });
-      if (key === "GET /matchmake") { const s = reg.matchmake(u.searchParams.get("region") ?? undefined, (u.searchParams.get("exclude") ?? "").split(",").filter(Boolean)); return s ? send(200, { server: view(reg, s) }) : send(503, { error: "no_server_available" }); }
+      if (key === "GET /matchmake") { const s = reg.matchmake(u.searchParams.get("region") ?? undefined, (u.searchParams.get("exclude") ?? "").split(",").filter(Boolean), u.searchParams.get("mode") === "sandbox" ? "sandbox" : "normal"); return s ? send(200, { server: view(reg, s) }) : send(503, { error: "no_server_available" }); }
       if (key === "GET /config.js") {   // the client's MOPE_CONFIG generated from the live registry (server discovery)
         const servers = reg.list().filter(s => s.status !== "offline").map(s => ({ name: s.name, host: s.host, region: s.region }));
         return send(200, `window.MOPE_CONFIG=${JSON.stringify({ ...o.clientConfig, servers })};`, "application/javascript");

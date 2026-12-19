@@ -81,3 +81,10 @@ test("http API: auth, register/heartbeat/matchmake/config.js/drain; ws master pr
   const got: Uint8Array[] = []; await new Promise<void>(r => { ws.on("open", () => ws.send(new Uint8Array([200]))); ws.on("message", d => { got.push(new Uint8Array(d as ArrayBuffer)); r(); }); });
   assert.equal(client2018(got[0]).op, 100); ws.close(); wss.close(); http.close(); http.closeAllConnections();
 });
+
+test("sandbox servers are only matched when requested, and are reported with their mode", async () => {
+  const { reg } = mk(); await reg.register(srv("n1")); await reg.register(srv("sb", { mode: "sandbox", players: 0 }));
+  assert.equal(reg.matchmake("USA-East")!.id, "n1"); assert.equal(reg.matchmake("USA-East", [], "sandbox")!.id, "sb");
+  await reg.setDraining?.("n1", true); assert.equal(reg.matchmake("USA-East"), null, "a sandbox is never a fallback for normal play");
+  assert.equal(reg.list().find(s => s.id === "sb")!.mode, "sandbox");
+});

@@ -4,7 +4,7 @@ import dns from "node:dns/promises";
 
 export type Status = "online" | "draining" | "offline";
 export interface GameServer {
-  id: string; name: string; region: string;
+  id: string; name: string; region: string; mode: "normal" | "sandbox";
   host: string;          // hostname or IP the browser connects to (the client appends the game port)
   ipv4: string | null;   // dotted IPv4 (literal, or resolved by the master) - the key of the 2018 master packet
   port: number; wssPort: number; capacity: number; players: number;
@@ -27,7 +27,7 @@ export class Registry {
     const host = str(b.host, 253, "bad_host");
     const prev = this.servers.get(id), t = this.now();
     const s: GameServer = {
-      id, name: str(b.name ?? id, 32, "bad_name"), region: str(b.region, 32, "bad_region"), host,
+      id, name: str(b.name ?? id, 32, "bad_name"), region: str(b.region, 32, "bad_region"), mode: b.mode === "sandbox" ? "sandbox" : "normal", host,
       ipv4: net.isIPv4(host) ? host : await this.resolve4(host),
       port: num(b.port ?? 7020, 1, 65535, "bad_port"), wssPort: num(b.wssPort ?? 7021, 1, 65535, "bad_port"),
       capacity: num(b.capacity ?? 100, 1, 10000, "bad_capacity"), players: 0,
@@ -60,8 +60,8 @@ export class Registry {
    * only joinable servers; prefer the requested region, else any region; within the pool fill the busiest server that is
    * below 80% capacity (keeps servers lively), and when all are above 80% take the emptiest.
    */
-  matchmake(region?: string, exclude: string[] = []): GameServer | null {
-    const ok = this.list().filter(s => this.joinable(s) && !exclude.includes(s.id));
+  matchmake(region?: string, exclude: string[] = [], mode: "normal" | "sandbox" = "normal"): GameServer | null {
+    const ok = this.list().filter(s => this.joinable(s) && !exclude.includes(s.id) && s.mode === mode);   // sandbox servers are only matched on request
     const pool = (region && ok.filter(s => s.region === region).length) ? ok.filter(s => s.region === region) : ok;
     if (!pool.length) return null;
     const warm = pool.filter(s => s.players < s.capacity * 0.8).sort((a, b) => b.players - a.players || a.id.localeCompare(b.id));

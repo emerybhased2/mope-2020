@@ -27,7 +27,7 @@ export const realDeps = (cfg: ManagerCfg, adminSecret: string, log = console.log
 export class Manager {
   instances = new Map<string, Instance>(); private procs = new Map<string, ChildProcess>(); private timers = new Map<string, NodeJS.Timeout>();
   private ids = new Set<string>(); private ports = new Set<number>();
-  constructor(public cfg: ManagerCfg, private d: Deps, private masterSecret = "") {
+  constructor(public cfg: ManagerCfg, private d: Deps, private masterSecret = "", private sandboxSecret = "") {
     for (const r of cfg.regions) for (const i of r.instances) this.add(r.id, i);
   }
   add(region: string, raw: unknown): Instance {
@@ -45,7 +45,7 @@ export class Manager {
   private env(i: Instance): NodeJS.ProcessEnv {
     const c = i.cfg;
     return { ...process.env, ...(c.env ?? {}), PORT: String(c.port), WSS_PORT: String(c.wssPort ?? c.port + 1), SEED: String(c.seed), MAX_PLAYERS: String(c.capacity),
-      SERVER_ID: c.id, SERVER_NAME: c.name ?? c.id, SERVER_REGION: i.region, PUBLIC_HOST: this.cfg.publicHost,
+      SERVER_ID: c.id, MODE: c.mode ?? "normal", ...(c.mode === "sandbox" ? { CONTROL_PORT: String(c.controlPort ?? c.port + 100), SANDBOX_SECRET: this.sandboxSecret } : {}), SERVER_NAME: c.name ?? c.id, SERVER_REGION: i.region, PUBLIC_HOST: this.cfg.publicHost,
       ...(this.cfg.masterUrl ? { MASTER_URL: this.cfg.masterUrl, MASTER_SECRET: this.masterSecret } : {}) };
   }
   start(id: string): Instance {

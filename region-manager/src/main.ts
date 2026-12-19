@@ -3,7 +3,7 @@ const file = process.argv[2] ?? process.env.REGIONS_CONFIG ?? "regions.json";
 const cfg = parseConfig(JSON.parse(fs.readFileSync(file, "utf8")));
 const adminSecret = process.env.ADMIN_SECRET ?? "", masterSecret = process.env.MASTER_SECRET ?? "";
 if (!adminSecret) console.warn("ADMIN_SECRET unset: the admin API rejects everything");
-const m = new Manager(cfg, realDeps(cfg, adminSecret), masterSecret);
+const m = new Manager(cfg, realDeps(cfg, adminSecret), masterSecret, process.env.SANDBOX_SECRET ?? "");
 m.startAll();
 const port = Number(process.env.PORT ?? 7530);
 createAdminHttp(m, adminSecret).listen(port, process.env.BIND ?? "127.0.0.1", () => console.log(`region manager: ${m.instances.size} instances, admin API :${port}`));

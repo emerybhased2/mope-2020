@@ -63,3 +63,12 @@ test("add/remove at runtime validate uniqueness", async () => {
   assert.throws(() => m.add("EU", { id: "n", port: 7020 }), ConfigError); m.add("EU", { id: "eu-3", port: 7050 }); m.start("eu-3"); await r.tick();
   assert.throws(() => m.remove("eu-3"), ConfigError); await m.stop("eu-3", { graceful: false }); m.remove("eu-3"); m.add("EU", { id: "eu-3", port: 7050 });
 });
+test("sandbox instances: mode/controlPort validated; env carries MODE, CONTROL_PORT, SANDBOX_SECRET", async () => {
+  const c = base() as any; c.regions[1].instances.push({ id: "sb-1", port: 7060, mode: "sandbox", controlPort: 7160 });
+  const r = rig(); const m = new Manager(parseConfig(c), r.d, "ms", "sbs"); m.start("sb-1"); m.start("us-1"); await r.tick();
+  const e = r.spawned[0].env; assert.equal(e.MODE, "sandbox"); assert.equal(e.CONTROL_PORT, "7160"); assert.equal(e.SANDBOX_SECRET, "sbs");
+  assert.equal(r.spawned[1].env.MODE, "normal"); assert.equal(r.spawned[1].env.SANDBOX_SECRET, undefined);
+  const bad = base() as any; bad.regions[0].instances[0].controlPort = 9000; assert.throws(() => parseConfig(bad), ConfigError);
+  const bad2 = base() as any; bad2.regions[0].instances[0].mode = "creative"; assert.throws(() => parseConfig(bad2), ConfigError);
+  const bad3 = base() as any; bad3.regions[0].instances.push({ id: "s", port: 7070, mode: "sandbox", controlPort: 7020 }); assert.throws(() => parseConfig(bad3), ConfigError);
+});
