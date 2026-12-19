@@ -1,5 +1,5 @@
 {
- "_about": "Extra deals merged into shared/data/store.json by build_store_data.py. NOT live content: item lists are the project owner's 'locked skins' list (pasted from the fandom wiki Skins page, which blocked automated fetch with 403); price = sum of the items' live prices x (1 - discountPercent/100), a reconstructed discount. Wiki entries absent from the live catalogue are listed in `unmatched`.",
+ "_about": "Extra deals merged into shared/data/store.json by build_store_data.py. NOT live content: item lists are the project owner's 'locked skins' and 'cosmic skins' lists (pasted from the fandom wiki Skins page, which blocked automated fetch with 403); price = sum of the items' live prices x (1 - discountPercent/100), a reconstructed discount. Wiki entries absent from the live catalogue are listed in `unmatched`.",
  "packs": [
   {
    "id": "locked-pack",
@@ -51,15 +51,28 @@
     "king_dragon_queen_scarlet",
     "king_dragon_stan"
    ]
+  },
+  {
+   "id": "cosmic-pack",
+   "tag": "COSMIC",
+   "currency": "MOPECOINS",
+   "discountPercent": 15,
+   "items": [
+    "phoenix_community25_singularityphoenix",
+    "toucan_community25_starlighttoucan",
+    "lava_monster_community25_nebulamonster",
+    "dragon_community25_stardragon",
+    "phoenix_community25_celestialphoenix",
+    "black_dragon_community25_aurorablackdragon"
+   ]
   }
  ],
  "unmatched": [
   "Amethyst Monster (8000 coins)",
   "Azure Bringer (30000 coins)",
   "King Ripper (1800 gems)",
-  "King Shah (1500 gems)"
+  "King Shah (1500 gems)",
+  "King Nightbringer (100000 coins, cosmic list)"
  ],
- "pending": [
-  "cosmic-pack: list not supplied yet"
- ]
+ "pending": []
 }

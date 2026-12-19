@@ -15,8 +15,8 @@ async function boot(now = () => Date.UTC(2026, 11, 19, 12)) {
   return { call, user, acc, close: () => { srv.close(); srv.closeAllConnections(); } };
 }
 
-test("catalogue is the live snapshot: 356 skins, 5 bundles (3 live + 2 locked packs), 12 packs, two currencies", () => {
-  const c = loadCatalog(); assert.equal(c.skins.length, 356); assert.equal(c.bundles.length, 5); assert.equal(c.packs.length, 12); assert.deepEqual(Object.keys(c.currencies).sort(), ["GEMS", "MOPECOINS"]);
+test("catalogue is the live snapshot: 356 skins, 6 bundles (3 live + 2 locked + cosmic), 12 packs, two currencies", () => {
+  const c = loadCatalog(); assert.equal(c.skins.length, 356); assert.equal(c.bundles.length, 6); assert.equal(c.packs.length, 12); assert.deepEqual(Object.keys(c.currencies).sort(), ["GEMS", "MOPECOINS"]);
   assert.ok(c.bundles.every(b => b.items.every(i => c.skins.some(s => s.id === i))), "bundle items exist");
 });
 
@@ -65,4 +65,8 @@ test("locked packs: coin pack priced in MopeCoins, gem pack in Gems, every item 
     const b = c.bundles.find(x => x.id === id)!; assert.ok(b && b.currency === cur && b.items.length === n && b.tag === "LOCKED");
     const list = b.items.reduce((a, i) => a + byId.get(i)!.price, 0); assert.ok(b.items.every(i => byId.get(i)!.currency === cur)); assert.equal(b.price, Math.round(list * 0.85));
   }
+});
+test("cosmic pack: six community25 space skins in MopeCoins, 15% under list", () => {
+  const c = loadCatalog(), b = c.bundles.find(x => x.id === "cosmic-pack")!, byId = new Map(c.skins.map(s => [s.id, s]));
+  assert.ok(b && b.tag === "COSMIC" && b.items.length === 6 && b.currency === "MOPECOINS"); assert.equal(b.price, Math.round(b.items.reduce((a, i) => a + byId.get(i)!.price, 0) * 0.85));
 });
