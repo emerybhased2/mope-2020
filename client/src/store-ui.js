@@ -81,6 +81,11 @@
   }
   function paintSkins(onlyOwned) {
     var list = cat.skins.filter(function (s) { return (!onlyOwned || owned(s.id)) && (!filt.rarity || s.rarity === filt.rarity) && (!filt.animal || s.animal === filt.animal) && (!filt.only2020 || s.animal2020) && (!filt.q || (skinName(s) + " " + s.animal).toLowerCase().indexOf(filt.q.toLowerCase()) >= 0); });
+    var allBtn = null;
+    if (!onlyOwned && view.allSkins) { var as = view.allSkins; allBtn = el("div", { class: "bar", style: "background:#fff;border-radius:10px;padding:8px;align-items:center" }, [
+      el("b", { text: as.count ? "Buy all skins: " + as.count + " of " + as.total + " not owned yet" : "You own every skin" }),
+      as.count ? el("span", {}, [priceTag("MOPECOINS", as.pay.MOPECOINS), el("span", { text: "  " }), as.pay.GEMS ? priceTag("GEMS", as.pay.GEMS) : null]) : null,
+      el("button", { class: "act", style: "padding:6px 16px", disabled: as.count ? null : "disabled", on: { click: function () { act(function () { return api("POST", "/api/store/purchase", { productId: "all-skins" }); }); } } }, [el("span", { text: as.count ? "Buy all skins" : "Owned ✓" })])]); }
     var per = 48, pages = Math.max(1, Math.ceil(list.length / per)); if (filt.page >= pages) filt.page = 0;
     var animals = Array.from(new Set(cat.skins.map(function (s) { return s.animal; }))).sort();
     function sel(opts, val, set) { var s = el("select", { on: { change: function () { set(s.value); filt.page = 0; render(true); } } }, opts.map(function (o) { var op = el("option", { value: o[0], text: o[1] }); if (o[0] === val) op.selected = true; return op; })); return s; }
@@ -89,7 +94,7 @@
     var pager = el("div", { class: "bar", style: "margin-top:10px;justify-content:center" }, [
       el("button", { class: "act", text: "‹", disabled: filt.page === 0 ? "disabled" : null, on: { click: function () { filt.page--; render(true); } } }), el("span", { text: "Page " + (filt.page + 1) + " / " + pages + " · " + list.length + " skins" }),
       el("button", { class: "act", text: "›", disabled: filt.page >= pages - 1 ? "disabled" : null, on: { click: function () { filt.page++; render(true); } } })]);
-    return [el("div", { class: "bar" }, [q, sel([["", "All rarities"]].concat(Object.keys(RARITY).map(function (r) { return [r, pretty(r.toLowerCase())]; })), filt.rarity, function (v) { filt.rarity = v; }),
+    return [allBtn, el("div", { class: "bar" }, [q, sel([["", "All rarities"]].concat(Object.keys(RARITY).map(function (r) { return [r, pretty(r.toLowerCase())]; })), filt.rarity, function (v) { filt.rarity = v; }),
       sel([["", "All animals"]].concat(animals.map(function (a) { return [a, pretty(a)]; })), filt.animal, function (v) { filt.animal = v; }), el("label", {}, [o20, el("span", { text: " Only animals in the 2020 game" })])]),
       el("div", { class: "grid" }, list.slice(filt.page * per, filt.page * per + per).map(skinCard)), pager];
   }
@@ -102,7 +107,7 @@
   function render(keep) {
     if (!view || !cat) return; var scroll = bodyEl.scrollTop; bodyEl.textContent = "";
     [].forEach.call(modal.querySelectorAll("nav button"), function (b) { b.className = b.getAttribute("data-t") === tab ? "on" : ""; });
-    (tab === "daily" ? paintDaily() : tab === "deals" ? paintDeals() : tab === "skins" ? paintSkins(false) : tab === "mine" ? paintSkins(true) : paintPacks()).forEach(function (n) { bodyEl.appendChild(n); }); if (keep) bodyEl.scrollTop = scroll;
+    (tab === "daily" ? paintDaily() : tab === "deals" ? paintDeals() : tab === "skins" ? paintSkins(false) : tab === "mine" ? paintSkins(true) : paintPacks()).forEach(function (n) { if (n) bodyEl.appendChild(n); }); if (keep) bodyEl.scrollTop = scroll;
   }
   var paintBar = function () {
     bar.textContent = ""; if (!view) return;
