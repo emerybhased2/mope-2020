@@ -21,3 +21,4 @@ bin-release/
 __pycache__/
 *.pyc
 /client/public/
+sandbox-data/

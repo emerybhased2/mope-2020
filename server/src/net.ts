@@ -12,6 +12,8 @@ export class GameServer {
   /** Disconnect everybody (sandbox reset); clients reconnect to a fresh world. */
   /** Disconnect one real player by entity id. */
   kickPlayer(id: number): boolean { for (const [ws, s] of this.conns) if (s.id === id) { ws.close(); return true; } return false; }
+  get netSettings() { return { netEvery: this.o.netEvery ?? 4, maxPlayers: this.o.maxPlayers ?? 50 }; }
+  setNetSettings(v: { netEvery?: number; maxPlayers?: number }) { if (v.netEvery !== undefined) this.o.netEvery = v.netEvery; if (v.maxPlayers !== undefined) this.o.maxPlayers = v.maxPlayers; }
   isConnected(id: number): boolean { for (const s of this.conns.values()) if (s.id === id) return true; return false; }
   kickAll() { for (const ws of this.conns.keys()) ws.close(); }
   get connectionCount(): number { return this.conns.size; }

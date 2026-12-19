@@ -2,8 +2,8 @@
 import http from "node:http"; import { timingSafeEqual } from "node:crypto";
 import { Sandbox, SandboxError } from "./sandbox.js"; import type { GameServer } from "./net.js";
 const eq = (a: string, b: string) => a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b));
-export function createControl(srv: GameServer, secret: string): http.Server {
-  const sb = new Sandbox(srv);     // throws unless the server runs in sandbox mode
+export function createControl(srv: GameServer, secret: string, dataDir?: string): http.Server {
+  const sb = new Sandbox(srv, dataDir); sb.restoreSettings();     // throws unless the server runs in sandbox mode
   return http.createServer(async (req, res) => {
     const send = (st: number, o: unknown) => { res.writeHead(st, { "content-type": "application/json", "cache-control": "no-store" }); res.end(JSON.stringify(o)); };
     try {
@@ -46,6 +46,13 @@ export function createControl(srv: GameServer, secret: string): http.Server {
       if (key === "POST /player/freeze") return send(200, sb.setFrozen(b.id, b.on));
       if (key === "POST /player/teleport") return send(200, sb.teleport(b.id, b));
       if (key === "POST /player/kick") return send(200, sb.kick(b.id));
+      if (key === "GET /settings") return send(200, sb.getSettings());
+      if (key === "POST /settings") return send(200, { settings: sb.applySettings(b) });
+      if (key === "POST /settings/reset") return send(200, { settings: sb.resetSettings() });
+      if (key === "GET /settings/presets") return send(200, sb.listPresets());
+      if (key === "POST /settings/presets/save") return send(201, sb.savePreset(b.name));
+      if (key === "POST /settings/presets/load") return send(200, { settings: sb.loadPreset(b.name) });
+      if (key === "POST /settings/presets/delete") return send(200, sb.deletePreset(b.name));
       send(404, { error: "not_found" });
     } catch (e) { if (e instanceof SandboxError) return send(e.status, { error: e.message }); if (e instanceof SyntaxError) return send(400, { error: "bad_json" }); console.error(e); send(500, { error: "internal" }); }
   });

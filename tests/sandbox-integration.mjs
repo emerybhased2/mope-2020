@@ -15,7 +15,7 @@ assert.equal(await mm("?region=EU"), "eu-1"); assert.equal(await mm("?region=EU&
 const ctl = (m, p, b, t = "sbx") => fetch("http://127.0.0.1:7130" + p, { method: m, headers: { authorization: "Bearer " + t, "content-type": "application/json" }, body: b ? JSON.stringify(b) : undefined });
 assert.equal((await ctl("GET", "/status", null, "bad")).status, 401);
 await assert.rejects(fetch("http://127.0.0.1:7120/status"), "normal instance has no control port");
-const ws = new WebSocket("ws://127.0.0.1:7030"); await new Promise(r => ws.on("open", r));
+let ws = new WebSocket("ws://127.0.0.1:7030"); await new Promise(r => ws.on("open", r));
 ws.send(Buffer.concat([Buffer.from([2, 0, 4]), Buffer.from("Mope"), Buffer.from([5, 0, 2, 208, 0])])); // press Play
 const st = async () => (await ctl("GET", "/status")).json();
 const me = async () => (await st()).players.find(p => p.alive);
@@ -31,6 +31,16 @@ assert.equal((await (await ctl("POST", "/animal/select", { id: me0.id, animal: "
 assert.equal((await ctl("POST", "/animal/evolve", { id: me0.id })).status, 200); assert.equal((await ctl("POST", "/animal-config", { animal: "Mouse", speedMul: 2 })).status, 200);
 assert.deepEqual(await (await ctl("POST", "/despawn", { all: true })).json(), { removed: 3 });
 
+// Task 23: settings document, presets, persistence across a managed restart
+const sg = await (await ctl("GET", "/settings")).json(); assert.equal(sg.abilities.length, 37); assert.equal(sg.settings.server.maxPlayers, 50);
+assert.equal((await ctl("POST", "/settings", { rules: { xpMultiplier: 1.5 }, gameplay: { viewRadius: 1500 }, server: { maxPlayers: 12 } })).status, 200);
+assert.equal((await ctl("POST", "/settings", { rules: { bogus: 1 } })).status, 400); assert.equal((await (await ctl("GET", "/settings")).json()).settings.gameplay.viewRadius, 1500);
+assert.equal((await ctl("POST", "/settings/presets/save", { name: "it" })).status, 201); assert.deepEqual((await (await ctl("GET", "/settings/presets")).json()).presets, ["it"]);
+const adm = (m, p) => fetch("http://127.0.0.1:7530" + p, { method: m, headers: { authorization: "Bearer adm", "content-type": "application/json" }, body: m === "POST" ? "{}" : undefined });
+assert.equal((await adm("POST", "/instances/sb-1/restart")).status, 200); await until(async () => (await ctl("GET", "/settings")).status === 200, 15000);
+assert.equal((await (await ctl("GET", "/settings")).json()).settings.server.maxPlayers, 12, "settings restored after restart");
+assert.equal((await ctl("POST", "/settings/presets/delete", { name: "it" })).status, 200); await ctl("POST", "/settings/reset");
+ws = new WebSocket("ws://127.0.0.1:7030"); await new Promise(r => ws.on("open", r)); ws.send(Buffer.concat([Buffer.from([2, 0, 4]), Buffer.from("Mope"), Buffer.from([5, 0, 2, 208, 0])])); await until(me);
 // Task 22: player administration on the live WebSocket player
 const got = []; ws.on("message", d => got.push(Buffer.from(d))); const pid = (await me()).id;
 assert.equal((await (await ctl("POST", "/command", { line: `xp ${pid} =149` })).json()).result.xp, 149);

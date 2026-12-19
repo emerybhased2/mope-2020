@@ -6,6 +6,7 @@ export interface ManagerCfg {
   publicHost: string;                 // host browsers use to reach the instances
   serverEntry: string;                // path of the game server's main.js
   nodeBin?: string;
+  sandboxDataDir?: string;           // per-instance settings/presets are stored in <dir>/<instanceId> (default ./sandbox-data)
   regions: RegionCfg[];
   restart: { maxPerWindow: number; windowMs: number; backoffMs: number[] };
   drainTimeoutMs: number; killTimeoutMs: number;
@@ -27,7 +28,7 @@ export function parseConfig(raw: any): ManagerCfg {
   });
   const restart = { ...DEFAULTS.restart, ...(raw.restart ?? {}) };
   if (!(restart.maxPerWindow >= 0) || !(restart.windowMs > 0) || !Array.isArray(restart.backoffMs) || !restart.backoffMs.length) bad("restart policy invalid");
-  return { masterUrl: raw.masterUrl, publicHost: raw.publicHost, serverEntry: raw.serverEntry, nodeBin: raw.nodeBin, regions, restart,
+  return { masterUrl: raw.masterUrl, publicHost: raw.publicHost, serverEntry: raw.serverEntry, nodeBin: raw.nodeBin, sandboxDataDir: raw.sandboxDataDir, regions, restart,
     drainTimeoutMs: raw.drainTimeoutMs ?? DEFAULTS.drainTimeoutMs, killTimeoutMs: raw.killTimeoutMs ?? DEFAULTS.killTimeoutMs };
 }
 export function checkInstance(i: any, ids: Set<string>, ports: Set<number>): InstanceCfg {

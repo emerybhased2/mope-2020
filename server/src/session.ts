@@ -31,7 +31,7 @@ const xpPct = (e: Entity) => { const p = progOf.get(canon(e.prog.name)); const l
 
 /** Build this tick's packets for one connection (world update first, then any event packets). */
 export function buildTick(game: Game, e: Entity, s: Session): Buffer[] {
-  const out: Buffer[] = [], R = VIEW_RADIUS, near = (x: number, y: number, pad = 0, id = -1) => (x - e.x) ** 2 + (y - e.y) ** 2 <= ((s.known.has(id) ? R * VIEW_HYSTERESIS : R) + pad) ** 2;   // already-known objects leave at 1.15R: no flicker at the edge
+  const out: Buffer[] = [], R = game.gameplay.viewRadius, near = (x: number, y: number, pad = 0, id = -1) => (x - e.x) ** 2 + (y - e.y) ** 2 <= ((s.known.has(id) ? R * VIEW_HYSTERESIS : R) + pad) ** 2;   // already-known objects leave at 1.15R: no flicker at the edge
   if (e.alive && s.lastAnimal !== e.prog.name) { out.push(animalChangedPacket(e)); s.lastAnimal = e.prog.name; }
   if (e.alive && e.prog.pendingChoices && !s.menuOpen) {
     const ch = e.prog.pendingChoices.filter(CLIENT_COMPATIBLE).map(n => ({ animal: clientAnimalId(n)!, variant: 0 }));

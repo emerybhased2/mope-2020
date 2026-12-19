@@ -66,7 +66,7 @@ test("add/remove at runtime validate uniqueness", async () => {
 test("sandbox instances: mode/controlPort validated; env carries MODE, CONTROL_PORT, SANDBOX_SECRET", async () => {
   const c = base() as any; c.regions[1].instances.push({ id: "sb-1", port: 7060, mode: "sandbox", controlPort: 7160 });
   const r = rig(); const m = new Manager(parseConfig(c), r.d, "ms", "sbs"); m.start("sb-1"); m.start("us-1"); await r.tick();
-  const e = r.spawned[0].env; assert.equal(e.MODE, "sandbox"); assert.equal(e.CONTROL_PORT, "7160"); assert.equal(e.SANDBOX_SECRET, "sbs");
+  const e = r.spawned[0].env; assert.equal(e.MODE, "sandbox"); assert.equal(e.CONTROL_PORT, "7160"); assert.equal(e.SANDBOX_SECRET, "sbs"); assert.equal(e.SANDBOX_DATA, "./sandbox-data/sb-1");
   assert.equal(r.spawned[1].env.MODE, "normal"); assert.equal(r.spawned[1].env.SANDBOX_SECRET, undefined);
   const bad = base() as any; bad.regions[0].instances[0].controlPort = 9000; assert.throws(() => parseConfig(bad), ConfigError);
   const bad2 = base() as any; bad2.regions[0].instances[0].mode = "creative"; assert.throws(() => parseConfig(bad2), ConfigError);

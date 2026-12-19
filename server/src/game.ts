@@ -25,6 +25,11 @@ export const DEFAULT_RULES: Readonly<Rules> = { paused: false, peaceful: false, 
 
 export type BotBehavior = "idle" | "wander";
 export interface AnimalMods { speedMul: number; radiusMul: number }
+/** Tunable gameplay values (Task 23). Defaults reproduce the constants they replace. */
+export interface Gameplay { spawnInvulnSeconds: number; predationRange: number; bodyOverlap: number; viewRadius: number; foodXpMultiplier: number; foodXp: Record<string, number> }
+export const DEFAULT_GAMEPLAY: Readonly<Gameplay> = { spawnInvulnSeconds: 3, predationRange: 1, bodyOverlap: PHYS.bodyOverlap, viewRadius: 1800, foodXpMultiplier: 1, foodXp: {} };
+export interface AbilityCfg { enabled: boolean; cooldownMul: number; durationMul: number }
+
 export interface Entity { bot?: BotBehavior; /** Sandbox admin state (Task 22): hp is a display percentage (the original damage model is unknown, nothing lowers it in normal play), god = cannot be eaten, frozen = cannot move */ hp: number; god?: boolean; frozen?: boolean; id: number; name: string; prog: Progress; x: number; y: number; tx: number; ty: number; alive: boolean; spectating: boolean; kills: number; invulnUntilTick: number; keptXp: number; deathReason: number; upgradeQueuedTick: number }
 export type GameEvent = { type: "ate"; id: number; food: string; xp: number } | { type: "killed"; killer: number; victim: number } | { type: "levelup"; id: number; choices: string[] };
 
@@ -35,7 +40,9 @@ export const CLIENT_COMPATIBLE = (name: string) => clientAnimalId(name) !== null
 export const AI_CLIENT_ID: Record<string, number> = { snail: 45, lemming: 60, chipmunk_ai: 33, duck: 58, duckling: 59 };
 
 export class Game {
-  readonly world: World; readonly mode: GameMode; rules: Rules = { ...DEFAULT_RULES }; env: Environment = { ...DEFAULT_ENV, biomeFoodMul: {} }; tick = 0; events: GameEvent[] = [];
+  readonly world: World; readonly mode: GameMode; rules: Rules = { ...DEFAULT_RULES }; env: Environment = { ...DEFAULT_ENV, biomeFoodMul: {} }; gameplay: Gameplay = { ...DEFAULT_GAMEPLAY, foodXp: {} };
+  /** Per-ability settings keyed by ability id. Stored and exposed; the engine implements no abilities yet, so nothing reads them (documented limitation). */
+  abilityCfg = new Map<number, AbilityCfg>(); tick = 0; events: GameEvent[] = [];
   readonly players = new Map<number, Entity>(); food = new Map<number, FoodItem>(); ai: AiCreature[];
   readonly statics: StaticObj[] = [];
   private nextId = 1; private rng: Rng; private foodRespawn: { atTick: number; type: string; biome: string }[] = []; private grid = new Map<string, number[]>();
@@ -75,7 +82,7 @@ export class Game {
 
   join(name: string, spectating: boolean): Entity {
     const sp = this.world.spawn.land, id = this.nextId++;
-    const e: Entity = { id, name: name.replace(/[<>]/g, "").slice(0, 20) || "Mope", prog: spawnAnimal("Mouse"), x: this.rng.range(sp.x - sp.w / 2, sp.x + sp.w / 2), y: this.rng.range(sp.y - sp.h / 2, sp.y + sp.h / 2), tx: 0, ty: 0, alive: !spectating, spectating, kills: 0, invulnUntilTick: this.tick + TICK_HZ * 3, keptXp: 0, hp: 100, deathReason: 0, upgradeQueuedTick: -1 };
+    const e: Entity = { id, name: name.replace(/[<>]/g, "").slice(0, 20) || "Mope", prog: spawnAnimal("Mouse"), x: this.rng.range(sp.x - sp.w / 2, sp.x + sp.w / 2), y: this.rng.range(sp.y - sp.h / 2, sp.y + sp.h / 2), tx: 0, ty: 0, alive: !spectating, spectating, kills: 0, invulnUntilTick: this.tick + Math.round(this.gameplay.spawnInvulnSeconds * TICK_HZ), keptXp: 0, hp: 100, deathReason: 0, upgradeQueuedTick: -1 };
     e.tx = e.x; e.ty = e.y; this.players.set(id, e); return e;
   }
   /** A spectator who presses Play becomes a live Mouse. */
@@ -106,7 +113,7 @@ export class Game {
       const R = this.radiusFor(p) + PHYS.foodRadius;
       for (const f of this.nearbyFood(p.x, p.y, R)) {
         const t = FOOD.find(x => x.key === f.type)!; if (!canEat(t, p.prog.tier)) continue;
-        const xp = xpFor(t, p.prog.tier); this.eatFood(f); this.award(p, xp); this.events.push({ type: "ate", id: p.id, food: f.type, xp });
+        const xp = xpFor(t, p.prog.tier) * this.gameplay.foodXpMultiplier * (this.gameplay.foodXp[f.type] ?? 1); this.eatFood(f); this.award(p, xp); this.events.push({ type: "ate", id: p.id, food: f.type, xp });
       }
     }
     for (const c of this.ai) {                                 // AI creatures wander/flee, can be eaten
@@ -119,7 +126,7 @@ export class Game {
     }
     for (const a of live) for (const b of live) {              // predator eats prey on contact (tail-bites/HP: Task 14+)
       if (this.rules.peaceful || a === b || !a.alive || !b.alive || this.rules.invulnerable || b.god || b.invulnUntilTick > this.tick || a.invulnUntilTick > this.tick) continue;
-      if (relation(a.prog.tier, b.prog.tier) === "prey" && Math.hypot(a.x - b.x, a.y - b.y) < this.radiusFor(a) * 0.8 + this.radiusFor(b) * 0.2) {
+      if (relation(a.prog.tier, b.prog.tier) === "prey" && Math.hypot(a.x - b.x, a.y - b.y) < (this.radiusFor(a) * 0.8 + this.radiusFor(b) * 0.2) * this.gameplay.predationRange) {
         this.award(a, killReward(b.prog)); a.kills++; b.alive = false; b.deathReason = 1; b.keptXp = respawn(b.prog).xp; this.events.push({ type: "killed", killer: a.id, victim: b.id });
       }
     }
@@ -136,7 +143,7 @@ export class Game {
     }
     for (let i = 0; i < live.length; i++) for (let j = i + 1; j < live.length; j++) {
       const a = live[i], b = live[j]; if (relation(a.prog.tier, b.prog.tier) !== "neutral") continue;
-      let dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy); if (d < 1e-6) { dx = 1; dy = 0; d = 1e-6; } const min = (this.radiusFor(a) + this.radiusFor(b)) * PHYS.bodyOverlap;
+      let dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy); if (d < 1e-6) { dx = 1; dy = 0; d = 1e-6; } const min = (this.radiusFor(a) + this.radiusFor(b)) * this.gameplay.bodyOverlap;
       if (d < min) { const k = (min - d) / 2 / d; a.x -= dx * k; a.y -= dy * k; b.x += dx * k; b.y += dy * k; }
     }
     for (const p of live) clamp(p);

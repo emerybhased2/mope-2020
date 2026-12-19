@@ -7,6 +7,8 @@ import { SPAWNABLE_FOOD } from "../../food/src/food.js";
 import { biomeAt, DEFAULT_CONFIG, type Biome, type WorldConfig } from "../../world-generation/src/index.js";
 import { choicesFor, chooseUpgrade } from "../../gameplay/src/rules.js";
 import type { GameServer } from "./net.js";
+import * as St from "./settings.js";
+import { SettingsError, type SettingsDoc, SettingsStore } from "./settings.js";
 
 export class SandboxError extends Error { constructor(public status: number, m: string) { super(m); } }
 const RULE_KEYS: Record<keyof Rules, "boolean" | "number"> = { paused: "boolean", peaceful: "boolean", xpMultiplier: "number", invulnerable: "boolean" };
@@ -19,7 +21,8 @@ export class Sandbox {
     const rec: AuditEntry = { at: Date.now(), action, args, ok: true };
     try { const r = f(); rec.result = r; return r; } catch (e) { rec.ok = false; rec.error = (e as Error).message; throw e; } finally { this.audit.push(rec); if (this.audit.length > 200) this.audit.shift(); }
   }
-  constructor(private srv: GameServer) { if (srv.game.mode !== "sandbox") throw new SandboxError(403, "not_a_sandbox_server"); }
+  store?: SettingsStore;
+  constructor(private srv: GameServer, dataDir?: string) { if (dataDir) this.store = new SettingsStore(dataDir); if (srv.game.mode !== "sandbox") throw new SandboxError(403, "not_a_sandbox_server"); }
   private get game(): Game { return this.srv.game; }
   status() {
     const g = this.game;
@@ -54,7 +57,7 @@ export class Sandbox {
         for (const [c, n] of Object.entries(v as object)) { if (!(c in DEFAULT_CONFIG.counts)) throw new SandboxError(400, `unknown_count:${c}`); if (!Number.isInteger(n) || (n as number) < 0 || (n as number) > 2000) throw new SandboxError(400, `bad_value:counts.${c}`); (next.counts as any)[c] = n; }
       } else throw new SandboxError(400, `unknown_setting:${k}`);
     }
-    const old = this.game, g = new Game(next, "sandbox"); g.rules = old.rules; g.animalMods = old.animalMods; g.env = old.env; if (Object.keys(g.env.biomeFoodMul).length) g.rescatterFood();
+    const old = this.game, g = new Game(next, "sandbox"); g.rules = old.rules; g.animalMods = old.animalMods; g.env = old.env; g.gameplay = old.gameplay; g.abilityCfg = old.abilityCfg; if (Object.keys(g.env.biomeFoodMul).length) g.rescatterFood();
     this.srv.kickAll(); this.srv.game = g; return { config: next };
   }
   // ---- Task 21: world administration ----
@@ -221,4 +224,25 @@ export class Sandbox {
       default: throw new SandboxError(400, `unknown_command:${cmd}`);
     }
   }
+
+  // ---- Task 23: unified settings ----
+  private biomes() { return this.game.world.biomes.map(b => b.biome as string); }
+  private wrap<T>(f: () => T): T { try { return f(); } catch (e) { if (e instanceof SettingsError) throw new SandboxError(e.status, e.message); throw e; } }
+  getSettings() { return { settings: St.current(this.game, this.srv), defaults: St.defaults(), abilities: St.abilityList(), enforcedAbilities: false }; }
+  /** Validate the whole patch first (nothing changes on error), apply, autosave as "current". */
+  applySettings(patch: unknown) {
+    return this.run("settings", patch, () => this.wrap(() => {
+      const next = St.merge(St.current(this.game, this.srv), patch, this.biomes()); const biomeChanged = JSON.stringify(next.environment.biomeFoodMul) !== JSON.stringify(this.game.env.biomeFoodMul);
+      St.apply(next, this.game, this.srv); if (biomeChanged) this.game.rescatterFood(); this.store?.save("current", next); return next;
+    }));
+  }
+  resetSettings() { return this.run("settings.reset", {}, () => { const d = St.defaults(); const had = Object.keys(this.game.env.biomeFoodMul).length > 0; St.apply(d, this.game, this.srv); if (had) this.game.rescatterFood(); this.store?.save("current", d); return d; }); }
+  private presets() { if (!this.store) throw new SandboxError(501, "no_data_dir"); return this.store; }
+  listPresets() { return { presets: this.presets().list() }; }
+  savePreset(name: unknown) { return this.run("preset.save", { name }, () => this.wrap(() => { this.presets().save(String(name), St.current(this.game, this.srv)); return { saved: name }; })); }
+  /** Presets are applied as a full document: anything not in the preset returns to its default. */
+  loadPreset(name: unknown) { return this.run("preset.load", { name }, () => this.wrap(() => { const doc = this.presets().load(String(name)); const next = St.merge(St.defaults(), doc, this.biomes()); const had = JSON.stringify(next.environment.biomeFoodMul) !== JSON.stringify(this.game.env.biomeFoodMul); St.apply(next, this.game, this.srv); if (had) this.game.rescatterFood(); this.store?.save("current", next); return next; })); }
+  deletePreset(name: unknown) { return this.run("preset.delete", { name }, () => this.wrap(() => { this.presets().delete(String(name)); return { deleted: name }; })); }
+  /** Called at server start: re-apply the autosaved settings. */
+  restoreSettings(): boolean { if (!this.store?.has("current")) return false; try { const next = St.merge(St.defaults(), this.store.load("current"), this.biomes()); St.apply(next, this.game, this.srv); if (Object.keys(next.environment.biomeFoodMul).length) this.game.rescatterFood(); return true; } catch { return false; } }
 }
