@@ -22,6 +22,14 @@ for i in store["catalog"]:
 sh = {s["key"]: s for s in store["shelves"]}
 bundles = [{"id": p["id"], "price": p["basePrice"], "currency": p["currency"], "tag": p["tag"], "items": [c["itemId"] for c in p["bundleContents"]]} for p in sh["bundles"]["products"]]
 daily = [p["id"] for p in sh["daily"]["products"]]
+# extra deals (shared/data/store-packs.json): price = sum of live item prices less the pack's discount (reconstructed); items must exist in the live catalogue
+_extra = ROOT / "shared/data/store-packs.json"
+if _extra.exists():
+    _byid = {x["id"]: x for x in skins}
+    for xp in json.loads(_extra.read_text())["packs"]:
+        assert xp["items"] and all(i in _byid and _byid[i]["currency"] == xp["currency"] for i in xp["items"]), xp["id"]
+        total = sum(_byid[i]["price"] for i in xp["items"])
+        bundles.append({"id": xp["id"], "price": round(total * (100 - xp["discountPercent"]) / 100), "currency": xp["currency"], "tag": xp["tag"], "items": xp["items"]})
 pk = []
 for p in packs:
     f = img / "currency-packs" / p["sku"] / "card-v2.webp"

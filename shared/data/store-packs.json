@@ -1,0 +1,65 @@
+{
+ "_about": "Extra deals merged into shared/data/store.json by build_store_data.py. NOT live content: item lists are the project owner's 'locked skins' list (pasted from the fandom wiki Skins page, which blocked automated fetch with 403); price = sum of the items' live prices x (1 - discountPercent/100), a reconstructed discount. Wiki entries absent from the live catalogue are listed in `unmatched`.",
+ "packs": [
+  {
+   "id": "locked-pack",
+   "tag": "LOCKED",
+   "currency": "MOPECOINS",
+   "discountPercent": 15,
+   "items": [
+    "hippopotamus_pygmy",
+    "boa_tree",
+    "ostrich_ruffled",
+    "sabertooth_tiger_margala",
+    "komodo_dragon_night",
+    "mouse_purple",
+    "mammoth_black",
+    "black_widow_queen",
+    "cassowary_cotton",
+    "pterodactyl_emerald",
+    "phoenix_alpha",
+    "rhinoceros_woolly",
+    "zebra_okapi",
+    "giant_spider_goliath",
+    "king_crab_amethyst",
+    "yeti_emerald",
+    "kraken_chromatic",
+    "dragon_knight",
+    "lava_monster_titanite",
+    "trex_ember",
+    "sea_monster_sapphire",
+    "donkey_zonkey",
+    "bear_panda",
+    "crocodile_giant",
+    "shark_hammerhead",
+    "shark_tiger",
+    "toucan_prisma",
+    "orca_albino",
+    "elephant_white",
+    "giant_scorpion_carnelian",
+    "dino_monster_citrine",
+    "blue_whale_albino"
+   ]
+  },
+  {
+   "id": "locked-pack-gems",
+   "tag": "LOCKED",
+   "currency": "GEMS",
+   "discountPercent": 15,
+   "items": [
+    "king_dragon_queen_celeste",
+    "king_dragon_queen_scarlet",
+    "king_dragon_stan"
+   ]
+  }
+ ],
+ "unmatched": [
+  "Amethyst Monster (8000 coins)",
+  "Azure Bringer (30000 coins)",
+  "King Ripper (1800 gems)",
+  "King Shah (1500 gems)"
+ ],
+ "pending": [
+  "cosmic-pack: list not supplied yet"
+ ]
+}

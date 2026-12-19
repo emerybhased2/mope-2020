@@ -15,8 +15,8 @@ async function boot(now = () => Date.UTC(2026, 11, 19, 12)) {
   return { call, user, acc, close: () => { srv.close(); srv.closeAllConnections(); } };
 }
 
-test("catalogue is the live snapshot: 356 skins, 3 bundles, 12 packs, two currencies", () => {
-  const c = loadCatalog(); assert.equal(c.skins.length, 356); assert.equal(c.bundles.length, 3); assert.equal(c.packs.length, 12); assert.deepEqual(Object.keys(c.currencies).sort(), ["GEMS", "MOPECOINS"]);
+test("catalogue is the live snapshot: 356 skins, 5 bundles (3 live + 2 locked packs), 12 packs, two currencies", () => {
+  const c = loadCatalog(); assert.equal(c.skins.length, 356); assert.equal(c.bundles.length, 5); assert.equal(c.packs.length, 12); assert.deepEqual(Object.keys(c.currencies).sort(), ["GEMS", "MOPECOINS"]);
   assert.ok(c.bundles.every(b => b.items.every(i => c.skins.some(s => s.id === i))), "bundle items exist");
 });
 
@@ -58,4 +58,11 @@ test("earn rule and legacy accounts without economy fields", async () => {
   assert.equal(earnCoins(1000, 2), 30); assert.equal(earnCoins(1e9, 0), 5000);
   const t = await boot(); try { const u = await t.user("legacy"); const a = (t.acc as any).store.byId(u.id); delete a.profile.gems; delete a.profile.inventory; delete a.profile.loadout; assert.equal((await t.call("GET", "/api/store", undefined, u.token)).json.wallet.GEMS, 0);
     await t.acc.recordGame(u.id, { xp: 1000, kills: 2, died: true, tier: 2 }); assert.equal((await t.call("GET", "/api/me", undefined, u.token)).json.account.profile.coins, 30); } finally { t.close(); }
+});
+test("locked packs: coin pack priced in MopeCoins, gem pack in Gems, every item in the live catalogue, 15% under list", () => {
+  const c = loadCatalog(), byId = new Map(c.skins.map(s => [s.id, s]));
+  for (const [id, cur, n] of [["locked-pack", "MOPECOINS", 32], ["locked-pack-gems", "GEMS", 3]] as const) {
+    const b = c.bundles.find(x => x.id === id)!; assert.ok(b && b.currency === cur && b.items.length === n && b.tag === "LOCKED");
+    const list = b.items.reduce((a, i) => a + byId.get(i)!.price, 0); assert.ok(b.items.every(i => byId.get(i)!.currency === cur)); assert.equal(b.price, Math.round(list * 0.85));
+  }
 });
