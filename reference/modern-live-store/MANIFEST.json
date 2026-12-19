@@ -1,0 +1,2586 @@
+{
+ "fetchedAt": "2026-12-19T19:34:09Z",
+ "ua": "mopeio-2020-archive-research/0.1",
+ "endpoints": {
+  "/store": 200,
+  "/currency-bundles": 200
+ },
+ "files": [
+  {
+   "url": "https://s3.mope.io/mope-prod/currency-packs/bundle_gems_100/card-v1.webp",
+   "status": 200,
+   "bytes": 10722,
+   "sha256": "ed9ce6b48629f08a4d54924b76258739837c0c56d22708afbe94933bf6a171c3",
+   "path": "img/s3.mope.io/mope-prod/currency-packs/bundle_gems_100/card-v1.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/currency-packs/bundle_gems_12500/card-v1.webp",
+   "status": 200,
+   "bytes": 10722,
+   "sha256": "ed9ce6b48629f08a4d54924b76258739837c0c56d22708afbe94933bf6a171c3",
+   "path": "img/s3.mope.io/mope-prod/currency-packs/bundle_gems_12500/card-v1.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/currency-packs/bundle_gems_1600/card-v1.webp",
+   "status": 200,
+   "bytes": 10722,
+   "sha256": "ed9ce6b48629f08a4d54924b76258739837c0c56d22708afbe94933bf6a171c3",
+   "path": "img/s3.mope.io/mope-prod/currency-packs/bundle_gems_1600/card-v1.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/currency-packs/bundle_gems_300/card-v1.webp",
+   "status": 200,
+   "bytes": 10722,
+   "sha256": "ed9ce6b48629f08a4d54924b76258739837c0c56d22708afbe94933bf6a171c3",
+   "path": "img/s3.mope.io/mope-prod/currency-packs/bundle_gems_300/card-v1.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/currency-packs/bundle_gems_5000/card-v1.webp",
+   "status": 200,
+   "bytes": 10722,
+   "sha256": "ed9ce6b48629f08a4d54924b76258739837c0c56d22708afbe94933bf6a171c3",
+   "path": "img/s3.mope.io/mope-prod/currency-packs/bundle_gems_5000/card-v1.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/currency-packs/bundle_gems_700/card-v1.webp",
+   "status": 200,
+   "bytes": 10722,
+   "sha256": "ed9ce6b48629f08a4d54924b76258739837c0c56d22708afbe94933bf6a171c3",
+   "path": "img/s3.mope.io/mope-prod/currency-packs/bundle_gems_700/card-v1.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/currency-packs/bundle_mopecoins_100000/card-v1.webp",
+   "status": 200,
+   "bytes": 6616,
+   "sha256": "7f7fc714f0b0c40cc7aab0d67318a848fefa5b5be126db21acbfe72f721389bd",
+   "path": "img/s3.mope.io/mope-prod/currency-packs/bundle_mopecoins_100000/card-v1.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/currency-packs/bundle_mopecoins_14000/card-v1.webp",
+   "status": 200,
+   "bytes": 6616,
+   "sha256": "7f7fc714f0b0c40cc7aab0d67318a848fefa5b5be126db21acbfe72f721389bd",
+   "path": "img/s3.mope.io/mope-prod/currency-packs/bundle_mopecoins_14000/card-v1.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/currency-packs/bundle_mopecoins_2000/card-v4.webp",
+   "status": 200,
+   "bytes": 6616,
+   "sha256": "7f7fc714f0b0c40cc7aab0d67318a848fefa5b5be126db21acbfe72f721389bd",
+   "path": "img/s3.mope.io/mope-prod/currency-packs/bundle_mopecoins_2000/card-v4.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/currency-packs/bundle_mopecoins_250000/card-v2.webp",
+   "status": 200,
+   "bytes": 6616,
+   "sha256": "7f7fc714f0b0c40cc7aab0d67318a848fefa5b5be126db21acbfe72f721389bd",
+   "path": "img/s3.mope.io/mope-prod/currency-packs/bundle_mopecoins_250000/card-v2.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/currency-packs/bundle_mopecoins_32000/card-v1.webp",
+   "status": 200,
+   "bytes": 6616,
+   "sha256": "7f7fc714f0b0c40cc7aab0d67318a848fefa5b5be126db21acbfe72f721389bd",
+   "path": "img/s3.mope.io/mope-prod/currency-packs/bundle_mopecoins_32000/card-v1.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/currency-packs/bundle_mopecoins_6000/card-v2.webp",
+   "status": 200,
+   "bytes": 6616,
+   "sha256": "7f7fc714f0b0c40cc7aab0d67318a848fefa5b5be126db21acbfe72f721389bd",
+   "path": "img/s3.mope.io/mope-prod/currency-packs/bundle_mopecoins_6000/card-v2.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/arctic_fox_classic/arctic_fox.ui.webp",
+   "status": 200,
+   "bytes": 7432,
+   "sha256": "5eae8e9976f08b320e67ab27e90a5d9f97433dac607f466b8f5cf1759171e1fb",
+   "path": "img/s3.mope.io/mope-prod/items/arctic_fox_classic/arctic_fox.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/arctic_fox_gold_trim/arctic_fox.ui.webp",
+   "status": 200,
+   "bytes": 23958,
+   "sha256": "3c9325f854390a5b6db8ad07ae85de135a7c47f0e59cd19cdf46621aa6a7ba72",
+   "path": "img/s3.mope.io/mope-prod/items/arctic_fox_gold_trim/arctic_fox.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/arctic_fox_ice/arctic_fox.ui.webp",
+   "status": 200,
+   "bytes": 17526,
+   "sha256": "2ab297cc88589ed20bbb0e0486ed2ab996b9923438527b3b167953c9997c741f",
+   "path": "img/s3.mope.io/mope-prod/items/arctic_fox_ice/arctic_fox.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/arctic_hare_classic/arctic_hare.ui.webp",
+   "status": 200,
+   "bytes": 12550,
+   "sha256": "99c0277c51c1b911a40bdad2679ff0e27e1a3993d3c561bed86dd5c9627c58a2",
+   "path": "img/s3.mope.io/mope-prod/items/arctic_hare_classic/arctic_hare.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/arctic_hare_gold_trim/arctic_hare.ui.webp",
+   "status": 200,
+   "bytes": 19240,
+   "sha256": "5da3e3b593e0540b8377a2f9d6c387f3f4c0ab124bf4a4e9f7422854a1094c4a",
+   "path": "img/s3.mope.io/mope-prod/items/arctic_hare_gold_trim/arctic_hare.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/armadillo_classic/armadillo.ui.webp",
+   "status": 200,
+   "bytes": 13034,
+   "sha256": "526498695f10e383fdc3f84ea35bf263d5a4e82240055116a0c2a5b9633ad8fb",
+   "path": "img/s3.mope.io/mope-prod/items/armadillo_classic/armadillo.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/armadillo_gold_trim/armadillo.ui.webp",
+   "status": 200,
+   "bytes": 12666,
+   "sha256": "42719a4b1606346a0f0914782016309272648813698be8a159c78cfbae7c1741",
+   "path": "img/s3.mope.io/mope-prod/items/armadillo_gold_trim/armadillo.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/bear_classic/bear.ui.webp",
+   "status": 200,
+   "bytes": 18276,
+   "sha256": "c75e28a987be84fba109729af649c508e86b6ba568c45354fad6b9b1269a79e8",
+   "path": "img/s3.mope.io/mope-prod/items/bear_classic/bear.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/bear_gold_trim/bear.ui.webp",
+   "status": 200,
+   "bytes": 8786,
+   "sha256": "a1039d64c63f218b433f91aeb7899c9b45ef4829c30fcd999f458585740d900a",
+   "path": "img/s3.mope.io/mope-prod/items/bear_gold_trim/bear.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/bear_panda/bear.ui.webp",
+   "status": 200,
+   "bytes": 8850,
+   "sha256": "3a6b3f44fd45a63fb18564f52f595e9a915eaa0af20d05e36762e9ad3bb298c0",
+   "path": "img/s3.mope.io/mope-prod/items/bear_panda/bear.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/bison_classic/bison.ui.webp",
+   "status": 200,
+   "bytes": 20628,
+   "sha256": "1c5588e20da72af369868379c80768e92964b0a7619912090fe68088bc21f64e",
+   "path": "img/s3.mope.io/mope-prod/items/bison_classic/bison.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/bison_gold_trim/bison.ui.webp",
+   "status": 200,
+   "bytes": 22642,
+   "sha256": "c426a83e461eefdfa2f1627c1d3c7861de48ba9f5d9c61f4ac9fea4066ca46de",
+   "path": "img/s3.mope.io/mope-prod/items/bison_gold_trim/bison.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/bison_titan/bison.ui.webp",
+   "status": 200,
+   "bytes": 19610,
+   "sha256": "8dd0c162701596e04453717e2a94358c10077bc58b6def52219f0a09eb707f6b",
+   "path": "img/s3.mope.io/mope-prod/items/bison_titan/bison.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/black_dragon_classic/black_dragon.ui.webp",
+   "status": 200,
+   "bytes": 13788,
+   "sha256": "5f576bf94da0bed2aa303ea8f3636d0781492b0f014c42451a7bf1f25cdff3b7",
+   "path": "img/s3.mope.io/mope-prod/items/black_dragon_classic/black_dragon.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/black_dragon_community25_aurorablackdragon/black_dragon.ui.webp",
+   "status": 200,
+   "bytes": 41982,
+   "sha256": "6d2c7cd57a70aaf2e5e9766d618b4cbce5ed454665b47e5a04cb588f11d6588c",
+   "path": "img/s3.mope.io/mope-prod/items/black_dragon_community25_aurorablackdragon/black_dragon.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/black_dragon_gold/black_dragon.ui.webp",
+   "status": 200,
+   "bytes": 38146,
+   "sha256": "8ff504e685a1ae895c918e839d70c249153969120f897da594a9b8dab8caa3a4",
+   "path": "img/s3.mope.io/mope-prod/items/black_dragon_gold/black_dragon.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/black_widow_bloodwidow_spider/black_widow.ui.webp",
+   "status": 200,
+   "bytes": 48210,
+   "sha256": "7a8d41f676be2155c6db782e4253ba1365cd0e87dc3685c9c2114703deb73e4c",
+   "path": "img/s3.mope.io/mope-prod/items/black_widow_bloodwidow_spider/black_widow.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/black_widow_classic/black_widow.ui.webp",
+   "status": 200,
+   "bytes": 18740,
+   "sha256": "8552b97acd1b9294b20ce7b71f67f53021aabcc56550477f8968f8c8830153f6",
+   "path": "img/s3.mope.io/mope-prod/items/black_widow_classic/black_widow.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/black_widow_gold/black_widow.ui.webp",
+   "status": 200,
+   "bytes": 22566,
+   "sha256": "6a340ffc0d63c9ea76872f611a1bdea6b375b4faed8afeccb0b70a4549e97207",
+   "path": "img/s3.mope.io/mope-prod/items/black_widow_gold/black_widow.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/black_widow_queen/black_widow.ui.webp",
+   "status": 200,
+   "bytes": 22332,
+   "sha256": "725065eda8f227bcf6825359bdabd609f5d4e83fa563231cb1f8b76306a537a6",
+   "path": "img/s3.mope.io/mope-prod/items/black_widow_queen/black_widow.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/blue_whale_albino/blue_whale.ui.webp",
+   "status": 200,
+   "bytes": 10430,
+   "sha256": "fdc65ebcf9e73b2ed2dac1110a40fdb10b84a026c3f1c222c040c7e66eddfa85",
+   "path": "img/s3.mope.io/mope-prod/items/blue_whale_albino/blue_whale.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/blue_whale_classic/blue_whale.ui.webp",
+   "status": 200,
+   "bytes": 15492,
+   "sha256": "adf13195dc4b6d512e9f38c093746cf2e4d14d70d00a1be5f6ea4b5e2be747b5",
+   "path": "img/s3.mope.io/mope-prod/items/blue_whale_classic/blue_whale.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/blue_whale_gold/blue_whale.ui.webp",
+   "status": 200,
+   "bytes": 11582,
+   "sha256": "085a058ad61763baec34e00ea50a083fb74c2ed44604dd42b5efaa0539e87865",
+   "path": "img/s3.mope.io/mope-prod/items/blue_whale_gold/blue_whale.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/blue_whale_moby_dick/blue_whale.ui.webp",
+   "status": 200,
+   "bytes": 21072,
+   "sha256": "e6e7394854812ca803bf3f8e6c1429152cfec27a7cb48392ed058e9ae1864f66",
+   "path": "img/s3.mope.io/mope-prod/items/blue_whale_moby_dick/blue_whale.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/boa_classic/boa.ui.webp",
+   "status": 200,
+   "bytes": 22350,
+   "sha256": "272ec93cdfd3ed93b5275aea5b616695a439cae4fac8a266a90e3216e23f3f76",
+   "path": "img/s3.mope.io/mope-prod/items/boa_classic/boa.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/boa_gold/boa.ui.webp",
+   "status": 200,
+   "bytes": 29792,
+   "sha256": "dc5d12f0df6484d1cc7e6da51d3bb1186a2b0f2c81f902173ab32a0cbf420d06",
+   "path": "img/s3.mope.io/mope-prod/items/boa_gold/boa.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/boa_ssscarf/boa.ui.webp",
+   "status": 200,
+   "bytes": 31402,
+   "sha256": "a4f6da966c5c0ec84df226da5cf0d78923374c83556de3d7e48ab1e897876ca8",
+   "path": "img/s3.mope.io/mope-prod/items/boa_ssscarf/boa.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/boa_tree/boa.ui.webp",
+   "status": 200,
+   "bytes": 28988,
+   "sha256": "19f01fba6313c75bc0ddf37bba7ffaf27ac22f36645e7445a5f39b163dc95f26",
+   "path": "img/s3.mope.io/mope-prod/items/boa_tree/boa.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/camel_classic/camel.ui.webp",
+   "status": 200,
+   "bytes": 15108,
+   "sha256": "f44e4493df4ad40c8576dbb4395b181555b113ecdde228765b3d7f870aa30a20",
+   "path": "img/s3.mope.io/mope-prod/items/camel_classic/camel.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/camel_gold_trim/camel.ui.webp",
+   "status": 200,
+   "bytes": 14662,
+   "sha256": "d7bb5d90f5fc9f644bc47b31e956b8169d271c322c8973cbfc1ee74736a86855",
+   "path": "img/s3.mope.io/mope-prod/items/camel_gold_trim/camel.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/cassowary_basilisk/cassowary.ui.webp",
+   "status": 200,
+   "bytes": 49456,
+   "sha256": "c682ce95b1216092ec0ccb34ac3192f0d3be6600345652b0aba704ae73047e25",
+   "path": "img/s3.mope.io/mope-prod/items/cassowary_basilisk/cassowary.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/cassowary_classic/cassowary.ui.webp",
+   "status": 200,
+   "bytes": 17740,
+   "sha256": "01349caea49eb8e919840444e7c62a7fa80f3bced211e114437c8cdb27ec60c3",
+   "path": "img/s3.mope.io/mope-prod/items/cassowary_classic/cassowary.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/cassowary_cotton/cassowary.ui.webp",
+   "status": 200,
+   "bytes": 20484,
+   "sha256": "ef80bb139f74d9561581ca48935e2002b51aab6bb7ee26d84bdf3556d19ae820",
+   "path": "img/s3.mope.io/mope-prod/items/cassowary_cotton/cassowary.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/cassowary_gold/cassowary.ui.webp",
+   "status": 200,
+   "bytes": 20470,
+   "sha256": "e58707ee066b1d8641ca88a883f37fdb35ca18da5068220b8ea36806c3d3488f",
+   "path": "img/s3.mope.io/mope-prod/items/cassowary_gold/cassowary.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/cassowary_pastel/cassowary.ui.webp",
+   "status": 200,
+   "bytes": 37740,
+   "sha256": "667f2f9fb76b323b33a3c59755b01135a6e88b49da822af6f196e1f3cdb20c91",
+   "path": "img/s3.mope.io/mope-prod/items/cassowary_pastel/cassowary.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/cheetah_classic/cheetah.ui.webp",
+   "status": 200,
+   "bytes": 7614,
+   "sha256": "bac03e8124117a91f3895f51083e5d50500fe2e13091167fa7b48268ebf9c8a6",
+   "path": "img/s3.mope.io/mope-prod/items/cheetah_classic/cheetah.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/cheetah_genie/cheetah.ui.webp",
+   "status": 200,
+   "bytes": 65308,
+   "sha256": "db8a8ac145cfc67b080265b9ddb6250d24e6d6999881d05939f0fb68a740f287",
+   "path": "img/s3.mope.io/mope-prod/items/cheetah_genie/cheetah.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/cheetah_gold_trim/cheetah.ui.webp",
+   "status": 200,
+   "bytes": 13578,
+   "sha256": "db53787dbad7b0f2ff50ef10a43833ac75858ec0cf2a9cf6335bd25dd2cb767d",
+   "path": "img/s3.mope.io/mope-prod/items/cheetah_gold_trim/cheetah.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/cheetah_witch/cheetah.ui.webp",
+   "status": 200,
+   "bytes": 15666,
+   "sha256": "ca42e8ec766523136eaaaea80127c69fb331b4c8dcf50b97638f2a3537647c35",
+   "path": "img/s3.mope.io/mope-prod/items/cheetah_witch/cheetah.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/chicken_classic/chicken.ui.webp",
+   "status": 200,
+   "bytes": 13346,
+   "sha256": "7c788284b913787a55a3a40b4f322aa08f12fd4ecd44abd2c88d2c8afca8d353",
+   "path": "img/s3.mope.io/mope-prod/items/chicken_classic/chicken.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/chicken_gold_trim/chicken.ui.webp",
+   "status": 200,
+   "bytes": 9350,
+   "sha256": "fe61cb49762c77158f990c8347121bd9dcb83acbb3da107981eb0ae4e1473155",
+   "path": "img/s3.mope.io/mope-prod/items/chicken_gold_trim/chicken.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/chicken_mope_fried/chicken.ui.webp",
+   "status": 200,
+   "bytes": 12120,
+   "sha256": "eaabbb5a6d66c07ac9d195156bf4afa333836d8ef058a862d0e2335c50b0040b",
+   "path": "img/s3.mope.io/mope-prod/items/chicken_mope_fried/chicken.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/chipmunk_classic/chipmunk.ui.webp",
+   "status": 200,
+   "bytes": 19854,
+   "sha256": "f768f6104854f00be3bf0ccc6ef42834728d4fccb642ef1798079352ae2cbcfa",
+   "path": "img/s3.mope.io/mope-prod/items/chipmunk_classic/chipmunk.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/chipmunk_gold_trim/chipmunk.ui.webp",
+   "status": 200,
+   "bytes": 22114,
+   "sha256": "aaad2297a50737dadd9d6fb5b736fc60694d0817ed78b9195938077d005c81df",
+   "path": "img/s3.mope.io/mope-prod/items/chipmunk_gold_trim/chipmunk.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/cobra_celestial/cobra.ui.webp",
+   "status": 200,
+   "bytes": 20766,
+   "sha256": "4cd145f5f024f9238e531512aa56c3acc71291589b0eb2f94588e92e562a7d59",
+   "path": "img/s3.mope.io/mope-prod/items/cobra_celestial/cobra.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/cobra_classic/cobra.ui.webp",
+   "status": 200,
+   "bytes": 22716,
+   "sha256": "a1d212a42bfa71f4faa4e91d6cd0ed54690b65b1520d68781dbdeae48b6c7c4f",
+   "path": "img/s3.mope.io/mope-prod/items/cobra_classic/cobra.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/cobra_gold_trim/cobra.ui.webp",
+   "status": 200,
+   "bytes": 14754,
+   "sha256": "30575301950fac82779c214fbc388de6cf9cbf9c1033e7a24389596ff70c824b",
+   "path": "img/s3.mope.io/mope-prod/items/cobra_gold_trim/cobra.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/crab_classic/crab.ui.webp",
+   "status": 200,
+   "bytes": 16948,
+   "sha256": "7e7985716bed1f9b4b383ad0149ef3715a737a04c00ec37a597ff9a95317b8da",
+   "path": "img/s3.mope.io/mope-prod/items/crab_classic/crab.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/crab_dark_matter/crab.ui.webp",
+   "status": 200,
+   "bytes": 48162,
+   "sha256": "976b8160a1119215257d5eb9923cca1aaaf6bc06b3e0aaf367010c8ad2c9d507",
+   "path": "img/s3.mope.io/mope-prod/items/crab_dark_matter/crab.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/crab_gold_trim/crab.ui.webp",
+   "status": 200,
+   "bytes": 17140,
+   "sha256": "d218e0b78df84f3ac121f192aec544132a4291215997b62a0248198c6bd45015",
+   "path": "img/s3.mope.io/mope-prod/items/crab_gold_trim/crab.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/crab_metallic/crab.ui.webp",
+   "status": 200,
+   "bytes": 54744,
+   "sha256": "1d9380afedf2528dba9d713507fa5883f15d17d17d36e84bd9e620c0ef15be18",
+   "path": "img/s3.mope.io/mope-prod/items/crab_metallic/crab.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/crocodile_classic/crocodile.ui.webp",
+   "status": 200,
+   "bytes": 18800,
+   "sha256": "f7ae787b7cb1b52f96a60ca7f1720147cb95be17cb28908a2286abd0dfbc9704",
+   "path": "img/s3.mope.io/mope-prod/items/crocodile_classic/crocodile.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/crocodile_giant/crocodile.ui.webp",
+   "status": 200,
+   "bytes": 28658,
+   "sha256": "8dcad1b32bf96184968c63240f431176690e651fc3d499777eb547c7a76855d2",
+   "path": "img/s3.mope.io/mope-prod/items/crocodile_giant/crocodile.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/crocodile_gold_trim/crocodile.ui.webp",
+   "status": 200,
+   "bytes": 21772,
+   "sha256": "712dffbe45cd100810623c43abcdf0fb73bbc54784d654a0febaf48362cbfb01",
+   "path": "img/s3.mope.io/mope-prod/items/crocodile_gold_trim/crocodile.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/crocodile_lemonade/crocodile.ui.webp",
+   "status": 200,
+   "bytes": 33360,
+   "sha256": "59c6f58302d55ada0b945b208b95cb03b0054a90c56f0f807b16ae8d7caa89a0",
+   "path": "img/s3.mope.io/mope-prod/items/crocodile_lemonade/crocodile.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/crocodile_slimy/crocodile.ui.webp",
+   "status": 200,
+   "bytes": 30404,
+   "sha256": "426e64768810e9585365c8412b1bc4dd7d3d5a1db303c19b0c2a54a1a07588d8",
+   "path": "img/s3.mope.io/mope-prod/items/crocodile_slimy/crocodile.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/deer_classic/deer.ui.webp",
+   "status": 200,
+   "bytes": 28884,
+   "sha256": "ab8ea8bc1db2068979299be206d72536b4ee6ed809b1412526988336918aab67",
+   "path": "img/s3.mope.io/mope-prod/items/deer_classic/deer.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/deer_gold_trim/deer.ui.webp",
+   "status": 200,
+   "bytes": 13326,
+   "sha256": "ee02ecde17061e7cf598ade5d6fe41379dbb0525e2773f96fbdc17415a4da333",
+   "path": "img/s3.mope.io/mope-prod/items/deer_gold_trim/deer.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/desert_chipmunk_classic/desert_chipmunk.ui.webp",
+   "status": 200,
+   "bytes": 14776,
+   "sha256": "38bc1e35df115f9bfddcda6bdef1d85863664259d6aa17f1c65d5893ccbb4d58",
+   "path": "img/s3.mope.io/mope-prod/items/desert_chipmunk_classic/desert_chipmunk.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/desert_chipmunk_gold_trim/desert_chipmunk.ui.webp",
+   "status": 200,
+   "bytes": 18870,
+   "sha256": "d782661ccd464c58a6ff277ce7756c7fbb29f1eddc1209b8a9ad5280abc00957",
+   "path": "img/s3.mope.io/mope-prod/items/desert_chipmunk_gold_trim/desert_chipmunk.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/desert_chipmunk_velvet_chimp/desert_chipmunk.ui.webp",
+   "status": 200,
+   "bytes": 19164,
+   "sha256": "acde64f5a126e3b6abd69bcbc94cb8d8b65e0519bd4d21004e66e69f3e26480b",
+   "path": "img/s3.mope.io/mope-prod/items/desert_chipmunk_velvet_chimp/desert_chipmunk.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/dino_monster_citrine/dino_monster.ui.webp",
+   "status": 200,
+   "bytes": 21412,
+   "sha256": "a58f0ca21fb6bb9d027a9dbd2c0502370d61187796187129209a4347e098d63b",
+   "path": "img/s3.mope.io/mope-prod/items/dino_monster_citrine/dino_monster.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/dino_monster_classic/dino_monster.ui.webp",
+   "status": 200,
+   "bytes": 20908,
+   "sha256": "dcf52aee0ebd75d4043106b3f3e644682bdc666c1db888ce56daf3415f9d0b61",
+   "path": "img/s3.mope.io/mope-prod/items/dino_monster_classic/dino_monster.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/dino_monster_cordycera/dino_monster.ui.webp",
+   "status": 200,
+   "bytes": 88230,
+   "sha256": "c8213c7e02e2f07aedbd6192c8b6064933f3bdba6b8e28ffeb19bb334f0c21a4",
+   "path": "img/s3.mope.io/mope-prod/items/dino_monster_cordycera/dino_monster.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/dino_monster_gold/dino_monster.ui.webp",
+   "status": 200,
+   "bytes": 18714,
+   "sha256": "784ba090ec4cbdbe0f2c999bc2cdd4ab567fba46a5b2b5cfd2ac5355ada82a70",
+   "path": "img/s3.mope.io/mope-prod/items/dino_monster_gold/dino_monster.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/dino_monster_ruby_devil/dino_monster.ui.webp",
+   "status": 200,
+   "bytes": 31508,
+   "sha256": "0531f45b8ff9df322cf323e47b55a9eae75536eb6dce73e9610c1f700998bac5",
+   "path": "img/s3.mope.io/mope-prod/items/dino_monster_ruby_devil/dino_monster.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/donkey_classic/donkey.ui.webp",
+   "status": 200,
+   "bytes": 18810,
+   "sha256": "cbcd692252631dd87d89b59edb3f0545af81c4b98c93a7c049c25099d9ec2356",
+   "path": "img/s3.mope.io/mope-prod/items/donkey_classic/donkey.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/donkey_gold_trim/donkey.ui.webp",
+   "status": 200,
+   "bytes": 10748,
+   "sha256": "5ba1a592c718c19d141a4a8b419005a6f9c6dd9cc50a27a11beb24c0c1fb1a0c",
+   "path": "img/s3.mope.io/mope-prod/items/donkey_gold_trim/donkey.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/donkey_zonkey/donkey.ui.webp",
+   "status": 200,
+   "bytes": 22306,
+   "sha256": "be542509e576a25ff4dc13c8a1d5fc00bff333d5ebe75245de4a24ae3b4e5cb8",
+   "path": "img/s3.mope.io/mope-prod/items/donkey_zonkey/donkey.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/dragon_aberrant/dragon.ui.webp",
+   "status": 200,
+   "bytes": 55116,
+   "sha256": "5dbe9e15eb3f5956c6c4dc900573e6796a27830338ee3fc178206573262844a1",
+   "path": "img/s3.mope.io/mope-prod/items/dragon_aberrant/dragon.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/dragon_behemoth_hive/dragon.ui.webp",
+   "status": 200,
+   "bytes": 133662,
+   "sha256": "0b3f7409684f47d42b3033966d74d4cac6fc46a0d2e740affa97f97f8961a49f",
+   "path": "img/s3.mope.io/mope-prod/items/dragon_behemoth_hive/dragon.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/dragon_classic/dragon.ui.webp",
+   "status": 200,
+   "bytes": 20944,
+   "sha256": "d752ed3f7b7c1cddc487a97202253597ad1f8cd72da96e32f0ebb0cc3fcd2993",
+   "path": "img/s3.mope.io/mope-prod/items/dragon_classic/dragon.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/dragon_community25_stardragon/dragon.ui.webp",
+   "status": 200,
+   "bytes": 33678,
+   "sha256": "8475aee564de8dd1d64f48644177b1d029434eeea3de2a72a49898fc96b2ed05",
+   "path": "img/s3.mope.io/mope-prod/items/dragon_community25_stardragon/dragon.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/dragon_desert/dragon.ui.webp",
+   "status": 200,
+   "bytes": 28216,
+   "sha256": "3a2af95415723315c2ea48e469e7da408208592d97b7311d1eb275d21c92f10c",
+   "path": "img/s3.mope.io/mope-prod/items/dragon_desert/dragon.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/dragon_firey/dragon.ui.webp",
+   "status": 200,
+   "bytes": 18986,
+   "sha256": "5f3da0d9ff0a89f00525a74946a1c6eee4868ba01c5622d737793c94cfac4a96",
+   "path": "img/s3.mope.io/mope-prod/items/dragon_firey/dragon.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/dragon_forge/dragon.ui.webp",
+   "status": 200,
+   "bytes": 23114,
+   "sha256": "fef0ce25bb75892af63934357e33a01bb62a27ef4c3597173e96b95a379b8394",
+   "path": "img/s3.mope.io/mope-prod/items/dragon_forge/dragon.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/dragon_gold/dragon.ui.webp",
+   "status": 200,
+   "bytes": 12670,
+   "sha256": "4a1ad090fa643735023c3b69b0841051ca608a12621a720cf574084dc36b8868",
+   "path": "img/s3.mope.io/mope-prod/items/dragon_gold/dragon.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/dragon_goofy/dragon.ui.webp",
+   "status": 200,
+   "bytes": 16906,
+   "sha256": "1270333f27be3fc9c5e94cffdf40552cf5207957ce6d797075e82c2797053348",
+   "path": "img/s3.mope.io/mope-prod/items/dragon_goofy/dragon.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/dragon_knight/dragon.ui.webp",
+   "status": 200,
+   "bytes": 15582,
+   "sha256": "27eb0cb62a2112eafe34f4fcd24c63f9dca6377f157a2dfe548b6f303d3d4e1b",
+   "path": "img/s3.mope.io/mope-prod/items/dragon_knight/dragon.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/dragon_magma/dragon.ui.webp",
+   "status": 200,
+   "bytes": 28570,
+   "sha256": "929638d081b90d15e12b2c1786a14bff1868bff2845e5be5932a6c577d86b6e8",
+   "path": "img/s3.mope.io/mope-prod/items/dragon_magma/dragon.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/dragon_mythical_serpent/dragon.ui.webp",
+   "status": 200,
+   "bytes": 49900,
+   "sha256": "999ec2d80ef09e89bdbd7ccff9bd4e1bddccb6710a950d73fa82cdae7a880fab",
+   "path": "img/s3.mope.io/mope-prod/items/dragon_mythical_serpent/dragon.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/dragon_rose/dragon.ui.webp",
+   "status": 200,
+   "bytes": 51532,
+   "sha256": "5847e99698d38976f132a3e56ef94e5d39266a26fb1088ccce8ac3da2d7f616c",
+   "path": "img/s3.mope.io/mope-prod/items/dragon_rose/dragon.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/eagle_classic/eagle.ui.webp",
+   "status": 200,
+   "bytes": 19270,
+   "sha256": "03d992f1ef0fb808ae2c8280af169ad74c4d51ffd7406cf193d117caa9db69db",
+   "path": "img/s3.mope.io/mope-prod/items/eagle_classic/eagle.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/eagle_gold_trim/eagle.ui.webp",
+   "status": 200,
+   "bytes": 14938,
+   "sha256": "8105eb21f7b337b9b4bb7b97f025e506eceb3047660a959c698c5de8ee8997d1",
+   "path": "img/s3.mope.io/mope-prod/items/eagle_gold_trim/eagle.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/elephant_classic/elephant.ui.webp",
+   "status": 200,
+   "bytes": 15584,
+   "sha256": "5a3fd0926ce386cd448a70aca36b7e2658230c167ef85e990ccc2402bc634227",
+   "path": "img/s3.mope.io/mope-prod/items/elephant_classic/elephant.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/elephant_gold/elephant.ui.webp",
+   "status": 200,
+   "bytes": 10844,
+   "sha256": "42555e27a459c9b87bc9edb1f21f2f8ea4ff7188bdbcdcc7b40b4298f6b7d15d",
+   "path": "img/s3.mope.io/mope-prod/items/elephant_gold/elephant.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/elephant_lightwave/elephant.ui.webp",
+   "status": 200,
+   "bytes": 50794,
+   "sha256": "e65833ca6924cfbf520aa78d1319c587617bf995c2c0e6cfdc5db251310d383a",
+   "path": "img/s3.mope.io/mope-prod/items/elephant_lightwave/elephant.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/elephant_white/elephant.ui.webp",
+   "status": 200,
+   "bytes": 9522,
+   "sha256": "bd7806cf806a494cce7e81a39affa3343ffb231b9a908c667faadeeac7343a14",
+   "path": "img/s3.mope.io/mope-prod/items/elephant_white/elephant.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/falcon_classic/falcon.ui.webp",
+   "status": 200,
+   "bytes": 43742,
+   "sha256": "a73fe9719e48d6505ff90ecb2cce7515c02444377e1470d2cdd885f15f062b66",
+   "path": "img/s3.mope.io/mope-prod/items/falcon_classic/falcon.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/falcon_gold_trim/falcon.ui.webp",
+   "status": 200,
+   "bytes": 17010,
+   "sha256": "6acc4efbb998484281ae81df8ccc37dec4071c7ce8dcfea30f64fc03907455ad",
+   "path": "img/s3.mope.io/mope-prod/items/falcon_gold_trim/falcon.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/falcon_meteor/falcon.ui.webp",
+   "status": 200,
+   "bytes": 43218,
+   "sha256": "c4d9c29845486095d1611247874516e4858d760e1dac499ce7e06974209afdff",
+   "path": "img/s3.mope.io/mope-prod/items/falcon_meteor/falcon.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/fennec_fox_classic/fennec_fox.ui.webp",
+   "status": 200,
+   "bytes": 11474,
+   "sha256": "047b7c49d33c9d230ec603b7771916ea99a392702241f2d69925767d7ddc8e20",
+   "path": "img/s3.mope.io/mope-prod/items/fennec_fox_classic/fennec_fox.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/fennec_fox_gold_trim/fennec_fox.ui.webp",
+   "status": 200,
+   "bytes": 17052,
+   "sha256": "abbbf85435c09cb5748052938d0c9cd953d20ccdb97e021973327aabe7993cce",
+   "path": "img/s3.mope.io/mope-prod/items/fennec_fox_gold_trim/fennec_fox.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/flamingo_classic/flamingo.ui.webp",
+   "status": 200,
+   "bytes": 12878,
+   "sha256": "481be07ac701b85f33ae5944e189cc260c862715a2438c8b52f3733607a8c1b1",
+   "path": "img/s3.mope.io/mope-prod/items/flamingo_classic/flamingo.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/flamingo_fly_mango/flamingo.ui.webp",
+   "status": 200,
+   "bytes": 24446,
+   "sha256": "98bd57277720626518e6362b4d2756826e6120ad1dcd7969e7568baf1750c560",
+   "path": "img/s3.mope.io/mope-prod/items/flamingo_fly_mango/flamingo.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/flamingo_gold_trim/flamingo.ui.webp",
+   "status": 200,
+   "bytes": 16472,
+   "sha256": "68ae39fb4cf78a8f84924a4f8eb72b439817a87f5dae6e167f1c0475b4333843",
+   "path": "img/s3.mope.io/mope-prod/items/flamingo_gold_trim/flamingo.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/fox_classic/fox.ui.webp",
+   "status": 200,
+   "bytes": 22478,
+   "sha256": "40e5b4e9a9c4a5e9345e961bea62e4d29049835cff195efda29be15eb0a695f8",
+   "path": "img/s3.mope.io/mope-prod/items/fox_classic/fox.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/fox_gold_trim/fox.ui.webp",
+   "status": 200,
+   "bytes": 19154,
+   "sha256": "c8936355ea01ee8fae527ef0cb39c394abb3fdc6e139adf86f3cb952206e8395",
+   "path": "img/s3.mope.io/mope-prod/items/fox_gold_trim/fox.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/fox_night/fox.ui.webp",
+   "status": 200,
+   "bytes": 13564,
+   "sha256": "12586199da1b7595b30cfa80f10239d9fc3f96e164dd2cecea30d63d3e187fb7",
+   "path": "img/s3.mope.io/mope-prod/items/fox_night/fox.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/gazelle_classic/gazelle.ui.webp",
+   "status": 200,
+   "bytes": 14948,
+   "sha256": "74cacc1c1c61f4f49502fe898a955b761d2ec8c267385265fd2d104825eec69c",
+   "path": "img/s3.mope.io/mope-prod/items/gazelle_classic/gazelle.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/gazelle_gold_trim/gazelle.ui.webp",
+   "status": 200,
+   "bytes": 18736,
+   "sha256": "3735b3ed62e61846351bc15a1644483a58e40a6cc07cada15c85d7a9d04b5810",
+   "path": "img/s3.mope.io/mope-prod/items/gazelle_gold_trim/gazelle.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/giant_scorpion_carnelian/giant_scorpion.ui.webp",
+   "status": 200,
+   "bytes": 17462,
+   "sha256": "91d5a19daad2de4c275e39c1620ef64ecaa21b63efd9a8c32cff04da2da0a9d1",
+   "path": "img/s3.mope.io/mope-prod/items/giant_scorpion_carnelian/giant_scorpion.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/giant_scorpion_classic/giant_scorpion.ui.webp",
+   "status": 200,
+   "bytes": 13306,
+   "sha256": "9b6f011810f93e4a1c117a20d4dda0146d3b1a8e9f3b3cb9d15aa18a23b71cdd",
+   "path": "img/s3.mope.io/mope-prod/items/giant_scorpion_classic/giant_scorpion.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/giant_scorpion_golden/giant_scorpion.ui.webp",
+   "status": 200,
+   "bytes": 63564,
+   "sha256": "9ac486fe68dd85a85f87fd5faabb2103d06b861bcb3e122a46bcd4e7d39db437",
+   "path": "img/s3.mope.io/mope-prod/items/giant_scorpion_golden/giant_scorpion.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/giant_scorpion_nebuladon/giant_scorpion.ui.webp",
+   "status": 200,
+   "bytes": 120620,
+   "sha256": "f14c78231db46d766d97eda96da739259285d783a6aad4f20cfbc36d6b1a721f",
+   "path": "img/s3.mope.io/mope-prod/items/giant_scorpion_nebuladon/giant_scorpion.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/giant_spider_classic/giant_spider.ui.webp",
+   "status": 200,
+   "bytes": 11772,
+   "sha256": "3c32207837f3797714c599e2835aa046038090f8b7efb4dd378fc9535d4ef7a3",
+   "path": "img/s3.mope.io/mope-prod/items/giant_spider_classic/giant_spider.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/giant_spider_gold/giant_spider.ui.webp",
+   "status": 200,
+   "bytes": 18142,
+   "sha256": "d821f3d682da73da99129e65d13d6bd0a8cc3c9847eb2db3d2fca03a3e09ee7b",
+   "path": "img/s3.mope.io/mope-prod/items/giant_spider_gold/giant_spider.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/giant_spider_goliath/giant_spider.ui.webp",
+   "status": 200,
+   "bytes": 13606,
+   "sha256": "d69a248a6a9c32f3527d8fb5739756a47fd916671c2bd8ddaefd0f40c229c86c",
+   "path": "img/s3.mope.io/mope-prod/items/giant_spider_goliath/giant_spider.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/giant_spider_smile/giant_spider.ui.webp",
+   "status": 200,
+   "bytes": 40454,
+   "sha256": "cfb4adb39f97bb66e7989ac0b81bbee0b883370bb0ead9a79e0c578d82e29c45",
+   "path": "img/s3.mope.io/mope-prod/items/giant_spider_smile/giant_spider.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/giraffe_classic/giraffe.ui.webp",
+   "status": 200,
+   "bytes": 33824,
+   "sha256": "5437b79cbbe9f3545e008251e0abc662150108b1b371b24cf9a222f47ad53b8e",
+   "path": "img/s3.mope.io/mope-prod/items/giraffe_classic/giraffe.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/giraffe_gold_trim/giraffe.ui.webp",
+   "status": 200,
+   "bytes": 17700,
+   "sha256": "300fc8e2cf03b9d8f7410150e2bd1fc8f1343cf2e38a4edca9a2997d73028b67",
+   "path": "img/s3.mope.io/mope-prod/items/giraffe_gold_trim/giraffe.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/giraffe_quilin/giraffe.ui.webp",
+   "status": 200,
+   "bytes": 54640,
+   "sha256": "e75d3f743be2aee7bfc4fc0c6b256c872ed3307ef51f404836b7b0c9b51cfc8b",
+   "path": "img/s3.mope.io/mope-prod/items/giraffe_quilin/giraffe.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/gobi_bear_classic/gobi_bear.ui.webp",
+   "status": 200,
+   "bytes": 8082,
+   "sha256": "a1a267054d4295fc08b79c5213f228ecd7760d38060cb4694d5c8f4b407c1833",
+   "path": "img/s3.mope.io/mope-prod/items/gobi_bear_classic/gobi_bear.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/gobi_bear_gobee/gobi_bear.ui.webp",
+   "status": 200,
+   "bytes": 51308,
+   "sha256": "517ec0edb5f4b7fc04e2e4384a01b42982158f16596741937726b30cb07847d9",
+   "path": "img/s3.mope.io/mope-prod/items/gobi_bear_gobee/gobi_bear.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/gobi_bear_gold_trim/gobi_bear.ui.webp",
+   "status": 200,
+   "bytes": 9988,
+   "sha256": "71dbc8d8789c0e7669d7b80b305bfe29f7b8e214c649afb5f4b00e7084b49dc3",
+   "path": "img/s3.mope.io/mope-prod/items/gobi_bear_gold_trim/gobi_bear.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/gorilla_classic/gorilla.ui.webp",
+   "status": 200,
+   "bytes": 5588,
+   "sha256": "54753b5d97a012c9f9a77fcdddc8389a09ca0423748ee5b9d109803a7669a8c9",
+   "path": "img/s3.mope.io/mope-prod/items/gorilla_classic/gorilla.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/gorilla_gold_trim/gorilla.ui.webp",
+   "status": 200,
+   "bytes": 14110,
+   "sha256": "ad81801eb0e27955e9c23eddf70f92503fea9a30a2821189c32498c8f50f1b86",
+   "path": "img/s3.mope.io/mope-prod/items/gorilla_gold_trim/gorilla.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/gorilla_phantom/gorilla.ui.webp",
+   "status": 200,
+   "bytes": 60890,
+   "sha256": "2771518328e28b4f7c758be50e62940c84209522d7f40266c5a4ce907188f6de",
+   "path": "img/s3.mope.io/mope-prod/items/gorilla_phantom/gorilla.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/hedgehog_classic/hedgehog.ui.webp",
+   "status": 200,
+   "bytes": 18290,
+   "sha256": "792f6f532d17e0bc42a2705a0be0a5f3a1a511a52bb9f0d715a9b3029d977c9c",
+   "path": "img/s3.mope.io/mope-prod/items/hedgehog_classic/hedgehog.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/hedgehog_gold_trim/hedgehog.ui.webp",
+   "status": 200,
+   "bytes": 13466,
+   "sha256": "9647c04de894eab64c0287971b28dd610a00f657cf055eb93c0df25172085c83",
+   "path": "img/s3.mope.io/mope-prod/items/hedgehog_gold_trim/hedgehog.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/hippopotamus_classic/hippopotamus.ui.webp",
+   "status": 200,
+   "bytes": 6152,
+   "sha256": "116950ef93072b788f433c0152051eb18434dcc16a597d8879ea6614ee5e9929",
+   "path": "img/s3.mope.io/mope-prod/items/hippopotamus_classic/hippopotamus.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/hippopotamus_gold/hippopotamus.ui.webp",
+   "status": 200,
+   "bytes": 23850,
+   "sha256": "0347974a962863d7739b9500d5fb70227d10a74c61acecf73c9111a1505cff48",
+   "path": "img/s3.mope.io/mope-prod/items/hippopotamus_gold/hippopotamus.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/hippopotamus_planet/hippopotamus.ui.webp",
+   "status": 200,
+   "bytes": 37984,
+   "sha256": "28e17f1bdf5f941b24b4c9dbea8bf629d27911f2b6286e4b371ae8c5cf8452e2",
+   "path": "img/s3.mope.io/mope-prod/items/hippopotamus_planet/hippopotamus.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/hippopotamus_pygmy/hippopotamus.ui.webp",
+   "status": 200,
+   "bytes": 26802,
+   "sha256": "9a7e2cc9182239c3e0a66e52e9747efbee21a41de64815be03811b305d6371a8",
+   "path": "img/s3.mope.io/mope-prod/items/hippopotamus_pygmy/hippopotamus.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/hippopotamus_sun/hippopotamus.ui.webp",
+   "status": 200,
+   "bytes": 40036,
+   "sha256": "85811f8683f4844713532d032c5ef88832a330bcad1fe9fccf4f9cb8f256bcea",
+   "path": "img/s3.mope.io/mope-prod/items/hippopotamus_sun/hippopotamus.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/hyena_classic/hyena.ui.webp",
+   "status": 200,
+   "bytes": 12844,
+   "sha256": "191adf79adddac93a05da5ff5aaf27809b413d002d2fd3b97c66432c8dc47d19",
+   "path": "img/s3.mope.io/mope-prod/items/hyena_classic/hyena.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/hyena_gold_trim/hyena.ui.webp",
+   "status": 200,
+   "bytes": 12660,
+   "sha256": "401fcd8b052ec24a287646a24f182465704eba157e20b31ff89d342b4d4c702c",
+   "path": "img/s3.mope.io/mope-prod/items/hyena_gold_trim/hyena.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/ice_monster_blazing/ice_monster.ui.webp",
+   "status": 200,
+   "bytes": 44692,
+   "sha256": "4f40177a90fe37582508bb0115d54398e76f33bd187fe01b87bee35e09ca81b6",
+   "path": "img/s3.mope.io/mope-prod/items/ice_monster_blazing/ice_monster.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/ice_monster_classic/ice_monster.ui.webp",
+   "status": 200,
+   "bytes": 15764,
+   "sha256": "08b95bf83aa7e9f717c360ceaf293e2dec97a74e7cb369e6e77d6390fbb41573",
+   "path": "img/s3.mope.io/mope-prod/items/ice_monster_classic/ice_monster.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/ice_monster_gold/ice_monster.ui.webp",
+   "status": 200,
+   "bytes": 30132,
+   "sha256": "604a44aa47580139e2c77477499129abfdf10853fa6c6d6126fe814f6cf38fc7",
+   "path": "img/s3.mope.io/mope-prod/items/ice_monster_gold/ice_monster.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/ice_monster_ice_pop/ice_monster.ui.webp",
+   "status": 200,
+   "bytes": 49238,
+   "sha256": "1cbeb5d3f994c1c36c50153928de05ad6354b71d50adc24d5be5cde21f4bc59c",
+   "path": "img/s3.mope.io/mope-prod/items/ice_monster_ice_pop/ice_monster.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/jellyfish_classic/jellyfish.ui.webp",
+   "status": 200,
+   "bytes": 26552,
+   "sha256": "ff045cc9b12b50055e7c9d5ad7b0b44af5293c3ed9fa8c7ad512a19dfcb5b5c3",
+   "path": "img/s3.mope.io/mope-prod/items/jellyfish_classic/jellyfish.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/jellyfish_disco/jellyfish.ui.webp",
+   "status": 200,
+   "bytes": 49706,
+   "sha256": "0e787ee38a528104cadd25846b2e9e8fc596cf3a9a152ffa7a1f0d543e9e814a",
+   "path": "img/s3.mope.io/mope-prod/items/jellyfish_disco/jellyfish.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/jellyfish_gold_trim/jellyfish.ui.webp",
+   "status": 200,
+   "bytes": 25304,
+   "sha256": "88f8471e39cd3cc88d8135c533c3175dba6c4e314f2711bcb4af9f035c4ed04d",
+   "path": "img/s3.mope.io/mope-prod/items/jellyfish_gold_trim/jellyfish.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/kangaroo_rat_classic/kangaroo_rat.ui.webp",
+   "status": 200,
+   "bytes": 16248,
+   "sha256": "42697ccd0aac1a7bee264bfc7b4113f274fa5478dd14659befec9cc5da359883",
+   "path": "img/s3.mope.io/mope-prod/items/kangaroo_rat_classic/kangaroo_rat.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/kangaroo_rat_gold_trim/kangaroo_rat.ui.webp",
+   "status": 200,
+   "bytes": 12074,
+   "sha256": "d68a16647a6ebbeb8753c28121e51028a38ade358ed0f82d54a6acac1326ffd9",
+   "path": "img/s3.mope.io/mope-prod/items/kangaroo_rat_gold_trim/kangaroo_rat.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/king_crab_amethyst/king_crab.ui.webp",
+   "status": 200,
+   "bytes": 20230,
+   "sha256": "0859ba8648ff493e85c6a4527e8f77104c37608ccf7c2e17d4f2982f5595eaf5",
+   "path": "img/s3.mope.io/mope-prod/items/king_crab_amethyst/king_crab.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/king_crab_classic/king_crab.ui.webp",
+   "status": 200,
+   "bytes": 20338,
+   "sha256": "3f9002dfe593b37b8c1e54779f3f64f3abded7696335c68ea2ce925227ca2f92",
+   "path": "img/s3.mope.io/mope-prod/items/king_crab_classic/king_crab.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/king_crab_gold/king_crab.ui.webp",
+   "status": 200,
+   "bytes": 39204,
+   "sha256": "c95cf0e7cdda23973a7ad5f7e5ca191e81a37b00ac9234ab598b7ca6ebd34d77",
+   "path": "img/s3.mope.io/mope-prod/items/king_crab_gold/king_crab.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/king_crab_plasma_core/king_crab.ui.webp",
+   "status": 200,
+   "bytes": 129772,
+   "sha256": "c7638118d544cfb213723b65854a4d037fdfea9e28095fc4bf7cff4aef521843",
+   "path": "img/s3.mope.io/mope-prod/items/king_crab_plasma_core/king_crab.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/king_crab_star_crusher/king_crab.ui.webp",
+   "status": 200,
+   "bytes": 87004,
+   "sha256": "50add9a73d9ef09760d0c916342488b2cb12f6b91e951afa40397f4418d0c7a7",
+   "path": "img/s3.mope.io/mope-prod/items/king_crab_star_crusher/king_crab.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/king_dragon_classic/king_dragon.ui.webp",
+   "status": 200,
+   "bytes": 24404,
+   "sha256": "85cf0bc1b509336357c6def05693f9e9b035888789cd98e27f9c21907a6ebfae",
+   "path": "img/s3.mope.io/mope-prod/items/king_dragon_classic/king_dragon.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/king_dragon_gold/king_dragon.ui.webp",
+   "status": 200,
+   "bytes": 34600,
+   "sha256": "9fc474bc3b6b922a3fa9f10b4227541926bd7ec41bcc4e724ddba1200525f444",
+   "path": "img/s3.mope.io/mope-prod/items/king_dragon_gold/king_dragon.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/king_dragon_queen_celeste/king_dragon.ui.webp",
+   "status": 200,
+   "bytes": 37252,
+   "sha256": "e0153993550bd516903fa08b9023f599c4a4f46eb2299816fbfcf94e9005e26f",
+   "path": "img/s3.mope.io/mope-prod/items/king_dragon_queen_celeste/king_dragon.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/king_dragon_queen_flame/king_dragon.ui.webp",
+   "status": 200,
+   "bytes": 48386,
+   "sha256": "dba3fdea17d4dcb22dfc3f36fff0cd9889075aa8187144a34bdd23118f2c4d89",
+   "path": "img/s3.mope.io/mope-prod/items/king_dragon_queen_flame/king_dragon.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/king_dragon_queen_scarlet/king_dragon.ui.webp",
+   "status": 200,
+   "bytes": 33112,
+   "sha256": "df421823dbfaa42a44a41f7a5c6495fa835eb102cb7c8a857d5969b0083a7df5",
+   "path": "img/s3.mope.io/mope-prod/items/king_dragon_queen_scarlet/king_dragon.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/king_dragon_stan/king_dragon.ui.webp",
+   "status": 200,
+   "bytes": 36396,
+   "sha256": "f3748f52c1f3349f94e9d5fddf259f3c39724dc16c55cb7a5e93d40ac1d5a234",
+   "path": "img/s3.mope.io/mope-prod/items/king_dragon_stan/king_dragon.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/komodo_dragon_classic/komodo_dragon.ui.webp",
+   "status": 200,
+   "bytes": 15324,
+   "sha256": "83a3d8ecf11baac3d62d9dbec149ed16c7120c5585ccba8e94fa7f9ce82fb33a",
+   "path": "img/s3.mope.io/mope-prod/items/komodo_dragon_classic/komodo_dragon.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/komodo_dragon_dowager_varande/komodo_dragon.ui.webp",
+   "status": 200,
+   "bytes": 17282,
+   "sha256": "ba0390f3cc9502baae1411f4dd295a17f05224e1ce948504147d9e194f3a9590",
+   "path": "img/s3.mope.io/mope-prod/items/komodo_dragon_dowager_varande/komodo_dragon.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/komodo_dragon_emepror_varande/komodo_dragon.ui.webp",
+   "status": 200,
+   "bytes": 18940,
+   "sha256": "2593d3a4c8e4d7992b2d837f9e59a10a6a571e5a3a7974e808bbd783f6fde463",
+   "path": "img/s3.mope.io/mope-prod/items/komodo_dragon_emepror_varande/komodo_dragon.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/komodo_dragon_gold/komodo_dragon.ui.webp",
+   "status": 200,
+   "bytes": 16556,
+   "sha256": "6cf00ac5b15bf6208d717fef73b8e30b1b2c14559ee06c4b79dafcd9451fc84b",
+   "path": "img/s3.mope.io/mope-prod/items/komodo_dragon_gold/komodo_dragon.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/komodo_dragon_night/komodo_dragon.ui.webp",
+   "status": 200,
+   "bytes": 18038,
+   "sha256": "31a14485e43f1ca6e8de986d6d66d959ab3057e696a7d471b74bb6a0110ed8a7",
+   "path": "img/s3.mope.io/mope-prod/items/komodo_dragon_night/komodo_dragon.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/kraken_chromatic/kraken.ui.webp",
+   "status": 200,
+   "bytes": 15858,
+   "sha256": "9f46b1deb21d9dba6fb33962b93eaa765e009de5d00b60be0a7b468ac2ead96c",
+   "path": "img/s3.mope.io/mope-prod/items/kraken_chromatic/kraken.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/kraken_classic/kraken.ui.webp",
+   "status": 200,
+   "bytes": 17056,
+   "sha256": "141eeb9f4abc0d6c5166c565a326c0b9f9c7173dcbb4933b4cfcc6ba23390054",
+   "path": "img/s3.mope.io/mope-prod/items/kraken_classic/kraken.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/kraken_cthulhu/kraken.ui.webp",
+   "status": 200,
+   "bytes": 57848,
+   "sha256": "673372b8a04323e7e54020092d0e937f8d5e66e3415a9f06314ab85d8cd83c6b",
+   "path": "img/s3.mope.io/mope-prod/items/kraken_cthulhu/kraken.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/kraken_dr_brainiopod/kraken.ui.webp",
+   "status": 200,
+   "bytes": 82056,
+   "sha256": "0d1143451ffc8256e873ab1537f0b044c127ad610bb84b547b8afbe5a891d45f",
+   "path": "img/s3.mope.io/mope-prod/items/kraken_dr_brainiopod/kraken.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/kraken_giant_squid/kraken.ui.webp",
+   "status": 200,
+   "bytes": 109378,
+   "sha256": "3cb23e0217b886d975af18e87b7e46fd9694eb27f52885de08d7e6f41633fa50",
+   "path": "img/s3.mope.io/mope-prod/items/kraken_giant_squid/kraken.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/kraken_gold/kraken.ui.webp",
+   "status": 200,
+   "bytes": 30208,
+   "sha256": "0e6f7568887125a26e9c47d7e9e3d33a4fa8d0d8e3bd58f0bad7b1946e843b6e",
+   "path": "img/s3.mope.io/mope-prod/items/kraken_gold/kraken.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/kraken_hydrothoth/kraken.ui.webp",
+   "status": 200,
+   "bytes": 119786,
+   "sha256": "450d980ca21cc1061788ddbfc4635160895464b3420048cc026e014dc6d1ca7b",
+   "path": "img/s3.mope.io/mope-prod/items/kraken_hydrothoth/kraken.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/kraken_summer21_squishy/kraken.ui.webp",
+   "status": 200,
+   "bytes": 28586,
+   "sha256": "aae2d310815355f9ed5111f73b2bfc78e499132b3feda7e7d8f9d3128bae2f5d",
+   "path": "img/s3.mope.io/mope-prod/items/kraken_summer21_squishy/kraken.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/lava_monster_belphegor/lava_monster.ui.webp",
+   "status": 200,
+   "bytes": 106334,
+   "sha256": "fba4795c8ffe3f97a619e0d3b8d7d58b3ca42a3ad967b750b35a0a10ca3c1584",
+   "path": "img/s3.mope.io/mope-prod/items/lava_monster_belphegor/lava_monster.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/lava_monster_classic/lava_monster.ui.webp",
+   "status": 200,
+   "bytes": 33116,
+   "sha256": "c035869a11b2765702fcac8a98d21e8a511764c35af95f92de0f1f4dcf9ef858",
+   "path": "img/s3.mope.io/mope-prod/items/lava_monster_classic/lava_monster.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/lava_monster_community25_nebulamonster/lava_monster.ui.webp",
+   "status": 200,
+   "bytes": 23084,
+   "sha256": "2f7181585625476454038ffc3508e27aed2244e9776cb4123a7ec4f1f37d902c",
+   "path": "img/s3.mope.io/mope-prod/items/lava_monster_community25_nebulamonster/lava_monster.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/lava_monster_gold/lava_monster.ui.webp",
+   "status": 200,
+   "bytes": 19314,
+   "sha256": "89b1d05268af9bc3d89939d85877d20938f9898e15d1f699b01d2175744d795c",
+   "path": "img/s3.mope.io/mope-prod/items/lava_monster_gold/lava_monster.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/lava_monster_necromus/lava_monster.ui.webp",
+   "status": 200,
+   "bytes": 92796,
+   "sha256": "c975a4ddb55fe2dc992a9eff55917f5ec5c21add90c1f10f249427845dcf6f6f",
+   "path": "img/s3.mope.io/mope-prod/items/lava_monster_necromus/lava_monster.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/lava_monster_planet_eater/lava_monster.ui.webp",
+   "status": 200,
+   "bytes": 52948,
+   "sha256": "60ceeea8fbbf930ce7f910d30027239f2130cd9b0bb6ec88c1811f9939e679f8",
+   "path": "img/s3.mope.io/mope-prod/items/lava_monster_planet_eater/lava_monster.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/lava_monster_titanite/lava_monster.ui.webp",
+   "status": 200,
+   "bytes": 17540,
+   "sha256": "9a310c76f4cbeeab6de4f45fb59ab86ee27f5c5ccba105c269e68cb43eb4fa80",
+   "path": "img/s3.mope.io/mope-prod/items/lava_monster_titanite/lava_monster.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/lion_classic/lion.ui.webp",
+   "status": 200,
+   "bytes": 10038,
+   "sha256": "91c6765d7adc65e8583734be3a268c7aea0b5b8006d12e9d077acc67a4affa05",
+   "path": "img/s3.mope.io/mope-prod/items/lion_classic/lion.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/lion_clowoud/lion.ui.webp",
+   "status": 200,
+   "bytes": 23210,
+   "sha256": "3d14049883945dba1cae5d7563606dc56ba889a3ec464c4aa89eff0ded555a69",
+   "path": "img/s3.mope.io/mope-prod/items/lion_clowoud/lion.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/lion_ghastly_jade/lion.ui.webp",
+   "status": 200,
+   "bytes": 42824,
+   "sha256": "ca298e674b3eed6249f8b56d7c44b36670a11f474ea453d500db3303f5314dbe",
+   "path": "img/s3.mope.io/mope-prod/items/lion_ghastly_jade/lion.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/lion_gold_trim/lion.ui.webp",
+   "status": 200,
+   "bytes": 15014,
+   "sha256": "3d2073556dc65472d543f7ec700bb3220c2ac1d6897b3b6cc7c8691463d490a9",
+   "path": "img/s3.mope.io/mope-prod/items/lion_gold_trim/lion.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/lion_guardion/lion.ui.webp",
+   "status": 200,
+   "bytes": 29402,
+   "sha256": "c123cb276e3ac0bc100c25383de6b9ecab3b9d36255c3865cc184afa9ec32d6c",
+   "path": "img/s3.mope.io/mope-prod/items/lion_guardion/lion.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/lion_storm_clowoud/lion.ui.webp",
+   "status": 200,
+   "bytes": 23720,
+   "sha256": "5cb39d308c3379848a3b2f4e19dd83203fdbe39f69c81ba635e603e28708432e",
+   "path": "img/s3.mope.io/mope-prod/items/lion_storm_clowoud/lion.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/lion_sunset_clowoud/lion.ui.webp",
+   "status": 200,
+   "bytes": 25254,
+   "sha256": "70e6beb8d39a80d451f71667f4b8773cca5c7f699de89bd4d82a3e9116938476",
+   "path": "img/s3.mope.io/mope-prod/items/lion_sunset_clowoud/lion.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/macaw_classic/macaw.ui.webp",
+   "status": 200,
+   "bytes": 31554,
+   "sha256": "19758725404fb4e5a36a5826cedf325713614d16e54292e4bc1a0cbe6e129110",
+   "path": "img/s3.mope.io/mope-prod/items/macaw_classic/macaw.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/macaw_gold_trim/macaw.ui.webp",
+   "status": 200,
+   "bytes": 13052,
+   "sha256": "f2354a1cf2e4964c49a1517035ff3e555fe93038c29602c04ba2195933902bfb",
+   "path": "img/s3.mope.io/mope-prod/items/macaw_gold_trim/macaw.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/mammoth_black/mammoth.ui.webp",
+   "status": 200,
+   "bytes": 10598,
+   "sha256": "3933ac96a124c3d9648b3280e229956c2aa892d12e3d25696caadb198fa94e0c",
+   "path": "img/s3.mope.io/mope-prod/items/mammoth_black/mammoth.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/mammoth_classic/mammoth.ui.webp",
+   "status": 200,
+   "bytes": 20878,
+   "sha256": "c8502532736058805ed8bbbc554c6ea2b8fa602d1bea6444df17a179ad1d5e38",
+   "path": "img/s3.mope.io/mope-prod/items/mammoth_classic/mammoth.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/mammoth_gold/mammoth.ui.webp",
+   "status": 200,
+   "bytes": 12010,
+   "sha256": "9687dff986d97f8900a520eea16ae19af878209f3ac5bcd3a57bfdf06074a930",
+   "path": "img/s3.mope.io/mope-prod/items/mammoth_gold/mammoth.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/mammoth_golem/mammoth.ui.webp",
+   "status": 200,
+   "bytes": 64428,
+   "sha256": "bbf421d5cf6e40df86d49fbb76157f5c6994165f7655fbc0e6d4530cfb798194",
+   "path": "img/s3.mope.io/mope-prod/items/mammoth_golem/mammoth.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/markhor_classic/markhor.ui.webp",
+   "status": 200,
+   "bytes": 14242,
+   "sha256": "edba0d0b73c039c30ed9d2ab69218c2f592c95d258de7c0344cd0919ce2f91b9",
+   "path": "img/s3.mope.io/mope-prod/items/markhor_classic/markhor.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/markhor_gold_trim/markhor.ui.webp",
+   "status": 200,
+   "bytes": 17872,
+   "sha256": "8c54a1a9bda983bbc83cf02210fe17768072b7f5405d0e6033a5db4a811c3c6a",
+   "path": "img/s3.mope.io/mope-prod/items/markhor_gold_trim/markhor.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/markhor_golden_devil_goat/markhor.ui.webp",
+   "status": 200,
+   "bytes": 81104,
+   "sha256": "1f26a6c57aedcd923980f37015a85179abbb7ba8766c707ff893673a439797df",
+   "path": "img/s3.mope.io/mope-prod/items/markhor_golden_devil_goat/markhor.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/markhor_krampus/markhor.ui.webp",
+   "status": 200,
+   "bytes": 25582,
+   "sha256": "df8ca060157aeb77d8c5842b9ebae6f616ba89d2995c2de5d4d0e311fc28afda",
+   "path": "img/s3.mope.io/mope-prod/items/markhor_krampus/markhor.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/meerkat_classic/meerkat.ui.webp",
+   "status": 200,
+   "bytes": 12390,
+   "sha256": "7328f344562d4cf9fca7056ab550ceb79fc302b1b8052a8df88579261529898e",
+   "path": "img/s3.mope.io/mope-prod/items/meerkat_classic/meerkat.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/meerkat_gold_trim/meerkat.ui.webp",
+   "status": 200,
+   "bytes": 16502,
+   "sha256": "7b966b2b3b49fcd0fe320ea4fad2e36e62fdb14eb96c2694a749f27920a8d037",
+   "path": "img/s3.mope.io/mope-prod/items/meerkat_gold_trim/meerkat.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/meerkat_necromancer/meerkat.ui.webp",
+   "status": 200,
+   "bytes": 40786,
+   "sha256": "768c2b533cd9479e32d0d7dbcb09f0a624480426efa9c0fc5daf4683afbd2e13",
+   "path": "img/s3.mope.io/mope-prod/items/meerkat_necromancer/meerkat.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/mole_classic/mole.ui.webp",
+   "status": 200,
+   "bytes": 9898,
+   "sha256": "11274cf988fe5b3e30e84dfeff8628318d923598e11f37b1f34eb74b5dc0b941",
+   "path": "img/s3.mope.io/mope-prod/items/mole_classic/mole.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/mole_cytokinetic/mole.ui.webp",
+   "status": 200,
+   "bytes": 22552,
+   "sha256": "4e3ed6a45d9553e3dad7a0cc8b42cba897f20ec7a263ac1f083aeb24888f2595",
+   "path": "img/s3.mope.io/mope-prod/items/mole_cytokinetic/mole.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/mole_gold_trim/mole.ui.webp",
+   "status": 200,
+   "bytes": 7384,
+   "sha256": "941f445f085e09be175577221e9a1138f49f1aa21c3d0297c8486efaebbcfba6",
+   "path": "img/s3.mope.io/mope-prod/items/mole_gold_trim/mole.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/mouse_classic/mouse.ui.webp",
+   "status": 200,
+   "bytes": 18934,
+   "sha256": "d72ee54c4718f7e3b78259e3eeaeb28668343b5af2af2e6344e2cdb204db96e4",
+   "path": "img/s3.mope.io/mope-prod/items/mouse_classic/mouse.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/mouse_dark_plague_rat/mouse.ui.webp",
+   "status": 200,
+   "bytes": 46984,
+   "sha256": "53c1e3197f6e0c7fc00eba985a57ec5521a5d154f7cc74b5ffeae335927dbc86",
+   "path": "img/s3.mope.io/mope-prod/items/mouse_dark_plague_rat/mouse.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/mouse_gold/mouse.ui.webp",
+   "status": 200,
+   "bytes": 22930,
+   "sha256": "ad81ec66c276a0493ab543c5d099e637804cd4754feb777c59a2ddc93cbec621",
+   "path": "img/s3.mope.io/mope-prod/items/mouse_gold/mouse.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/mouse_gold_trim/mouse.ui.webp",
+   "status": 200,
+   "bytes": 9156,
+   "sha256": "69761bf589904dffe69e5516ea4744d81d3740f804ed2cf320269d2eb59327f6",
+   "path": "img/s3.mope.io/mope-prod/items/mouse_gold_trim/mouse.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/mouse_light_plague_rat/mouse.ui.webp",
+   "status": 200,
+   "bytes": 40042,
+   "sha256": "f2dc0431e66b1a1dea0a50d4d25f65c9a85c65ff821be2a6cf398b5eecbfdf90",
+   "path": "img/s3.mope.io/mope-prod/items/mouse_light_plague_rat/mouse.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/mouse_ornamental/mouse.ui.webp",
+   "status": 200,
+   "bytes": 23872,
+   "sha256": "0bd69fa3ab6beb0d8247bc900deb616b9b86afad94bdadd92b312c64ece6f2e9",
+   "path": "img/s3.mope.io/mope-prod/items/mouse_ornamental/mouse.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/mouse_purple/mouse.ui.webp",
+   "status": 200,
+   "bytes": 23862,
+   "sha256": "1262c3eea927578d9d4d215fa6929dc4abbe3cde1cbefdffee4f0f1bd5345b30",
+   "path": "img/s3.mope.io/mope-prod/items/mouse_purple/mouse.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/mouse_super/mouse.ui.webp",
+   "status": 200,
+   "bytes": 26118,
+   "sha256": "daf81855a8accf69fb1e2be7d063fa25c59c0c4fdd9334d2d5b1db12d6c66f2a",
+   "path": "img/s3.mope.io/mope-prod/items/mouse_super/mouse.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/muskox_brazen_bull/muskox.ui.webp",
+   "status": 200,
+   "bytes": 28890,
+   "sha256": "fc2eaa5988de02a45d335f70eaf4e3b6d402111620796e78907597be3bfce212",
+   "path": "img/s3.mope.io/mope-prod/items/muskox_brazen_bull/muskox.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/muskox_classic/muskox.ui.webp",
+   "status": 200,
+   "bytes": 11984,
+   "sha256": "dc5a4dcf43b6a3c31753e82042e53c5942affc749b708ff339f7db80486d3e3f",
+   "path": "img/s3.mope.io/mope-prod/items/muskox_classic/muskox.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/muskox_gold_trim/muskox.ui.webp",
+   "status": 200,
+   "bytes": 44716,
+   "sha256": "387a4b809a2b54e1e18ad09bbe87b1f37666d989b18d44c97f0bec53c2e3f94a",
+   "path": "img/s3.mope.io/mope-prod/items/muskox_gold_trim/muskox.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/octopus_classic/octopus.ui.webp",
+   "status": 200,
+   "bytes": 19796,
+   "sha256": "1f2a8f5f23aa2f61c58da633727451d1304472810ea53d7fd28c14e219892936",
+   "path": "img/s3.mope.io/mope-prod/items/octopus_classic/octopus.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/octopus_gold_trim/octopus.ui.webp",
+   "status": 200,
+   "bytes": 22128,
+   "sha256": "e27cb823ee793f9caa2231613e542b79d516411d7c354af9c816462bb6e09b38",
+   "path": "img/s3.mope.io/mope-prod/items/octopus_gold_trim/octopus.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/octopus_na_kika/octopus.ui.webp",
+   "status": 200,
+   "bytes": 56256,
+   "sha256": "9d74a3f44a39169149247f485599084fc7a7c9434d776459cd531f08b280e494",
+   "path": "img/s3.mope.io/mope-prod/items/octopus_na_kika/octopus.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/octopus_vampire_squid/octopus.ui.webp",
+   "status": 200,
+   "bytes": 24326,
+   "sha256": "6940699373acce664152b81f0d5eec651ac3990b3c34ccfa35ad54030f6a0749",
+   "path": "img/s3.mope.io/mope-prod/items/octopus_vampire_squid/octopus.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/orca_albino/orca.ui.webp",
+   "status": 200,
+   "bytes": 16904,
+   "sha256": "eabe8bfc85a372b43c13a582d4228001344c5f6fd97389f0322583070ca91fad",
+   "path": "img/s3.mope.io/mope-prod/items/orca_albino/orca.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/orca_classic/orca.ui.webp",
+   "status": 200,
+   "bytes": 16578,
+   "sha256": "ecb25e5b6140b51b9c44180f62fcee40fee85d4da305ece4d5cec056102dfa5e",
+   "path": "img/s3.mope.io/mope-prod/items/orca_classic/orca.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/orca_gold/orca.ui.webp",
+   "status": 200,
+   "bytes": 24600,
+   "sha256": "688a26c8c6661e88b33ce5b67808314831769bd9bd24069d146acc31c9bf6442",
+   "path": "img/s3.mope.io/mope-prod/items/orca_gold/orca.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/ostrich_classic/ostrich.ui.webp",
+   "status": 200,
+   "bytes": 23716,
+   "sha256": "94557124f168aca120230c699675f65340a6b785679b4e33e014248d209c6f41",
+   "path": "img/s3.mope.io/mope-prod/items/ostrich_classic/ostrich.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/ostrich_gold/ostrich.ui.webp",
+   "status": 200,
+   "bytes": 27670,
+   "sha256": "27a3a81efc0b47a69ac48bfb102dc80d62e4919c5d30cf66a854cd55a498c6a4",
+   "path": "img/s3.mope.io/mope-prod/items/ostrich_gold/ostrich.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/ostrich_jogging/ostrich.ui.webp",
+   "status": 200,
+   "bytes": 32168,
+   "sha256": "36add0636956be7fec7971e29a0b0cfbaf1bd58952349f6f92095a0840753684",
+   "path": "img/s3.mope.io/mope-prod/items/ostrich_jogging/ostrich.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/ostrich_ruffled/ostrich.ui.webp",
+   "status": 200,
+   "bytes": 30050,
+   "sha256": "87a5e3d2537ab5ed350bae70ccf599fcfe9fb7ed3a6693aa76d3bf275ed0a2ab",
+   "path": "img/s3.mope.io/mope-prod/items/ostrich_ruffled/ostrich.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/ostrich_sunset/ostrich.ui.webp",
+   "status": 200,
+   "bytes": 44248,
+   "sha256": "331736f8705cb2afaf71801ab1a957f1c2ad18944d8fdd925db5e6fbcb0c2bf5",
+   "path": "img/s3.mope.io/mope-prod/items/ostrich_sunset/ostrich.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/peacock_classic/peacock.ui.webp",
+   "status": 200,
+   "bytes": 24636,
+   "sha256": "3646713292b4d8d27cab0402d57180875e47dcec80f4dd2274943103fde29bb5",
+   "path": "img/s3.mope.io/mope-prod/items/peacock_classic/peacock.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/peacock_gold_trim/peacock.ui.webp",
+   "status": 200,
+   "bytes": 17342,
+   "sha256": "3da938b1fd7d8200e36817c948eec588647980431d7ab7742bb9eda2cb27f499",
+   "path": "img/s3.mope.io/mope-prod/items/peacock_gold_trim/peacock.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/peacock_plague_raptor/peacock.ui.webp",
+   "status": 200,
+   "bytes": 58962,
+   "sha256": "cf30d348981cd7fee564674cc7c8f471da47656fd60061a7cb53c22e405eccd1",
+   "path": "img/s3.mope.io/mope-prod/items/peacock_plague_raptor/peacock.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/pelican_classic/pelican.ui.webp",
+   "status": 200,
+   "bytes": 14444,
+   "sha256": "72e2ecc04c5f97f2058078df099da08ace6b7e52f2aba7748ffcdefb0d172dbe",
+   "path": "img/s3.mope.io/mope-prod/items/pelican_classic/pelican.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/pelican_gold_trim/pelican.ui.webp",
+   "status": 200,
+   "bytes": 19256,
+   "sha256": "6508356d93a55a754f3b908ab21e06af09c59e76aad1797a3b83b9de627e4b0d",
+   "path": "img/s3.mope.io/mope-prod/items/pelican_gold_trim/pelican.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/pelican_oil_spill/pelican.ui.webp",
+   "status": 200,
+   "bytes": 24448,
+   "sha256": "a2e9ad42b23b69f04c73733d354dd1ccb6e8305271d2937d3f2d55c175e04f37",
+   "path": "img/s3.mope.io/mope-prod/items/pelican_oil_spill/pelican.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/penguin_classic/penguin.ui.webp",
+   "status": 200,
+   "bytes": 7518,
+   "sha256": "71698ee45f0eea58bd4e25368d57658cecce818d8cde844a6f3fb704c0ba4dc6",
+   "path": "img/s3.mope.io/mope-prod/items/penguin_classic/penguin.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/penguin_gift_deliverer/penguin.ui.webp",
+   "status": 200,
+   "bytes": 28344,
+   "sha256": "f6c1732e556b37e1be1128d6a064dad9a5acdc053320df31efe689c02a41c6db",
+   "path": "img/s3.mope.io/mope-prod/items/penguin_gift_deliverer/penguin.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/penguin_gold_trim/penguin.ui.webp",
+   "status": 200,
+   "bytes": 25906,
+   "sha256": "09280dd1eed247da921f0eb1d7c2f78b997e769fe17c92ba3031f1b3c6e6f57e",
+   "path": "img/s3.mope.io/mope-prod/items/penguin_gold_trim/penguin.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/phoenix_alpha/phoenix.ui.webp",
+   "status": 200,
+   "bytes": 12388,
+   "sha256": "08c8d3346dd0660128a7a242f487a46de5dba49f16cb33e49b57a6ea93cb04dc",
+   "path": "img/s3.mope.io/mope-prod/items/phoenix_alpha/phoenix.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/phoenix_aqua/phoenix.ui.webp",
+   "status": 200,
+   "bytes": 13192,
+   "sha256": "faf058b4835c86a77ced95d8433bbce219b633c283a8b2e195018f07828f3e9c",
+   "path": "img/s3.mope.io/mope-prod/items/phoenix_aqua/phoenix.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/phoenix_ash/phoenix.ui.webp",
+   "status": 200,
+   "bytes": 13000,
+   "sha256": "385f1c09de16081d5667b2f170f8362a5fc3f52a8b02415f5b6a125c10990b13",
+   "path": "img/s3.mope.io/mope-prod/items/phoenix_ash/phoenix.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/phoenix_classic/phoenix.ui.webp",
+   "status": 200,
+   "bytes": 25522,
+   "sha256": "07140909b96518a57248ec9ffc9bdd9c1b489627eb2731a8f097c298726d1823",
+   "path": "img/s3.mope.io/mope-prod/items/phoenix_classic/phoenix.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/phoenix_community25_celestialphoenix/phoenix.ui.webp",
+   "status": 200,
+   "bytes": 40832,
+   "sha256": "2d3f7830e5f21dca0f176339d47e3b8456d247e71ff8a3d4eca3b2b0d8f713ab",
+   "path": "img/s3.mope.io/mope-prod/items/phoenix_community25_celestialphoenix/phoenix.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/phoenix_community25_singularityphoenix/phoenix.ui.webp",
+   "status": 200,
+   "bytes": 91486,
+   "sha256": "2b83f204a2ad39fb52ac3d3d3e7185f79607979d10295d46d0570f062d281ffd",
+   "path": "img/s3.mope.io/mope-prod/items/phoenix_community25_singularityphoenix/phoenix.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/phoenix_copper/phoenix.ui.webp",
+   "status": 200,
+   "bytes": 54902,
+   "sha256": "f407536475a850eac99c2ef308cb3697ea3752e8cb4ce43ea404bf542069cd70",
+   "path": "img/s3.mope.io/mope-prod/items/phoenix_copper/phoenix.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/phoenix_gold/phoenix.ui.webp",
+   "status": 200,
+   "bytes": 12030,
+   "sha256": "30907440afb5796ff353328b668933db0f04d0a15ec27e6dcf5db275b5363a15",
+   "path": "img/s3.mope.io/mope-prod/items/phoenix_gold/phoenix.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/phoenix_ice/phoenix.ui.webp",
+   "status": 200,
+   "bytes": 15260,
+   "sha256": "b009438ffc563a69d83f517779a4498cf56a1ffb802f7bf0f38b1d2d84814add",
+   "path": "img/s3.mope.io/mope-prod/items/phoenix_ice/phoenix.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/phoenix_red_giant/phoenix.ui.webp",
+   "status": 200,
+   "bytes": 15516,
+   "sha256": "6587820f27210fdb0db88d0e325bf3aad33944b0430c449587e150fc6b0df26a",
+   "path": "img/s3.mope.io/mope-prod/items/phoenix_red_giant/phoenix.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/pig_bacon/pig.ui.webp",
+   "status": 200,
+   "bytes": 57714,
+   "sha256": "a7dcb634b436d18cf6c8f94a8c8e47d62d92d18fd35662d17836019042bcdbfe",
+   "path": "img/s3.mope.io/mope-prod/items/pig_bacon/pig.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/pig_butcher/pig.ui.webp",
+   "status": 200,
+   "bytes": 38204,
+   "sha256": "dacd4f2c83f0ad9b01e177ff0eca0e1017eb2bb04653f1e750bda5005b6cf378",
+   "path": "img/s3.mope.io/mope-prod/items/pig_butcher/pig.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/pig_classic/pig.ui.webp",
+   "status": 200,
+   "bytes": 22928,
+   "sha256": "b1304dff9c40c509962b5e5b8f4c7a1d39d45b7d65b5d8c1cef1f00b45c4ace4",
+   "path": "img/s3.mope.io/mope-prod/items/pig_classic/pig.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/pig_fumigator/pig.ui.webp",
+   "status": 200,
+   "bytes": 37892,
+   "sha256": "34aa71563bc2c5541f96ae16f972c6d97119583f4c4ab7a06c5c19f0652f047a",
+   "path": "img/s3.mope.io/mope-prod/items/pig_fumigator/pig.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/pig_gold_trim/pig.ui.webp",
+   "status": 200,
+   "bytes": 36562,
+   "sha256": "cfb64def38da5c086dbcfed69734e0f70c561aa6b5ad7f50963c8feb9ff6323f",
+   "path": "img/s3.mope.io/mope-prod/items/pig_gold_trim/pig.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/pig_hampire/pig.ui.webp",
+   "status": 200,
+   "bytes": 22814,
+   "sha256": "804fa75ff2a1f247aa48f661ec795922b83b111bc3eaadfc8328b8f790708cc9",
+   "path": "img/s3.mope.io/mope-prod/items/pig_hampire/pig.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/pig_hot_dog/pig.ui.webp",
+   "status": 200,
+   "bytes": 25112,
+   "sha256": "aba6bef8be4c364061bc10d3d90d5641f7b8e3641afd11d39c4a90a112f90e03",
+   "path": "img/s3.mope.io/mope-prod/items/pig_hot_dog/pig.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/pigeon_classic/pigeon.ui.webp",
+   "status": 200,
+   "bytes": 15446,
+   "sha256": "13cacd7a4737e03e230d5eb01b421e267a4f6dd4a3fd43564ae0988a5c2ca0a8",
+   "path": "img/s3.mope.io/mope-prod/items/pigeon_classic/pigeon.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/pigeon_gold_trim/pigeon.ui.webp",
+   "status": 200,
+   "bytes": 10664,
+   "sha256": "f4d8c8a758525763fcd9bbd8b457e68509dae96812c016f3eb88f9bb44578bed",
+   "path": "img/s3.mope.io/mope-prod/items/pigeon_gold_trim/pigeon.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/pigeon_thug/pigeon.ui.webp",
+   "status": 200,
+   "bytes": 78140,
+   "sha256": "fc3273aa6b4eb1b93080add556aa0a4ef155d0b9fbd79b9aa4f3c6926eac98b7",
+   "path": "img/s3.mope.io/mope-prod/items/pigeon_thug/pigeon.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/polar_bear_classic/polar_bear.ui.webp",
+   "status": 200,
+   "bytes": 10698,
+   "sha256": "27b87be94e034dbe879ece8c0a75b1007ab688ffb53d04a4f5b9e3f340fb39f2",
+   "path": "img/s3.mope.io/mope-prod/items/polar_bear_classic/polar_bear.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/polar_bear_gold_trim/polar_bear.ui.webp",
+   "status": 200,
+   "bytes": 24438,
+   "sha256": "e4dd4033c170ca20d68e1057112b0b2b84c118ca3cecfcb73f9125b6da8b7d27",
+   "path": "img/s3.mope.io/mope-prod/items/polar_bear_gold_trim/polar_bear.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/polar_bear_ursa_major/polar_bear.ui.webp",
+   "status": 200,
+   "bytes": 20994,
+   "sha256": "a340b42bafb0cd748a5bb0cefdd87a980c9b279c47eb0979baedad4aeb4f6514",
+   "path": "img/s3.mope.io/mope-prod/items/polar_bear_ursa_major/polar_bear.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/pterodactyl_classic/pterodactyl.ui.webp",
+   "status": 200,
+   "bytes": 25068,
+   "sha256": "d64485d499ee8e02908b4b9f1f0c2b2e301c0f1b206a678f85bff89a7d2563d0",
+   "path": "img/s3.mope.io/mope-prod/items/pterodactyl_classic/pterodactyl.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/pterodactyl_emerald/pterodactyl.ui.webp",
+   "status": 200,
+   "bytes": 15528,
+   "sha256": "53f1349937b67b01027d3f87e31e7b6c9934e4493a5ed0cda6c48970a3e6136d",
+   "path": "img/s3.mope.io/mope-prod/items/pterodactyl_emerald/pterodactyl.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/pterodactyl_gold/pterodactyl.ui.webp",
+   "status": 200,
+   "bytes": 16806,
+   "sha256": "e25d0983a04ad46805c18cfe9893fa00844829d70b4a6434d77d388dc7f59753",
+   "path": "img/s3.mope.io/mope-prod/items/pterodactyl_gold/pterodactyl.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/pufferfish_balloon/pufferfish.ui.webp",
+   "status": 200,
+   "bytes": 25460,
+   "sha256": "680c551f2b8efcf320aafec2d86e1ac71f0f4710a0fcb17867dae4f5fff09867",
+   "path": "img/s3.mope.io/mope-prod/items/pufferfish_balloon/pufferfish.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/pufferfish_classic/pufferfish.ui.webp",
+   "status": 200,
+   "bytes": 21294,
+   "sha256": "6e62850199919d49bafb03b663ec677ad679a3dcf802401f75bc6d577577fca4",
+   "path": "img/s3.mope.io/mope-prod/items/pufferfish_classic/pufferfish.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/pufferfish_gold_trim/pufferfish.ui.webp",
+   "status": 200,
+   "bytes": 24216,
+   "sha256": "dd049e1238b46e56cd3946164df803721d5c9b3930892490893e9d68220dfcac",
+   "path": "img/s3.mope.io/mope-prod/items/pufferfish_gold_trim/pufferfish.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/pufferfish_icicle/pufferfish.ui.webp",
+   "status": 200,
+   "bytes": 26546,
+   "sha256": "6db8bc9a1eef23a2871a766738459e1f52db6804eddcb3c527a7be5a63a428f0",
+   "path": "img/s3.mope.io/mope-prod/items/pufferfish_icicle/pufferfish.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/rabbit_carrot/rabbit.ui.webp",
+   "status": 200,
+   "bytes": 38856,
+   "sha256": "1d4f458dc9019338b2792d793925afe554c1e8dfeb7ef1e23eb203b03006f779",
+   "path": "img/s3.mope.io/mope-prod/items/rabbit_carrot/rabbit.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/rabbit_classic/rabbit.ui.webp",
+   "status": 200,
+   "bytes": 20044,
+   "sha256": "87f52871b51581d45421f7941cb35d425e2769ac065e6167b2b07cf0fb2ed1b5",
+   "path": "img/s3.mope.io/mope-prod/items/rabbit_classic/rabbit.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/rabbit_fairy/rabbit.ui.webp",
+   "status": 200,
+   "bytes": 42806,
+   "sha256": "6299fa3ef5a2d31533bed6cbd73833979cd5aaa6be5411ba59546fdbb0c0a873",
+   "path": "img/s3.mope.io/mope-prod/items/rabbit_fairy/rabbit.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/rabbit_gold_trim/rabbit.ui.webp",
+   "status": 200,
+   "bytes": 12376,
+   "sha256": "312c915ef88f6806b3a168000c1acfddbc4b80b6481764f8f2712070fbe9cbfc",
+   "path": "img/s3.mope.io/mope-prod/items/rabbit_gold_trim/rabbit.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/rabbit_monochrome/rabbit.ui.webp",
+   "status": 200,
+   "bytes": 9594,
+   "sha256": "0114fd8bdae73f5703b2a6c25f0fcf0fe5f0978264ea04d2e3d828f4b38e2496",
+   "path": "img/s3.mope.io/mope-prod/items/rabbit_monochrome/rabbit.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/rattle_snake_classic/rattle_snake.ui.webp",
+   "status": 200,
+   "bytes": 24946,
+   "sha256": "6b659821dcd6f9cb30c3ee61acd22058a3bd886dc934ae5e5bcc0a1a0fb07ab8",
+   "path": "img/s3.mope.io/mope-prod/items/rattle_snake_classic/rattle_snake.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/rattle_snake_gold_trim/rattle_snake.ui.webp",
+   "status": 200,
+   "bytes": 23904,
+   "sha256": "d1c43c41ab9656ec07494374351d28e9e5611650071da7b35d03ace01e9fe4e6",
+   "path": "img/s3.mope.io/mope-prod/items/rattle_snake_gold_trim/rattle_snake.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/reindeer_classic/reindeer.ui.webp",
+   "status": 200,
+   "bytes": 32232,
+   "sha256": "6164e34a5fdf83e9370ac1c74ec96d78384a66e57f7afdf254c3840783d02a1e",
+   "path": "img/s3.mope.io/mope-prod/items/reindeer_classic/reindeer.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/reindeer_gold_trim/reindeer.ui.webp",
+   "status": 200,
+   "bytes": 43346,
+   "sha256": "361eaf3b9ff46461fb60c520039449ab4c526a1db199117d452e7d26a4878c4e",
+   "path": "img/s3.mope.io/mope-prod/items/reindeer_gold_trim/reindeer.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/reindeer_spideer/reindeer.ui.webp",
+   "status": 200,
+   "bytes": 73290,
+   "sha256": "9a062872a814bbc707808dcb6f9b5cd352c3240bca9017b74a67a8aa1d0d03c6",
+   "path": "img/s3.mope.io/mope-prod/items/reindeer_spideer/reindeer.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/rhinoceros_acuti/rhinoceros.ui.webp",
+   "status": 200,
+   "bytes": 45962,
+   "sha256": "10c982911598548630e7968dafe1f0a6525a47c04ab7164d31ad207f7390da11",
+   "path": "img/s3.mope.io/mope-prod/items/rhinoceros_acuti/rhinoceros.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/rhinoceros_classic/rhinoceros.ui.webp",
+   "status": 200,
+   "bytes": 12044,
+   "sha256": "c4f14e278ce7919b934c7b6e3ad6d13e9c7524ec2395f9ddc423c3ab3c3487c4",
+   "path": "img/s3.mope.io/mope-prod/items/rhinoceros_classic/rhinoceros.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/rhinoceros_gold_trim/rhinoceros.ui.webp",
+   "status": 200,
+   "bytes": 10348,
+   "sha256": "eb5a7d3be3a9bad8f9fd4b2719e3baab6b1a772fcb9441275f862097729e5e10",
+   "path": "img/s3.mope.io/mope-prod/items/rhinoceros_gold_trim/rhinoceros.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/rhinoceros_ink/rhinoceros.ui.webp",
+   "status": 200,
+   "bytes": 15102,
+   "sha256": "1b3ba37d749eef22bf85e2e167aa5c3c507ab1c92ed2ea26e4fd6cd32dee3845",
+   "path": "img/s3.mope.io/mope-prod/items/rhinoceros_ink/rhinoceros.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/rhinoceros_woolly/rhinoceros.ui.webp",
+   "status": 200,
+   "bytes": 13716,
+   "sha256": "548df7dbf8e3d28ab5b82b21ffd2ea266ffce638b76525ac26942ddd4634a29a",
+   "path": "img/s3.mope.io/mope-prod/items/rhinoceros_woolly/rhinoceros.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/sabertooth_tiger_classic/sabertooth_tiger.ui.webp",
+   "status": 200,
+   "bytes": 31844,
+   "sha256": "dc1c22c1aada36b2b8dfc4e596b1e098d89632931d036ef923aed260cf9c7cee",
+   "path": "img/s3.mope.io/mope-prod/items/sabertooth_tiger_classic/sabertooth_tiger.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/sabertooth_tiger_gold/sabertooth_tiger.ui.webp",
+   "status": 200,
+   "bytes": 19308,
+   "sha256": "32632b5ff21f5bc7ef05013a2038f768242488a58ca6a02c9a470b95352f958f",
+   "path": "img/s3.mope.io/mope-prod/items/sabertooth_tiger_gold/sabertooth_tiger.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/sabertooth_tiger_margala/sabertooth_tiger.ui.webp",
+   "status": 200,
+   "bytes": 21724,
+   "sha256": "449e73cdf0b5412d77c71450edfdd7f3ffbb202beb4a78d91b15704995cd12de",
+   "path": "img/s3.mope.io/mope-prod/items/sabertooth_tiger_margala/sabertooth_tiger.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/sabertooth_tiger_techno_saber/sabertooth_tiger.ui.webp",
+   "status": 200,
+   "bytes": 20768,
+   "sha256": "fb272f1fa7b3b79034135a22200efac7c472d3155ffd11ccc8839ae203a85f8a",
+   "path": "img/s3.mope.io/mope-prod/items/sabertooth_tiger_techno_saber/sabertooth_tiger.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/sea_horse_classic/sea_horse.ui.webp",
+   "status": 200,
+   "bytes": 19022,
+   "sha256": "d65900fdcb400d619c37157f491dda90c8636364c0bb918f4edd363f0d73adcc",
+   "path": "img/s3.mope.io/mope-prod/items/sea_horse_classic/sea_horse.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/sea_horse_gold_trim/sea_horse.ui.webp",
+   "status": 200,
+   "bytes": 41376,
+   "sha256": "dbc40d069a1caeeb100590e1b123b5e12b6e5acc2628afbb57e1c8eef22f91a9",
+   "path": "img/s3.mope.io/mope-prod/items/sea_horse_gold_trim/sea_horse.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/sea_horse_tully_monster/sea_horse.ui.webp",
+   "status": 200,
+   "bytes": 28396,
+   "sha256": "a8bd8982311685a5e6a9a238a861d605afa5e7f0b5e366fc700008d0a3adf85a",
+   "path": "img/s3.mope.io/mope-prod/items/sea_horse_tully_monster/sea_horse.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/sea_monster_classic/sea_monster.ui.webp",
+   "status": 200,
+   "bytes": 10182,
+   "sha256": "3819bbfa5dc8c210464d139ce01ba745e346210f9eebb48ced75efdc0adb01fd",
+   "path": "img/s3.mope.io/mope-prod/items/sea_monster_classic/sea_monster.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/sea_monster_dimensional/sea_monster.ui.webp",
+   "status": 200,
+   "bytes": 96446,
+   "sha256": "04bd2e217a701b27b63cf430e9c03dc6cb7cb87e61121ed09bc7cb3314816723",
+   "path": "img/s3.mope.io/mope-prod/items/sea_monster_dimensional/sea_monster.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/sea_monster_gold/sea_monster.ui.webp",
+   "status": 200,
+   "bytes": 53544,
+   "sha256": "3bddbe7e98da02349d7082cecb110481f92bfab18e37d7662d3e71939041a85a",
+   "path": "img/s3.mope.io/mope-prod/items/sea_monster_gold/sea_monster.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/sea_monster_lucky_charm/sea_monster.ui.webp",
+   "status": 200,
+   "bytes": 32918,
+   "sha256": "6a2b1b3ff47b6837cd83dbe2f6d7ffd089b238674e8759800b71e415f3aafaa5",
+   "path": "img/s3.mope.io/mope-prod/items/sea_monster_lucky_charm/sea_monster.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/sea_monster_sapphire/sea_monster.ui.webp",
+   "status": 200,
+   "bytes": 20550,
+   "sha256": "11b0bb0a2baa370bdefe3c4312c8164ba388b830b89cd25fc67dd49c8c568da7",
+   "path": "img/s3.mope.io/mope-prod/items/sea_monster_sapphire/sea_monster.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/seal_classic/seal.ui.webp",
+   "status": 200,
+   "bytes": 6836,
+   "sha256": "2a62b5cf94a56a84b7ca6217b05d267d05f435676f3e595fa42760be2e510374",
+   "path": "img/s3.mope.io/mope-prod/items/seal_classic/seal.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/seal_gold_trim/seal.ui.webp",
+   "status": 200,
+   "bytes": 34896,
+   "sha256": "f9f5a0a54370a01f95a07572e265d89ffaf5d73e76ffe3bd0dd843c63ffa1bbb",
+   "path": "img/s3.mope.io/mope-prod/items/seal_gold_trim/seal.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/shark_classic/shark.ui.webp",
+   "status": 200,
+   "bytes": 15716,
+   "sha256": "fb49504a714aadfde658eeccd703ecf53e516c75432899d1b76d7372aabde307",
+   "path": "img/s3.mope.io/mope-prod/items/shark_classic/shark.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/shark_gold_trim/shark.ui.webp",
+   "status": 200,
+   "bytes": 22558,
+   "sha256": "8742e55f6cf680512d44a2b68a77039d05a588b91261125f7aaa79fa7f420b92",
+   "path": "img/s3.mope.io/mope-prod/items/shark_gold_trim/shark.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/shark_hammerhead/shark.ui.webp",
+   "status": 200,
+   "bytes": 32584,
+   "sha256": "bd6c0d6b5a6442aa6d11735f60163cfb71c8e0fcda879ace2bce9951c4a9a087",
+   "path": "img/s3.mope.io/mope-prod/items/shark_hammerhead/shark.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/shark_jawsome/shark.ui.webp",
+   "status": 200,
+   "bytes": 39432,
+   "sha256": "94bfb64ebc23bf1999fb79bc9e707a915d69e940d7d93c5750f8bcffcdcd3a15",
+   "path": "img/s3.mope.io/mope-prod/items/shark_jawsome/shark.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/shark_tiger/shark.ui.webp",
+   "status": 200,
+   "bytes": 25740,
+   "sha256": "3c9e08eb7b2aaf748d66fd694c749b334624a80ab00ce907a27342948310bb11",
+   "path": "img/s3.mope.io/mope-prod/items/shark_tiger/shark.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/shrimp_classic/shrimp.ui.webp",
+   "status": 200,
+   "bytes": 20106,
+   "sha256": "6f83662bf97c9b9d7ff33a7e0baf9b7592123ad77f5f0cd67e28a4730f00039f",
+   "path": "img/s3.mope.io/mope-prod/items/shrimp_classic/shrimp.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/shrimp_deluxe/shrimp.ui.webp",
+   "status": 200,
+   "bytes": 17058,
+   "sha256": "214aff192ccd08261de8148a2c372606c3be2f283607eeb42d62108c3bfa079a",
+   "path": "img/s3.mope.io/mope-prod/items/shrimp_deluxe/shrimp.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/shrimp_gold_trim/shrimp.ui.webp",
+   "status": 200,
+   "bytes": 18532,
+   "sha256": "51244ad01c6f6c74c27cfe903621b4249590ce96ad705f54892e5952da0f3e23",
+   "path": "img/s3.mope.io/mope-prod/items/shrimp_gold_trim/shrimp.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/snow_leopard_classic/snow_leopard.ui.webp",
+   "status": 200,
+   "bytes": 23916,
+   "sha256": "c9bd35341254f0b3d82411a5afa605de1fffb5e31f6cec2ec71f26cff4b6ccd4",
+   "path": "img/s3.mope.io/mope-prod/items/snow_leopard_classic/snow_leopard.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/snow_leopard_gold_trim/snow_leopard.ui.webp",
+   "status": 200,
+   "bytes": 39538,
+   "sha256": "28c3a85144b05fcab24675101a3e8765910da40c7dcc676be2e10ee041dc6dcc",
+   "path": "img/s3.mope.io/mope-prod/items/snow_leopard_gold_trim/snow_leopard.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/snow_leopard_martian/snow_leopard.ui.webp",
+   "status": 200,
+   "bytes": 65970,
+   "sha256": "ac3cd9d8e063255d73449dcce4b623e46f90543bc3f14ffa1c1093edd2aa21a7",
+   "path": "img/s3.mope.io/mope-prod/items/snow_leopard_martian/snow_leopard.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/snowy_owl_classic/snowy_owl.ui.webp",
+   "status": 200,
+   "bytes": 19400,
+   "sha256": "a91b9fa1955f2e35dbac4b7b4c386a1198e450aa217e3f5a34395eab0fce1c83",
+   "path": "img/s3.mope.io/mope-prod/items/snowy_owl_classic/snowy_owl.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/snowy_owl_gold_trim/snowy_owl.ui.webp",
+   "status": 200,
+   "bytes": 22228,
+   "sha256": "ad5252c344650e5d009aa09768837232c09041559c9772667729c236923514a5",
+   "path": "img/s3.mope.io/mope-prod/items/snowy_owl_gold_trim/snowy_owl.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/squid_classic/squid.ui.webp",
+   "status": 200,
+   "bytes": 14900,
+   "sha256": "4e45ef703a0c8d9ac4c39035cf14d56f98b9c15a383015b5e88494420b547807",
+   "path": "img/s3.mope.io/mope-prod/items/squid_classic/squid.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/squid_cuttle_fish/squid.ui.webp",
+   "status": 200,
+   "bytes": 12210,
+   "sha256": "a74cc31b697a28534f5ad1b4bf7cd0c497debfc3a144373d15dce3c5af3faadd",
+   "path": "img/s3.mope.io/mope-prod/items/squid_cuttle_fish/squid.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/squid_gold_trim/squid.ui.webp",
+   "status": 200,
+   "bytes": 25514,
+   "sha256": "492e326fa68f3e31d0c048d6b865cd5bff91ea1bf91514efeacfbdae2ae6b93d",
+   "path": "img/s3.mope.io/mope-prod/items/squid_gold_trim/squid.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/squid_void_scuttling/squid.ui.webp",
+   "status": 200,
+   "bytes": 47270,
+   "sha256": "30a7c5ff921f3390aa421dfe2b0b4048d8b6c58ce8da4a72c93c237d34c902a4",
+   "path": "img/s3.mope.io/mope-prod/items/squid_void_scuttling/squid.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/stingray_classic/stingray.ui.webp",
+   "status": 200,
+   "bytes": 12778,
+   "sha256": "b402a76d96abbfd5dfbf7b37f60702f0327184266da1214699e6f3d7f33901cf",
+   "path": "img/s3.mope.io/mope-prod/items/stingray_classic/stingray.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/stingray_gold_trim/stingray.ui.webp",
+   "status": 200,
+   "bytes": 15944,
+   "sha256": "4dbf06cb24947cdf2c19908e49ac8d983b4854f7ebb723663215526f4feb6319",
+   "path": "img/s3.mope.io/mope-prod/items/stingray_gold_trim/stingray.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/swordfish_classic/swordfish.ui.webp",
+   "status": 200,
+   "bytes": 15816,
+   "sha256": "60f1fc61a4cf87bdef434b35d8ae46775d8a7c5fff831c1055071a5da4c852c2",
+   "path": "img/s3.mope.io/mope-prod/items/swordfish_classic/swordfish.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/swordfish_evergreen/swordfish.ui.webp",
+   "status": 200,
+   "bytes": 37720,
+   "sha256": "4c5c871399297c65b5e862622cb8f7f95187cfcf7a98df0143aba1d8d2cbf399",
+   "path": "img/s3.mope.io/mope-prod/items/swordfish_evergreen/swordfish.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/swordfish_gold_trim/swordfish.ui.webp",
+   "status": 200,
+   "bytes": 17978,
+   "sha256": "bc9fd26a3bb3897f0f3ecd2965ce33eddadce25b2291228e82a8261fd3dffaee",
+   "path": "img/s3.mope.io/mope-prod/items/swordfish_gold_trim/swordfish.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/tiger_chimera/tiger.ui.webp",
+   "status": 200,
+   "bytes": 44842,
+   "sha256": "d9a4e4ed23bf337d2c940640b2c369c60794d5270bb886d0e25ea726e55668ca",
+   "path": "img/s3.mope.io/mope-prod/items/tiger_chimera/tiger.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/tiger_classic/tiger.ui.webp",
+   "status": 200,
+   "bytes": 39784,
+   "sha256": "863aae9d25cbe15994c5845062b181960c0a407fffb712ab49bfd256cda83602",
+   "path": "img/s3.mope.io/mope-prod/items/tiger_classic/tiger.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/tiger_gold_trim/tiger.ui.webp",
+   "status": 200,
+   "bytes": 13878,
+   "sha256": "90f994802006e392f426a7f556485c17daba2188199c9c0e89606eab185191c8",
+   "path": "img/s3.mope.io/mope-prod/items/tiger_gold_trim/tiger.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/toucan_classic/toucan.ui.webp",
+   "status": 200,
+   "bytes": 14314,
+   "sha256": "138b833d1bc883aaf6b34941e245d4cc16dea7bdbde74364fbd539da5d6e8b5d",
+   "path": "img/s3.mope.io/mope-prod/items/toucan_classic/toucan.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/toucan_coconut/toucan.ui.webp",
+   "status": 200,
+   "bytes": 38804,
+   "sha256": "2e179d2c872303e214807f8d5141acee182f79aa68b5404efdece85c2c762beb",
+   "path": "img/s3.mope.io/mope-prod/items/toucan_coconut/toucan.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/toucan_community25_starlighttoucan/toucan.ui.webp",
+   "status": 200,
+   "bytes": 60630,
+   "sha256": "0f883d0e60c1fb6c72f3976ad15d2a416364400ca2ada882c12c25d6c67ddc2c",
+   "path": "img/s3.mope.io/mope-prod/items/toucan_community25_starlighttoucan/toucan.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/toucan_gold_trim/toucan.ui.webp",
+   "status": 200,
+   "bytes": 10870,
+   "sha256": "b5b618fdc30a1c1f205b3374f50651286f90a87ba049f90b38d29238218bc3bf",
+   "path": "img/s3.mope.io/mope-prod/items/toucan_gold_trim/toucan.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/toucan_ice/toucan.ui.webp",
+   "status": 200,
+   "bytes": 26894,
+   "sha256": "c9fcf025d2b5ccfc23fa5708edc0a79619e205b0d66c90ffe663ab6ffdb6da01",
+   "path": "img/s3.mope.io/mope-prod/items/toucan_ice/toucan.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/toucan_molten/toucan.ui.webp",
+   "status": 200,
+   "bytes": 68280,
+   "sha256": "c7936ef52700bce86138b0d8c8dfd632c9832ccb19174c9c0e029ea09c047e1e",
+   "path": "img/s3.mope.io/mope-prod/items/toucan_molten/toucan.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/toucan_prisma/toucan.ui.webp",
+   "status": 200,
+   "bytes": 12242,
+   "sha256": "dfefc57923af8454099f16f9193049b6e22b14cac4bd5157eea5b1b1c5fac30f",
+   "path": "img/s3.mope.io/mope-prod/items/toucan_prisma/toucan.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/trex_bio_mutant_t_rex/trex.ui.webp",
+   "status": 200,
+   "bytes": 136116,
+   "sha256": "9098d69b903d1a453b2e77c815042816e07a5abefc0cfa17e63f575a9735b885",
+   "path": "img/s3.mope.io/mope-prod/items/trex_bio_mutant_t_rex/trex.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/trex_classic/trex.ui.webp",
+   "status": 200,
+   "bytes": 29792,
+   "sha256": "cf1908143d816b5476c78c9a41146e49e7dca49c799d0c5e703b7eda8d86ee68",
+   "path": "img/s3.mope.io/mope-prod/items/trex_classic/trex.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/trex_ember/trex.ui.webp",
+   "status": 200,
+   "bytes": 14536,
+   "sha256": "46e8ae54895e1c92e1fe8670dc9adb0a413617cddf7b76473a01dd5f20c51619",
+   "path": "img/s3.mope.io/mope-prod/items/trex_ember/trex.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/trex_gold/trex.ui.webp",
+   "status": 200,
+   "bytes": 14918,
+   "sha256": "b0957ddeb3cef0bb1d4c711cc8716185030ff7d062e209bedf876b1e7eabb0ae",
+   "path": "img/s3.mope.io/mope-prod/items/trex_gold/trex.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/trex_kaiju_rex/trex.ui.webp",
+   "status": 200,
+   "bytes": 56076,
+   "sha256": "619ab1e02b98aa2d485d42847bd5229826584a1f3ec570d064fc1a50d9ab7095",
+   "path": "img/s3.mope.io/mope-prod/items/trex_kaiju_rex/trex.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/trex_tartarus_rex/trex.ui.webp",
+   "status": 200,
+   "bytes": 75746,
+   "sha256": "aa3dca8f2ba53be5c80c38d153e9ed3cfc3dfeb100439c00eaf92fb80b711350",
+   "path": "img/s3.mope.io/mope-prod/items/trex_tartarus_rex/trex.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/trout_classic/trout.ui.webp",
+   "status": 200,
+   "bytes": 17480,
+   "sha256": "15eab80decafa8a2c9fd828087cd308f9371191e376221ec443b184be6759c05",
+   "path": "img/s3.mope.io/mope-prod/items/trout_classic/trout.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/trout_clownfish/trout.ui.webp",
+   "status": 200,
+   "bytes": 24916,
+   "sha256": "90c7fc73cf28c9b3b6a6b4894cae22fe291d5c3d97dfb7b0666110835b9242f7",
+   "path": "img/s3.mope.io/mope-prod/items/trout_clownfish/trout.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/trout_gold_trim/trout.ui.webp",
+   "status": 200,
+   "bytes": 22520,
+   "sha256": "59531a557843bb04a5b0f15a2b48624b85081290028e8747a6d7fb0a0c684aa0",
+   "path": "img/s3.mope.io/mope-prod/items/trout_gold_trim/trout.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/turtle_classic/turtle.ui.webp",
+   "status": 200,
+   "bytes": 26940,
+   "sha256": "bf0fc964f8e3449e78ffbde8fa792f0c2c49e79cf5666286d4a49f72eaf7c4b1",
+   "path": "img/s3.mope.io/mope-prod/items/turtle_classic/turtle.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/turtle_gold_trim/turtle.ui.webp",
+   "status": 200,
+   "bytes": 30976,
+   "sha256": "8e201a3d4a40989df0d9797971e54e717b6e43c962f10be10f1354dc6d696753",
+   "path": "img/s3.mope.io/mope-prod/items/turtle_gold_trim/turtle.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/turtle_leather_back/turtle.ui.webp",
+   "status": 200,
+   "bytes": 23024,
+   "sha256": "a39f387422749491133b174acf436f03632ddc4683197dd479fc352b59ba1d03",
+   "path": "img/s3.mope.io/mope-prod/items/turtle_leather_back/turtle.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/turtle_trash/turtle.ui.webp",
+   "status": 200,
+   "bytes": 53366,
+   "sha256": "2e1e96a81f917aa13ebb9868421fd1b0f856bd67db07d3e402c16dc36b080e5d",
+   "path": "img/s3.mope.io/mope-prod/items/turtle_trash/turtle.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/vulture_acid_husk/vulture.ui.webp",
+   "status": 200,
+   "bytes": 62806,
+   "sha256": "043bd568c4673e1da9d48bef47a6cd4b7a7aed75d6ec763c809246b2bfb1098f",
+   "path": "img/s3.mope.io/mope-prod/items/vulture_acid_husk/vulture.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/vulture_classic/vulture.ui.webp",
+   "status": 200,
+   "bytes": 14542,
+   "sha256": "39f08919fc5799003497aa093305081033065ed403aa969a1969749a48ca2fa1",
+   "path": "img/s3.mope.io/mope-prod/items/vulture_classic/vulture.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/vulture_gold_trim/vulture.ui.webp",
+   "status": 200,
+   "bytes": 16552,
+   "sha256": "b7583a536370aadfb3c1b21574267a4815510fc61615e121f854cb8d7f733703",
+   "path": "img/s3.mope.io/mope-prod/items/vulture_gold_trim/vulture.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/walrus_classic/walrus.ui.webp",
+   "status": 200,
+   "bytes": 13256,
+   "sha256": "fe14184f1c2d78a1c836221eb5568d774cd1b7adfeb36c3d13ae5a8f479bc684",
+   "path": "img/s3.mope.io/mope-prod/items/walrus_classic/walrus.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/walrus_gold_trim/walrus.ui.webp",
+   "status": 200,
+   "bytes": 35546,
+   "sha256": "5f407274a69623acfda669d7f5e754b1c83397d4ce5af203471c5929083193d9",
+   "path": "img/s3.mope.io/mope-prod/items/walrus_gold_trim/walrus.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/warthog_candy_corn/warthog.ui.webp",
+   "status": 200,
+   "bytes": 40152,
+   "sha256": "22e48845c47afc97a2e5d62a65884eec7c31d72849f88b5b100845a00f1e78f9",
+   "path": "img/s3.mope.io/mope-prod/items/warthog_candy_corn/warthog.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/warthog_classic/warthog.ui.webp",
+   "status": 200,
+   "bytes": 25070,
+   "sha256": "ba8e909131148960268e44588fafb48c859e571d663a3ed0c75fc85abf021b82",
+   "path": "img/s3.mope.io/mope-prod/items/warthog_classic/warthog.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/warthog_dark_matter/warthog.ui.webp",
+   "status": 200,
+   "bytes": 47998,
+   "sha256": "a09c640c452b8b606714e658666271fab04672a28994b6322c6972eaa497c625",
+   "path": "img/s3.mope.io/mope-prod/items/warthog_dark_matter/warthog.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/warthog_gold_trim/warthog.ui.webp",
+   "status": 200,
+   "bytes": 17038,
+   "sha256": "ddf626168bd620350fbfed23d76ebb4afc6a285e7ebfbc8c6dc651672bef4293",
+   "path": "img/s3.mope.io/mope-prod/items/warthog_gold_trim/warthog.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/warthog_war_t_hog/warthog.ui.webp",
+   "status": 200,
+   "bytes": 19952,
+   "sha256": "4ef8b3141f0b98184715b436a0329f6eb4213887fe6057e74320605194205629",
+   "path": "img/s3.mope.io/mope-prod/items/warthog_war_t_hog/warthog.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/wolf_cerebus/wolf.ui.webp",
+   "status": 200,
+   "bytes": 28620,
+   "sha256": "6478b4991bc6820aff76815e2283e86693fe61d032104cc21d1ef5b73d0b7197",
+   "path": "img/s3.mope.io/mope-prod/items/wolf_cerebus/wolf.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/wolf_classic/wolf.ui.webp",
+   "status": 200,
+   "bytes": 7824,
+   "sha256": "8756c2bea0aa93a18b9676e0e92f36db867fdfc43ee271550290f3b91657865b",
+   "path": "img/s3.mope.io/mope-prod/items/wolf_classic/wolf.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/wolf_gold_trim/wolf.ui.webp",
+   "status": 200,
+   "bytes": 34464,
+   "sha256": "3d428d3883b8eb80650478face5a7e960312cbbe1efd01d5796bfeb6f580cad7",
+   "path": "img/s3.mope.io/mope-prod/items/wolf_gold_trim/wolf.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/wolf_okami/wolf.ui.webp",
+   "status": 200,
+   "bytes": 44498,
+   "sha256": "b147b44c5c93b6e02de69ea2e8283ddabb107687ce948ef8b60942f2e0f00c0a",
+   "path": "img/s3.mope.io/mope-prod/items/wolf_okami/wolf.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/wolverine_classic/wolverine.ui.webp",
+   "status": 200,
+   "bytes": 14392,
+   "sha256": "11ebfb86e7bf3ad7e1861b4cb677c638dd7414bf577598ad6eac6fb8faa88b26",
+   "path": "img/s3.mope.io/mope-prod/items/wolverine_classic/wolverine.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/wolverine_floral/wolverine.ui.webp",
+   "status": 200,
+   "bytes": 39078,
+   "sha256": "bc0dd51602b0b77f6c631960efc9a66b1c02ea7d907459cc6aa0b8695bf7a4a6",
+   "path": "img/s3.mope.io/mope-prod/items/wolverine_floral/wolverine.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/wolverine_gold_trim/wolverine.ui.webp",
+   "status": 200,
+   "bytes": 42470,
+   "sha256": "f264a06faa6aabe7c04eba7db285bcb4df713e73b45c773293b3cb38b4f87dbc",
+   "path": "img/s3.mope.io/mope-prod/items/wolverine_gold_trim/wolverine.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/wolverine_summoner/wolverine.ui.webp",
+   "status": 200,
+   "bytes": 62684,
+   "sha256": "f6bcd1d6b33f3a61c0fbe22efae82df987d091815ca055771893011fc360ea8c",
+   "path": "img/s3.mope.io/mope-prod/items/wolverine_summoner/wolverine.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/woodpecker_classic/woodpecker.ui.webp",
+   "status": 200,
+   "bytes": 17740,
+   "sha256": "245039a5961c233fd0dbc3b9ff6981254b1d071df34dc5de4e5c2719c14279ba",
+   "path": "img/s3.mope.io/mope-prod/items/woodpecker_classic/woodpecker.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/woodpecker_gold_trim/woodpecker.ui.webp",
+   "status": 200,
+   "bytes": 11602,
+   "sha256": "3a430947f9a3c06850ddc31acf95fd2d0bde4ee9a7448cde83c2ecf4b45caec3",
+   "path": "img/s3.mope.io/mope-prod/items/woodpecker_gold_trim/woodpecker.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/woodpecker_jackhammer/woodpecker.ui.webp",
+   "status": 200,
+   "bytes": 24656,
+   "sha256": "f39c7a7b5f484e902534feac26e0e98b425eb535ba82a86e62ef82cf9a5aba4a",
+   "path": "img/s3.mope.io/mope-prod/items/woodpecker_jackhammer/woodpecker.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/yeti_classic/yeti.ui.webp",
+   "status": 200,
+   "bytes": 24406,
+   "sha256": "30cb0f8746f972423a30178a6fee19085e458e8f52b6506bbcf8e909d4711b7a",
+   "path": "img/s3.mope.io/mope-prod/items/yeti_classic/yeti.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/yeti_emerald/yeti.ui.webp",
+   "status": 200,
+   "bytes": 20936,
+   "sha256": "2128e27d1d69c6dfa688570c3ae8b74b648e833e5ae2114eb677b61d29525d5c",
+   "path": "img/s3.mope.io/mope-prod/items/yeti_emerald/yeti.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/yeti_frost_wolf/yeti.ui.webp",
+   "status": 200,
+   "bytes": 52520,
+   "sha256": "661bf224a09e35cf6ddbff63847df4785ef837f6160c9d02221c18f38d1c8134",
+   "path": "img/s3.mope.io/mope-prod/items/yeti_frost_wolf/yeti.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/yeti_glacial_demon/yeti.ui.webp",
+   "status": 200,
+   "bytes": 81600,
+   "sha256": "f1e5250660207ecf40eb0a8da3faf2151cc1f9efdb952eeab6747fc69fd695c8",
+   "path": "img/s3.mope.io/mope-prod/items/yeti_glacial_demon/yeti.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/yeti_gold/yeti.ui.webp",
+   "status": 200,
+   "bytes": 17294,
+   "sha256": "d7f1004d8c3b6cbcdf1147e40511def5fd17e767ead858689c467f4030158d2f",
+   "path": "img/s3.mope.io/mope-prod/items/yeti_gold/yeti.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/zebra_classic/zebra.ui.webp",
+   "status": 200,
+   "bytes": 15588,
+   "sha256": "5f173146e9b7635728d17879618a7898a108c83d313ed0495ec583296ee83aa1",
+   "path": "img/s3.mope.io/mope-prod/items/zebra_classic/zebra.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/zebra_gold_trim/zebra.ui.webp",
+   "status": 200,
+   "bytes": 14398,
+   "sha256": "aef4151b4b88d874c5d0e1f0b2ff78ff05a043257c93c3926c2b2882f89a56f4",
+   "path": "img/s3.mope.io/mope-prod/items/zebra_gold_trim/zebra.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/zebra_okapi/zebra.ui.webp",
+   "status": 200,
+   "bytes": 19024,
+   "sha256": "668c43da84020b9ddca0d2003ff713cd0498050c2aefe55f0948fb2517dd9732",
+   "path": "img/s3.mope.io/mope-prod/items/zebra_okapi/zebra.ui.webp"
+  },
+  {
+   "url": "https://s3.mope.io/mope-prod/items/zebra_synth/zebra.ui.webp",
+   "status": 200,
+   "bytes": 43066,
+   "sha256": "0d2c468241dffb86c34e08602be2d37256622df6277f0ff7bb10738920f104c2",
+   "path": "img/s3.mope.io/mope-prod/items/zebra_synth/zebra.ui.webp"
+  }
+ ]
+}

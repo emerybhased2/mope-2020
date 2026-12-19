@@ -77,4 +77,6 @@ export function encodeUpgradeMenu(mode: 0 | 1 | 5, timeoutSec: number, choices: 
 }
 
 /** s2c 19: a player's chat bubble `[19][u32 object id][string]` (client: gotChat). */
+/** RECONSTRUCTED (delta #38): s2c 26 `[26][u32 entityId][string itemId]` - equipped shop skin of a visible player (empty string = none). */
+export const encodeSkin = (id: number, item: string) => new Writer().u8(26).u32(id).string(item).done();
 export const encodeChat = (id: number, text: string) => new Writer().u8(19).u32(id).string(text).done();

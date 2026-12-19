@@ -1,4 +1,4 @@
 { "name": "@mopeio-2020/account-server", "version": "0.1.0", "private": true, "type": "module",
-  "scripts": { "build": "tsc -p .", "start": "tsc -p . && node dist/src/main.js", "test": "tsc -p . && node --test dist/test/account.test.js" },
+  "scripts": { "build": "tsc -p .", "start": "tsc -p . && node dist/src/main.js", "test": "tsc -p . && node --test dist/test/account.test.js dist/test/shop.test.js" },
   "devDependencies": { "@types/node": "^22.0.0", "typescript": "^5.6.0" },
   "license": "UNLICENSED" }

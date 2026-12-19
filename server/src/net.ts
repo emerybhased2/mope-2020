@@ -3,7 +3,7 @@ import { Game, TICK_HZ, type GameMode } from "./game.js";
 import { OP, decodeMove, decodeSpawn, encodeInfo, encodeSpawnResult } from "./protocol.js";
 import { AccountLink } from "./accounts-link.js";
 import { Session, broadcastInfo, buildTick } from "./session.js";
-import { encodeChat, encodeDeath, encodeLeaderboard } from "./wire.js";
+import { encodeChat, encodeSkin, encodeDeath, encodeLeaderboard } from "./wire.js";
 
 export interface ServerOptions { port: number; host?: string; maxPlayers?: number; netEvery?: number; seed?: number; mode?: GameMode; accounts?: AccountLink; maxPacketsPerSecond?: number; log?: (m: string) => void }
 export class GameServer {
@@ -54,6 +54,7 @@ export class GameServer {
     const board = info ? (() => { const alive = [...g.players.values()].filter(p => p.alive).sort((a, b) => b.prog.xp - a.prog.xp);
       return { top: alive.slice(0, 10).map((p, i) => ({ rank: i + 1, name: p.name, score: Math.floor(p.prog.xp) })),
         above(xp: number) { let lo = 0, hi = alive.length; while (lo < hi) { const m = (lo + hi) >> 1; if (alive[m].prog.xp > xp) lo = m + 1; else hi = m; } return lo; } }; })() : null!;
+    for (const s of this.conns.values()) { const pe = g.players.get(s.id); if (pe) pe.skin = Object.keys(s.skins).length ? s.skins[pe.prog.name] ?? null : null; }   // equipped shop skin for the CURRENT animal only
     for (const [ws, s] of this.conns) {
       if (ws.readyState !== ws.OPEN) continue;
       const e = g.players.get(s.id); if (!e) continue;
@@ -61,6 +62,7 @@ export class GameServer {
       // simulation runs at TICK_HZ; world updates go out every `netEvery` ticks (default 4 = 6.25 Hz < the 2018 client's 175 ms interpolation window `Ee`), immediately on death/level-up
       const urgent = deaths.has(s.id) || g.events.some(ev => ev.type === "levelup" && ev.id === s.id) || s.known.size === 0;
       if (urgent || (g.tick + s.id) % (this.o.netEvery ?? 4) === 0) for (const p of buildTick(g, e, s)) ws.send(p);
+      if ((g.tick + s.id) % 12 === 0) for (const id of s.known) { const o = g.players.get(id), want = o?.skin ?? ""; if (o && (s.skinSent.get(id) ?? "") !== want) { s.skinSent.set(id, want); ws.send(encodeSkin(id, want)); } }
       if (info) { ws.send(info[0]); ws.send(e.alive ? encodeLeaderboard(1 + board.above(e.prog.xp), board.top) : info[1]); }
     }
   }
@@ -89,7 +91,7 @@ export class GameServer {
         break;
       }
       case OP.C2S_MOVE: { const m = decodeMove(msg); this.game.setTarget(id, m.x, m.y); break; }
-      case OP.C2S_AUTH: { if (!this.o.accounts || sess.accountId) break; const t = Buffer.from(msg.subarray(3, 3 + ((msg[1] << 8) | msg[2]))).toString("utf8"); void this.o.accounts.verify(t).then(v => { if (v && !sess.accountId) { sess.accountId = v.id; sess.accountNick = v.nickname; } }); break; }
+      case OP.C2S_AUTH: { if (!this.o.accounts || sess.accountId) break; const t = Buffer.from(msg.subarray(3, 3 + ((msg[1] << 8) | msg[2]))).toString("utf8"); void this.o.accounts.verify(t).then(v => { if (v && !sess.accountId) { sess.accountId = v.id; sess.accountNick = v.nickname; sess.skins = v.skins; } }); break; }
       case OP.C2S_CHAT: this.chat(sess, msg); break;
       case 24: { const name = this.game.pickUpgrade(id, msg[1]); if (name) sess.menuOpen = true; break; }   // menu closes (opcode 24/5) in the next tick
       default: break;   // other opcodes (chat, abilities, ...) arrive with Task 14

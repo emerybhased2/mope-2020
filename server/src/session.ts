@@ -13,9 +13,10 @@ const DYNAMIC = (o: number) => o === OTYPE.animal;
 /** Per-connection replication state: which object ids the client currently knows. */
 export class Session {
   /** set when the client authenticated with an account token (opcode 250) */ accountId?: string; accountNick?: string; /** a life is in progress and not yet reported */ lifeOpen = false; lastChat = 0; rateStart = 0; rateCount = 0;
+  /** equipped skins by animal name (from the account) and what this connection was last told about each entity */ skins: Record<string, string> = {}; skinSent = new Map<number, string>();
   known = new Set<number>(); lastAnimal = ""; menuOpen = false; lastRank = 0;
   constructor(public id: number) {}
-  reset() { this.known.clear(); this.lastAnimal = ""; this.menuOpen = false; }
+  reset() { this.known.clear(); this.skinSent.clear(); this.lastAnimal = ""; this.menuOpen = false; }
 }
 
 export function animalLists(tier: number) {

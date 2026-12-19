@@ -27,6 +27,9 @@ export interface Profile {
   highestTier: number;
   skin: string;              // selected skin id ("default" until shop exists)
   unlockedSkins: string[];
+  gems?: number;             // GEMS wallet (MOPECOINS is `coins`)
+  inventory?: string[];      // owned shop item ids
+  loadout?: Record<string, string>;   // live animal id -> equipped item id
 }
 export interface SessionRec { tokenHash: string; accountId: string; createdAt: number; expiresAt: number; }
 interface Data { version: 1; accounts: Record<string, Account>; sessions: Record<string, SessionRec>; }

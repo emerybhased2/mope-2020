@@ -1,3 +1,4 @@
+import { ShopError } from "./shop.js";
 import http from "node:http";
 import { timingSafeEqual } from "node:crypto";
 import { Accounts, AccountError } from "./accounts.js";
@@ -44,7 +45,7 @@ export function createHttpServer(acc: Accounts, opts: HttpOpts): http.Server {
       if (route.startsWith("POST /internal/")) {
         if (!opts.internalSecret || !bearer || !eq(bearer, opts.internalSecret)) throw new AccountError(401, "unauthenticated");
         const b = await body(req);
-        if (url.pathname === "/internal/verify") { const a = acc.authenticate(b.token); return send(200, { account: { id: a.id, nickname: a.profile.nickname, skin: a.profile.skin } }); }
+        if (url.pathname === "/internal/verify") { const a = acc.authenticate(b.token); return send(200, { account: { id: a.id, nickname: a.profile.nickname, skin: a.profile.skin, skins: acc.skinMap(a) } }); }
         if (url.pathname === "/internal/record") return send(200, { account: await acc.recordGame(String(b.accountId), b) });
         throw new AccountError(404, "not_found");
       }
@@ -58,6 +59,8 @@ export function createHttpServer(acc: Accounts, opts: HttpOpts): http.Server {
           if (req.method === "POST" && p[3] === "ban") return send(200, await acc.adminBan(p[2], b.reason));
           if (req.method === "POST" && p[3] === "unban") return send(200, await acc.adminUnban(p[2]));
           if (req.method === "POST" && p[3] === "revoke-sessions") return send(200, await acc.adminRevokeSessions(p[2]));
+          if (req.method === "POST" && p[3] === "wallet") return send(200, await acc.adminSetWallet(p[2], b.currency, b.amount));
+          if (req.method === "POST" && p[3] === "grant") return send(200, await acc.adminGrantItem(p[2], b.itemId));
           if (req.method === "POST" && p[3] === "coins") return send(200, await acc.adminSetCoins(p[2], b.coins));
           if (req.method === "DELETE" && !p[3]) return send(200, await acc.adminDelete(p[2]));
         }
@@ -71,10 +74,15 @@ export function createHttpServer(acc: Accounts, opts: HttpOpts): http.Server {
       if (route === "PATCH /api/profile") { const a = acc.authenticate(bearer); return send(200, { account: await acc.updateProfile(a, await body(req)) }); }
       if (route === "POST /api/password") { const a = acc.authenticate(bearer); const b = await body(req); await acc.changePassword(a, b.oldPassword, b.newPassword); return send(200, { ok: true }); }
       if (route === "DELETE /api/account") { const a = acc.authenticate(bearer); const b = await body(req); await acc.deleteAccount(a, b.password); return send(200, { ok: true }); }
+      if (route === "GET /api/store") return send(200, acc.shopView(acc.authenticate(bearer)));
+      if (route === "POST /api/store/purchase") { const a = acc.authenticate(bearer); return send(200, await acc.shopPurchase(a, (await body(req)).productId)); }
+      if (route === "POST /api/store/packs/purchase") { const a = acc.authenticate(bearer); return send(200, acc.shopPack(a, (await body(req)).sku)); }
+      if (route === "POST /api/loadout/equip") { const a = acc.authenticate(bearer); return send(200, await acc.shopEquip(a, (await body(req)).itemId)); }
+      if (route === "POST /api/loadout/unequip") { const a = acc.authenticate(bearer); return send(200, await acc.shopUnequip(a, (await body(req)).animal)); }
       if (route === "GET /api/leaderboard") return send(200, { top: acc.leaderboard(10) });
       throw new AccountError(404, "not_found");
     } catch (e) {
-      if (e instanceof AccountError) return send(e.status, { error: e.code, message: e.message });
+      if (e instanceof AccountError || e instanceof ShopError) return send(e.status, { error: e.code, message: e.message });
       console.error(e);
       send(500, { error: "internal" });
     }

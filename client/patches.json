@@ -56,6 +56,20 @@
    "regex": "updateZ=function\\(\\)\\{switch\\(this\\.oType\\)\\{case aa:",
    "replace": "updateZ=function(){switch(this.oType){case 70:this.z=-221;break;case aa:",
    "reason": "Draw the desert rectangle (object type 70) below the land rectangle (z -220)."
+  },
+  {
+   "id": "C9-skin-packet",
+   "count": 1,
+   "regex": "case 19:t=e\\.readUInt32\\(\\);if\\(t=fr\\[t\\]\\)e=e\\.readString\\(\\),t\\.gotChat\\(e\\);break;",
+   "replace": "case 19:t=e.readUInt32();if(t=fr[t])e=e.readString(),t.gotChat(e);break;case 26:t=e.readUInt32();if(t=fr[t])e=e.readString(),t.skinItem=e||null;break;",
+   "reason": "RECONSTRUCTED (delta #38): s2c 26 [u32 id][string itemId] = equipped shop skin of a visible player (live-store skins; protocol extension, not 2020)."
+  },
+  {
+   "id": "C10-skin-draw",
+   "count": 1,
+   "regex": "o=f\\(\\\"\\./skins/\\\"\\+i\\+\\\"\\.png\\\"\\)\\)",
+   "replace": "o=(this.skinItem&&window.MopeStore&&window.MopeStore.img(this.skinItem))||f(\"./skins/\"+i+\".png\"))",
+   "reason": "RECONSTRUCTED (delta #38): draw the equipped shop skin sprite (store-ui.js MopeStore.img) instead of the built-in skin for that animal."
   }
  ],
  "index.html": [
@@ -84,7 +98,7 @@
    "id": "H4-config-and-compat",
    "count": 1,
    "regex": "(<script>\\s*var script = document\\.createElement\\('script'\\);)",
-   "replace": "<script src=\"config.js\"></script>\n<script src=\"mope-compat.js\"></script>\n<script src=\"account-ui.js\"></script>\n\\1",
+   "replace": "<script src=\"config.js\"></script>\n<script src=\"mope-compat.js\"></script>\n<script src=\"account-ui.js\"></script>\n<script src=\"store-ui.js\"></script>\n\\1",
    "reason": "Load deployment config and the 2018->2020 DOM compatibility shim right before client.js is injected."
   }
  ]
