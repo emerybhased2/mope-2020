@@ -19,3 +19,6 @@ bin-release/
 
 # third-party research clones (provenance/licensing review pending, Task 4/5)
 /repositories/*/
+/asset-fetcher/output/
+__pycache__/
+*.pyc
