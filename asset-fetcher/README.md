@@ -9,6 +9,11 @@
   snapshot. Refuses `--out` inside `original/`; never overwrites existing files. `MANIFEST.json` = `{summary, files[]}` with
   sourceUrl, archiveTimestamp, localPath, status, bytes, sha256, duplicateOf, discoveredFrom, replayUrl.
   Example: `python3 -I asset-fetcher/fetch_live_js.py --out asset-fetcher/output/js-all --verify-original original/untouched-2020-snapshot/MANIFEST.json`
+- `extract_live_game_data.py` — reads the LIVE client bundles (public GET only; follows the module imports of `index.html`) and parses the
+  17-entry tier table (`requiredXP` per tier + animal lists), the 45-entry food enum and `FoodsConfig` (min/max eater tier per food), then derives
+  per-tier XP and edible foods. `--from-dir` parses saved bundles offline. Output: `docs/evidence/live-game-data/{live-game-data.json,tiers-and-foods.txt}`.
+  **Per-food XP amounts are not in the client** (server-side); the script searches for them and records none. Values are the 2026 game.
+  Test: `python3 -I tests/test_extract_live_game_data.py`.
 
 Policy: unauthenticated GET only. 401/403/404 are final (never retried, no listing/signing tricks); retries only for network errors,
 429, 5xx; HTML answers to non-HTML paths (SPA fallback) are rejected; `..` segments are collapsed so nothing is written outside `--out`.

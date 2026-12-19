@@ -1,0 +1,1766 @@
+{
+ "_about": "Extracted from the LIVE mope.io client (modern game, NOT December 2020). tiers[].requiredXP = XP at which a player is that tier; per-food XP amounts are server-side and absent (xpPerBite null).",
+ "generatedAt": "2026-12-19T05:18:19Z",
+ "base": "https://mope.io/",
+ "gameVersion": "2.2.1",
+ "foundIn": {
+  "tiers": "c/DVpe_pLQ.js",
+  "foodEnum": "c/DVpe_pLQ.js",
+  "foodsConfig": "c/DVpe_pLQ.js"
+ },
+ "tiers": [
+  {
+   "tier": 1,
+   "requiredXP": 0,
+   "animals": [
+    "mouse",
+    "shrimp",
+    "chipmunk",
+    "kangaroo_rat",
+    "lemming"
+   ]
+  },
+  {
+   "tier": 2,
+   "requiredXP": 100,
+   "animals": [
+    "rabbit",
+    "pigeon",
+    "trout",
+    "arctic_hare",
+    "desert_chipmunk"
+   ]
+  },
+  {
+   "tier": 3,
+   "requiredXP": 400,
+   "animals": [
+    "mole",
+    "chicken",
+    "crab",
+    "penguin",
+    "meerkat",
+    "baby_duck"
+   ]
+  },
+  {
+   "tier": 4,
+   "requiredXP": 1000,
+   "animals": [
+    "pig",
+    "woodpecker",
+    "sea_horse",
+    "seal",
+    "armadillo"
+   ]
+  },
+  {
+   "tier": 5,
+   "requiredXP": 2000,
+   "animals": [
+    "deer",
+    "flamingo",
+    "squid",
+    "reindeer",
+    "gazelle"
+   ]
+  },
+  {
+   "tier": 6,
+   "requiredXP": 4000,
+   "animals": [
+    "hedgehog",
+    "fox",
+    "peacock",
+    "jellyfish",
+    "arctic_fox",
+    "fennec_fox",
+    "bee"
+   ]
+  },
+  {
+   "tier": 7,
+   "requiredXP": 12000,
+   "animals": [
+    "zebra",
+    "donkey",
+    "macaw",
+    "turtle",
+    "muskox",
+    "warthog",
+    "frog",
+    "duck",
+    "angry_duck",
+    "girabie"
+   ]
+  },
+  {
+   "tier": 8,
+   "requiredXP": 25000,
+   "animals": [
+    "cobra",
+    "cheetah",
+    "stingray",
+    "snowy_owl",
+    "wolf",
+    "camel",
+    "snail",
+    "momaffie"
+   ]
+  },
+  {
+   "tier": 9,
+   "requiredXP": 40000,
+   "animals": [
+    "toucan",
+    "gorilla",
+    "pufferfish",
+    "snow_leopard",
+    "rattle_snake"
+   ]
+  },
+  {
+   "tier": 10,
+   "requiredXP": 60000,
+   "animals": [
+    "bear",
+    "lion",
+    "pelican",
+    "swordfish",
+    "walrus",
+    "hyena",
+    "gobi_bear"
+   ]
+  },
+  {
+   "tier": 11,
+   "requiredXP": 90000,
+   "animals": [
+    "tiger",
+    "crocodile",
+    "falcon",
+    "octopus",
+    "markhor",
+    "wolverine",
+    "vulture"
+   ]
+  },
+  {
+   "tier": 12,
+   "requiredXP": 145000,
+   "animals": [
+    "rhinoceros",
+    "eagle",
+    "giraffe",
+    "shark",
+    "polar_bear",
+    "bison"
+   ]
+  },
+  {
+   "tier": 13,
+   "requiredXP": 350000,
+   "animals": [
+    "hippopotamus",
+    "boa",
+    "ostrich",
+    "ostrich_baby",
+    "orca",
+    "sabertooth_tiger",
+    "komodo_dragon"
+   ]
+  },
+  {
+   "tier": 14,
+   "requiredXP": 650000,
+   "animals": [
+    "elephant",
+    "cassowary",
+    "giant_spider",
+    "blue_whale",
+    "mammoth",
+    "black_widow"
+   ]
+  },
+  {
+   "tier": 15,
+   "requiredXP": 1000000,
+   "animals": [
+    "dragon",
+    "trex",
+    "phoenix",
+    "king_crab",
+    "kraken",
+    "yeti",
+    "pterodactyl"
+   ]
+  },
+  {
+   "tier": 16,
+   "requiredXP": 5000000,
+   "animals": [
+    "dino_monster",
+    "lava_monster",
+    "sea_monster",
+    "ice_monster",
+    "giant_scorpion"
+   ]
+  },
+  {
+   "tier": 17,
+   "requiredXP": 10000000,
+   "animals": [
+    "black_dragon",
+    "king_dragon"
+   ]
+  }
+ ],
+ "perTier": [
+  {
+   "tier": 1,
+   "requiredXP": 0,
+   "nextTierXP": 100,
+   "animalCount": 5,
+   "ediblePlantFood": [
+    "berry",
+    "honeycomb",
+    "flesh",
+    "carcass",
+    "coin",
+    "gem",
+    "date",
+    "cake_crumb"
+   ],
+   "ediblePlantFoodCount": 8
+  },
+  {
+   "tier": 2,
+   "requiredXP": 100,
+   "nextTierXP": 400,
+   "animalCount": 5,
+   "ediblePlantFood": [
+    "berry",
+    "honeycomb",
+    "flesh",
+    "carcass",
+    "coin",
+    "gem",
+    "carrot",
+    "sea_weed",
+    "date",
+    "cake_crumb"
+   ],
+   "ediblePlantFoodCount": 10
+  },
+  {
+   "tier": 3,
+   "requiredXP": 400,
+   "nextTierXP": 1000,
+   "animalCount": 6,
+   "ediblePlantFood": [
+    "berry",
+    "duck_egg",
+    "golden_egg",
+    "honeycomb",
+    "flesh",
+    "carcass",
+    "coin",
+    "gem",
+    "carrot",
+    "sea_weed",
+    "raspberry",
+    "cactus_pear",
+    "date",
+    "cake_crumb"
+   ],
+   "ediblePlantFoodCount": 14
+  },
+  {
+   "tier": 4,
+   "requiredXP": 1000,
+   "nextTierXP": 2000,
+   "animalCount": 5,
+   "ediblePlantFood": [
+    "berry",
+    "mushroom",
+    "duck_egg",
+    "golden_egg",
+    "honeycomb",
+    "flesh",
+    "carcass",
+    "coin",
+    "gem",
+    "carrot",
+    "starfish",
+    "sea_weed",
+    "raspberry",
+    "cactus_pear",
+    "date",
+    "mango",
+    "cake_crumb",
+    "cookie"
+   ],
+   "ediblePlantFoodCount": 18
+  },
+  {
+   "tier": 5,
+   "requiredXP": 2000,
+   "nextTierXP": 4000,
+   "animalCount": 5,
+   "ediblePlantFood": [
+    "berry",
+    "mushroom",
+    "ostrich_egg",
+    "duck_egg",
+    "golden_egg",
+    "honeycomb",
+    "flesh",
+    "carcass",
+    "coin",
+    "gem",
+    "carrot",
+    "pear",
+    "lilypad",
+    "starfish",
+    "sea_weed",
+    "cloud_berry",
+    "raspberry",
+    "aloevera_leaf",
+    "cactus_pear",
+    "date",
+    "mango",
+    "cake_crumb",
+    "cookie"
+   ],
+   "ediblePlantFoodCount": 23
+  },
+  {
+   "tier": 6,
+   "requiredXP": 4000,
+   "nextTierXP": 12000,
+   "animalCount": 7,
+   "ediblePlantFood": [
+    "berry",
+    "mushroom",
+    "red_mushroom",
+    "ostrich_egg",
+    "duck_egg",
+    "golden_egg",
+    "honeycomb",
+    "flesh",
+    "carcass",
+    "coin",
+    "gem",
+    "carrot",
+    "pear",
+    "lilypad",
+    "starfish",
+    "sea_weed",
+    "kelp",
+    "cloud_berry",
+    "raspberry",
+    "aloevera_leaf",
+    "cactus_pear",
+    "date",
+    "mango",
+    "melon_slice",
+    "watermelon_slice",
+    "cake_crumb",
+    "cookie"
+   ],
+   "ediblePlantFoodCount": 27
+  },
+  {
+   "tier": 7,
+   "requiredXP": 12000,
+   "nextTierXP": 25000,
+   "animalCount": 10,
+   "ediblePlantFood": [
+    "berry",
+    "mushroom",
+    "red_mushroom",
+    "ostrich_egg",
+    "duck_egg",
+    "golden_egg",
+    "honeycomb",
+    "flesh",
+    "carcass",
+    "coin",
+    "gem",
+    "carrot",
+    "pear",
+    "lilypad",
+    "starfish",
+    "sea_weed",
+    "kelp",
+    "cloud_berry",
+    "nut",
+    "raspberry",
+    "aloevera_leaf",
+    "cactus_pear",
+    "date",
+    "mango",
+    "melon_slice",
+    "orange",
+    "watermelon_slice",
+    "cake_crumb",
+    "cupcake",
+    "cookie"
+   ],
+   "ediblePlantFoodCount": 30
+  },
+  {
+   "tier": 8,
+   "requiredXP": 25000,
+   "nextTierXP": 40000,
+   "animalCount": 8,
+   "ediblePlantFood": [
+    "berry",
+    "mushroom",
+    "red_mushroom",
+    "ostrich_egg",
+    "duck_egg",
+    "golden_egg",
+    "honeycomb",
+    "flesh",
+    "carcass",
+    "coin",
+    "gem",
+    "carrot",
+    "banana",
+    "pear",
+    "lilypad",
+    "starfish",
+    "sea_weed",
+    "kelp",
+    "cloud_berry",
+    "nut",
+    "raspberry",
+    "aloevera_leaf",
+    "cactus_pear",
+    "date",
+    "mango",
+    "melon_slice",
+    "orange",
+    "watermelon_slice",
+    "cake_crumb",
+    "cupcake",
+    "cookie"
+   ],
+   "ediblePlantFoodCount": 31
+  },
+  {
+   "tier": 9,
+   "requiredXP": 40000,
+   "nextTierXP": 60000,
+   "animalCount": 5,
+   "ediblePlantFood": [
+    "mushroom",
+    "red_mushroom",
+    "mushroom_bush",
+    "ostrich_egg",
+    "duck_egg",
+    "golden_egg",
+    "honeycomb",
+    "flesh",
+    "carcass",
+    "coin",
+    "gem",
+    "carrot",
+    "banana",
+    "pear",
+    "coconut",
+    "lilypad",
+    "starfish",
+    "sea_weed",
+    "kelp",
+    "clam",
+    "cloud_berry",
+    "nut",
+    "raspberry",
+    "aloevera_leaf",
+    "cactus_pear",
+    "date",
+    "mango",
+    "melon",
+    "melon_slice",
+    "orange",
+    "watermelon_slice",
+    "cake_crumb",
+    "cupcake",
+    "cookie"
+   ],
+   "ediblePlantFoodCount": 34
+  },
+  {
+   "tier": 10,
+   "requiredXP": 60000,
+   "nextTierXP": 90000,
+   "animalCount": 7,
+   "ediblePlantFood": [
+    "mushroom",
+    "red_mushroom",
+    "mushroom_bush",
+    "ostrich_egg",
+    "beehive",
+    "honeycomb",
+    "flesh",
+    "carcass",
+    "coin",
+    "gem",
+    "carrot",
+    "banana",
+    "pear",
+    "coconut",
+    "lilypad",
+    "starfish",
+    "sea_weed",
+    "kelp",
+    "clam",
+    "cloud_berry",
+    "nut",
+    "raspberry",
+    "aloevera_leaf",
+    "mango",
+    "melon",
+    "melon_slice",
+    "orange",
+    "watermelon_slice",
+    "cake_slice",
+    "cupcake",
+    "cookie"
+   ],
+   "ediblePlantFoodCount": 31
+  },
+  {
+   "tier": 11,
+   "requiredXP": 90000,
+   "nextTierXP": 145000,
+   "animalCount": 7,
+   "ediblePlantFood": [
+    "mushroom",
+    "red_mushroom",
+    "mushroom_bush",
+    "ostrich_egg",
+    "beehive",
+    "honeycomb",
+    "flesh",
+    "pepper",
+    "carcass",
+    "bone",
+    "coin",
+    "gem",
+    "carrot",
+    "banana",
+    "pear",
+    "coconut",
+    "lilypad",
+    "starfish",
+    "sea_weed",
+    "kelp",
+    "clam",
+    "conch",
+    "cloud_berry",
+    "nut",
+    "raspberry",
+    "aloevera",
+    "aloevera_leaf",
+    "mango",
+    "melon",
+    "melon_slice",
+    "orange",
+    "watermelon",
+    "watermelon_slice",
+    "cake_slice",
+    "cupcake",
+    "cookie"
+   ],
+   "ediblePlantFoodCount": 36
+  },
+  {
+   "tier": 12,
+   "requiredXP": 145000,
+   "nextTierXP": 350000,
+   "animalCount": 6,
+   "ediblePlantFood": [
+    "mushroom",
+    "red_mushroom",
+    "mushroom_bush",
+    "ostrich_egg",
+    "beehive",
+    "honeycomb",
+    "flesh",
+    "pepper",
+    "carcass",
+    "bone",
+    "coin",
+    "gem",
+    "carrot",
+    "banana",
+    "pear",
+    "coconut",
+    "lilypad",
+    "starfish",
+    "sea_weed",
+    "kelp",
+    "clam",
+    "conch",
+    "cloud_berry",
+    "nut",
+    "raspberry",
+    "aloevera",
+    "aloevera_leaf",
+    "cactus",
+    "mango",
+    "melon",
+    "melon_slice",
+    "orange",
+    "watermelon",
+    "watermelon_slice",
+    "cake_slice",
+    "cupcake",
+    "cookie",
+    "gift"
+   ],
+   "ediblePlantFoodCount": 38
+  },
+  {
+   "tier": 13,
+   "requiredXP": 350000,
+   "nextTierXP": 650000,
+   "animalCount": 7,
+   "ediblePlantFood": [
+    "mushroom",
+    "red_mushroom",
+    "mushroom_bush",
+    "ostrich_egg",
+    "beehive",
+    "honeycomb",
+    "flesh",
+    "pepper",
+    "carcass",
+    "bone",
+    "coin",
+    "gem",
+    "carrot",
+    "banana",
+    "pear",
+    "coconut",
+    "lilypad",
+    "starfish",
+    "sea_weed",
+    "kelp",
+    "clam",
+    "conch",
+    "cloud_berry",
+    "nut",
+    "raspberry",
+    "aloevera",
+    "aloevera_leaf",
+    "cactus",
+    "mango",
+    "melon",
+    "melon_slice",
+    "orange",
+    "watermelon",
+    "watermelon_slice",
+    "cake_slice",
+    "cupcake",
+    "cookie",
+    "gift"
+   ],
+   "ediblePlantFoodCount": 38
+  },
+  {
+   "tier": 14,
+   "requiredXP": 650000,
+   "nextTierXP": 1000000,
+   "animalCount": 6,
+   "ediblePlantFood": [
+    "mushroom",
+    "red_mushroom",
+    "mushroom_bush",
+    "ostrich_egg",
+    "beehive",
+    "honeycomb",
+    "flesh",
+    "pepper",
+    "carcass",
+    "bone",
+    "coin",
+    "gem",
+    "carrot",
+    "banana",
+    "pear",
+    "coconut",
+    "lilypad",
+    "starfish",
+    "sea_weed",
+    "kelp",
+    "clam",
+    "conch",
+    "cloud_berry",
+    "nut",
+    "raspberry",
+    "aloevera",
+    "aloevera_leaf",
+    "cactus",
+    "mango",
+    "melon",
+    "melon_slice",
+    "orange",
+    "watermelon",
+    "watermelon_slice",
+    "cake_slice",
+    "cupcake",
+    "cookie",
+    "gift"
+   ],
+   "ediblePlantFoodCount": 38
+  },
+  {
+   "tier": 15,
+   "requiredXP": 1000000,
+   "nextTierXP": 5000000,
+   "animalCount": 7,
+   "ediblePlantFood": [
+    "mushroom",
+    "red_mushroom",
+    "mushroom_bush",
+    "ostrich_egg",
+    "beehive",
+    "honeycomb",
+    "flesh",
+    "pepper",
+    "carcass",
+    "bone",
+    "coin",
+    "gem",
+    "carrot",
+    "banana",
+    "pear",
+    "coconut",
+    "lilypad",
+    "starfish",
+    "sea_weed",
+    "kelp",
+    "clam",
+    "conch",
+    "cloud_berry",
+    "nut",
+    "raspberry",
+    "aloevera",
+    "aloevera_leaf",
+    "cactus",
+    "mango",
+    "melon",
+    "melon_slice",
+    "orange",
+    "watermelon",
+    "watermelon_slice",
+    "cake_slice",
+    "cupcake",
+    "cookie",
+    "gift"
+   ],
+   "ediblePlantFoodCount": 38
+  },
+  {
+   "tier": 16,
+   "requiredXP": 5000000,
+   "nextTierXP": 10000000,
+   "animalCount": 5,
+   "ediblePlantFood": [
+    "mushroom",
+    "red_mushroom",
+    "mushroom_bush",
+    "ostrich_egg",
+    "beehive",
+    "honeycomb",
+    "flesh",
+    "pepper",
+    "carcass",
+    "bone",
+    "coin",
+    "gem",
+    "carrot",
+    "banana",
+    "pear",
+    "coconut",
+    "lilypad",
+    "starfish",
+    "sea_weed",
+    "kelp",
+    "clam",
+    "conch",
+    "cloud_berry",
+    "nut",
+    "raspberry",
+    "aloevera",
+    "aloevera_leaf",
+    "cactus",
+    "mango",
+    "melon",
+    "melon_slice",
+    "orange",
+    "watermelon",
+    "watermelon_slice",
+    "cake_slice",
+    "cupcake",
+    "cookie",
+    "gift"
+   ],
+   "ediblePlantFoodCount": 38
+  },
+  {
+   "tier": 17,
+   "requiredXP": 10000000,
+   "nextTierXP": null,
+   "animalCount": 2,
+   "ediblePlantFood": [
+    "mushroom",
+    "red_mushroom",
+    "mushroom_bush",
+    "ostrich_egg",
+    "beehive",
+    "honeycomb",
+    "flesh",
+    "pepper",
+    "carcass",
+    "bone",
+    "coin",
+    "gem",
+    "carrot",
+    "banana",
+    "pear",
+    "coconut",
+    "lilypad",
+    "starfish",
+    "sea_weed",
+    "kelp",
+    "clam",
+    "conch",
+    "cloud_berry",
+    "nut",
+    "raspberry",
+    "aloevera",
+    "aloevera_leaf",
+    "cactus",
+    "mango",
+    "melon",
+    "melon_slice",
+    "orange",
+    "watermelon",
+    "watermelon_slice",
+    "cake_slice",
+    "cupcake",
+    "cookie",
+    "gift"
+   ],
+   "ediblePlantFoodCount": 38
+  }
+ ],
+ "foods": [
+  {
+   "key": "water",
+   "enumId": 0,
+   "minimumTier": 1,
+   "maximumTier": null,
+   "firstEdibleAtXP": 0,
+   "xpPerBite": null
+  },
+  {
+   "key": "berry",
+   "enumId": 1,
+   "minimumTier": 1,
+   "maximumTier": 8,
+   "firstEdibleAtXP": 0,
+   "xpPerBite": null
+  },
+  {
+   "key": "mushroom",
+   "enumId": 2,
+   "minimumTier": 4,
+   "maximumTier": 17,
+   "firstEdibleAtXP": 1000,
+   "xpPerBite": null
+  },
+  {
+   "key": "red_mushroom",
+   "enumId": 3,
+   "minimumTier": 6,
+   "maximumTier": 17,
+   "firstEdibleAtXP": 4000,
+   "xpPerBite": null
+  },
+  {
+   "key": "mushroom_bush",
+   "enumId": 4,
+   "minimumTier": 9,
+   "maximumTier": 17,
+   "firstEdibleAtXP": 40000,
+   "xpPerBite": null
+  },
+  {
+   "key": "ostrich_egg",
+   "enumId": 5,
+   "minimumTier": 5,
+   "maximumTier": 17,
+   "firstEdibleAtXP": 2000,
+   "xpPerBite": null
+  },
+  {
+   "key": "duck_egg",
+   "enumId": 7,
+   "minimumTier": 3,
+   "maximumTier": 9,
+   "firstEdibleAtXP": 400,
+   "xpPerBite": null
+  },
+  {
+   "key": "golden_egg",
+   "enumId": 6,
+   "minimumTier": 3,
+   "maximumTier": 9,
+   "firstEdibleAtXP": 400,
+   "xpPerBite": null
+  },
+  {
+   "key": "beehive",
+   "enumId": 19,
+   "minimumTier": 10,
+   "maximumTier": 17,
+   "firstEdibleAtXP": 60000,
+   "xpPerBite": null
+  },
+  {
+   "key": "honeycomb",
+   "enumId": 20,
+   "minimumTier": 1,
+   "maximumTier": 17,
+   "firstEdibleAtXP": 0,
+   "xpPerBite": null
+  },
+  {
+   "key": "flesh",
+   "enumId": 8,
+   "minimumTier": 1,
+   "maximumTier": null,
+   "firstEdibleAtXP": 0,
+   "xpPerBite": null
+  },
+  {
+   "key": "pepper",
+   "enumId": 9,
+   "minimumTier": 11,
+   "maximumTier": 17,
+   "firstEdibleAtXP": 90000,
+   "xpPerBite": null
+  },
+  {
+   "key": "carcass",
+   "enumId": 10,
+   "minimumTier": 1,
+   "maximumTier": null,
+   "firstEdibleAtXP": 0,
+   "xpPerBite": null
+  },
+  {
+   "key": "bone",
+   "enumId": 13,
+   "minimumTier": 11,
+   "maximumTier": null,
+   "firstEdibleAtXP": 90000,
+   "xpPerBite": null
+  },
+  {
+   "key": "coin",
+   "enumId": 11,
+   "minimumTier": 1,
+   "maximumTier": null,
+   "firstEdibleAtXP": 0,
+   "xpPerBite": null
+  },
+  {
+   "key": "gem",
+   "enumId": 12,
+   "minimumTier": 1,
+   "maximumTier": null,
+   "firstEdibleAtXP": 0,
+   "xpPerBite": null
+  },
+  {
+   "key": "carrot",
+   "enumId": 14,
+   "minimumTier": 2,
+   "maximumTier": 17,
+   "firstEdibleAtXP": 100,
+   "xpPerBite": null
+  },
+  {
+   "key": "banana",
+   "enumId": 15,
+   "minimumTier": 8,
+   "maximumTier": 17,
+   "firstEdibleAtXP": 25000,
+   "xpPerBite": null
+  },
+  {
+   "key": "pear",
+   "enumId": 16,
+   "minimumTier": 5,
+   "maximumTier": 17,
+   "firstEdibleAtXP": 2000,
+   "xpPerBite": null
+  },
+  {
+   "key": "coconut",
+   "enumId": 17,
+   "minimumTier": 9,
+   "maximumTier": 17,
+   "firstEdibleAtXP": 40000,
+   "xpPerBite": null
+  },
+  {
+   "key": "lilypad",
+   "enumId": 18,
+   "minimumTier": 5,
+   "maximumTier": 17,
+   "firstEdibleAtXP": 2000,
+   "xpPerBite": null
+  },
+  {
+   "key": "starfish",
+   "enumId": 21,
+   "minimumTier": 4,
+   "maximumTier": 17,
+   "firstEdibleAtXP": 1000,
+   "xpPerBite": null
+  },
+  {
+   "key": "sea_weed",
+   "enumId": 22,
+   "minimumTier": 2,
+   "maximumTier": 17,
+   "firstEdibleAtXP": 100,
+   "xpPerBite": null
+  },
+  {
+   "key": "kelp",
+   "enumId": 23,
+   "minimumTier": 6,
+   "maximumTier": 17,
+   "firstEdibleAtXP": 4000,
+   "xpPerBite": null
+  },
+  {
+   "key": "clam",
+   "enumId": 24,
+   "minimumTier": 9,
+   "maximumTier": 17,
+   "firstEdibleAtXP": 40000,
+   "xpPerBite": null
+  },
+  {
+   "key": "conch",
+   "enumId": 25,
+   "minimumTier": 11,
+   "maximumTier": 17,
+   "firstEdibleAtXP": 90000,
+   "xpPerBite": null
+  },
+  {
+   "key": "cloud_berry",
+   "enumId": 26,
+   "minimumTier": 5,
+   "maximumTier": 17,
+   "firstEdibleAtXP": 2000,
+   "xpPerBite": null
+  },
+  {
+   "key": "nut",
+   "enumId": 27,
+   "minimumTier": 7,
+   "maximumTier": 17,
+   "firstEdibleAtXP": 12000,
+   "xpPerBite": null
+  },
+  {
+   "key": "raspberry",
+   "enumId": 28,
+   "minimumTier": 3,
+   "maximumTier": 17,
+   "firstEdibleAtXP": 400,
+   "xpPerBite": null
+  },
+  {
+   "key": "aloevera",
+   "enumId": 29,
+   "minimumTier": 11,
+   "maximumTier": 17,
+   "firstEdibleAtXP": 90000,
+   "xpPerBite": null
+  },
+  {
+   "key": "aloevera_leaf",
+   "enumId": 30,
+   "minimumTier": 5,
+   "maximumTier": 17,
+   "firstEdibleAtXP": 2000,
+   "xpPerBite": null
+  },
+  {
+   "key": "cactus",
+   "enumId": 31,
+   "minimumTier": 12,
+   "maximumTier": 17,
+   "firstEdibleAtXP": 145000,
+   "xpPerBite": null
+  },
+  {
+   "key": "cactus_pear",
+   "enumId": 32,
+   "minimumTier": 3,
+   "maximumTier": 9,
+   "firstEdibleAtXP": 400,
+   "xpPerBite": null
+  },
+  {
+   "key": "date",
+   "enumId": 33,
+   "minimumTier": 1,
+   "maximumTier": 9,
+   "firstEdibleAtXP": 0,
+   "xpPerBite": null
+  },
+  {
+   "key": "mango",
+   "enumId": 34,
+   "minimumTier": 4,
+   "maximumTier": 17,
+   "firstEdibleAtXP": 1000,
+   "xpPerBite": null
+  },
+  {
+   "key": "melon",
+   "enumId": 35,
+   "minimumTier": 9,
+   "maximumTier": 17,
+   "firstEdibleAtXP": 40000,
+   "xpPerBite": null
+  },
+  {
+   "key": "melon_slice",
+   "enumId": 36,
+   "minimumTier": 6,
+   "maximumTier": 17,
+   "firstEdibleAtXP": 4000,
+   "xpPerBite": null
+  },
+  {
+   "key": "orange",
+   "enumId": 37,
+   "minimumTier": 7,
+   "maximumTier": 17,
+   "firstEdibleAtXP": 12000,
+   "xpPerBite": null
+  },
+  {
+   "key": "watermelon",
+   "enumId": 38,
+   "minimumTier": 11,
+   "maximumTier": 17,
+   "firstEdibleAtXP": 90000,
+   "xpPerBite": null
+  },
+  {
+   "key": "watermelon_slice",
+   "enumId": 39,
+   "minimumTier": 6,
+   "maximumTier": 17,
+   "firstEdibleAtXP": 4000,
+   "xpPerBite": null
+  },
+  {
+   "key": "cake_slice",
+   "enumId": 40,
+   "minimumTier": 10,
+   "maximumTier": 17,
+   "firstEdibleAtXP": 60000,
+   "xpPerBite": null
+  },
+  {
+   "key": "cake_crumb",
+   "enumId": 41,
+   "minimumTier": 1,
+   "maximumTier": 9,
+   "firstEdibleAtXP": 0,
+   "xpPerBite": null
+  },
+  {
+   "key": "cupcake",
+   "enumId": 42,
+   "minimumTier": 7,
+   "maximumTier": 17,
+   "firstEdibleAtXP": 12000,
+   "xpPerBite": null
+  },
+  {
+   "key": "cookie",
+   "enumId": 43,
+   "minimumTier": 4,
+   "maximumTier": 17,
+   "firstEdibleAtXP": 1000,
+   "xpPerBite": null
+  },
+  {
+   "key": "gift",
+   "enumId": 44,
+   "minimumTier": 12,
+   "maximumTier": 17,
+   "firstEdibleAtXP": 145000,
+   "xpPerBite": null
+  }
+ ],
+ "foodEnum": [
+  {
+   "id": 0,
+   "key": "water"
+  },
+  {
+   "id": 1,
+   "key": "berry"
+  },
+  {
+   "id": 2,
+   "key": "mushroom"
+  },
+  {
+   "id": 3,
+   "key": "red_mushroom"
+  },
+  {
+   "id": 4,
+   "key": "mushroom_bush"
+  },
+  {
+   "id": 5,
+   "key": "ostrich_egg"
+  },
+  {
+   "id": 6,
+   "key": "golden_egg"
+  },
+  {
+   "id": 7,
+   "key": "duck_egg"
+  },
+  {
+   "id": 8,
+   "key": "flesh"
+  },
+  {
+   "id": 9,
+   "key": "pepper"
+  },
+  {
+   "id": 10,
+   "key": "carcass"
+  },
+  {
+   "id": 11,
+   "key": "coin"
+  },
+  {
+   "id": 12,
+   "key": "gem"
+  },
+  {
+   "id": 13,
+   "key": "bone"
+  },
+  {
+   "id": 14,
+   "key": "carrot"
+  },
+  {
+   "id": 15,
+   "key": "banana"
+  },
+  {
+   "id": 16,
+   "key": "pear"
+  },
+  {
+   "id": 17,
+   "key": "coconut"
+  },
+  {
+   "id": 18,
+   "key": "lilypad"
+  },
+  {
+   "id": 19,
+   "key": "beehive"
+  },
+  {
+   "id": 20,
+   "key": "honeycomb"
+  },
+  {
+   "id": 21,
+   "key": "starfish"
+  },
+  {
+   "id": 22,
+   "key": "sea_weed"
+  },
+  {
+   "id": 23,
+   "key": "kelp"
+  },
+  {
+   "id": 24,
+   "key": "clam"
+  },
+  {
+   "id": 25,
+   "key": "conch"
+  },
+  {
+   "id": 26,
+   "key": "cloud_berry"
+  },
+  {
+   "id": 27,
+   "key": "nut"
+  },
+  {
+   "id": 28,
+   "key": "raspberry"
+  },
+  {
+   "id": 29,
+   "key": "aloevera"
+  },
+  {
+   "id": 30,
+   "key": "aloevera_leaf"
+  },
+  {
+   "id": 31,
+   "key": "cactus"
+  },
+  {
+   "id": 32,
+   "key": "cactus_pear"
+  },
+  {
+   "id": 33,
+   "key": "date"
+  },
+  {
+   "id": 34,
+   "key": "mango"
+  },
+  {
+   "id": 35,
+   "key": "melon"
+  },
+  {
+   "id": 36,
+   "key": "melon_slice"
+  },
+  {
+   "id": 37,
+   "key": "orange"
+  },
+  {
+   "id": 38,
+   "key": "watermelon"
+  },
+  {
+   "id": 39,
+   "key": "watermelon_slice"
+  },
+  {
+   "id": 40,
+   "key": "cake_slice"
+  },
+  {
+   "id": 41,
+   "key": "cake_crumb"
+  },
+  {
+   "id": 42,
+   "key": "cupcake"
+  },
+  {
+   "id": 43,
+   "key": "cookie"
+  },
+  {
+   "id": 44,
+   "key": "gift"
+  }
+ ],
+ "perFoodXpInClient": [],
+ "sources": {
+  "c/D75-94uo.js": {
+   "url": "https://mope.io/c/D75-94uo.js",
+   "bytes": 692,
+   "sha256": "c7d83a69537baa7a233625e3d1811dec88001715a60e096624a0c33d2ba20d01"
+  },
+  "c/hePW80VL.js": {
+   "url": "https://mope.io/c/hePW80VL.js",
+   "bytes": 716,
+   "sha256": "580ad8c58061a4dde99bde0a56905e382f0568516ee2f5b84dbfb52085709021"
+  },
+  "c/HclGiUj8.js": {
+   "url": "https://mope.io/c/HclGiUj8.js",
+   "bytes": 1211,
+   "sha256": "bba5840eec0028b00854bcd58fba80694d02d41e98417656424c05b26db7120c"
+  },
+  "packages/Cs-Pi3NN.js": {
+   "url": "https://mope.io/packages/Cs-Pi3NN.js",
+   "bytes": 247360,
+   "sha256": "a02b45ad6d90e3e97690ec6802e72940fdb4480797e87958956db4d453598de7"
+  },
+  "packages/DbjfEvP5.js": {
+   "url": "https://mope.io/packages/DbjfEvP5.js",
+   "bytes": 609765,
+   "sha256": "c38a9cefb253ae946fea7951096da48a75b6bf89a6165ebb24902ef6d65e3751"
+  },
+  "c/SM_-3EyS.js": {
+   "url": "https://mope.io/c/SM_-3EyS.js",
+   "bytes": 41516,
+   "sha256": "e6aa8b9601204544aaa411c37a2d7e51dd4c31fe9e7efa6768eab66a9971dd97"
+  },
+  "c/BgSVSR2j.js": {
+   "url": "https://mope.io/c/BgSVSR2j.js",
+   "bytes": 393,
+   "sha256": "a29bbcaecdfb4f37e1474d93efaa6763bce9a7d4f3f2e2e01d6851e70788b719"
+  },
+  "c/DUSNHywr.js": {
+   "url": "https://mope.io/c/DUSNHywr.js",
+   "bytes": 110998,
+   "sha256": "6d896d828ace5c636663e77fc961acaa1737baa13d27ff478d44c5a527b2c470"
+  },
+  "c/DVpe_pLQ.js": {
+   "url": "https://mope.io/c/DVpe_pLQ.js",
+   "bytes": 1546073,
+   "sha256": "8f242e1183dd7374beb2e56a789bdc58c804992f562c2920270bdcac3d143b5d"
+  },
+  "c/CUMOyocg.js": {
+   "url": "https://mope.io/c/CUMOyocg.js",
+   "bytes": 71,
+   "sha256": "cb52e836cd4527c253d6109c854aa4cfe14de229bd91af13acbeba6d5fd8d26e"
+  },
+  "c/CswzMxVU.js": {
+   "url": "https://mope.io/c/CswzMxVU.js",
+   "bytes": 32,
+   "sha256": "8dec51aeccbd47d9f388ad4c2ac9975d4fba2717ba9a5e5608727a60a5dbb241"
+  },
+  "c/EK7z_hDz.js": {
+   "url": "https://mope.io/c/EK7z_hDz.js",
+   "bytes": 72,
+   "sha256": "938b23e28d018c6fba9b337ebebdfcf595d719f86624422117ecfe971d45bb88"
+  },
+  "c/mtORsf7j.js": {
+   "url": "https://mope.io/c/mtORsf7j.js",
+   "bytes": 72,
+   "sha256": "1e878859c065c51df84e58f353a6d488afaa2c14f6c8904c93821096b4122e74"
+  },
+  "c/Ctf7-DeV.js": {
+   "url": "https://mope.io/c/Ctf7-DeV.js",
+   "bytes": 32,
+   "sha256": "8dec51aeccbd47d9f388ad4c2ac9975d4fba2717ba9a5e5608727a60a5dbb241"
+  },
+  "c/9DdUbmTc.js": {
+   "url": "https://mope.io/c/9DdUbmTc.js",
+   "bytes": 68,
+   "sha256": "911d63fba01bd02fa0c7390f6d79706bc325f4715447f0281a774739b105b5ec"
+  },
+  "c/B7Vc21o5.js": {
+   "url": "https://mope.io/c/B7Vc21o5.js",
+   "bytes": 225,
+   "sha256": "d4c77712ec68824c7ae82dcd7d8343dbfa8bdbc64ff424901225b05b1af2fdd0"
+  },
+  "c/DTxhkDp5.js": {
+   "url": "https://mope.io/c/DTxhkDp5.js",
+   "bytes": 129,
+   "sha256": "477fd60e2a61fc8399c125d03a1e1ac27916ede5d376905e723ba04fff844d92"
+  },
+  "c/DNVOgKim.js": {
+   "url": "https://mope.io/c/DNVOgKim.js",
+   "bytes": 61,
+   "sha256": "adc5ba2a0ec70d96497dff3071bf6fcbfaa3272e863265912d6f7389126590c9"
+  },
+  "c/CA3dcZ8e.js": {
+   "url": "https://mope.io/c/CA3dcZ8e.js",
+   "bytes": 63,
+   "sha256": "a1238acb4785e12ec21f1a3ee66c562d4233cc0b35d6f2c4d7110eb5488d0622"
+  },
+  "c/lki2Zj1h.js": {
+   "url": "https://mope.io/c/lki2Zj1h.js",
+   "bytes": 150,
+   "sha256": "03fd958b9eaec42c4f9c34cecab5aac98f7af3045bea69356273d8fcb0dc9706"
+  },
+  "c/B_MucCGl.js": {
+   "url": "https://mope.io/c/B_MucCGl.js",
+   "bytes": 55,
+   "sha256": "c62f2140abbf182d43e07d890c64ee25bdbe71a192ca22c34c2a77b17493f6cc"
+  },
+  "c/HU8z92zD.js": {
+   "url": "https://mope.io/c/HU8z92zD.js",
+   "bytes": 58,
+   "sha256": "92d7922aaf3f1025b9713a63bfd1dac5e911e8c30a7a770a61589f6bc530d329"
+  },
+  "c/BYHSu3Nr.js": {
+   "url": "https://mope.io/c/BYHSu3Nr.js",
+   "bytes": 55,
+   "sha256": "ad1720d1510d66d99c556fdf7d6c6e1588a98eddc66fe44608396efa0de910b4"
+  },
+  "c/C5HLVPtd.js": {
+   "url": "https://mope.io/c/C5HLVPtd.js",
+   "bytes": 55,
+   "sha256": "179410a7b170cfb36e319e1c0b1fafe7758a4ea0ffc3d2c8dd65064b5ca38e50"
+  },
+  "c/CSA1T7VF.js": {
+   "url": "https://mope.io/c/CSA1T7VF.js",
+   "bytes": 55,
+   "sha256": "446b7fae12c8bf5ec7c811b4eebd65296a64dde72861e9eb7374e466b4e103ec"
+  },
+  "c/BhIttQH2.js": {
+   "url": "https://mope.io/c/BhIttQH2.js",
+   "bytes": 55,
+   "sha256": "2055f1a420425a3542c3f523afaac6a325bcf6daae72cb9092cf11e5977e1391"
+  },
+  "c/CQ8C9m32.js": {
+   "url": "https://mope.io/c/CQ8C9m32.js",
+   "bytes": 55,
+   "sha256": "dfec2b8b7c5ae0ace66a9855405df21dadecd656ebe06ea050c4dfc7319397cc"
+  },
+  "c/DJzYvO1V.js": {
+   "url": "https://mope.io/c/DJzYvO1V.js",
+   "bytes": 55,
+   "sha256": "7eb1b883e5dc327eff83413052624fbdd62091fca71999bd5a7ff33a69fff787"
+  },
+  "c/BTK3GQgB.js": {
+   "url": "https://mope.io/c/BTK3GQgB.js",
+   "bytes": 55,
+   "sha256": "8d4e71ea1341a5b0d6eea4040fa55a32ba769b8425aed100f5bd9d814ccddbb5"
+  },
+  "c/nqbkvwyO.js": {
+   "url": "https://mope.io/c/nqbkvwyO.js",
+   "bytes": 55,
+   "sha256": "1c62c726f22f2aebbbadffb445d2cd7722de8578693428dbb4aa4d01f8cb59ad"
+  },
+  "c/_EUxLI0g.js": {
+   "url": "https://mope.io/c/_EUxLI0g.js",
+   "bytes": 55,
+   "sha256": "8ffdc3cc1e2304423d0669b2f88998c965f7b95459f50677c179f45013ccc743"
+  },
+  "c/Ctn42-En.js": {
+   "url": "https://mope.io/c/Ctn42-En.js",
+   "bytes": 55,
+   "sha256": "448f107ea7d34d8b1585ced0f05135580fc7394096370898c0409defe6e3baa6"
+  },
+  "c/BlYtBQ4n.js": {
+   "url": "https://mope.io/c/BlYtBQ4n.js",
+   "bytes": 55,
+   "sha256": "59ee76b3a5cb22da1072082bff1d060fcdee0c005d29c4ee210ed753b397b7dd"
+  },
+  "c/gjQlm_Vp.js": {
+   "url": "https://mope.io/c/gjQlm_Vp.js",
+   "bytes": 55,
+   "sha256": "94209ee898b802384df1e36697c35e9c4557a15ed3c1ba321358adb851df1c94"
+  },
+  "c/aIGLCpSq.js": {
+   "url": "https://mope.io/c/aIGLCpSq.js",
+   "bytes": 55,
+   "sha256": "b5687121e94a57791ab63f62671b22a04e0c37876c6f1356f6f0150723f5dcb3"
+  }
+ },
+ "fetchLog": [
+  {
+   "url": "https://mope.io/",
+   "status": 200
+  },
+  {
+   "url": "https://mope.io/c/D75-94uo.js",
+   "status": 200,
+   "bytes": 692
+  },
+  {
+   "url": "https://mope.io/c/hePW80VL.js",
+   "status": 200,
+   "bytes": 716
+  },
+  {
+   "url": "https://mope.io/c/HclGiUj8.js",
+   "status": 200,
+   "bytes": 1211
+  },
+  {
+   "url": "https://mope.io/packages/Cs-Pi3NN.js",
+   "status": 200,
+   "bytes": 247360
+  },
+  {
+   "url": "https://mope.io/packages/DbjfEvP5.js",
+   "status": 200,
+   "bytes": 609765
+  },
+  {
+   "url": "https://mope.io/c/SM_-3EyS.js",
+   "status": 200,
+   "bytes": 41516
+  },
+  {
+   "url": "https://mope.io/c/BgSVSR2j.js",
+   "status": 200,
+   "bytes": 393
+  },
+  {
+   "url": "https://mope.io/c/DUSNHywr.js",
+   "status": 200,
+   "bytes": 110998
+  },
+  {
+   "url": "https://mope.io/c/DVpe_pLQ.js",
+   "status": 200,
+   "bytes": 1546073
+  },
+  {
+   "url": "https://mope.io/c/CUMOyocg.js",
+   "status": 200,
+   "bytes": 71
+  },
+  {
+   "url": "https://mope.io/c/CswzMxVU.js",
+   "status": 200,
+   "bytes": 32
+  },
+  {
+   "url": "https://mope.io/c/EK7z_hDz.js",
+   "status": 200,
+   "bytes": 72
+  },
+  {
+   "url": "https://mope.io/c/mtORsf7j.js",
+   "status": 200,
+   "bytes": 72
+  },
+  {
+   "url": "https://mope.io/c/Ctf7-DeV.js",
+   "status": 200,
+   "bytes": 32
+  },
+  {
+   "url": "https://mope.io/c/9DdUbmTc.js",
+   "status": 200,
+   "bytes": 68
+  },
+  {
+   "url": "https://mope.io/c/B7Vc21o5.js",
+   "status": 200,
+   "bytes": 225
+  },
+  {
+   "url": "https://mope.io/c/DTxhkDp5.js",
+   "status": 200,
+   "bytes": 129
+  },
+  {
+   "url": "https://mope.io/c/DNVOgKim.js",
+   "status": 200,
+   "bytes": 61
+  },
+  {
+   "url": "https://mope.io/c/CA3dcZ8e.js",
+   "status": 200,
+   "bytes": 63
+  },
+  {
+   "url": "https://mope.io/c/lki2Zj1h.js",
+   "status": 200,
+   "bytes": 150
+  },
+  {
+   "url": "https://mope.io/c/B_MucCGl.js",
+   "status": 200,
+   "bytes": 55
+  },
+  {
+   "url": "https://mope.io/c/HU8z92zD.js",
+   "status": 200,
+   "bytes": 58
+  },
+  {
+   "url": "https://mope.io/c/BYHSu3Nr.js",
+   "status": 200,
+   "bytes": 55
+  },
+  {
+   "url": "https://mope.io/c/C5HLVPtd.js",
+   "status": 200,
+   "bytes": 55
+  },
+  {
+   "url": "https://mope.io/c/CSA1T7VF.js",
+   "status": 200,
+   "bytes": 55
+  },
+  {
+   "url": "https://mope.io/c/BhIttQH2.js",
+   "status": 200,
+   "bytes": 55
+  },
+  {
+   "url": "https://mope.io/c/CQ8C9m32.js",
+   "status": 200,
+   "bytes": 55
+  },
+  {
+   "url": "https://mope.io/c/DJzYvO1V.js",
+   "status": 200,
+   "bytes": 55
+  },
+  {
+   "url": "https://mope.io/c/BTK3GQgB.js",
+   "status": 200,
+   "bytes": 55
+  },
+  {
+   "url": "https://mope.io/c/nqbkvwyO.js",
+   "status": 200,
+   "bytes": 55
+  },
+  {
+   "url": "https://mope.io/c/_EUxLI0g.js",
+   "status": 200,
+   "bytes": 55
+  },
+  {
+   "url": "https://mope.io/c/Ctn42-En.js",
+   "status": 200,
+   "bytes": 55
+  },
+  {
+   "url": "https://mope.io/c/BlYtBQ4n.js",
+   "status": 200,
+   "bytes": 55
+  },
+  {
+   "url": "https://mope.io/c/gjQlm_Vp.js",
+   "status": 200,
+   "bytes": 55
+  },
+  {
+   "url": "https://mope.io/c/aIGLCpSq.js",
+   "status": 200,
+   "bytes": 55
+  }
+ ]
+}
