@@ -2,7 +2,7 @@
 // POSTs /join, and opens the game WebSocket with a ticket. Gameplay is NOT covered (no modern protocol server).
 import assert from "node:assert/strict"; import { createRequire } from "node:module";
 const require = createRequire(import.meta.url); const { chromium } = require("playwright");
-const { server, frames } = await import("../client-modern/server.mjs");
+const { server, frames } = await import("../client-modern/server.mjs");   // SITE=./public-2020 runs it inside the 2020 index.html
 await new Promise(r => server.listen(0, r));
 const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 1280, height: 720 } }); const errs = [];
 pg.on("pageerror", e => errs.push(e.message));

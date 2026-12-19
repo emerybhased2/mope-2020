@@ -23,3 +23,21 @@ for f in (out / "c").glob("*.js"):
 left = sum(f.read_text(encoding="utf8").count("https://directory.mope.io") for f in (out / "c").glob("*.js"))
 json.dump({"source": a.ref, "directoryRefsRewritten": n, "directoryRefsLeft": left}, open(out / "BUILD.json", "w"))
 print(f"built {out}: {n} directory refs rewritten, {left} left")
+
+# ---- second output: the modern bundle hosted inside the (untouched) 2020 index.html -> client-modern/public-2020
+out2 = R / "client-modern" / "public-2020"
+if out2.exists(): shutil.rmtree(out2)
+shutil.copytree(R / "original" / "untouched-2020-snapshot", out2, ignore=shutil.ignore_patterns("MANIFEST.json", "cdn-cgi", "dfp.js", "robots.txt"))
+for d in ("c", "packages", "assets"):                       # modern files go next to the 2020 files; assets/ is merged
+    shutil.copytree(out / d, out2 / d, dirs_exist_ok=True)
+page = (R / "original/untouched-2020-snapshot/index.html").read_text(encoding="utf8", errors="replace")
+mi = (out / "index.html").read_text()
+page = re.sub(r'<script[^>]*src="(/cdn-cgi|https://apis\.google|/dfp\.js)[^"]*"[^>]*>\s*</script>', '', page)      # ad/Google/Cloudflare scripts
+page = re.sub(r"<script>\s*var script = document\.createElement\('script'\);\s*script\.id = 'mopejs';.*?</script>", '', page, flags=re.S)  # legacy client.js loader
+page = re.sub(r'<script[^>]*src="adblockdet/ads\.js"[^>]*></script>', '', page)
+head_add = "".join(re.findall(r'<link rel="(?:modulepreload|stylesheet)"[^>]*>|<script type="module" crossorigin src="[^"]*"></script>', mi))
+head_add += '<style id="modern-host">body.modern-host>#startMenuWrapper,body.modern-host>#loginButtons,body.modern-host>#loginDiv,body.modern-host>#serverSelect{display:none!important}html,body.modern-host,#canvas{background:#24b645!important}#canvas{position:fixed;inset:0;width:100%;height:100%}</style>'
+page = page.replace("</head>", head_add + "</head>", 1)
+page = page.replace("<body>", '<body class="modern-host"><div id="introGrid"></div><canvas id="canvas"></canvas><div id="app"></div>', 1)
+(out2 / "index.html").write_text(page, encoding="utf8")
+print(f"built {out2}: 2020 index.html + modern bundle (legacy menu hidden by #modern-host style)")

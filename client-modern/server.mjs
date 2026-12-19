@@ -3,7 +3,7 @@
 // usage: node client-modern/server.mjs [port]   -> http://localhost:7650/
 import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import { createRequire } from "node:module";
 const require = createRequire(new URL("../server/package.json", import.meta.url)); const { WebSocketServer } = require("ws");
-const root = path.resolve(new URL("./public", import.meta.url).pathname), port = Number(process.argv[2] ?? 7650);
+const root = path.resolve(new URL(process.env.SITE ?? "./public", import.meta.url).pathname), port = Number(process.argv[2] ?? 7650);
 const T = { ".js": "text/javascript", ".css": "text/css", ".html": "text/html", ".webp": "image/webp", ".png": "image/png", ".svg": "image/svg+xml", ".json": "application/json", ".woff2": "font/woff2", ".ico": "image/x-icon" };
 export const frames = [];                              // captured client->server frames (for tests/docs)
 const MODE = process.env.MODE ?? "ffa";
