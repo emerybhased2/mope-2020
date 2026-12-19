@@ -1,10 +1,12 @@
 import { generateWorld, biomeAt, encodeMapInfo, Rng, type World, type WorldConfig } from "../../world-generation/src/index.js";
+import { rollForm, formCoins } from "./seasonal.js";
 import { spawnFood, canEat, xpFor, SPAWNABLE_FOOD, type FoodItem } from "../../food/src/food.js";
 import { FOOD, AI_TYPES } from "../../food/src/data.js";
 import { spawnAi, stepAi, type AiCreature } from "../../food/src/ai.js";
 import { spawnAnimal, gainXp, relation, killReward, respawn, respawnWithXp, chooseUpgrade, type Player as Progress } from "../../gameplay/src/rules.js";
 import { ROSTER, byName, canon, progOf } from "../../gameplay/src/data.js";
 import { OTYPE } from "./wire.js";
+import { Abilities, type AbState } from "./abilities.js";
 
 export const TICK_HZ = 25;
 /** Reconstructed physics (NOT sourced): world units per tick, body radius by tier, pickup radius of food/AI. */
@@ -30,7 +32,7 @@ export interface Gameplay { spawnInvulnSeconds: number; predationRange: number; 
 export const DEFAULT_GAMEPLAY: Readonly<Gameplay> = { spawnInvulnSeconds: 3, predationRange: 1, bodyOverlap: PHYS.bodyOverlap, viewRadius: 1800, foodXpMultiplier: 1, foodXp: {} };
 export interface AbilityCfg { enabled: boolean; cooldownMul: number; durationMul: number }
 
-export interface Entity { bot?: BotBehavior; /** heading in degrees (0 = +x), updated while moving */ angle: number; /** Sandbox admin state (Task 22): hp is a display percentage (the original damage model is unknown, nothing lowers it in normal play), god = cannot be eaten, frozen = cannot move */ hp: number; god?: boolean; frozen?: boolean; id: number; name: string; prog: Progress; x: number; y: number; tx: number; ty: number; alive: boolean; spectating: boolean; kills: number; invulnUntilTick: number; keptXp: number; deathReason: number; upgradeQueuedTick: number }
+export interface Entity { /** ability slots (decoded modern cooldown/duration table), reset when the animal changes */ ab?: AbState[]; abAnimal?: string; /** equipped shop skin item id for the current animal (account-linked players only) */ skin?: string | null; /** Dec-2020 rare form of the current animal (delta #41) */ form?: string | null; formAnimal?: string; /** coins earned by kill rewards this life */ bonusCoins?: number; bot?: BotBehavior; /** heading in degrees (0 = +x), updated while moving */ angle: number; /** Sandbox admin state (Task 22): hp is a display percentage (the original damage model is unknown, nothing lowers it in normal play), god = cannot be eaten, frozen = cannot move */ hp: number; god?: boolean; frozen?: boolean; id: number; name: string; prog: Progress; x: number; y: number; tx: number; ty: number; alive: boolean; spectating: boolean; kills: number; invulnUntilTick: number; keptXp: number; deathReason: number; upgradeQueuedTick: number }
 export type GameEvent = { type: "ate"; id: number; food: string; xp: number } | { type: "killed"; killer: number; victim: number } | { type: "levelup"; id: number; choices: string[] };
 
 export interface StaticObj { id: number; otype: number; x: number; y: number; rad: number; rect?: { w: number; h: number }; riverSpec?: number; biome: number }
@@ -44,7 +46,7 @@ const gridKey = (i: number, j: number) => (i + 1024) * 4096 + (j + 1024);
 export class Game {
   readonly world: World; readonly mode: GameMode; rules: Rules = { ...DEFAULT_RULES }; env: Environment = { ...DEFAULT_ENV, biomeFoodMul: {} }; gameplay: Gameplay = { ...DEFAULT_GAMEPLAY, foodXp: {} };
   /** Per-ability settings keyed by ability id. Stored and exposed; the engine implements no abilities yet, so nothing reads them (documented limitation). */
-  abilityCfg = new Map<number, AbilityCfg>(); tick = 0; events: GameEvent[] = [];
+  abilityCfg = new Map<number, AbilityCfg>(); abilities = new Abilities(); abilityEvents: { id: number; slot: number; ms: number }[] = []; tick = 0; events: GameEvent[] = [];
   readonly players = new Map<number, Entity>(); food = new Map<number, FoodItem>(); ai: AiCreature[];
   readonly statics: StaticObj[] = [];
   private nextId = 1; private rng: Rng; private foodRespawn: { atTick: number; type: string; biome: string }[] = []; private grid = new Map<number, number[]>();
@@ -88,7 +90,10 @@ export class Game {
     e.tx = e.x; e.ty = e.y; this.players.set(id, e); return e;
   }
   /** A spectator who presses Play becomes a live Mouse. */
-  play(id: number, name: string) { const e = this.players.get(id); if (!e) return; if (e.spectating || !e.alive) { e.spectating = false; e.alive = true; e.hp = 100; e.kills = 0; e.name = name.replace(/[<>]/g, "").slice(0, 20) || e.name; e.prog = e.keptXp > 0 ? respawnWithXp(e.keptXp, "Mouse", CLIENT_COMPATIBLE) : spawnAnimal("Mouse"); e.keptXp = 0; const sp = this.world.spawn.land; e.x = e.tx = this.rng.range(sp.x - sp.w / 2, sp.x + sp.w / 2); e.y = e.ty = this.rng.range(sp.y - sp.h / 2, sp.y + sp.h / 2); e.invulnUntilTick = this.tick + TICK_HZ * 3; } }
+  /** (Re)roll the rare form whenever the animal changes. Uses the game rng so worlds stay seed-deterministic. */
+  /** own stream so rare-form rolls never perturb the world/spawn rng sequence */ private formRng = new Rng(0x2020d3c);
+  private syncForm(p: Entity) { if (p.formAnimal !== p.prog.name) { p.formAnimal = p.prog.name; p.form = rollForm(p.prog.name, () => this.formRng.next()); } }
+  play(id: number, name: string) { const e = this.players.get(id); if (!e) return; if (e.spectating || !e.alive) { e.spectating = false; e.alive = true; e.hp = 100; e.kills = 0; e.bonusCoins = 0; e.name = name.replace(/[<>]/g, "").slice(0, 20) || e.name; e.prog = e.keptXp > 0 ? respawnWithXp(e.keptXp, "Mouse", CLIENT_COMPATIBLE) : spawnAnimal("Mouse"); e.keptXp = 0; const sp = this.world.spawn.land; e.x = e.tx = this.rng.range(sp.x - sp.w / 2, sp.x + sp.w / 2); e.y = e.ty = this.rng.range(sp.y - sp.h / 2, sp.y + sp.h / 2); e.invulnUntilTick = this.tick + TICK_HZ * 3; } }
   leave(id: number) { this.players.delete(id); }
   setTarget(id: number, x: number, y: number) { const e = this.players.get(id); if (e?.alive) { e.tx = x; e.ty = y; } }
   mapBlock() { return encodeMapInfo(this.world); }
@@ -101,15 +106,37 @@ export class Game {
     for (let i = cx - n; i <= cx + n; i++) for (let j = cy - n; j <= cy + n; j++) for (const id of this.grid.get(gridKey(i, j)) ?? []) { const f = this.food.get(id); if (f && (f.x - x) ** 2 + (f.y - y) ** 2 <= r * r) out.push(f); }
     return out;
   }
+  private inWater(x: number, y: number) { const w = this.world; return w.rivers.some(r => Math.abs(x - r.x) <= r.w / 2 && Math.abs(y - r.y) <= r.h / 2) || w.lakes.some(l => (l.x - x) ** 2 + (l.y - y) ** 2 <= l.r * l.r); }
+  /** ability timing for living animals; (re)initialised when the animal changes */
+  stepAbilities(live: Entity[]) {
+    const now = this.tick * 1000 / TICK_HZ;
+    for (const p of live) {
+      this.syncForm(p); if (p.abAnimal !== p.prog.name) { p.abAnimal = p.prog.name; p.ab = this.abilities.fresh(); }
+      const defs = this.abilities.defs(p.prog.name);
+      for (let i = 0; i < 2; i++) { const d = defs[i]; if (!d) continue; const ms = this.abilities.tick(d, p.ab![i], now); if (ms) this.abilityEvents.push({ id: p.id, slot: i, ms }); }
+    }
+  }
+  /** c2s 21 (slot 0) / 20 (slot 1) */
+  abilityInput(id: number, slot: 0 | 1, pressed: boolean) {
+    const e = this.players.get(id); if (!e?.alive || this.rules.paused) return; if (e.abAnimal !== e.prog.name) { e.abAnimal = e.prog.name; e.ab = this.abilities.fresh(); }
+    const d = this.abilities.defs(e.prog.name)[slot]; if (!d) return; const ms = this.abilities.input(d, e.ab![slot], pressed, this.tick * 1000 / TICK_HZ); if (ms) this.abilityEvents.push({ id, slot, ms });
+  }
+  /** HUD view for the owner: `possible` per slot + usable/recharging/active */
+  abilityHud(e: Entity) {
+    const defs = this.abilities.defs(e.prog.name), now = this.tick * 1000 / TICK_HZ, st = e.abAnimal === e.prog.name ? e.ab! : this.abilities.fresh();
+    return defs.map((d, i) => d ? { possible: true, usable: this.abilities.ready(st[i], now), recharging: !st[i].active && now < st[i].cdEnd, active: st[i].active } : { possible: false, usable: false, recharging: false, active: false });
+  }
   step(): void {
     this.tick++; this.events = this.pendingEvents; this.pendingEvents = []; if (this.rules.paused) return; const { width: W, height: H } = this.world.config;
     const live = [...this.players.values()].filter(p => p.alive);
     for (const p of live) if (p.bot === "wander" && (this.tick + p.id) % 75 === 0) { const a = this.rng.range(0, Math.PI * 2), d = this.rng.range(200, 900); p.tx = Math.min(W, Math.max(0, p.x + Math.cos(a) * d)); p.ty = Math.min(H, Math.max(0, p.y + Math.sin(a) * d)); }
     for (const p of live) if (!p.frozen) {                     // movement toward the mouse target, clamped to the map
       const inMud = this.world.mud.some(m => (m.x - p.x) ** 2 + (m.y - p.y) ** 2 <= m.r * m.r);
-      const dx = p.tx - p.x, dy = p.ty - p.y, d = Math.hypot(dx, dy), s = Math.min(d, this.speedFor(p) * (inMud ? this.env.mudSpeed : 1));
+      const terr = inMud ? "mud" : this.inWater(p.x, p.y) ? "water" : "land", cm = this.abilities.terrainMul(p.prog.name, terr);   // decoded per-species overrides (crab, elephant, bear ...)
+      const dx = p.tx - p.x, dy = p.ty - p.y, d = Math.hypot(dx, dy), s = Math.min(d, this.speedFor(p) * (cm ?? (inMud ? this.env.mudSpeed : 1)));
       if (d > 1) { p.angle = Math.atan2(dy, dx) * 180 / Math.PI; p.x = Math.min(W, Math.max(0, p.x + (dx / d) * s)); p.y = Math.min(H, Math.max(0, p.y + (dy / d) * s)); }
     }
+    this.stepAbilities(live);
     this.collide(live, W, H);
     for (const p of live) {                                    // eat food
       const R = this.radiusFor(p) + PHYS.foodRadius;
@@ -129,7 +156,7 @@ export class Game {
     for (const a of live) for (const b of live) {              // predator eats prey on contact (tail-bites/HP: Task 14+)
       if (this.rules.peaceful || a === b || !a.alive || !b.alive || this.rules.invulnerable || b.god || b.invulnUntilTick > this.tick || a.invulnUntilTick > this.tick) continue;
       if (relation(a.prog.tier, b.prog.tier) === "prey" && Math.hypot(a.x - b.x, a.y - b.y) < (this.radiusFor(a) * 0.8 + this.radiusFor(b) * 0.2) * this.gameplay.predationRange) {
-        this.award(a, killReward(b.prog)); a.kills++; b.alive = false; b.deathReason = 1; b.keptXp = respawn(b.prog).xp; this.events.push({ type: "killed", killer: a.id, victim: b.id });
+        this.award(a, killReward(b.prog)); a.kills++; a.bonusCoins = (a.bonusCoins ?? 0) + formCoins(b.form); b.alive = false; b.deathReason = 1; b.keptXp = respawn(b.prog).xp; this.events.push({ type: "killed", killer: a.id, victim: b.id });
       }
     }
     for (const p of [...this.players.values()]) if (p.bot && !p.alive) this.players.delete(p.id);   // dead bots vanish

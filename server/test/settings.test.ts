@@ -31,7 +31,7 @@ test("validation is strict and atomic: any bad key leaves everything unchanged",
   for (const [patch, e] of cases) assert.equal(code(() => sb.applySettings({ rules: { peaceful: true }, ...(patch as object) })), e); assert.equal(code(() => sb.applySettings([])), "bad_value:settings"); assert.equal(code(() => sb.applySettings(null)), "bad_value:settings"); assert.equal(JSON.stringify(sb.getSettings().settings), before); assert.equal(s.game.rules.peaceful, false);
 });
 test("biome food multiplier via settings rescatters; reset restores defaults", () => {
-  const { s, sb } = mk(); const arctic = () => [...s.game.food.values()].filter(f => f.y < 2000).length; assert.ok(arctic() > 0);
+  const { s, sb } = mk(); const arcticH = s.game.world.biomes.find(b => b.biome === "arctic")!.h, arctic = () => [...s.game.food.values()].filter(f => f.y < arcticH).length; assert.ok(arctic() > 0);
   sb.applySettings({ environment: { biomeFoodMul: { arctic: 0 } } }); assert.equal(arctic(), 0); sb.resetSettings(); assert.ok(arctic() > 0); assert.deepEqual(sb.getSettings().settings, sb.getSettings().defaults);
 });
 test("presets: save/list/load/delete, load replaces everything, names validated, needs a data dir", () => {
@@ -42,7 +42,7 @@ test("presets: save/list/load/delete, load replaces everything, names validated,
 });
 test("autosave: settings survive a restart (restoreSettings), corrupt file is ignored", () => {
   const dir = tmp(); { const { sb } = mk(dir); sb.applySettings({ rules: { xpMultiplier: 4 }, server: { maxPlayers: 9 }, environment: { biomeFoodMul: { arctic: 0 } } }); }
-  const { s, sb } = mk(dir); assert.equal(sb.restoreSettings(), true); assert.equal(s.game.rules.xpMultiplier, 4); assert.equal(s.netSettings.maxPlayers, 9); assert.ok([...s.game.food.values()].every(f => f.y >= 2000), "biome food setting restored");
+  const { s, sb } = mk(dir); assert.equal(sb.restoreSettings(), true); assert.equal(s.game.rules.xpMultiplier, 4); assert.equal(s.netSettings.maxPlayers, 9); assert.ok([...s.game.food.values()].every(f => f.y >= s.game.world.biomes.find(b => b.biome === "arctic")!.h), "biome food setting restored");
   fs.writeFileSync(path.join(dir, "current.json"), "{bad"); const o = mk(dir); assert.equal(o.sb.restoreSettings(), false); assert.equal(o.s.game.rules.xpMultiplier, 1);
 });
 test("settings survive generate()/reset and are audited", () => {

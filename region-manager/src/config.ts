@@ -22,7 +22,7 @@ export function parseConfig(raw: any): ManagerCfg {
   if (!Array.isArray(raw.regions) || !raw.regions.length) bad("regions must be a non-empty array");
   const ids = new Set<string>(), ports = new Set<number>();
   const regions: RegionCfg[] = raw.regions.map((r: any) => {
-    if (typeof r?.id !== "string" || !/^[\w .-]{1,32}$/.test(r.id)) bad("region id invalid");
+    if (typeof r?.id !== "string" || !/^[\w .\/-]{1,32}$/.test(r.id)) bad("region id invalid");
     if (!Array.isArray(r.instances) || !r.instances.length) bad(`region ${r.id}: instances required`);
     return { id: r.id, instances: r.instances.map((i: any) => checkInstance(i, ids, ports)) };
   });

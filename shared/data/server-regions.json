@@ -1,0 +1,289 @@
+{
+ "_about": "Server regions and servers hard-coded in the ARCHIVED 2018-04-21 mope.io client.js (protocol version 209). NOT the 2020 list: no 2020 client.js was archived. IPs are historical and must not be contacted.",
+ "source": {
+  "file": "original/baseline-2018-client/client.js",
+  "sha256": "ffcf55032ac0ec646c0fcd3bd23685097e96820135e2ded5b6a0e8a0fb7aeabe",
+  "capture": "Arquivo.pt 2018-04-21"
+ },
+ "regions": [
+  {
+   "id": "USA-East",
+   "servers": 12,
+   "firstServer": "USA 1"
+  },
+  {
+   "id": "USA-West",
+   "servers": 6,
+   "firstServer": "USA W 1"
+  },
+  {
+   "id": "Brazil/ USA-South",
+   "servers": 5,
+   "firstServer": "USA S 1"
+  },
+  {
+   "id": "Europe",
+   "servers": 23,
+   "firstServer": "Europe 1"
+  },
+  {
+   "id": "Asia/Australia",
+   "servers": 3,
+   "firstServer": "Asia 1"
+  }
+ ],
+ "servers": [
+  {
+   "name": "USA 1",
+   "ip": "104.207.132.63",
+   "region": "USA-East"
+  },
+  {
+   "name": "USA 2",
+   "ip": "107.191.40.35",
+   "region": "USA-East"
+  },
+  {
+   "name": "USA 3",
+   "ip": "107.191.43.180",
+   "region": "USA-East"
+  },
+  {
+   "name": "USA 4",
+   "ip": "45.63.17.44",
+   "region": "USA-East"
+  },
+  {
+   "name": "USA 5",
+   "ip": "107.191.40.38",
+   "region": "USA-East"
+  },
+  {
+   "name": "USA 6",
+   "ip": "104.238.138.249",
+   "region": "USA-East"
+  },
+  {
+   "name": "USA 7",
+   "ip": "45.76.20.213",
+   "region": "USA-East"
+  },
+  {
+   "name": "USA 8",
+   "ip": "45.76.28.156",
+   "region": "USA-East"
+  },
+  {
+   "name": "USA 9",
+   "ip": "104.238.135.150",
+   "region": "USA-East"
+  },
+  {
+   "name": "USA 10",
+   "ip": "207.246.83.246",
+   "region": "USA-East"
+  },
+  {
+   "name": "USA 11",
+   "ip": "104.238.131.13",
+   "region": "USA-East"
+  },
+  {
+   "name": "USA 12",
+   "ip": "108.61.87.46",
+   "region": "USA-East"
+  },
+  {
+   "name": "USA W 1",
+   "ip": "45.63.87.103",
+   "region": "USA-West"
+  },
+  {
+   "name": "USA W 2",
+   "ip": "45.32.137.149",
+   "region": "USA-West"
+  },
+  {
+   "name": "USA W 3",
+   "ip": "45.76.67.64",
+   "region": "USA-West"
+  },
+  {
+   "name": "USA W 4",
+   "ip": "45.63.51.60",
+   "region": "USA-West"
+  },
+  {
+   "name": "USA W 5",
+   "ip": "45.32.228.141",
+   "region": "USA-West"
+  },
+  {
+   "name": "USA W 6",
+   "ip": "104.207.158.226",
+   "region": "USA-West"
+  },
+  {
+   "name": "USA S 1",
+   "ip": "108.61.224.165",
+   "region": "Brazil/ USA-South"
+  },
+  {
+   "name": "USA S 2",
+   "ip": "107.191.55.233",
+   "region": "Brazil/ USA-South"
+  },
+  {
+   "name": "USA S 3",
+   "ip": "45.32.198.173",
+   "region": "Brazil/ USA-South"
+  },
+  {
+   "name": "USA S 4",
+   "ip": "104.238.147.152",
+   "region": "Brazil/ USA-South"
+  },
+  {
+   "name": "USA S 5",
+   "ip": "108.61.205.88",
+   "region": "Brazil/ USA-South"
+  },
+  {
+   "name": "Europe 1",
+   "ip": "45.77.88.81",
+   "region": "Europe"
+  },
+  {
+   "name": "Europe 2",
+   "ip": "104.238.170.8",
+   "region": "Europe"
+  },
+  {
+   "name": "Europe 3",
+   "ip": "45.76.129.33",
+   "region": "Europe"
+  },
+  {
+   "name": "Europe 4",
+   "ip": "45.76.134.74",
+   "region": "Europe"
+  },
+  {
+   "name": "Europe 5",
+   "ip": "45.76.135.33",
+   "region": "Europe"
+  },
+  {
+   "name": "Europe 6",
+   "ip": "45.76.129.125",
+   "region": "Europe"
+  },
+  {
+   "name": "Europe 7",
+   "ip": "45.32.144.28",
+   "region": "Europe"
+  },
+  {
+   "name": "Europe 8",
+   "ip": "185.92.221.137",
+   "region": "Europe"
+  },
+  {
+   "name": "Europe 9",
+   "ip": "45.32.152.68",
+   "region": "Europe"
+  },
+  {
+   "name": "Europe 10",
+   "ip": "45.32.156.214",
+   "region": "Europe"
+  },
+  {
+   "name": "Europe 11",
+   "ip": "45.32.154.83",
+   "region": "Europe"
+  },
+  {
+   "name": "Europe 12",
+   "ip": "45.63.117.122",
+   "region": "Europe"
+  },
+  {
+   "name": "Europe 13",
+   "ip": "104.238.159.143",
+   "region": "Europe"
+  },
+  {
+   "name": "Europe 14",
+   "ip": "45.32.157.75",
+   "region": "Europe"
+  },
+  {
+   "name": "Europe 15",
+   "ip": "45.77.67.70",
+   "region": "Europe"
+  },
+  {
+   "name": "Europe 16",
+   "ip": "45.76.81.117",
+   "region": "Europe"
+  },
+  {
+   "name": "Europe 17",
+   "ip": "45.63.117.130",
+   "region": "Europe"
+  },
+  {
+   "name": "Europe 18",
+   "ip": "45.63.116.195",
+   "region": "Europe"
+  },
+  {
+   "name": "Europe 19",
+   "ip": "45.77.52.178",
+   "region": "Europe"
+  },
+  {
+   "name": "Europe 20",
+   "ip": "45.76.91.16",
+   "region": "Europe"
+  },
+  {
+   "name": "Europe 21",
+   "ip": "108.61.211.119",
+   "region": "Europe"
+  },
+  {
+   "name": "Europe 22",
+   "ip": "45.76.89.189",
+   "region": "Europe"
+  },
+  {
+   "name": "Europe 23",
+   "ip": "45.76.87.177",
+   "region": "Europe"
+  },
+  {
+   "name": "Asia 1",
+   "ip": "45.63.28.66",
+   "region": "Asia/Australia"
+  },
+  {
+   "name": "Asia 2",
+   "ip": "45.76.112.176",
+   "region": "Asia/Australia"
+  },
+  {
+   "name": "Asia 3",
+   "ip": "45.32.101.8",
+   "region": "Asia/Australia"
+  }
+ ],
+ "connection": {
+  "wsPort": 7020,
+  "wssPort": 7021,
+  "ping": "3 x opcode 255 round trips per server, averaged; lowest ping wins",
+  "pingSuffix": "ws:// on http pages, wss:// on https pages"
+ },
+ "initialRegion": "random among the first (n-1) regions: the last region (Asia/Australia) is never the initial pick"
+}

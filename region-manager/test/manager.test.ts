@@ -72,3 +72,9 @@ test("sandbox instances: mode/controlPort validated; env carries MODE, CONTROL_P
   const bad2 = base() as any; bad2.regions[0].instances[0].mode = "creative"; assert.throws(() => parseConfig(bad2), ConfigError);
   const bad3 = base() as any; bad3.regions[0].instances.push({ id: "s", port: 7070, mode: "sandbox", controlPort: 7020 }); assert.throws(() => parseConfig(bad3), ConfigError);
 });
+
+test("config: shipped regions.example.json is valid (five 2018-client region ids)", async () => {
+  const { readFileSync } = await import("node:fs");
+  const c = parseConfig(JSON.parse(readFileSync(new URL("../../regions.example.json", import.meta.url), "utf8")));
+  assert.deepEqual(c.regions.map(r => r.id), ["USA-East", "USA-West", "Brazil/ USA-South", "Europe", "Asia/Australia"]);
+});

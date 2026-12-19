@@ -1,6 +1,6 @@
 /** Wire format of the 2018 baseline client (big-endian; see shared/protocol/baseline-2018.json). Task 14 extends this to world updates. */
 export const PROTOCOL_VERSION = 209;
-export const OP = { C2S_SPAWN: 2, C2S_MOVE: 5, C2S_CHAT: 19, C2S_AUTH: 250, C2S_PING: 255, S2C_INFO: 1, S2C_SPAWN: 2, S2C_PING: 255 } as const;
+export const OP = { C2S_SPAWN: 2, C2S_MOVE: 5, C2S_CHAT: 19, C2S_ABILITY2: 20, C2S_ABILITY1: 21, C2S_AUTH: 250, C2S_PING: 255, S2C_INFO: 1, S2C_SPAWN: 2, S2C_PING: 255 } as const;
 
 export class Writer {
   private b: number[] = [];

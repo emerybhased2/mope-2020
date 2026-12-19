@@ -22,3 +22,5 @@ __pycache__/
 *.pyc
 /client/public/
 sandbox-data/
+reference/modern-live-store/img/
+/reference/modern-live-animals/img/

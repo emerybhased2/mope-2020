@@ -1,6 +1,7 @@
 import { randomBytes, scrypt as scryptCb, timingSafeEqual, createHash, randomUUID } from "node:crypto";
 import { promisify } from "node:util";
 import { Store, Account, Profile } from "./store.js";
+import { Shop, ShopError, earnCoins, emptyEconomy } from "./shop.js";
 
 const scrypt = promisify(scryptCb) as (pw: string, salt: Buffer, len: number, opts: object) => Promise<Buffer>;
 const N = 16384;
@@ -37,10 +38,10 @@ export function cleanNickname(s: unknown): string {
 }
 
 export interface PublicAccount { id: string; username: string; createdAt: number; profile: Profile; }
-export const pub = (a: Account): PublicAccount => ({ id: a.id, username: a.username, createdAt: a.createdAt, profile: a.profile });
+export const pub = (a: Account): PublicAccount => ({ id: a.id, username: a.username, createdAt: a.createdAt, profile: emptyEconomy(a) });
 
 export class Accounts {
-  constructor(private store: Store, private now: () => number = Date.now) {}
+  constructor(private store: Store, private now: () => number = Date.now, public shop: Shop | null = null) {}
 
   async register(username: unknown, password: unknown): Promise<PublicAccount> {
     if (typeof username !== "string" || !/^[A-Za-z0-9_]+$/.test(username) ||
@@ -54,7 +55,7 @@ export class Accounts {
       id: randomUUID(), username, usernameKey: key, passwordHash: await hashPassword(password),
       createdAt: this.now(), lastLoginAt: null, failedLogins: 0, lockedUntil: 0,
       profile: { nickname: username.slice(0, LIMITS.nickMax), coins: 0, bestXp: 0, totalXp: 0, kills: 0, deaths: 0,
-        gamesPlayed: 0, highestTier: 1, skin: "default", unlockedSkins: ["default"] },
+        gamesPlayed: 0, highestTier: 1, skin: "default", unlockedSkins: ["default"], gems: 0, inventory: [], loadout: {} },
     };
     if (this.store.byKey(key)) throw new AccountError(409, "username_taken"); // re-check after await
     await this.store.putAccount(a);
@@ -132,17 +133,38 @@ export class Accounts {
   }
 
   /** Called by game servers (trusted, shared-secret) when a life ends. */
-  async recordGame(accountId: string, r: { xp: number; kills: number; died: boolean; tier: number; coins?: number }): Promise<PublicAccount> {
+  async recordGame(accountId: string, r: { xp: number; kills: number; died: boolean; tier: number; coins?: number; bonusCoins?: number }): Promise<PublicAccount> {
     const a = this.store.byId(accountId);
     if (!a) throw new AccountError(404, "no_such_account");
     const clamp = (n: unknown, max: number) => Math.max(0, Math.min(max, Math.floor(Number(n) || 0)));
-    const xp = clamp(r.xp, 1e8), kills = clamp(r.kills, 1e5), tier = clamp(r.tier, 17), coins = clamp(r.coins, 1e5);
+    const xp = clamp(r.xp, 1e8), kills = clamp(r.kills, 1e5), tier = clamp(r.tier, 17), coins = (r.coins !== undefined ? clamp(r.coins, 1e5) : earnCoins(xp, kills)) + clamp(r.bonusCoins, 5e4);
     const p = a.profile;
     p.gamesPlayed++; p.totalXp += xp; p.kills += kills; if (r.died) p.deaths++;
     p.bestXp = Math.max(p.bestXp, xp); p.highestTier = Math.max(p.highestTier, tier); p.coins += coins;
     await this.store.putAccount(a);
     return pub(a);
   }
+
+  // ---- shop (Task: live skins / deals / currencies) ----
+  private needShop() { if (!this.shop) throw new ShopError(503, "shop_unavailable"); return this.shop; }
+  shopView(a: Account) { return this.needShop().view(a); }
+  async shopPurchase(a: Account, productId: unknown) { const r = this.needShop().purchase(a, productId); await this.store.putAccount(a); return { ...r, ...this.shop!.view(a) }; }
+  async shopEquip(a: Account, itemId: unknown) { this.needShop().equip(a, itemId); await this.store.putAccount(a); return this.shop!.view(a); }
+  async shopUnequip(a: Account, animal: unknown) { this.needShop().unequip(a, animal); await this.store.putAccount(a); return this.shop!.view(a); }
+  shopPack(a: Account, sku: unknown) { return this.needShop().buyPack(a, sku); }
+  async adminSetWallet(id: string, currency: unknown, amount: unknown) {
+    const a = this.target(id), p = emptyEconomy(a); if (currency !== "MOPECOINS" && currency !== "GEMS") throw new AccountError(400, "bad_currency");
+    if (!Number.isInteger(amount) || (amount as number) < 0 || (amount as number) > 1e9) throw new AccountError(400, "bad_amount");
+    if (currency === "GEMS") p.gems = amount; else p.coins = amount; await this.store.putAccount(a); return this.adminView(a);
+  }
+  async adminGrantItem(id: string, itemId: unknown) {
+    const a = this.target(id), p = emptyEconomy(a); if (!this.shop || typeof itemId !== "string" || !this.shop.cat.skins.some(s => s.id === itemId)) throw new AccountError(404, "unknown_item");
+    if (!p.inventory.includes(itemId)) p.inventory.push(itemId); await this.store.putAccount(a); return this.adminView(a);
+  }
+  /** animal (2020 roster name) -> item id for every equipped skin; the game server picks the entry for the current animal. */
+  skinMap(a: Account): Record<string, string> { const out: Record<string, string> = {}; if (!this.shop) return out; for (const id of Object.values(emptyEconomy(a).loadout) as string[]) { const s = this.shop.cat.skins.find(x => x.id === id); if (s?.animal2020) out[s.animal2020] = id; } return out; }
+  /** Skin a game server should render for this account's current animal (or null). */
+  skinFor(a: Account, animal2020: string) { return this.shop ? this.shop.skinFor(emptyEconomy(a).loadout, animal2020) : null; }
 
   leaderboard(n = 10) {
     return this.store.all().sort((x, y) => y.profile.bestXp - x.profile.bestXp).slice(0, n)

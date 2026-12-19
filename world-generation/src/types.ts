@@ -8,6 +8,8 @@ export interface WorldConfig {
   seed: number; width: number; height: number;
   /** Desert biome exists in 2020 but its position is NOT archived: reconstructed as a bottom band mirroring the arctic. */
   desert: boolean;
+  /** "original": this project's own proportions and features (default). "reconstructed": the earlier 2018/universalmope-derived proportions, kept for comparison. */
+  layout: "original" | "reconstructed";
   counts: { hills: number; mud: number; lakes: number; arcticLakes: number; berrySpots: number };
 }
 export interface World {
