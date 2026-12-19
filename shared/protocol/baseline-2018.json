@@ -1,41 +1,305 @@
 {
-  "_about": "Facts read directly from original/baseline-2018-client/client.js (Arquivo 2018-04-21, sha256 ffcf5503...). NOT verified against any 2020 client (none exists). 'reads'/'writes' are the first-level field sequence only; branches inside opcodes 2, 14, 18, 23 are not yet decoded (Task 14).",
-  "transport": {
-    "gameWs": {"ws": 7020, "wss": 7021, "binaryType": "arraybuffer"},
-    "masterWs": {"host": "master1.mope.io", "ws": 7500, "wss": 7501},
-    "byteOrder": "big-endian (DataView get*/ set* with littleEndian=false)",
-    "string": "u16 length N, then N bytes; the 2018 reader DROPS the last byte (expects a terminator inside N); text is UTF-8 via decodeURIComponent(escape())",
-    "protocolVersion": "client reloads the page if server reports > 209; logs 'Old server version' if < 209 and continues",
-    "serverList": "hard-coded in client; master server only supplies player counts",
-    "ping": "client sends [255] on game port, expects [255] echoed; averages 3 round-trips to pick the best server"
+ "_about": "Facts read directly from original/baseline-2018-client/client.js (Arquivo 2018-04-21, sha256 ffcf5503...). NOT verified against any 2020 client (none exists). 'reads'/'writes' are the first-level field sequence only; branches inside opcodes 2, 14, 18, 23 are not yet decoded (Task 14).",
+ "transport": {
+  "gameWs": {
+   "ws": 7020,
+   "wss": 7021,
+   "binaryType": "arraybuffer"
   },
-  "masterProtocol": {
-    "c2s": {"200": []},
-    "s2c": {"100": ["u32 totalPlayers", "u16 count", "count x {u32 ipv4, u16 players (60000 = unknown)}"]}
+  "masterWs": {
+   "host": "master1.mope.io",
+   "ws": 7500,
+   "wss": 7501
+  },
+  "byteOrder": "big-endian (DataView get*/ set* with littleEndian=false)",
+  "string": "u16 length N, then N bytes; the 2018 reader DROPS the last byte (expects a terminator inside N); text is UTF-8 via decodeURIComponent(escape())",
+  "protocolVersion": "client reloads the page if server reports > 209; logs 'Old server version' if < 209 and continues",
+  "serverList": "hard-coded in client; master server only supplies player counts",
+  "ping": "client sends [255] on game port, expects [255] echoed; averages 3 round-trips to pick the best server"
+ },
+ "masterProtocol": {
+  "c2s": {
+   "200": []
   },
   "s2c": {
-    "1":   {"name": "serverInfo", "reads": ["u16 players", "u16 serverVersion"]},
-    "2":   {"name": "spawnResult", "reads": ["u8 status(1=ok,0=full,..)", "u8 mode(2=spectate)", "u16", "u16", "u8 gameMode", "u16 camX/4", "u16 camY/4", "u16 zoom/1000", "...(own-animal block H(e))"], "partial": true},
-    "4":   {"name": "worldUpdate", "reads": ["u16 camX/4", "u16 camY/4", "u16 zoom/1000", "u8 flagBits(ability/dive)", "..."], "partial": true},
-    "8":   {"name": "leaderboard", "reads": ["u16 ownRank", "u8 count", "count x {u16 rank, string name, u32 score}"]},
-    "10":  {"name": "unknown10", "reads": ["u16"]},
-    "14":  {"name": "death", "reads": ["u8 reason", "u32 ...", "..."], "partial": true},
-    "18":  {"name": "animalChanged", "reads": ["u8", "u8", "u32", "u32", "u8 x8", "..."], "partial": true},
-    "19":  {"name": "chat", "reads": ["u32 entityId", "string message"]},
-    "23":  {"name": "message", "reads": ["u8 kind", "string"], "partial": true},
-    "24":  {"name": "upgradeMenu", "reads": ["u8 mode(0,1;5=close)", "u8 timeoutSec", "u8 count", "count x {u8 a, u8 b}"]},
-    "25":  {"name": "countdownTimer", "reads": ["u8 isSecondary", "u8 tenthsOfSecond"]},
-    "255": {"name": "ping", "reads": []}
-  },
-  "c2s": {
-    "2":  {"name": "spawn", "writes": ["u8", "string name", "u16", "u16", "u8"]},
-    "5":  {"name": "movement", "writes": ["u8", "i16", "i16", "i16"]},
-    "17": {"name": "resize", "writes": ["u8", "u16 w", "u16 h"]},
-    "19": {"name": "chat", "writes": ["u8", "string"]},
-    "20": {"name": "abilityW", "writes": ["u8", "u8"]},
-    "21": {"name": "boost", "writes": ["u8", "u8"]},
-    "24": {"name": "upgradeChoice", "writes": ["u8", "u8"]},
-    "28": {"name": "abilitySecondary", "writes": ["u8"]},
-    "255": {"name": "ping", "writes": []}
+   "100": [
+    "u32 totalPlayers",
+    "u16 count",
+    "count x {u32 ipv4, u16 players (60000 = unknown)}"
+   ]
   }
+ },
+ "s2c": {
+  "1": {
+   "name": "serverInfo",
+   "reads": [
+    "u16 players",
+    "u16 serverVersion"
+   ]
+  },
+  "2": {
+   "name": "spawnResult",
+   "reads": [
+    "u8 status(1=ok,0=full,..)",
+    "u8 mode(2=spectate)",
+    "u16",
+    "u16",
+    "u8 gameMode",
+    "u16 camX/4",
+    "u16 camY/4",
+    "u16 zoom/1000",
+    "...(own-animal block H(e))"
+   ],
+   "partial": true
+  },
+  "4": {
+   "name": "worldUpdate",
+   "reads": [
+    "u16 camX/4",
+    "u16 camY/4",
+    "u16 zoom/1000",
+    "u8 flagBits(ability/dive)",
+    "..."
+   ],
+   "partial": true
+  },
+  "8": {
+   "name": "leaderboard",
+   "reads": [
+    "u16 ownRank",
+    "u8 count",
+    "count x {u16 rank, string name, u32 score}"
+   ]
+  },
+  "10": {
+   "name": "unknown10",
+   "reads": [
+    "u16"
+   ]
+  },
+  "14": {
+   "name": "death",
+   "reads": [
+    "u8 reason",
+    "u32 ...",
+    "..."
+   ],
+   "partial": true
+  },
+  "18": {
+   "name": "animalChanged",
+   "reads": [
+    "u8",
+    "u8",
+    "u32",
+    "u32",
+    "u8 x8",
+    "..."
+   ],
+   "partial": true
+  },
+  "19": {
+   "name": "chat",
+   "reads": [
+    "u32 entityId",
+    "string message"
+   ]
+  },
+  "23": {
+   "name": "message",
+   "reads": [
+    "u8 kind",
+    "string"
+   ],
+   "partial": true
+  },
+  "24": {
+   "name": "upgradeMenu",
+   "reads": [
+    "u8 mode(0,1;5=close)",
+    "u8 timeoutSec",
+    "u8 count",
+    "count x {u8 a, u8 b}"
+   ]
+  },
+  "25": {
+   "name": "countdownTimer",
+   "reads": [
+    "u8 isSecondary",
+    "u8 tenthsOfSecond"
+   ]
+  },
+  "255": {
+   "name": "ping",
+   "reads": []
+  }
+ },
+ "c2s": {
+  "2": {
+   "name": "spawn",
+   "writes": [
+    "u8",
+    "string name",
+    "u16",
+    "u16",
+    "u8"
+   ]
+  },
+  "5": {
+   "name": "movement",
+   "writes": [
+    "u8",
+    "i16",
+    "i16",
+    "i16"
+   ]
+  },
+  "17": {
+   "name": "resize",
+   "writes": [
+    "u8",
+    "u16 w",
+    "u16 h"
+   ]
+  },
+  "19": {
+   "name": "chat",
+   "writes": [
+    "u8",
+    "string"
+   ]
+  },
+  "20": {
+   "name": "abilityW",
+   "writes": [
+    "u8",
+    "u8"
+   ]
+  },
+  "21": {
+   "name": "boost",
+   "writes": [
+    "u8",
+    "u8"
+   ]
+  },
+  "24": {
+   "name": "upgradeChoice",
+   "writes": [
+    "u8",
+    "u8"
+   ]
+  },
+  "28": {
+   "name": "abilitySecondary",
+   "writes": [
+    "u8"
+   ]
+  },
+  "255": {
+   "name": "ping",
+   "writes": []
+  }
+ },
+ "decodedInTask14": {
+  "_about": "Layouts read from the beautified 2018 client (functions R, k.worldUpd_*, opcode handlers) and implemented in server/src/{protocol,wire}.ts. Verified by server/test/sync.test.ts (line-by-line port of the client readers must consume each packet exactly) and tests/client-vs-server.mjs (real client renders our server).",
+  "bitGroup": "bytes: bit0 = 'another byte follows', bits1-7 = flags LSB-first; ints use N consecutive bits LSB-first",
+  "s2c_4_worldUpdate": [
+   "u16 camX*4",
+   "u16 camY*4",
+   "u16 zoom*1000",
+   "u8 flags (bit0 = no HUD block; bit1 ability1 possible; bit2 ability2 possible; bit3 swap; bit7 ?)",
+   "[HUD if !bit0: (ability blocks if bit1/bit2: u8 bits + u8 type / u8 bits), u8 water%, u32 xp, u8 xp% to next]",
+   "u16 nAdded x newObj",
+   "u16 nUpdated x (u32 id + updObj)",
+   "u16 nRemoved x (u32 id + u8 hasKiller [+u32 killerId])"
+  ],
+  "newObj": [
+   "u8 oType",
+   "u32 id",
+   "u16 radius*4",
+   "u16 x*4",
+   "u16 y*4",
+   "bitGroup(parent,isRect,biome 2 bits)",
+   "[u32 parentId]",
+   "oType 2: u8 animalType, string name",
+   "[isRect: u16 w, u16 h]",
+   "oType 14: u8 type,u8 hasAngle,u8 spec,[u8 angle/3]",
+   "oType 40: u8 riverSpec",
+   "oType 56/57: u8 spec",
+   "u8 objAngleUpdate (+ u8 angle/3,u8 spec if 1, or oType 64/21)"
+  ],
+  "updObj": [
+   "u16 x*4",
+   "u16 y*4",
+   "u16 radius*10",
+   "bitGroup(hasHp, hurt)",
+   "[u8 hp%]",
+   "oType 2: string name,u8 spec,u8 angle/2 ((deg+90)/2),bitGroup(3-bit biome + 24 flags: lowWater,underWater,invincible,usingAbility,tailBitten,stunned,iceSliding,frozen,onFire,healing,poison,constricted,webStuck,stealth,bleeding,flying,grabbed,inClaws,stunk,cold,inWater,inLava,canClimbHill,devMode [+quack bit for animal types 58/59]) [+u8 for octopus types when using ability]",
+   "oType 56/57: u8 spec",
+   "oType 14: [u8 angle/3 for some subtypes]",
+   " if objAngleUpdate (set in newObj) or oType 64/21: u8 angle/3,u8 spec"
+  ],
+  "s2c_18_animalChanged": [
+   "u8 animalType",
+   "u8 downgraded",
+   "u32 ownEntityId",
+   "u32 xpForNextAnimal",
+   "4 x (u8 n + n x u8 animalType): predators(red outline), prey(green outline), tail-bitable, then edible OBJECT types (last list is object types)"
+  ],
+  "s2c_14_death": [
+   "u8 reason (1 eaten,2 tail-bite,4 thirst,13 burning, other generic)",
+   "u32 xp you will respawn with"
+  ],
+  "s2c_24_upgradeMenu": [
+   "u8 mode (0 normal,1 spawn menu,5 close)",
+   "u8 timeoutSec",
+   "u8 n",
+   "n x (u8 animalType, u8 variant)"
+  ],
+  "s2c_8_leaderboard": [
+   "u16 ownRank",
+   "u8 n",
+   "n x (u16 rank, string name, u32 score)"
+  ],
+  "s2c_10_playerCount": [
+   "u16"
+  ],
+  "c2s_24_pickUpgrade": [
+   "u8 index into the menu"
+  ],
+  "c2s_5_move": [
+   "i16 mouseWorldX",
+   "i16 mouseWorldY",
+   "i16 wheel"
+  ],
+  "c2s_17_resize": [
+   "u16 w",
+   "u16 h"
+  ],
+  "c2s_20_21_ability": [
+   "u8 pressed"
+  ],
+  "c2s_28": [
+   "(no payload) secondary action"
+  ],
+  "objectTypes": {
+   "1": "land biome rect",
+   "2": "animal",
+   "3": "hill",
+   "4": "water spot",
+   "7": "mud",
+   "10": "lake",
+   "12": "ocean rect",
+   "16": "arctic rect",
+   "20": "berry",
+   "21": "water berry",
+   "22": "mushroom",
+   "24": "red mushroom",
+   "33": "beach",
+   "40": "river",
+   "47": "volcano biome",
+   "64": "sleigh"
+  }
+ }
 }

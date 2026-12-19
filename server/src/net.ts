@@ -1,10 +1,12 @@
 import { WebSocketServer, type WebSocket } from "ws";
 import { Game, TICK_HZ } from "./game.js";
 import { OP, decodeMove, decodeSpawn, encodeInfo, encodeSpawnResult } from "./protocol.js";
+import { Session, broadcastInfo, buildTick } from "./session.js";
+import { encodeDeath, encodeLeaderboard } from "./wire.js";
 
 export interface ServerOptions { port: number; host?: string; maxPlayers?: number; seed?: number; log?: (m: string) => void }
 export class GameServer {
-  readonly game: Game; private wss!: WebSocketServer; private timer?: NodeJS.Timeout; private conns = new Map<WebSocket, number>();
+  readonly game: Game; private wss!: WebSocketServer; private timer?: NodeJS.Timeout; private conns = new Map<WebSocket, Session>();
   stats = { packetsIn: 0, badPackets: 0, spawns: 0 };
   constructor(private o: ServerOptions) { this.game = new Game({ seed: o.seed ?? 1 }); }
   get port(): number { return (this.wss.address() as { port: number }).port; }
@@ -12,30 +14,44 @@ export class GameServer {
     return new Promise(res => {
       this.wss = new WebSocketServer({ port: this.o.port, host: this.o.host ?? "0.0.0.0", maxPayload: 1024 }, () => res());
       this.wss.on("connection", ws => this.onConnect(ws));
-      this.timer = setInterval(() => this.game.step(), 1000 / TICK_HZ);
+      this.timer = setInterval(() => this.tick(), 1000 / TICK_HZ);
     });
+  }
+  tick() {
+    const g = this.game; g.step();
+    const deaths = new Set(g.events.filter(e => e.type === "killed").map(e => (e as { victim: number }).victim));
+    const info = g.tick % (TICK_HZ * 2) === 0 ? broadcastInfo(g) : null;
+    for (const [ws, s] of this.conns) {
+      if (ws.readyState !== ws.OPEN) continue;
+      const e = g.players.get(s.id); if (!e) continue;
+      if (deaths.has(s.id)) ws.send(encodeDeath(e.deathReason || 1, e.keptXp));
+      for (const p of buildTick(g, e, s)) ws.send(p);
+      if (info) { ws.send(info[0]); const rank = [...g.players.values()].filter(p => p.alive && p.prog.xp > e.prog.xp).length + 1; ws.send(e.alive ? encodeLeaderboard(rank, [...g.players.values()].filter(p => p.alive).sort((a, b) => b.prog.xp - a.prog.xp).slice(0, 10).map((p, i) => ({ rank: i + 1, name: p.name, score: Math.floor(p.prog.xp) }))) : info[1]); }
+    }
   }
   stop(): Promise<void> { clearInterval(this.timer); for (const c of this.wss.clients) c.terminate(); return new Promise(r => this.wss.close(() => r())); }
   private onConnect(ws: WebSocket) {
     if (this.conns.size >= (this.o.maxPlayers ?? 50)) { ws.send(encodeSpawnResult({ status: 0, spectating: false, mapW: 0, mapH: 0, gameMode: 0, camX: 0, camY: 0, zoom: 1 })); ws.close(); return; }
     ws.binaryType = "nodebuffer";
-    const e = this.game.join("", true); this.conns.set(ws, e.id);
+    const e = this.game.join("", true), sess = new Session(e.id); this.conns.set(ws, sess);
     ws.send(encodeInfo(this.conns.size));
-    ws.on("message", (data: Buffer) => { this.stats.packetsIn++; try { this.onMessage(ws, e.id, new Uint8Array(data)); } catch { this.stats.badPackets++; } });
+    ws.on("message", (data: Buffer) => { this.stats.packetsIn++; try { this.onMessage(ws, sess, new Uint8Array(data)); } catch { this.stats.badPackets++; } });
     ws.on("close", () => { this.game.leave(e.id); this.conns.delete(ws); });
     ws.on("error", () => ws.terminate());
   }
-  private onMessage(ws: WebSocket, id: number, msg: Uint8Array) {
+  private onMessage(ws: WebSocket, sess: Session, msg: Uint8Array) {
+    const id = sess.id;
     switch (msg[0]) {
       case OP.C2S_PING: ws.send(Buffer.from([OP.S2C_PING])); break;
       case OP.C2S_SPAWN: {
         const r = decodeSpawn(msg), g = this.game, w = g.world.config;
-        if (r.flag === 0) { g.play(id, r.name); this.stats.spawns++; }
+        if (r.flag === 0) { g.play(id, r.name); sess.reset(); this.stats.spawns++; }
         const e = g.players.get(id)!, spectating = !e.alive;
         ws.send(encodeSpawnResult({ status: 1, spectating, mapW: w.width, mapH: w.height, gameMode: 0, camX: e.x, camY: e.y, zoom: 1, mapBlock: spectating ? undefined : g.mapBlock() }));
         break;
       }
       case OP.C2S_MOVE: { const m = decodeMove(msg); this.game.setTarget(id, m.x, m.y); break; }
+      case 24: { const name = this.game.pickUpgrade(id, msg[1]); if (name) sess.menuOpen = true; break; }   // menu closes (opcode 24/5) in the next tick
       default: break;   // other opcodes (chat, abilities, ...) arrive with Task 14
     }
   }

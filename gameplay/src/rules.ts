@@ -49,9 +49,10 @@ export function bite(hunter: Player, victim: Player, nowMs: number, lastTailBite
 export function killReward(victim: Player): number { return Math.floor(victim.xp * RULES.killXpShare); }
 export function tailBiteXp(predator: Player): number { return Math.floor(predator.xp * RULES.tailBiteXpLoss); }
 /** After death: respawn at the best animal whose entry XP <= kept XP (never below tier 1, min 15 XP). */
-export function respawn(dead: Player, starterName = "Mouse"): Player {
-  const kept = Math.max(RULES.minRespawnXp, Math.floor(dead.xp * RULES.respawnXpKeep));
+export function respawn(dead: Player, starterName = "Mouse"): Player { return respawnWithXp(Math.floor(dead.xp * RULES.respawnXpKeep), starterName); }
+export function respawnWithXp(keptXp: number, starterName = "Mouse", allow: (name: string) => boolean = () => true): Player {
+  const kept = Math.max(RULES.minRespawnXp, keptXp);
   let best = byName.get(canon(starterName))!;
-  for (const a of ROSTER) { if (a.aiCreature || a.tier === null) continue; const e = progOf.get(canon(a.name))?.xpToEnter; if (e !== null && e !== undefined && e <= kept && a.tier > best.tier!) best = a; }
+  for (const a of ROSTER) { if (a.aiCreature || a.tier === null || !allow(a.name)) continue; const e = progOf.get(canon(a.name))?.xpToEnter; if (e !== null && e !== undefined && e <= kept && a.tier > best.tier!) best = a; }
   return { name: best.name, tier: best.tier!, xp: kept, pendingChoices: null };
 }

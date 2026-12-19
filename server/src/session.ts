@@ -1,0 +1,64 @@
+import { FOOD } from "../../food/src/data.js";
+import { canEat } from "../../food/src/food.js";
+import { ROSTER, byName, canon, progOf } from "../../gameplay/src/data.js";
+import { relation } from "../../gameplay/src/rules.js";
+import { AI_CLIENT_ID, CLIENT_COMPATIBLE, clientAnimalId, radiusOf, type Entity, type Game } from "./game.js";
+import { FOOD_OTYPE, OTYPE, encodeAnimalChanged, encodeLeaderboard, encodePlayerCount, encodeUpgradeMenu, encodeWorldUpdate, type NewObj, type UpdObj } from "./wire.js";
+import type { Buffer } from "node:buffer";
+
+export const VIEW_RADIUS = 1800;   // reconstructed: client viewport at zoom 1 is ~1280x720 world units; margin for the largest animals
+const DYNAMIC = (o: number) => o === OTYPE.animal;
+
+/** Per-connection replication state: which object ids the client currently knows. */
+export class Session {
+  known = new Set<number>(); lastAnimal = ""; menuOpen = false; lastRank = 0;
+  constructor(public id: number) {}
+  reset() { this.known.clear(); this.lastAnimal = ""; this.menuOpen = false; }
+}
+
+export function animalLists(tier: number) {
+  const pred: number[] = [], prey: number[] = [];
+  for (const a of ROSTER) { if (a.aiCreature || a.tier === null || !CLIENT_COMPATIBLE(a.name)) continue; const r = relation(tier, a.tier); const id = clientAnimalId(a.name)!; if (r === "prey") prey.push(id); else if (r === "predator") pred.push(id); }
+  return { predators: pred, prey };
+}
+export function animalChangedPacket(e: Entity, downgraded = false): Buffer {
+  const { predators, prey } = animalLists(e.prog.tier), p = progOf.get(canon(e.prog.name));
+  const edibleObjects = FOOD.filter(f => canEat(f, e.prog.tier) && FOOD_OTYPE[f.key]).map(f => FOOD_OTYPE[f.key]);
+  return encodeAnimalChanged({ type: clientAnimalId(e.prog.name) ?? 1, downgraded, ownId: e.id, nextXp: p?.xpToEvolve ?? 0, predators, prey, tailBitable: predators, edibleObjects });
+}
+const xpPct = (e: Entity) => { const p = progOf.get(canon(e.prog.name)); const lo = p?.xpToEnter ?? 0, hi = p?.xpToEvolve; return !hi ? 100 : Math.max(0, Math.min(100, Math.round(((e.prog.xp - lo) / (hi - lo)) * 100))); };
+
+/** Build this tick's packets for one connection (world update first, then any event packets). */
+export function buildTick(game: Game, e: Entity, s: Session): Buffer[] {
+  const out: Buffer[] = [], R = VIEW_RADIUS, near = (x: number, y: number, pad = 0) => (x - e.x) ** 2 + (y - e.y) ** 2 <= (R + pad) ** 2;
+  if (e.alive && s.lastAnimal !== e.prog.name) { out.push(animalChangedPacket(e)); s.lastAnimal = e.prog.name; }
+  if (e.alive && e.prog.pendingChoices && !s.menuOpen) {
+    const ch = e.prog.pendingChoices.filter(CLIENT_COMPATIBLE).map(n => ({ animal: clientAnimalId(n)!, variant: 0 }));
+    if (ch.length) { out.push(encodeUpgradeMenu(0, 15, ch)); s.menuOpen = true; }
+  }
+  if (s.menuOpen && !e.prog.pendingChoices) { out.push(encodeUpgradeMenu(5, 0, [])); s.menuOpen = false; }
+
+  const added: NewObj[] = [], updated: UpdObj[] = [], visible = new Set<number>();
+  const animalObj = (id: number, name: string, type: number, x: number, y: number, tier: number, hide = false) => {
+    visible.add(id); const rad = radiusOf(tier);
+    if (!s.known.has(id)) added.push({ id, otype: OTYPE.animal, x, y, rad, animal: { type, name } });
+    else updated.push({ id, x, y, rad, animal: { name, angleDeg: 0, biome: 0, flags: { invincible: id === e.id && e.invulnUntilTick > game.tick }, type } });
+    void hide;
+  };
+  for (const o of game.statics) {
+    const big = !!o.rect; if (!big && !near(o.x, o.y, o.rad)) continue;
+    visible.add(o.id); if (!s.known.has(o.id)) added.push({ id: o.id, otype: o.otype, x: o.x, y: o.y, rad: o.rad, rect: o.rect, riverSpec: o.riverSpec });
+  }
+  for (const f of game.foodNear(e.x, e.y, R)) { const ot = FOOD_OTYPE[f.type]; if (!ot) continue; visible.add(f.id); if (!s.known.has(f.id)) added.push({ id: f.id, otype: ot, x: f.x, y: f.y, rad: 12 }); }
+  for (const p of game.players.values()) if (p.alive && (p.id === e.id || near(p.x, p.y))) animalObj(p.id, p.name, clientAnimalId(p.prog.name) ?? 1, p.x, p.y, p.prog.tier);
+  for (const c of game.ai) if (near(c.x, c.y)) animalObj(1_000_000_000 + c.id, "", AI_CLIENT_ID[c.type] ?? 45, c.x, c.y, 2);
+  const removed = [...s.known].filter(id => !visible.has(id)).map(id => ({ id }));
+  s.known = visible;
+  out.unshift(encodeWorldUpdate({ camX: e.x, camY: e.y, zoom: 1, hud: e.alive ? { waterPct: 100, xp: Math.floor(e.prog.xp), xpPct: xpPct(e) } : undefined, added, updated, removed }));
+  return out;
+}
+export function broadcastInfo(game: Game): Buffer[] {
+  const live = [...game.players.values()].filter(p => p.alive).sort((a, b) => b.prog.xp - a.prog.xp);
+  return [encodePlayerCount(game.players.size), encodeLeaderboard(0, live.slice(0, 10).map((p, i) => ({ rank: i + 1, name: p.name, score: Math.floor(p.prog.xp) })))];
+}
+export { byName };

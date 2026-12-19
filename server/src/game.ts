@@ -2,7 +2,9 @@ import { generateWorld, biomeAt, encodeMapInfo, Rng, type World, type WorldConfi
 import { spawnFood, canEat, xpFor, type FoodItem } from "../../food/src/food.js";
 import { FOOD, AI_TYPES } from "../../food/src/data.js";
 import { spawnAi, stepAi, type AiCreature } from "../../food/src/ai.js";
-import { spawnAnimal, gainXp, relation, killReward, respawn, type Player as Progress } from "../../gameplay/src/rules.js";
+import { spawnAnimal, gainXp, relation, killReward, respawn, respawnWithXp, chooseUpgrade, type Player as Progress } from "../../gameplay/src/rules.js";
+import { ROSTER, byName, canon } from "../../gameplay/src/data.js";
+import { OTYPE } from "./wire.js";
 
 export const TICK_HZ = 25;
 /** Reconstructed physics (NOT sourced): world units per tick, body radius by tier, pickup radius of food/AI. */
@@ -10,32 +12,40 @@ export const PHYS = { baseSpeed: 6.5, speedPerTier: 0.12, minSpeed: 3, radiusBas
 export const speedOf = (tier: number) => Math.max(PHYS.minSpeed, PHYS.baseSpeed - PHYS.speedPerTier * tier);
 export const radiusOf = (tier: number) => PHYS.radiusBase + PHYS.radiusPerTier * tier;
 
-export interface Entity { id: number; name: string; prog: Progress; x: number; y: number; tx: number; ty: number; alive: boolean; spectating: boolean; kills: number; invulnUntilTick: number }
+export interface Entity { id: number; name: string; prog: Progress; x: number; y: number; tx: number; ty: number; alive: boolean; spectating: boolean; kills: number; invulnUntilTick: number; keptXp: number; deathReason: number; upgradeQueuedTick: number }
 export type GameEvent = { type: "ate"; id: number; food: string; xp: number } | { type: "killed"; killer: number; victim: number } | { type: "levelup"; id: number; choices: string[] };
+
+export interface StaticObj { id: number; otype: number; x: number; y: number; rad: number; rect?: { w: number; h: number }; riverSpec?: number; biome: number }
+/** 2018 client roster ids (animals-2018.json). Desert animals have provisional ids >= 1000 and cannot be shown by the 2018 client. */
+export const clientAnimalId = (name: string): number | null => { const a = byName.get(canon(name)); return a && a.id < 100 ? a.id : null; };
+export const CLIENT_COMPATIBLE = (name: string) => clientAnimalId(name) !== null;
+export const AI_CLIENT_ID: Record<string, number> = { snail: 45, lemming: 60, chipmunk_ai: 33, duck: 58, duckling: 59 };
 
 export class Game {
   readonly world: World; tick = 0; events: GameEvent[] = [];
   readonly players = new Map<number, Entity>(); food = new Map<number, FoodItem>(); ai: AiCreature[];
+  readonly statics: StaticObj[] = [];
   private nextId = 1; private rng: Rng; private foodRespawn: { atTick: number; type: string; biome: string }[] = []; private grid = new Map<string, number[]>();
   constructor(cfg: Partial<WorldConfig> = {}) {
     this.world = generateWorld(cfg); this.rng = new Rng((cfg.seed ?? 1) ^ 0xabcdef);
-    for (const f of spawnFood(this.world)) this.food.set(f.id, f); this.nextId = this.food.size + 1; this.ai = spawnAi(this.world); this.rebuildGrid();
+    for (const f of spawnFood(this.world)) this.food.set(f.id, f); this.nextId = this.food.size + 1; this.ai = spawnAi(this.world); this.rebuildGrid(); this.buildStatics();
   }
   get playerCount() { return [...this.players.values()].filter(p => p.alive).length; }
 
   join(name: string, spectating: boolean): Entity {
     const sp = this.world.spawn.land, id = this.nextId++;
-    const e: Entity = { id, name: name.replace(/[<>]/g, "").slice(0, 20) || "Mope", prog: spawnAnimal("Mouse"), x: this.rng.range(sp.x - sp.w / 2, sp.x + sp.w / 2), y: this.rng.range(sp.y - sp.h / 2, sp.y + sp.h / 2), tx: 0, ty: 0, alive: !spectating, spectating, kills: 0, invulnUntilTick: this.tick + TICK_HZ * 3 };
+    const e: Entity = { id, name: name.replace(/[<>]/g, "").slice(0, 20) || "Mope", prog: spawnAnimal("Mouse"), x: this.rng.range(sp.x - sp.w / 2, sp.x + sp.w / 2), y: this.rng.range(sp.y - sp.h / 2, sp.y + sp.h / 2), tx: 0, ty: 0, alive: !spectating, spectating, kills: 0, invulnUntilTick: this.tick + TICK_HZ * 3, keptXp: 0, deathReason: 0, upgradeQueuedTick: -1 };
     e.tx = e.x; e.ty = e.y; this.players.set(id, e); return e;
   }
   /** A spectator who presses Play becomes a live Mouse. */
-  play(id: number, name: string) { const e = this.players.get(id); if (!e) return; if (e.spectating || !e.alive) { e.spectating = false; e.alive = true; e.name = name.replace(/[<>]/g, "").slice(0, 20) || e.name; e.prog = spawnAnimal("Mouse"); const sp = this.world.spawn.land; e.x = e.tx = this.rng.range(sp.x - sp.w / 2, sp.x + sp.w / 2); e.y = e.ty = this.rng.range(sp.y - sp.h / 2, sp.y + sp.h / 2); e.invulnUntilTick = this.tick + TICK_HZ * 3; } }
+  play(id: number, name: string) { const e = this.players.get(id); if (!e) return; if (e.spectating || !e.alive) { e.spectating = false; e.alive = true; e.name = name.replace(/[<>]/g, "").slice(0, 20) || e.name; e.prog = e.keptXp > 0 ? respawnWithXp(e.keptXp, "Mouse", CLIENT_COMPATIBLE) : spawnAnimal("Mouse"); e.keptXp = 0; const sp = this.world.spawn.land; e.x = e.tx = this.rng.range(sp.x - sp.w / 2, sp.x + sp.w / 2); e.y = e.ty = this.rng.range(sp.y - sp.h / 2, sp.y + sp.h / 2); e.invulnUntilTick = this.tick + TICK_HZ * 3; } }
   leave(id: number) { this.players.delete(id); }
   setTarget(id: number, x: number, y: number) { const e = this.players.get(id); if (e?.alive) { e.tx = x; e.ty = y; } }
   mapBlock() { return encodeMapInfo(this.world); }
 
   reindex() { this.rebuildGrid(); }
   private rebuildGrid() { this.grid.clear(); for (const f of this.food.values()) { const k = `${f.x / 200 | 0},${f.y / 200 | 0}`; (this.grid.get(k) ?? this.grid.set(k, []).get(k)!).push(f.id); } }
+  foodNear(x: number, y: number, r: number): FoodItem[] { return this.nearbyFood(x, y, r); }
   private nearbyFood(x: number, y: number, r: number): FoodItem[] {
     const out: FoodItem[] = []; const cx = x / 200 | 0, cy = y / 200 | 0, n = Math.ceil(r / 200);
     for (let i = cx - n; i <= cx + n; i++) for (let j = cy - n; j <= cy + n; j++) for (const id of this.grid.get(`${i},${j}`) ?? []) { const f = this.food.get(id); if (f && (f.x - x) ** 2 + (f.y - y) ** 2 <= r * r) out.push(f); }
@@ -66,10 +76,25 @@ export class Game {
     for (const a of live) for (const b of live) {              // predator eats prey on contact (tail-bites/HP: Task 14+)
       if (a === b || !a.alive || !b.alive || b.invulnUntilTick > this.tick || a.invulnUntilTick > this.tick) continue;
       if (relation(a.prog.tier, b.prog.tier) === "prey" && Math.hypot(a.x - b.x, a.y - b.y) < radiusOf(a.prog.tier) * 0.8 + radiusOf(b.prog.tier) * 0.2) {
-        this.award(a, killReward(b.prog)); a.kills++; b.alive = false; this.events.push({ type: "killed", killer: a.id, victim: b.id });
+        this.award(a, killReward(b.prog)); a.kills++; b.alive = false; b.deathReason = 1; b.keptXp = respawn(b.prog).xp; this.events.push({ type: "killed", killer: a.id, victim: b.id });
       }
     }
     this.foodRespawn = this.foodRespawn.filter(r => { if (r.atTick > this.tick) return true; this.spawnOne(r.type, r.biome); return false; });
+  }
+  private buildStatics() {
+    const add = (o: Omit<StaticObj, "id" | "biome"> & { biome?: number }) => this.statics.push({ id: this.nextId++, biome: 0, ...o });
+    const kind = { land: OTYPE.land, ocean: OTYPE.ocean, arctic: OTYPE.arctic } as Record<string, number>;
+    for (const b of this.world.biomes) if (kind[b.biome]) add({ otype: kind[b.biome], x: b.x, y: b.y, rad: 1, rect: { w: b.w, h: b.h } });   // desert: no 2018 object type (delta #23)
+    for (const b of this.world.beaches) add({ otype: OTYPE.beach, x: b.x, y: b.y, rad: 1, rect: { w: b.w, h: b.h } });
+    for (const r of this.world.rivers) add({ otype: OTYPE.river, x: r.x, y: r.y, rad: 1, rect: { w: r.w, h: r.h }, riverSpec: r.spec });
+    for (const c of this.world.hills) add({ otype: OTYPE.hill, x: c.x, y: c.y, rad: c.r });
+    for (const c of this.world.mud) add({ otype: OTYPE.mud, x: c.x, y: c.y, rad: c.r });
+    for (const c of this.world.lakes) add({ otype: OTYPE.lake, x: c.x, y: c.y, rad: c.r });
+  }
+  /** Pick upgrade choice `index` from the pending menu (client c2s 24). Returns the new animal name or null. */
+  pickUpgrade(id: number, index: number): string | null {
+    const e = this.players.get(id); const c = e?.prog.pendingChoices?.filter(CLIENT_COMPATIBLE); if (!e || !e.alive || !c || index < 0 || index >= c.length) return null;
+    chooseUpgrade(e.prog, c[index]); e.invulnUntilTick = this.tick + TICK_HZ * 2; return e.prog.name;
   }
   /** After death the client sees the death screen; pressing Play calls play(). The kept-XP rule lives in gameplay `respawn`. */
   respawnPreview(id: number) { const e = this.players.get(id); return e ? respawn(e.prog) : null; }

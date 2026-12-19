@@ -40,21 +40,23 @@ test("game: deterministic for a seed", () => {
 
 const open = (port: number) => new Promise<{ ws: WebSocket; msgs: Buffer[] }>(res => { const ws = new WebSocket(`ws://127.0.0.1:${port}`), msgs: Buffer[] = []; ws.on("message", d => msgs.push(d as Buffer)); ws.on("open", () => res({ ws, msgs })); });
 const until = async (f: () => boolean, ms = 2000) => { const t = Date.now(); while (!f()) { if (Date.now() - t > ms) throw new Error("timeout"); await new Promise(r => setTimeout(r, 10)); } };
+const find = (msgs: Buffer[], op: number, from = 0) => msgs.findIndex((m, i) => i >= from && m[0] === op);
 test("network: greeting, ping echo, spectator join, play, move, bad input survives", async () => {
   const s = new GameServer({ port: 0, host: "127.0.0.1", seed: 3 }); await s.start();
   try {
     const { ws, msgs } = await open(s.port);
     await until(() => msgs.length >= 1); assert.deepEqual([...msgs[0]], [1, 0, 1, 0, 209]);                         // s2c 1: players=1, version 209
-    ws.send(Buffer.from([255])); await until(() => msgs.length >= 2); assert.deepEqual([...msgs[1]], [255]);
+    ws.send(Buffer.from([255])); await until(() => find(msgs, 255) >= 0); assert.deepEqual([...msgs[find(msgs, 255)]], [255]);
     ws.send(new Writer().u8(2).u16(0).u16(1280).u16(720).u8(1).done());                                              // join as spectator (client does this on connect)
-    await until(() => msgs.length >= 3); assert.deepEqual([...msgs[2].subarray(0, 3)], [2, 1, 2]);
+    await until(() => find(msgs, 2) >= 0); assert.deepEqual([...msgs[find(msgs, 2)].subarray(0, 3)], [2, 1, 2]);
+    const spec = find(msgs, 2);
     ws.send(new Writer().u8(2).u16(4).bytes(Buffer.from("Mope")).u16(1280).u16(720).u8(0).done());                   // press Play
-    await until(() => msgs.length >= 4); const r = msgs[3]; assert.deepEqual([...r.subarray(0, 3)], [2, 1, 1]);
+    await until(() => find(msgs, 2, spec + 1) >= 0); const r = msgs[find(msgs, 2, spec + 1)]; assert.deepEqual([...r.subarray(0, 3)], [2, 1, 1]);
     assert.equal((r[3] << 8) | r[4], 9000); assert.equal((r[5] << 8) | r[6], 8000); assert.ok(r.length > 50, "map block appended");
     const me = [...s.game.players.values()][0]; const x0 = me.x;
     ws.send(Buffer.from([5, 0x23, 0x28, 0x0f, 0xa0, 0, 0])); await until(() => me.x !== x0);                          // target (9000, 4000)
     ws.send(Buffer.from([99, 1, 2, 3])); ws.send(Buffer.from([2, 0xff])); ws.send(Buffer.from([5]));                  // garbage
-    ws.send(Buffer.from([255])); await until(() => msgs.length >= 5); assert.equal(s.stats.badPackets >= 2, true);
+    await until(() => s.stats.badPackets >= 2);
     ws.close(); await until(() => s.game.players.size === 0);
   } finally { await s.stop(); }
 });
