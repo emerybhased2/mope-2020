@@ -3,7 +3,7 @@
  *  account server's `/internal/verify` and, when a life ends, reports it with `/internal/record`. Anonymous play still works. */
 export interface LinkOpts { url: string; secret: string; fetch?: typeof fetch; timeoutMs?: number }
 export interface Verified { id: string; nickname: string; /** equipped shop skins by 2020 roster animal name (delta #38) */ skins: Record<string, string> }
-export interface GameRecord { xp: number; kills: number; died: boolean; tier: number }
+export interface GameRecord { xp: number; kills: number; died: boolean; tier: number; bonusCoins?: number }
 export class AccountLink {
   private f: typeof fetch;
   constructor(private o: LinkOpts) { this.f = o.fetch ?? fetch; }

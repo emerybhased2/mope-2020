@@ -133,11 +133,11 @@ export class Accounts {
   }
 
   /** Called by game servers (trusted, shared-secret) when a life ends. */
-  async recordGame(accountId: string, r: { xp: number; kills: number; died: boolean; tier: number; coins?: number }): Promise<PublicAccount> {
+  async recordGame(accountId: string, r: { xp: number; kills: number; died: boolean; tier: number; coins?: number; bonusCoins?: number }): Promise<PublicAccount> {
     const a = this.store.byId(accountId);
     if (!a) throw new AccountError(404, "no_such_account");
     const clamp = (n: unknown, max: number) => Math.max(0, Math.min(max, Math.floor(Number(n) || 0)));
-    const xp = clamp(r.xp, 1e8), kills = clamp(r.kills, 1e5), tier = clamp(r.tier, 17), coins = r.coins !== undefined ? clamp(r.coins, 1e5) : earnCoins(xp, kills);
+    const xp = clamp(r.xp, 1e8), kills = clamp(r.kills, 1e5), tier = clamp(r.tier, 17), coins = (r.coins !== undefined ? clamp(r.coins, 1e5) : earnCoins(xp, kills)) + clamp(r.bonusCoins, 5e4);
     const p = a.profile;
     p.gamesPlayed++; p.totalXp += xp; p.kills += kills; if (r.died) p.deaths++;
     p.bestXp = Math.max(p.bestXp, xp); p.highestTier = Math.max(p.highestTier, tier); p.coins += coins;

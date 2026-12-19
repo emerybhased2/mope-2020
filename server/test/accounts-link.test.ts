@@ -21,7 +21,7 @@ test("verified token links the connection; empty nickname falls back to the acco
     const ws = new WebSocket(`ws://127.0.0.1:${s.port}`); await new Promise(r => ws.on("open", r)); ws.send(auth("good-token")); await until(() => calls.length === 1);
     assert.equal(calls[0].path, "/internal/verify"); assert.equal(calls[0].auth, "Bearer S"); await new Promise(r => setTimeout(r, 50)); ws.send(play("")); await until(() => [...s.game.players.values()].some(p => p.alive));
     const e = [...s.game.players.values()].find(p => p.alive)!; assert.equal(e.name, "Alice"); e.prog.xp = 321; s.game.killEntity(e.id); await until(() => calls.some(c => c.path === "/internal/record"));
-    const rec = calls.find(c => c.path === "/internal/record")!; assert.deepEqual(rec.body, { accountId: "acc-1", xp: 321, kills: 0, died: true, tier: 1 });
+    const rec = calls.find(c => c.path === "/internal/record")!; assert.deepEqual(rec.body, { accountId: "acc-1", xp: 321, kills: 0, died: true, tier: 1, bonusCoins: 0 });
     ws.close(); await until(() => s.game.players.size === 0); await new Promise(r => setTimeout(r, 100)); assert.equal(calls.filter(c => c.path === "/internal/record").length, 1, "no double report on disconnect");
   } finally { await s.stop(); }
 });

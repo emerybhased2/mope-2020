@@ -10,7 +10,7 @@ export function xpFor(f: { xp: { min: number; max: number }; eaterTiers: { min: 
 }
 export interface FoodItem { id: number; type: string; x: number; y: number }
 /** Reconstructed per-biome density (items per 1M world-unit²). NOT sourced; tune in Task 25 against play feel. */
-export const DENSITY: Record<string, number> = { berry: 90, arctic_berry: 60, plankton: 120, date: 25, raspberry: 8, seaweed: 25, starfish: 6, carrot: 4, brown_mushroom: 5, red_mushroom: 2, pear: 6, cloudberry: 6, kelp: 8, clam: 4, conch: 2, lilypad: 4, coconut: 6, banana: 4, arctic_nut: 5, orange: 5, cactus_pear: 10, melon: 3, melon_slice: 2, aloevera_leaf: 5, aloevera: 1, cactus: 1, mushroom_bush: 1, red_mushroom_: 0 };
+export const DENSITY: Record<string, number> = { berry: 90, arctic_berry: 60, plankton: 120, date: 25, raspberry: 8, seaweed: 25, starfish: 6, carrot: 4, brown_mushroom: 5, red_mushroom: 2, pear: 6, cloudberry: 6, kelp: 8, clam: 4, conch: 2, lilypad: 4, coconut: 6 / 8, banana: 4 / 8, arctic_nut: 5, orange: 5, cactus_pear: 10, melon: 3, melon_slice: 2, aloevera_leaf: 5, aloevera: 1, cactus: 1, mushroom_bush: 1, red_mushroom_: 0 };
 const SPAWNABLE = new Set(Object.keys(DENSITY));   // meat/carcass/eggs are created by gameplay, not spawned
 /** Scatter static food over each food type's biomes; deterministic per (world, seed). */
 /** `mul(biome, type)` scales the density (default 1 = the reconstructed table); used by the sandbox world tools. */

@@ -8,7 +8,7 @@
   /* in-game renderer hook: client.js asks for the image of a skin (patch C10); returns a loaded Image or null */
   window.MopeStore = { img: function (id) {
     if (!/^[a-z0-9_]{1,64}$/.test(id)) return null; var i = imgs[id];
-    if (!i) { i = imgs[id] = new Image(); i.src = "store/skins/" + id + ".webp"; }
+    if (!i) { i = imgs[id] = new Image(); i.src = id.indexOf("y2020_") === 0 ? "store/y2020/" + id.slice(6) + ".png" : "store/skins/" + id + ".webp"; }   // y2020_*: archived Dec-2020 art (delta #41)
     return i.complete && i.naturalWidth > 0 ? i : null;
   } };
 
@@ -99,7 +99,7 @@
     [].forEach.call(modal.querySelectorAll("nav button"), function (b) { b.className = b.getAttribute("data-t") === tab ? "on" : ""; });
     (tab === "daily" ? paintDaily() : tab === "deals" ? paintDeals() : tab === "skins" ? paintSkins(false) : tab === "mine" ? paintSkins(true) : paintPacks()).forEach(function (n) { bodyEl.appendChild(n); }); if (keep) bodyEl.scrollTop = scroll;
   }
-  function paintBar() {
+  var paintBar = function () {
     bar.textContent = ""; if (!view) return;
     bar.appendChild(el("span", {}, [icon("MOPECOINS"), el("span", { text: " " + fmt(view.wallet.MOPECOINS) })])); bar.appendChild(el("span", {}, [icon("GEMS"), el("span", { text: " " + fmt(view.wallet.GEMS) })]));
     bar.appendChild(el("button", { text: "Shop", on: { click: open } }));
@@ -122,6 +122,12 @@
     [bar, modal, toastEl].forEach(function (n) { document.body.appendChild(n); });
     refresh(); setInterval(function () { if (modal.style.display !== "block") refresh(); }, 15000); window.addEventListener("storage", refresh);
     window.MopeStore.refresh = refresh;
+    // The 2020 page's own shop controls drive the same shop (delta #42): Shop button -> Daily, "+coins" -> Coins & Gems, balance labels show MopeCoins.
+    function enter(t) { return function (e) { if (e) e.preventDefault(); if (!token()) return toast("Log in to use the shop"); tab = t; open(); }; }
+    var sb = document.getElementById("shopbutton2"), ac = document.getElementById("addCoins"), pc = document.getElementById("plusCoinsLabel");
+    if (sb) sb.addEventListener("click", enter("daily")); if (ac) ac.addEventListener("click", enter("packs"));
+    var cw = document.getElementById("plusCoinsLabel") && document.getElementById("plusCoinsLabel").parentNode; if (cw) cw.style.cursor = "pointer", cw.addEventListener("click", enter("packs"));
+    var paint0 = paintBar; paintBar = function () { paint0(); if (view) { [pc, document.getElementById("loginCoins")].forEach(function (n) { if (n) n.textContent = fmt(view.wallet.MOPECOINS); }); } };
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
 })();

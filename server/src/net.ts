@@ -1,3 +1,4 @@
+import { formSkin } from "./seasonal.js";
 import { WebSocketServer, type WebSocket } from "ws";
 import { Game, TICK_HZ, type GameMode } from "./game.js";
 import { OP, decodeMove, decodeSpawn, encodeInfo, encodeSpawnResult } from "./protocol.js";
@@ -18,7 +19,7 @@ export class GameServer {
   /** Report the life in progress to the account server (once). `died` false = the player left alive. */
   private reportLife(sess: Session, died: boolean) {
     if (!sess.lifeOpen) return; sess.lifeOpen = false; const e = this.game.players.get(sess.id);
-    if (!e || !sess.accountId || !this.o.accounts) return; void this.o.accounts.record(sess.accountId, { xp: Math.floor(e.prog.xp), kills: e.kills, died, tier: e.prog.tier });
+    if (!e || !sess.accountId || !this.o.accounts) return; void this.o.accounts.record(sess.accountId, { xp: Math.floor(e.prog.xp), kills: e.kills, died, tier: e.prog.tier, bonusCoins: e.bonusCoins ?? 0 });
   }
   /** c2s 19: `[19][u16 n][n bytes]`. Alive players only, 1 message/second, control characters and angle brackets stripped, 80 chars max;
    *  delivered to every connection whose animal is within view of the sender (and the sender). */
@@ -56,7 +57,8 @@ export class GameServer {
     const board = info ? (() => { const alive = [...g.players.values()].filter(p => p.alive).sort((a, b) => b.prog.xp - a.prog.xp);
       return { top: alive.slice(0, 10).map((p, i) => ({ rank: i + 1, name: p.name, score: Math.floor(p.prog.xp) })),
         above(xp: number) { let lo = 0, hi = alive.length; while (lo < hi) { const m = (lo + hi) >> 1; if (alive[m].prog.xp > xp) lo = m + 1; else hi = m; } return lo; } }; })() : null!;
-    for (const s of this.conns.values()) { const pe = g.players.get(s.id); if (pe) pe.skin = Object.keys(s.skins).length ? s.skins[pe.prog.name] ?? null : null; }   // equipped shop skin for the CURRENT animal only
+    for (const s of this.conns.values()) { const pe = g.players.get(s.id); if (pe) pe.skin = Object.keys(s.skins).length ? s.skins[pe.prog.name] ?? null : null; }
+    for (const pe of g.players.values()) if (!pe.skin) pe.skin = formSkin(pe.form);   // Dec-2020 rare-form art when no shop skin is equipped   // equipped shop skin for the CURRENT animal only
     for (const [ws, s] of this.conns) {
       if (ws.readyState !== ws.OPEN) continue;
       const e = g.players.get(s.id); if (!e) continue;
