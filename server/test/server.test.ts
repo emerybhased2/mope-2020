@@ -13,9 +13,9 @@ test("protocol: spawn/move decode and string terminator", () => {
 });
 
 test("game: moves toward target at tier speed, clamps to map", () => {
-  const g = new Game({ seed: 4 }), p = g.join("A", false); p.x = p.tx = 4500; p.y = p.ty = 4000;
+  const g = new Game({ seed: 4 }), p = g.join("A", false); g.world.hills.length = 0; p.x = p.tx = 4500; p.y = p.ty = 4000;
   g.setTarget(p.id, 4600, 4000); g.step(); assert.ok(Math.abs(p.x - (4500 + speedOf(1))) < 1e-9);
-  g.setTarget(p.id, -5000, 4000); for (let i = 0; i < 2000; i++) g.step(); assert.equal(p.x, 0);
+  p.x = p.tx = 1500; g.setTarget(p.id, -5000, 4000); for (let i = 0; i < 2000; i++) g.step(); assert.equal(p.x, 0);
 });
 test("game: eating edible food gives XP and respawns it later; inedible is ignored", () => {
   const g = new Game({ seed: 4 }), p = g.join("A", false), land = g.world.biomes.find(b => b.biome === "land")!;
@@ -52,7 +52,7 @@ test("network: greeting, ping echo, spectator join, play, move, bad input surviv
     const spec = find(msgs, 2);
     ws.send(new Writer().u8(2).u16(4).bytes(Buffer.from("Mope")).u16(1280).u16(720).u8(0).done());                   // press Play
     await until(() => find(msgs, 2, spec + 1) >= 0); const r = msgs[find(msgs, 2, spec + 1)]; assert.deepEqual([...r.subarray(0, 3)], [2, 1, 1]);
-    assert.equal((r[3] << 8) | r[4], 9000); assert.equal((r[5] << 8) | r[6], 8000); assert.ok(r.length > 50, "map block appended");
+    assert.equal((r[3] << 8) | r[4], 14000); assert.equal((r[5] << 8) | r[6], 12000); assert.ok(r.length > 50, "map block appended");
     const me = [...s.game.players.values()][0]; const x0 = me.x;
     ws.send(Buffer.from([5, 0x23, 0x28, 0x0f, 0xa0, 0, 0])); await until(() => me.x !== x0);                          // target (9000, 4000)
     ws.send(Buffer.from([99, 1, 2, 3])); ws.send(Buffer.from([2, 0xff])); ws.send(Buffer.from([5]));                  // garbage

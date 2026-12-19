@@ -1,6 +1,6 @@
 import test from "node:test"; import assert from "node:assert/strict";
 import { generateWorld, biomeAt, Rng } from "../../world-generation/src/index.js";
-import { FOOD, AI_TYPES } from "../src/data.js"; import { canEat, xpFor, spawnFood } from "../src/food.js"; import { spawnAi, stepAi } from "../src/ai.js";
+import { FOOD, AI_TYPES } from "../src/data.js"; import { canEat, xpFor, spawnFood, SPAWNABLE_FOOD } from "../src/food.js"; import { spawnAi, stepAi } from "../src/ai.js";
 const f = (k: string) => FOOD.find(x => x.key === k)!;
 test("eater tier bounds come from named animals", () => {
   assert.deepEqual(f("berry").eaterTiers, { min: 1, max: 7 });            // Mouse..Zebra
@@ -25,4 +25,10 @@ test("AI creatures: Snail/Lemming/Duck are AI, flee only from things that can ea
   stepAi(lem, w, [{ x: lem.x - 100, y: lem.y, tier: 3 }], rng); assert.equal(lem.fleeing, true); assert.ok(Math.cos(lem.angle) > 0.99);   // tier 3 can eat it: runs away (+x)
   for (const c of crowd) { for (let i = 0; i < 200; i++) stepAi(c, w, [], rng); }
   assert.equal(biomeAt(w, lem.x, lem.y), home);
+});
+test("every food exists in every one of its biomes, and the desert has dunes + oases but no green hills", () => {
+  const w = generateWorld({ seed: 9 }), items = spawnFood(w);
+  for (const f of FOOD) { if (!SPAWNABLE_FOOD(f.key)) continue; for (const b of f.biomes) if (w.biomes.some(x => x.biome === b)) assert.ok(items.filter(i => i.type === f.key && biomeAt(w, i.x, i.y) === b).length >= 8, `${f.key} in ${b}`); }
+  const d = w.biomes.find(b => b.biome === "desert")!;
+  assert.ok(w.hills.every(h => h.y < d.y - d.h / 2), "no hills in the desert"); assert.ok(w.hills.every(h => biomeAt(w, h.x, h.y) !== "ocean"), "no hills in the ocean"); assert.ok(w.lakes.some(l => l.y > d.y - d.h / 2) && w.mud.some(m => m.y > d.y - d.h / 2), "oases and dunes");
 });

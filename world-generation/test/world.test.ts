@@ -20,7 +20,7 @@ test("expected layout facts", () => {
 test("objects stay in the world; mud/lakes lie on land or arctic", () => {
   const w = generateWorld({ seed: 11 }); const { width: W, height: H } = w.config;
   for (const c of [...w.mud, ...w.lakes, ...w.hills, ...w.berrySpots]) assert.ok(c.x >= 0 && c.x <= W && c.y >= 0 && c.y <= H, JSON.stringify(c));
-  for (const m of w.mud) assert.equal(biomeAt(w, m.x, m.y), "land");
+  for (const m of w.mud) assert.ok(["land", "desert"].includes(biomeAt(w, m.x, m.y)!), "mud is on land or desert dunes");
 });
 test("map info encoding has the 2018 header and parseable length", () => {
   const b = encodeMapInfo(generateWorld({ seed: 1, layout: "reconstructed" })); const dv = new DataView(b.buffer);
@@ -32,9 +32,9 @@ test("original layout: own proportions, three rivers + central mere, still tiles
   const w = generateWorld({ seed: 3 }), { width: W, height: H } = w.config; assert.equal(w.config.layout, "original");
   assert.equal(w.biomes.reduce((a, b) => a + b.w * b.h, 0), W * H);
   const arctic = w.biomes.find(b => b.biome === "arctic")!, desert = w.biomes.find(b => b.biome === "desert")!, ocean = w.biomes.find(b => b.biome === "ocean")!;
-  assert.ok(arctic.h < H / 4 && desert.h > H / 4 && ocean.w < 2000, "proportions differ from the reconstructed layout");
+  assert.ok(arctic.h < H / 4 && desert.h > H / 4 && ocean.w < W * 0.2, "proportions differ from the reconstructed layout");
   assert.equal(w.rivers.length, 3); assert.ok(w.lakes.length >= 3 + 5 + 3);
-  for (const m of w.mud) assert.equal(biomeAt(w, m.x, m.y), "land");
+  for (const m of w.mud) assert.ok(["land", "desert"].includes(biomeAt(w, m.x, m.y)!), "mud is on land or desert dunes");
   assert.notDeepEqual(w.biomes, generateWorld({ seed: 3, layout: "reconstructed" }).biomes);
 });
 test("default layout is the original one; its map block stays encodable for the client", () => {
