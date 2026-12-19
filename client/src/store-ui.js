@@ -30,7 +30,7 @@
     Object.keys(props).forEach(function (k) { if (k === "text") e.textContent = props[k]; else if (k === "style") e.style.cssText = props[k]; else if (k === "on") Object.keys(props.on).forEach(function (ev) { e.addEventListener(ev, props.on[ev]); }); else e.setAttribute(k, props[k]); });
     (kids || []).forEach(function (c) { if (c) e.appendChild(c); }); return e;
   }
-  var fmt = function (n) { return Number(n).toLocaleString("en-US"); };
+  var fmt = function (n) { return Number(n).toLocaleString("en-US"); }, wal = function (n) { return view && view.infinite && n >= 999999999 ? "∞" : fmt(n); };
   var pretty = function (s) { return String(s).split("_").map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(" "); };
   var skinName = function (s) { var a = s.animal + "_"; return pretty(s.id.indexOf(a) === 0 ? s.id.slice(a.length) : s.id); };
   var icon = function (cur) { return el("img", { src: "store/" + (cur === "GEMS" ? "gems" : "mopecoins") + ".webp", alt: cur === "GEMS" ? "Gems" : "MopeCoins", style: "width:16px;height:16px;vertical-align:-3px" }); };
@@ -106,8 +106,8 @@
   }
   var paintBar = function () {
     bar.textContent = ""; if (!view) return;
-    var ww = document.getElementById("mopeShopWallet"); if (ww) { ww.textContent = ""; ww.appendChild(icon("MOPECOINS")); ww.appendChild(document.createTextNode(" " + fmt(view.wallet.MOPECOINS) + "   ")); ww.appendChild(icon("GEMS")); ww.appendChild(document.createTextNode(" " + fmt(view.wallet.GEMS))); }
-    bar.appendChild(el("span", {}, [icon("MOPECOINS"), el("span", { text: " " + fmt(view.wallet.MOPECOINS) })])); bar.appendChild(el("span", {}, [icon("GEMS"), el("span", { text: " " + fmt(view.wallet.GEMS) })]));
+    var ww = document.getElementById("mopeShopWallet"); if (ww) { ww.textContent = ""; ww.appendChild(icon("MOPECOINS")); ww.appendChild(document.createTextNode(" " + wal(view.wallet.MOPECOINS) + "   ")); ww.appendChild(icon("GEMS")); ww.appendChild(document.createTextNode(" " + wal(view.wallet.GEMS))); }
+    bar.appendChild(el("span", {}, [icon("MOPECOINS"), el("span", { text: " " + wal(view.wallet.MOPECOINS) })])); bar.appendChild(el("span", {}, [icon("GEMS"), el("span", { text: " " + wal(view.wallet.GEMS) })]));
     bar.appendChild(el("button", { text: "Shop", on: { click: open } }));
   }
   function refresh() {
@@ -144,7 +144,7 @@
     var sb = document.getElementById("shopbutton2"), ac = document.getElementById("addCoins"), pc = document.getElementById("plusCoinsLabel");
     if (sb) sb.addEventListener("click", enter("daily")); if (ac) ac.addEventListener("click", enter("packs"));
     var cw = document.getElementById("plusCoinsLabel") && document.getElementById("plusCoinsLabel").parentNode; if (cw) cw.style.cursor = "pointer", cw.addEventListener("click", enter("packs"));
-    var paint0 = paintBar; paintBar = function () { paint0(); if (view) { [pc, document.getElementById("loginCoins")].forEach(function (n) { if (n) n.textContent = fmt(view.wallet.MOPECOINS); }); } };
+    var paint0 = paintBar; paintBar = function () { paint0(); if (view) { [pc, document.getElementById("loginCoins")].forEach(function (n) { if (n) n.textContent = wal(view.wallet.MOPECOINS); }); } };
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
 })();

@@ -70,3 +70,11 @@ test("cosmic pack: six community25 space skins in MopeCoins, 15% under list", ()
   const c = loadCatalog(), b = c.bundles.find(x => x.id === "cosmic-pack")!, byId = new Map(c.skins.map(s => [s.id, s]));
   assert.ok(b && b.tag === "COSMIC" && b.items.length === 6 && b.currency === "MOPECOINS"); assert.equal(b.price, Math.round(b.items.reduce((a, i) => a + byId.get(i)!.price, 0) * 0.85));
 });
+test("infinite currency: nothing is debited, wallet reports the display value, bad prices still rejected", () => {
+  const c = loadCatalog(), shop = new Shop(c, Date.now, true), a = { profile: { coins: 0, gems: 0, inventory: [], loadout: {} } } as any;
+  assert.equal(shop.view(a).infinite, true); assert.equal(shop.view(a).wallet.MOPECOINS, 999_999_999);
+  const dear = c.skins.find(s => s.price >= 20000)!, gem = c.skins.find(s => s.currency === "GEMS")!;
+  shop.purchase(a, dear.id); shop.purchase(a, gem.id); shop.purchase(a, "locked-pack");
+  assert.equal(a.profile.coins, 0); assert.equal(a.profile.gems, 0); assert.ok(a.profile.inventory.includes(dear.id) && a.profile.inventory.includes(gem.id));
+  assert.equal(new Shop(c).view(a).infinite, false, "off by default in the class; main.ts turns it on from INFINITE_CURRENCY");
+});

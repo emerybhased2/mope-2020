@@ -19,9 +19,12 @@ export const earnCoins = (xp: number, kills: number) => Math.min(5000, Math.floo
 
 export const emptyEconomy = (a: Account) => { const p = a.profile as any; p.gems ??= 0; p.inventory ??= []; p.loadout ??= {}; return p; };
 
+/** what the wallet reports when infinite (large enough that no price disables a buy button; clients render it as ∞ via `view.infinite`) */
+export const INF_DISPLAY = 999_999_999;
 export class Shop {
   private byId = new Map<string, Skin>(); private bundles = new Map<string, Bundle>(); private packs = new Map<string, Pack>();
-  constructor(public cat: Catalog, private now: () => number = Date.now) {
+  /** `infinite`: every account has unlimited MopeCoins and Gems (nothing is ever debited; wallets display as ∞). Set by main.ts from INFINITE_CURRENCY (default on). */
+  constructor(public cat: Catalog, private now: () => number = Date.now, public infinite = false) {
     for (const s of cat.skins) this.byId.set(s.id, s); for (const b of cat.bundles) this.bundles.set(b.id, b); for (const p of cat.packs) this.packs.set(p.sku, p);
   }
   price(s: Skin) { return s.salePrice ?? s.price; }
@@ -40,11 +43,12 @@ export class Shop {
   }
   view(a: Account) {
     const p = emptyEconomy(a), owned = new Set<string>(p.inventory);
-    return { currencies: this.cat.currencies, wallet: { MOPECOINS: p.coins, GEMS: p.gems }, nextDailyAt: this.nextDailyAt(),
+    return { currencies: this.cat.currencies, wallet: this.infinite ? { MOPECOINS: INF_DISPLAY, GEMS: INF_DISPLAY } : { MOPECOINS: p.coins, GEMS: p.gems }, infinite: this.infinite, nextDailyAt: this.nextDailyAt(),
       daily: this.daily(), bundles: this.cat.bundles.map(b => this.bundleView(b, owned)), packs: this.cat.packs, owned: [...owned], loadout: p.loadout };
   }
   private debit(a: Account, cur: Currency, amount: number) {
     const p = emptyEconomy(a), key = cur === "GEMS" ? "gems" : "coins";
+    if (this.infinite) { if (!Number.isSafeInteger(amount) || amount < 0) throw new ShopError(400, "bad_price"); return; }
     if (!Number.isSafeInteger(amount) || amount < 0) throw new ShopError(400, "bad_price"); if (p[key] < amount) throw new ShopError(402, "insufficient_funds"); p[key] -= amount;
   }
   /** Buy a skin or a bundle. Caller persists the account afterwards. Atomic: validates first, mutates last. */

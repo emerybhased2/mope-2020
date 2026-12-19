@@ -11,5 +11,5 @@ const store = new Store(file);
 await store.load();
 setInterval(() => store.purgeExpired(Date.now()).catch(console.error), 3600_000).unref();
 const origins = (process.env.ALLOWED_ORIGINS ?? "http://localhost:8080,http://127.0.0.1:8080").split(",");
-createHttpServer(new Accounts(store, Date.now, new Shop(loadCatalog())), { internalSecret: secret, adminSecret: process.env.ADMIN_SECRET ?? "", allowedOrigins: origins })
+createHttpServer(new Accounts(store, Date.now, new Shop(loadCatalog(), Date.now, process.env.INFINITE_CURRENCY !== "0")), { internalSecret: secret, adminSecret: process.env.ADMIN_SECRET ?? "", allowedOrigins: origins })
   .listen(port, () => console.log(`account server on :${port}, ${store.count()} accounts, db=${file}`));
