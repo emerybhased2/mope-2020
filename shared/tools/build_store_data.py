@@ -32,5 +32,11 @@ for n, f in (("mopecoins", "mopecoins.webp"), ("gems", "gems.webp")):
 out = {"_about": "LIVE mope.io (2026) store catalogue, fetched via public GET on " + store.get("serverTime", "")[:10] + ". Not 2020 data. In-game rendering only for animals present in the 2020 roster (animal2020 != null).",
        "currencies": {"MOPECOINS": {"name": "MopeCoins", "icon": "mopecoins.webp"}, "GEMS": {"name": "Gems", "icon": "gems.webp"}},
        "skins": skins, "bundles": bundles, "dailyPool": daily, "dailyCount": len(daily), "packs": pk}
+# default sprites: for every 2020 roster animal that has a "<animal>_classic" skin, that classic art is the animal's base look
+base = {}
+for sk in skins:
+    if sk["id"] == sk["animal"] + "_classic" and sk["animal2020"]: base[sk["animal2020"].lower()] = sk["id"]
+(ART / "base-sprites.json").write_text(json.dumps(base, separators=(",", ":"), sort_keys=True))
+print("base sprites:", len(base), "of", len(roster), "roster animals; without:", sorted(n for n in roster if n.lower() not in base))
 (ROOT / "shared/data/store.json").write_text(json.dumps(out, separators=(",", ":")))
 print(json.dumps({"skins": len(skins), "missingArt": missing, "bundles": len(bundles), "daily": len(daily), "packs": len(pk), "skins2020": sum(1 for s in skins if s["animal2020"]), "artBytes": sum(p.stat().st_size for p in ART.rglob("*") if p.is_file())}))

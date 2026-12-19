@@ -10,7 +10,8 @@ export type Seen = { id: number; otype: number; x: number; y: number; rad: numbe
 export function decodeWorld(buf: Uint8Array, objs: Map<number, Seen>) {
   const r = new R(buf); assert.equal(r.u8(), 4);
   const cam = { x: r.u16() / 4, y: r.u16() / 4, zoom: r.u16() / 1000 }, flags = r.u8(), noHud = (flags & 1) === 1; let hud;
-  if (!noHud) { assert.equal((flags >> 1) & 1, 0); assert.equal((flags >> 2) & 1, 0); hud = { water: r.u8(), xp: r.u32(), pct: r.u8() }; }
+  let abil: { a1?: { usable: boolean; recharging: boolean; active: boolean; type: number }; a2?: { usable: boolean; recharging: boolean; active: boolean } } | undefined;
+  if (!noHud) { abil = {}; if ((flags >> 1) & 1) abil.a1 = { usable: !!((flags >> 4) & 1), recharging: !!((flags >> 5) & 1), active: !!((flags >> 6) & 1), type: r.u8() }; if ((flags >> 2) & 1) { const b = r.u8(); abil.a2 = { usable: !!(b & 1), recharging: !!(b & 2), active: !!(b & 4) }; } hud = { water: r.u8(), xp: r.u32(), pct: r.u8(), abil }; }
   const n1 = r.u16(), added: Seen[] = [];
   for (let i = 0; i < n1; i++) {
     const otype = r.u8(), id = r.u32(), rad = r.u16() / 4, x = r.u16() / 4, y = r.u16() / 4, o: Seen = { id, otype, x, y, rad };

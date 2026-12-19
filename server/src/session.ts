@@ -11,6 +11,7 @@ export const VIEW_RADIUS = 1800;   // reconstructed: client viewport at zoom 1 i
 const DYNAMIC = (o: number) => o === OTYPE.animal;
 
 /** Per-connection replication state: which object ids the client currently knows. */
+const usingAb = (o?: { ab?: { active: boolean }[]; abAnimal?: string; prog: { name: string } }) => !!(o?.ab && o.abAnimal === o.prog.name && o.ab.some(x => x.active));
 export class Session {
   /** set when the client authenticated with an account token (opcode 250) */ accountId?: string; accountNick?: string; /** a life is in progress and not yet reported */ lifeOpen = false; lastChat = 0; rateStart = 0; rateCount = 0;
   /** equipped skins by animal name (from the account) and what this connection was last told about each entity */ skins: Record<string, string> = {}; skinSent = new Map<number, string>();
@@ -45,7 +46,7 @@ export function buildTick(game: Game, e: Entity, s: Session): Buffer[] {
   const animalObj = (id: number, name: string, type: number, x: number, y: number, rad: number, hide = false, hp = 100, god = false, angle = 0) => {
     visible.add(id);
     if (!s.known.has(id)) added.push({ id, otype: OTYPE.animal, x, y, rad, animal: { type, name } });
-    else updated.push({ id, x, y, rad, hpPct: hp < 100 ? Math.max(0, Math.round(hp)) : undefined, animal: { name, angleDeg: angle, biome: 0, flags: { invincible: god || (id === e.id && e.invulnUntilTick > game.tick) }, type } });
+    else updated.push({ id, x, y, rad, hpPct: hp < 100 ? Math.max(0, Math.round(hp)) : undefined, animal: { name, angleDeg: angle, biome: 0, flags: { invincible: god || (id === e.id && e.invulnUntilTick > game.tick), usingAbility: usingAb(game.players.get(id)) }, type } });
     void hide;
   };
   for (const o of game.statics) {
@@ -57,7 +58,7 @@ export function buildTick(game: Game, e: Entity, s: Session): Buffer[] {
   for (const c of game.ai) if (near(c.x, c.y, 0, 1_000_000_000 + c.id)) animalObj(1_000_000_000 + c.id, "", AI_CLIENT_ID[c.type] ?? 45, c.x, c.y, radiusOf(2), false, 100, false, c.angle * 180 / Math.PI);
   const removed = [...s.known].filter(id => !visible.has(id)).map(id => ({ id }));
   s.known = visible;
-  out.unshift(encodeWorldUpdate({ camX: e.x, camY: e.y, zoom: 1, hud: e.alive ? { waterPct: 100, xp: Math.floor(e.prog.xp), xpPct: xpPct(e) } : undefined, added, updated, removed }));
+  out.unshift(encodeWorldUpdate({ camX: e.x, camY: e.y, zoom: 1, hud: e.alive ? { waterPct: 100, xp: Math.floor(e.prog.xp), xpPct: xpPct(e), abilities: game.abilityHud(e) } : undefined, added, updated, removed }));
   return out;
 }
 export function broadcastInfo(game: Game): Buffer[] {

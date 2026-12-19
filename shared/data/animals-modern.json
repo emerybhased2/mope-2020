@@ -1,0 +1,2673 @@
+{
+ "_about": "Mechanically extracted from the archived 2026 live bundle (reference/modern-live-20261219/site/c/DVpe_pLQ.js: tables `am` + `nm`). 'inf' = Infinity. Modern (17-tier) data, NOT proven 2020: see docs/TASK-MODERN-DATA.md. Durations/cooldowns in ms.",
+ "speciesEnum": {},
+ "tiers": [
+  {
+   "tier": 1,
+   "requiredXP": 0,
+   "animals": [
+    "mouse",
+    "shrimp",
+    "chipmunk",
+    "kangaroo_rat",
+    "lemming"
+   ]
+  },
+  {
+   "tier": 2,
+   "requiredXP": 100,
+   "animals": [
+    "rabbit",
+    "pigeon",
+    "trout",
+    "arctic_hare",
+    "desert_chipmunk"
+   ]
+  },
+  {
+   "tier": 3,
+   "requiredXP": 400,
+   "animals": [
+    "mole",
+    "chicken",
+    "crab",
+    "penguin",
+    "meerkat",
+    "baby_duck"
+   ]
+  },
+  {
+   "tier": 4,
+   "requiredXP": 1000,
+   "animals": [
+    "pig",
+    "woodpecker",
+    "sea_horse",
+    "seal",
+    "armadillo"
+   ]
+  },
+  {
+   "tier": 5,
+   "requiredXP": 2000,
+   "animals": [
+    "deer",
+    "flamingo",
+    "squid",
+    "reindeer",
+    "gazelle"
+   ]
+  },
+  {
+   "tier": 6,
+   "requiredXP": 4000,
+   "animals": [
+    "hedgehog",
+    "fox",
+    "peacock",
+    "jellyfish",
+    "arctic_fox",
+    "fennec_fox",
+    "bee"
+   ]
+  },
+  {
+   "tier": 7,
+   "requiredXP": 12000,
+   "animals": [
+    "zebra",
+    "donkey",
+    "macaw",
+    "turtle",
+    "muskox",
+    "warthog",
+    "frog",
+    "duck",
+    "angry_duck",
+    "girabie"
+   ]
+  },
+  {
+   "tier": 8,
+   "requiredXP": 25000,
+   "animals": [
+    "cobra",
+    "cheetah",
+    "stingray",
+    "snowy_owl",
+    "wolf",
+    "camel",
+    "snail",
+    "momaffie"
+   ]
+  },
+  {
+   "tier": 9,
+   "requiredXP": 40000,
+   "animals": [
+    "toucan",
+    "gorilla",
+    "pufferfish",
+    "snow_leopard",
+    "rattle_snake"
+   ]
+  },
+  {
+   "tier": 10,
+   "requiredXP": 60000,
+   "animals": [
+    "bear",
+    "lion",
+    "pelican",
+    "swordfish",
+    "walrus",
+    "hyena",
+    "gobi_bear"
+   ]
+  },
+  {
+   "tier": 11,
+   "requiredXP": 90000,
+   "animals": [
+    "tiger",
+    "crocodile",
+    "falcon",
+    "octopus",
+    "markhor",
+    "wolverine",
+    "vulture"
+   ]
+  },
+  {
+   "tier": 12,
+   "requiredXP": 145000,
+   "animals": [
+    "rhinoceros",
+    "eagle",
+    "giraffe",
+    "shark",
+    "polar_bear",
+    "bison"
+   ]
+  },
+  {
+   "tier": 13,
+   "requiredXP": 350000,
+   "animals": [
+    "hippopotamus",
+    "boa",
+    "ostrich",
+    "ostrich_baby",
+    "orca",
+    "sabertooth_tiger",
+    "komodo_dragon"
+   ]
+  },
+  {
+   "tier": 14,
+   "requiredXP": 650000,
+   "animals": [
+    "elephant",
+    "cassowary",
+    "giant_spider",
+    "blue_whale",
+    "mammoth",
+    "black_widow"
+   ]
+  },
+  {
+   "tier": 15,
+   "requiredXP": 1000000,
+   "animals": [
+    "dragon",
+    "trex",
+    "phoenix",
+    "king_crab",
+    "kraken",
+    "yeti",
+    "pterodactyl"
+   ]
+  },
+  {
+   "tier": 16,
+   "requiredXP": 5000000,
+   "animals": [
+    "dino_monster",
+    "lava_monster",
+    "sea_monster",
+    "ice_monster",
+    "giant_scorpion"
+   ]
+  },
+  {
+   "tier": 17,
+   "requiredXP": 10000000,
+   "animals": [
+    "black_dragon",
+    "king_dragon"
+   ]
+  }
+ ],
+ "animals": {
+  "mouse": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Duration": "inf",
+   "ability1InputMode": "hold",
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 24,
+   "maximumSize": 28,
+   "canClimbTree": true
+  },
+  "chipmunk": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Duration": "inf",
+   "ability1InputMode": "hold",
+   "biome": "arctic",
+   "biomes": [
+    "arctic"
+   ],
+   "minimumSize": 24,
+   "maximumSize": 28,
+   "canClimbTree": true
+  },
+  "kangaroo_rat": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Duration": "inf",
+   "ability1InputMode": "hold",
+   "ability2Cooldown": 8000,
+   "ability2Duration": 5000,
+   "ability2InputMode": "hold",
+   "ability2CancelCooldown": "inf",
+   "hasAbility2": true,
+   "biome": "desert",
+   "biomes": [
+    "desert"
+   ],
+   "minimumSize": 24,
+   "maximumSize": 28
+  },
+  "shrimp": {
+   "comfortZones": [
+    1
+   ],
+   "ability1Duration": "inf",
+   "ability1InputMode": "hold",
+   "biome": "ocean",
+   "biomes": [
+    "leftOcean",
+    "rightOcean"
+   ],
+   "minimumSize": 24,
+   "maximumSize": 28
+  },
+  "lemming": {
+   "comfortZones": [
+    0
+   ],
+   "biome": "arctic",
+   "biomes": [
+    "arctic"
+   ],
+   "minimumSize": 24,
+   "maximumSize": 28,
+   "showInUpgradeMenu": false
+  },
+  "rabbit": {
+   "comfortZones": [
+    0,
+    2
+   ],
+   "ability1Cooldown": 20000,
+   "ability1InputMode": "hold",
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 24,
+   "maximumSize": 34
+  },
+  "pigeon": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Cooldown": 8000,
+   "ability1Duration": 20000,
+   "ability1InputMode": "hold",
+   "ability1CancelCooldown": 0,
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 24,
+   "maximumSize": 28,
+   "canClimbHill": true,
+   "canClimbTree": true,
+   "subspeciesRarities": [
+    9,
+    1
+   ],
+   "subspeciesOverrides": [
+    [
+     1,
+     {
+      "shieldMultiplier": 0.8,
+      "comfortZones": [
+       0,
+       2,
+       4
+      ],
+      "terrainSpeedComfort": {
+       "land": 1.2,
+       "water": 0.6,
+       "mud": 1.2
+      }
+     }
+    ]
+   ]
+  },
+  "trout": {
+   "comfortZones": [
+    1
+   ],
+   "ability1Cooldown": 2500,
+   "ability1Duration": 5000,
+   "ability1CancelCooldown": "inf",
+   "ability1InputMode": "hold",
+   "biome": "ocean",
+   "biomes": [
+    "leftOcean",
+    "rightOcean"
+   ],
+   "minimumSize": 24,
+   "maximumSize": 40
+  },
+  "arctic_hare": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Cooldown": 6000,
+   "ability1Duration": 3000,
+   "ability1InputMode": "hold",
+   "biome": "arctic",
+   "biomes": [
+    "arctic"
+   ],
+   "minimumSize": 24,
+   "maximumSize": 50
+  },
+  "desert_chipmunk": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Cooldown": 9000,
+   "ability1InputMode": "hold",
+   "biome": "desert",
+   "biomes": [
+    "desert"
+   ],
+   "minimumSize": 24,
+   "maximumSize": 28,
+   "canClimbTree": true
+  },
+  "mole": {
+   "comfortZones": [
+    0,
+    2
+   ],
+   "ability1Cooldown": 10000,
+   "ability1Duration": "inf",
+   "ability1InputMode": "hold",
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 40,
+   "maximumSize": 70,
+   "terrainSpeedComfort": {
+    "water": 0.725
+   }
+  },
+  "chicken": {
+   "comfortZones": [
+    0,
+    2
+   ],
+   "ability1Cooldown": 6000,
+   "ability1Duration": 4000,
+   "ability1InputMode": "hold",
+   "ability1CancelCooldown": "inf",
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 40,
+   "maximumSize": 50,
+   "canClimbHill": true,
+   "canClimbTree": true
+  },
+  "crab": {
+   "comfortZones": [
+    1,
+    0
+   ],
+   "terrainSpeedComfort": {
+    "land": 0.34,
+    "mud": 0.17
+   },
+   "ability1Cooldown": 1000,
+   "ability1Duration": "inf",
+   "ability1InputMode": "hold",
+   "biome": "ocean",
+   "biomes": [
+    "leftOcean",
+    "rightOcean"
+   ],
+   "minimumSize": 40,
+   "maximumSize": 60,
+   "canClimbHill": true,
+   "canClimbRock": true
+  },
+  "penguin": {
+   "comfortZones": [
+    0,
+    1
+   ],
+   "ability1Cooldown": 0,
+   "ability1Duration": "inf",
+   "ability1InputMode": "hold",
+   "ability2Cooldown": 4000,
+   "ability2InputMode": "hold",
+   "hasAbility2": true,
+   "mergeAbilitiesKey": true,
+   "biome": "arctic",
+   "biomes": [
+    "arctic"
+   ],
+   "minimumSize": 40,
+   "maximumSize": 60
+  },
+  "meerkat": {
+   "comfortZones": [
+    0,
+    2
+   ],
+   "ability1Cooldown": 10000,
+   "ability1Duration": "inf",
+   "ability1InputMode": "hold",
+   "biome": "desert",
+   "biomes": [
+    "desert"
+   ],
+   "minimumSize": 40,
+   "maximumSize": 50
+  },
+  "pig": {
+   "comfortZones": [
+    0,
+    1,
+    2
+   ],
+   "ability1Cooldown": 11000,
+   "ability1InputMode": "hold",
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 80,
+   "subspeciesRarities": [
+    450,
+    49,
+    1
+   ],
+   "subspeciesOverrides": [
+    [
+     1,
+     {
+      "minimumSize": 50,
+      "maximumSize": 88,
+      "shieldMultiplier": 0.85
+     }
+    ],
+    [
+     2,
+     {
+      "minimumSize": 50,
+      "maximumSize": 100,
+      "shieldMultiplier": 0.65
+     }
+    ]
+   ]
+  },
+  "woodpecker": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Cooldown": 8000,
+   "ability1Duration": 5000,
+   "ability1InputMode": "hold",
+   "ability1CancelCooldown": 500,
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 40,
+   "maximumSize": 50,
+   "canClimbHill": true,
+   "canClimbTree": true
+  },
+  "sea_horse": {
+   "comfortZones": [
+    1
+   ],
+   "ability1Cooldown": 4000,
+   "ability1Duration": 1000,
+   "ability1InputMode": "hold",
+   "biome": "ocean",
+   "biomes": [
+    "leftOcean",
+    "rightOcean"
+   ],
+   "minimumSize": 40,
+   "maximumSize": 60
+  },
+  "seal": {
+   "comfortZones": [
+    0,
+    1
+   ],
+   "ability1Cooldown": 0,
+   "ability1Duration": "inf",
+   "ability1InputMode": "hold",
+   "biome": "arctic",
+   "biomes": [
+    "arctic"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 70,
+   "canClimbHill": true,
+   "canClimbRock": true
+  },
+  "armadillo": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Cooldown": 9500,
+   "ability1Duration": 6000,
+   "ability1InputMode": "hold",
+   "biome": "desert",
+   "biomes": [
+    "desert"
+   ],
+   "minimumSize": 36,
+   "maximumSize": 52,
+   "canClimbHill": true
+  },
+  "baby_duck": {
+   "comfortZones": [
+    0,
+    1,
+    4
+   ],
+   "ability1Cooldown": 8000,
+   "ability1Duration": 3000,
+   "ability1InputMode": "hold",
+   "ability1CancelCooldown": "inf",
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 24,
+   "maximumSize": 28,
+   "showInUpgradeMenu": false
+  },
+  "deer": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Cooldown": 10000,
+   "ability1InputMode": "toggle",
+   "ability1CancelCooldown": 1000,
+   "ability1Duration": 6500,
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 70,
+   "subspeciesRarities": [
+    237,
+    60,
+    3
+   ],
+   "subspeciesOverrides": [
+    [
+     1,
+     {
+      "minimumSize": 40,
+      "maximumSize": 56,
+      "canClimbHill": true,
+      "shieldMultiplier": 0.8
+     }
+    ],
+    [
+     2,
+     {
+      "canClimbRock": true,
+      "canClimbHill": true,
+      "shieldMultiplier": 0.65
+     }
+    ]
+   ]
+  },
+  "flamingo": {
+   "comfortZones": [
+    0,
+    1
+   ],
+   "ability1Cooldown": 10000,
+   "ability1Duration": 6500,
+   "ability1InputMode": "toggle",
+   "ability1CancelCooldown": 1000,
+   "biome": "ocean",
+   "biomes": [
+    "leftOcean",
+    "rightOcean"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 70,
+   "canClimbHill": true,
+   "canClimbTree": true
+  },
+  "squid": {
+   "comfortZones": [
+    1
+   ],
+   "ability1Cooldown": 8000,
+   "ability1InputMode": "hold",
+   "biome": "ocean",
+   "biomes": [
+    "leftOcean",
+    "rightOcean"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 70
+  },
+  "reindeer": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Cooldown": 10000,
+   "ability1InputMode": "toggle",
+   "ability1CancelCooldown": 1000,
+   "ability1Duration": 6500,
+   "biome": "arctic",
+   "biomes": [
+    "arctic"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 70,
+   "iceGrip": 0.5,
+   "subspeciesRarities": [
+    195,
+    5
+   ],
+   "subspeciesOverrides": [
+    [
+     1,
+     {
+      "canClimbRock": true,
+      "canClimbHill": true,
+      "iceGrip": 1
+     }
+    ]
+   ]
+  },
+  "gazelle": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Cooldown": 9000,
+   "ability1Duration": 8000,
+   "ability1InputMode": "hold",
+   "biome": "desert",
+   "biomes": [
+    "desert"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 70,
+   "canClimbTree": true,
+   "canClimbHill": true,
+   "canClimbRock": true
+  },
+  "hedgehog": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Cooldown": 8000,
+   "ability1Duration": 15000,
+   "ability1InputMode": "hold",
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 70
+  },
+  "fox": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Cooldown": 9000,
+   "ability1Duration": 500,
+   "ability1InputMode": "hold",
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 70,
+   "canClimbTree": true
+  },
+  "peacock": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Cooldown": 10000,
+   "ability1Duration": 6000,
+   "ability1InputMode": "hold",
+   "ability1CancelCooldown": 1000,
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 70,
+   "canClimbHill": true,
+   "canClimbTree": true
+  },
+  "duck": {
+   "comfortZones": [
+    0,
+    1,
+    4
+   ],
+   "ability1Cooldown": 7000,
+   "ability1Duration": 4000,
+   "ability1InputMode": "hold",
+   "ability1CancelCooldown": "inf",
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 70,
+   "showInUpgradeMenu": false,
+   "subspeciesRarities": [
+    1,
+    1
+   ]
+  },
+  "angry_duck": {
+   "comfortZones": [
+    0,
+    1,
+    4
+   ],
+   "ability1Cooldown": 10000,
+   "ability1Duration": 7000,
+   "ability1InputMode": "hold",
+   "ability1CancelCooldown": "inf",
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 70,
+   "showInUpgradeMenu": false
+  },
+  "bee": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Cooldown": 1500,
+   "ability1Duration": 1000,
+   "ability1InputMode": "hold",
+   "ability1CancelCooldown": "inf",
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 24,
+   "maximumSize": 28,
+   "canClimbHill": true,
+   "canClimbRock": true,
+   "showInUpgradeMenu": false,
+   "hoveringTerrain": true
+  },
+  "frog": {
+   "comfortZones": [
+    0,
+    1
+   ],
+   "ability1Duration": 1000,
+   "ability1InputMode": "hold",
+   "ability1Cooldown": 2000,
+   "ability2InputMode": "hold",
+   "ability2CancelCooldown": "inf",
+   "shieldMultiplier": 1.25,
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 24,
+   "maximumSize": 32,
+   "canClimbHill": true,
+   "canClimbRock": true,
+   "showInUpgradeMenu": false,
+   "waterFlowImmune": true
+  },
+  "jellyfish": {
+   "comfortZones": [
+    1
+   ],
+   "ability1Cooldown": 1500,
+   "ability1InputMode": "hold",
+   "biome": "ocean",
+   "biomes": [
+    "leftOcean",
+    "rightOcean"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 70
+  },
+  "arctic_fox": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Cooldown": 9000,
+   "ability1Duration": 500,
+   "ability1InputMode": "hold",
+   "biome": "arctic",
+   "biomes": [
+    "arctic"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 70,
+   "canClimbTree": true
+  },
+  "fennec_fox": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Cooldown": 12000,
+   "ability1InputMode": "hold",
+   "biome": "desert",
+   "biomes": [
+    "desert"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 70
+  },
+  "zebra": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Cooldown": 8650,
+   "ability1InputMode": "hold",
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 90
+  },
+  "donkey": {
+   "comfortZones": [
+    0,
+    2
+   ],
+   "ability1Cooldown": 8650,
+   "ability1InputMode": "hold",
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 60,
+   "subspeciesRarities": [
+    1375,
+    25
+   ],
+   "subspeciesOverrides": [
+    [
+     1,
+     {
+      "comfortZones": [
+       0,
+       4,
+       5
+      ],
+      "shieldMultiplier": 0.5
+     }
+    ]
+   ]
+  },
+  "macaw": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Cooldown": 5000,
+   "ability1Duration": "inf",
+   "ability1InputMode": "hold",
+   "ability1CancelCooldown": "inf",
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 40,
+   "maximumSize": 50,
+   "canClimbHill": true,
+   "canClimbTree": true,
+   "subspeciesRarities": [
+    2699,
+    300,
+    1
+   ],
+   "subspeciesOverrides": [
+    [
+     1,
+     {
+      "canClimbRock": true,
+      "shieldMultiplier": 0.85
+     }
+    ],
+    [
+     2,
+     {
+      "comfortZones": [
+       0,
+       5,
+       4
+      ],
+      "canClimbRock": true,
+      "ability1Cooldown": 2000,
+      "shieldMultiplier": 0.5
+     }
+    ]
+   ]
+  },
+  "turtle": {
+   "comfortZones": [
+    0,
+    1
+   ],
+   "ability1Cooldown": 1000,
+   "ability1Duration": "inf",
+   "ability1InputMode": "hold",
+   "biome": "ocean",
+   "biomes": [
+    "leftOcean",
+    "rightOcean"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 80,
+   "canClimbHill": true,
+   "canClimbRock": true
+  },
+  "muskox": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Cooldown": 8500,
+   "ability1Duration": 3000,
+   "ability1InputMode": "hold",
+   "ability1CancelCooldown": "inf",
+   "biome": "arctic",
+   "biomes": [
+    "arctic"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 90,
+   "iceGrip": 0.5
+  },
+  "warthog": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Cooldown": 10000,
+   "ability1Duration": 4000,
+   "ability1InputMode": "hold",
+   "ability1CancelCooldown": "inf",
+   "biome": "desert",
+   "biomes": [
+    "desert"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 90
+  },
+  "cobra": {
+   "comfortZones": [
+    0,
+    2,
+    5
+   ],
+   "ability1Cooldown": 7000,
+   "ability1Duration": 10000,
+   "ability1InputMode": "hold",
+   "ability1CancelCooldown": 1000,
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 80,
+   "canClimbTree": true
+  },
+  "giraffe": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Cooldown": 5000,
+   "ability1Duration": 3600,
+   "ability1InputMode": "toggle",
+   "ability1CancelCooldown": 500,
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 66,
+   "maximumSize": 88,
+   "subspeciesRarities": [
+    675,
+    15,
+    10
+   ]
+  },
+  "momaffie": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Cooldown": 5000,
+   "ability1Duration": 3600,
+   "ability1InputMode": "toggle",
+   "ability1CancelCooldown": 500,
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 52,
+   "maximumSize": 66,
+   "showInUpgradeMenu": false
+  },
+  "girabie": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Cooldown": 5000,
+   "ability1Duration": 3600,
+   "ability1InputMode": "toggle",
+   "ability1CancelCooldown": 500,
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 40,
+   "maximumSize": 56,
+   "showInUpgradeMenu": false
+  },
+  "stingray": {
+   "comfortZones": [
+    1
+   ],
+   "ability1Cooldown": 8000,
+   "ability1Duration": 250,
+   "ability1InputMode": "hold",
+   "ability1CancelCooldown": "inf",
+   "biome": "ocean",
+   "biomes": [
+    "leftOcean",
+    "rightOcean"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 80,
+   "uiOffset": {
+    "x": 0,
+    "y": -0.125,
+    "scale": 1.125
+   }
+  },
+  "snowy_owl": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Cooldown": 12000,
+   "ability1Duration": 10000,
+   "ability1InputMode": "toggle",
+   "ability1CancelCooldown": 500,
+   "biome": "arctic",
+   "biomes": [
+    "arctic"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 80,
+   "canClimbHill": true,
+   "canClimbTree": true
+  },
+  "walrus": {
+   "comfortZones": [
+    0,
+    1
+   ],
+   "ability1Cooldown": 0,
+   "ability1Duration": "inf",
+   "ability1InputMode": "hold",
+   "biome": "arctic",
+   "biomes": [
+    "arctic"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 80,
+   "canClimbHill": true,
+   "canClimbRock": true
+  },
+  "camel": {
+   "comfortZones": [
+    0,
+    2
+   ],
+   "ability1Cooldown": 7000,
+   "ability1Duration": 1000,
+   "ability1InputMode": "hold",
+   "ability1CancelCooldown": "inf",
+   "biome": "desert",
+   "biomes": [
+    "desert"
+   ],
+   "minimumSize": 65,
+   "maximumSize": 85,
+   "animalResource": {
+    "type": 0,
+    "max": 125
+   }
+  },
+  "snail": {
+   "comfortZones": [
+    1,
+    0
+   ],
+   "ability1Cooldown": 10000,
+   "ability1InputMode": "hold",
+   "ability1CancelCooldown": "inf",
+   "ability1Duration": "inf",
+   "biome": "ocean",
+   "biomes": [
+    "leftOcean",
+    "rightOcean"
+   ],
+   "minimumSize": 40,
+   "maximumSize": 50,
+   "showInUpgradeMenu": false
+  },
+  "cheetah": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Cooldown": 5000,
+   "ability1InputMode": "hold",
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 70,
+   "canClimbTree": true,
+   "boostCooldown": 750,
+   "subspeciesRarities": [
+    80,
+    10,
+    9,
+    1
+   ],
+   "subspeciesOverrides": [
+    [
+     1,
+     {
+      "canClimbHill": true,
+      "ability1Cooldown": 4500
+     }
+    ],
+    [
+     2,
+     {
+      "oxygenDecreaseAmount": 5,
+      "canClimbHill": true,
+      "ability1Cooldown": 4000,
+      "shieldMultiplier": 0.85
+     }
+    ],
+    [
+     3,
+     {
+      "comfortZones": [
+       0,
+       2,
+       1
+      ],
+      "terrainSpeedComfort": {
+       "land": 1.15,
+       "water": 1.15,
+       "mud": 1.15
+      },
+      "ability1Cooldown": 4000,
+      "oxygenDecreaseAmount": 5,
+      "canClimbHill": true,
+      "canClimbRock": true,
+      "shieldMultiplier": 0.8
+     }
+    ]
+   ]
+  },
+  "gorilla": {
+   "comfortZones": [
+    0,
+    1
+   ],
+   "terrainSpeedComfort": {
+    "water": 0.75
+   },
+   "ability1Cooldown": 6000,
+   "ability1InputMode": "hold",
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 90,
+   "canClimbHill": true,
+   "canClimbTree": true
+  },
+  "toucan": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Cooldown": 10000,
+   "ability1Duration": 7200,
+   "ability1InputMode": "hold",
+   "ability1CancelCooldown": 0,
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 36,
+   "maximumSize": 46,
+   "canClimbHill": true,
+   "canClimbTree": true,
+   "subspeciesRarities": [
+    1000,
+    900,
+    700,
+    375,
+    24,
+    1
+   ],
+   "subspeciesOverrides": [
+    [
+     1,
+     {
+      "ability1Cooldown": 8500
+     }
+    ],
+    [
+     2,
+     {
+      "ability1Duration": 10200
+     }
+    ],
+    [
+     3,
+     {
+      "shieldMultiplier": 0.8
+     }
+    ],
+    [
+     4,
+     {
+      "biome": "volcano",
+      "animalResource": {
+       "type": 1,
+       "max": 100
+      },
+      "ability1Cooldown": 8000,
+      "comfortZones": [
+       0,
+       3,
+       5
+      ],
+      "shieldMultiplier": 0.65
+     }
+    ],
+    [
+     5,
+     {
+      "ability1Cooldown": 4000,
+      "comfortZones": [
+       0,
+       3,
+       4,
+       5
+      ],
+      "shieldMultiplier": 0.5
+     }
+    ]
+   ]
+  },
+  "pufferfish": {
+   "comfortZones": [
+    1
+   ],
+   "ability1Cooldown": 6500,
+   "ability1Duration": 5000,
+   "ability1InputMode": "hold",
+   "biome": "ocean",
+   "biomes": [
+    "leftOcean",
+    "rightOcean"
+   ],
+   "minimumSize": 44,
+   "maximumSize": 52,
+   "subspeciesRarities": [
+    550,
+    240,
+    10
+   ],
+   "subspeciesOverrides": [
+    [
+     1,
+     {
+      "shieldMultiplier": 0.8
+     }
+    ],
+    [
+     2,
+     {
+      "shieldMultiplier": 0.65
+     }
+    ]
+   ]
+  },
+  "snow_leopard": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Cooldown": 5000,
+   "ability1InputMode": "hold",
+   "biome": "arctic",
+   "biomes": [
+    "arctic"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 80,
+   "canClimbHill": true,
+   "canClimbRock": true,
+   "canClimbTree": true
+  },
+  "rattle_snake": {
+   "comfortZones": [
+    0,
+    2
+   ],
+   "ability1Cooldown": 12000,
+   "ability1Duration": 7000,
+   "ability1InputMode": "toggle",
+   "ability1CancelCooldown": 200,
+   "biome": "desert",
+   "biomes": [
+    "desert"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 80,
+   "canClimbTree": true
+  },
+  "bear": {
+   "comfortZones": [
+    0,
+    1
+   ],
+   "terrainSpeedComfort": {
+    "water": 0.8
+   },
+   "ability1Cooldown": 5500,
+   "ability1Duration": 100,
+   "ability1InputMode": "hold",
+   "ability1CancelCooldown": "inf",
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 92,
+   "canClimbHill": true,
+   "canClimbTree": true
+  },
+  "tiger": {
+   "comfortZones": [
+    0,
+    1
+   ],
+   "ability1Cooldown": 8000,
+   "ability1Duration": 6000,
+   "ability1InputMode": "toggle",
+   "ability1CancelCooldown": 1500,
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 80,
+   "canClimbHill": true,
+   "canClimbTree": true,
+   "subspeciesRarities": [
+    190,
+    10
+   ],
+   "subspeciesOverrides": [
+    [
+     1,
+     {
+      "comfortZones": [
+       0,
+       1,
+       4
+      ],
+      "ability1Cooldown": 6000,
+      "shieldMultiplier": 0.8
+     }
+    ]
+   ]
+  },
+  "pelican": {
+   "comfortZones": [
+    0,
+    1
+   ],
+   "ability1Cooldown": 10000,
+   "ability1Duration": 10000,
+   "ability1InputMode": "toggle",
+   "ability1CancelCooldown": 1000,
+   "biome": "ocean",
+   "biomes": [
+    "leftOcean",
+    "rightOcean"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 80,
+   "canClimbHill": true,
+   "canClimbTree": true
+  },
+  "swordfish": {
+   "comfortZones": [
+    1
+   ],
+   "ability1Cooldown": 7500,
+   "ability1Duration": 3000,
+   "ability1InputMode": "hold",
+   "ability1CancelCooldown": "inf",
+   "biome": "ocean",
+   "biomes": [
+    "leftOcean",
+    "rightOcean"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 80
+  },
+  "wolf": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Cooldown": 6500,
+   "ability1Duration": 1500,
+   "ability1InputMode": "hold",
+   "biome": "arctic",
+   "biomes": [
+    "arctic"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 80,
+   "iceGrip": 0.5
+  },
+  "hyena": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Cooldown": 8000,
+   "ability1Duration": 1800,
+   "ability1InputMode": "toggle",
+   "ability1CancelCooldown": 500,
+   "biome": "desert",
+   "biomes": [
+    "desert"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 60,
+   "canEatBones": true
+  },
+  "gobi_bear": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Cooldown": 8500,
+   "ability1Duration": 100,
+   "ability1InputMode": "hold",
+   "ability1CancelCooldown": "inf",
+   "biome": "desert",
+   "biomes": [
+    "desert"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 80,
+   "canClimbHill": true,
+   "canClimbRock": true,
+   "canClimbTree": true
+  },
+  "lion": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Cooldown": 10000,
+   "ability1Duration": 1500,
+   "ability1InputMode": "hold",
+   "ability1CancelCooldown": "inf",
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 64,
+   "subspeciesRarities": [
+    800,
+    13,
+    5,
+    2,
+    113,
+    5,
+    2,
+    53,
+    5,
+    2
+   ],
+   "subspeciesOverrides": [
+    [
+     1,
+     {
+      "ability1Cooldown": 8000,
+      "comfortZones": [
+       0,
+       2
+      ]
+     }
+    ],
+    [
+     2,
+     {
+      "ability1Cooldown": 6500,
+      "shieldMultiplier": 0.75,
+      "canClimbTree": true,
+      "canClimbHill": true
+     }
+    ],
+    [
+     3,
+     {
+      "ability1Cooldown": 6500,
+      "shieldMultiplier": 0.75,
+      "canClimbTree": true,
+      "canClimbHill": true,
+      "canClimbRock": true
+     }
+    ],
+    [
+     4,
+     {
+      "ability1Cooldown": 8000,
+      "canClimbHill": true,
+      "terrainSpeedComfort": {
+       "land": 1.2,
+       "water": 0.6,
+       "mud": 0.6
+      }
+     }
+    ],
+    [
+     5,
+     {
+      "ability1Cooldown": 6500,
+      "canClimbTree": true,
+      "canClimbHill": true,
+      "comfortZones": [
+       0,
+       2
+      ],
+      "terrainSpeedComfort": {
+       "land": 1.3,
+       "water": 0.65,
+       "mud": 1.3
+      }
+     }
+    ],
+    [
+     6,
+     {
+      "ability1Cooldown": 6500,
+      "canClimbHill": true,
+      "canClimbRock": true,
+      "canClimbTree": true,
+      "comfortZones": [
+       0,
+       2,
+       1
+      ],
+      "terrainSpeedComfort": {
+       "land": 1.4,
+       "water": 1.4,
+       "mud": 1.4
+      }
+     }
+    ],
+    [
+     7,
+     {
+      "ability1Cooldown": 5500,
+      "minimumSize": 32,
+      "maximumSize": 38,
+      "shieldMultiplier": 1.25,
+      "canClimbHill": true,
+      "boostCooldown": 1200,
+      "terrainSpeedComfort": {
+       "land": 1.5,
+       "water": 0.75,
+       "mud": 0.75
+      }
+     }
+    ],
+    [
+     8,
+     {
+      "ability1Cooldown": 5000,
+      "minimumSize": 32,
+      "maximumSize": 38,
+      "shieldMultiplier": 1.25,
+      "canClimbTree": true,
+      "canClimbHill": true,
+      "comfortZones": [
+       0,
+       2
+      ],
+      "boostCooldown": 900,
+      "terrainSpeedComfort": {
+       "land": 1.5,
+       "water": 0.75,
+       "mud": 1.5
+      }
+     }
+    ],
+    [
+     9,
+     {
+      "ability1Cooldown": 4500,
+      "minimumSize": 32,
+      "maximumSize": 38,
+      "shieldMultiplier": 1.25,
+      "canClimbHill": true,
+      "canClimbRock": true,
+      "canClimbTree": true,
+      "comfortZones": [
+       0,
+       2,
+       1
+      ],
+      "boostCooldown": 600,
+      "terrainSpeedComfort": {
+       "land": 1.5,
+       "water": 1.5,
+       "mud": 1.5
+      }
+     }
+    ]
+   ]
+  },
+  "crocodile": {
+   "comfortZones": [
+    0,
+    1,
+    2
+   ],
+   "ability1Cooldown": 11000,
+   "ability1Duration": 6000,
+   "ability1InputMode": "toggle",
+   "ability1CancelCooldown": 500,
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 92,
+   "waterFlowImmune": true,
+   "canEatBones": true
+  },
+  "falcon": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Cooldown": 9000,
+   "ability1Duration": 10000,
+   "ability1InputMode": "toggle",
+   "ability1CancelCooldown": 1500,
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 40,
+   "maximumSize": 60,
+   "canClimbHill": true,
+   "canClimbTree": true,
+   "subspeciesRarities": [
+    3949,
+    50,
+    1
+   ],
+   "subspeciesOverrides": [
+    [
+     1,
+     {
+      "ability1Cooldown": 12000,
+      "comfortZones": [
+       0,
+       2
+      ],
+      "canClimbRock": true,
+      "shieldMultiplier": 0.5
+     }
+    ],
+    [
+     2,
+     {
+      "ability1Cooldown": 10000,
+      "comfortZones": [
+       0,
+       5,
+       4,
+       2,
+       1
+      ],
+      "canClimbRock": true,
+      "shieldMultiplier": 0.425
+     }
+    ]
+   ]
+  },
+  "octopus": {
+   "comfortZones": [
+    1
+   ],
+   "ability1Cooldown": 6000,
+   "ability1Duration": "inf",
+   "ability1InputMode": "toggle",
+   "ability1CancelCooldown": 500,
+   "biome": "ocean",
+   "biomes": [
+    "leftOcean",
+    "rightOcean"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 80
+  },
+  "polar_bear": {
+   "comfortZones": [
+    0,
+    1
+   ],
+   "ability1Cooldown": 5500,
+   "ability1Duration": 100,
+   "ability1InputMode": "hold",
+   "ability1CancelCooldown": "inf",
+   "biome": "arctic",
+   "biomes": [
+    "arctic"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 80,
+   "canClimbHill": true,
+   "canClimbTree": true,
+   "iceGrip": 0.5
+  },
+  "vulture": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Cooldown": 12000,
+   "ability1Duration": 6000,
+   "ability1InputMode": "toggle",
+   "biome": "desert",
+   "biomes": [
+    "desert"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 60,
+   "canClimbHill": true,
+   "canClimbRock": true,
+   "canClimbTree": true,
+   "canEatBones": true,
+   "subspeciesRarities": [
+    2499,
+    1
+   ],
+   "subspeciesOverrides": [
+    [
+     1,
+     {
+      "ability1Cooldown": 10000,
+      "comfortZones": [
+       0,
+       2,
+       4,
+       5,
+       1
+      ],
+      "shieldMultiplier": 0.75,
+      "ability1Duration": 8000
+     }
+    ]
+   ]
+  },
+  "rhinoceros": {
+   "comfortZones": [
+    0,
+    2
+   ],
+   "terrainSpeedComfort": {
+    "water": 0.7
+   },
+   "ability1Cooldown": 8000,
+   "ability1Duration": 3500,
+   "ability1InputMode": "hold",
+   "ability1CancelCooldown": "inf",
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 92,
+   "subspeciesRarities": [
+    994,
+    4,
+    2
+   ],
+   "subspeciesOverrides": [
+    [
+     1,
+     {
+      "ability1Cooldown": 6000,
+      "shieldMultiplier": 0.65
+     }
+    ],
+    [
+     2,
+     {
+      "ability1Cooldown": 6000,
+      "shieldMultiplier": 0.65
+     }
+    ]
+   ]
+  },
+  "eagle": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Cooldown": 13000,
+   "ability1Duration": 7500,
+   "ability1InputMode": "toggle",
+   "ability1CancelCooldown": 1000,
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 40,
+   "maximumSize": 70,
+   "canClimbHill": true,
+   "canClimbTree": true,
+   "subspeciesRarities": [
+    6970,
+    28,
+    1,
+    1
+   ],
+   "subspeciesOverrides": [
+    [
+     1,
+     {
+      "comfortZones": [
+       0,
+       5,
+       4
+      ],
+      "ability1Duration": 7500,
+      "ability1Cooldown": 10000,
+      "minimumSize": 45,
+      "maximumSize": 75,
+      "shieldMultiplier": 0.75
+     }
+    ],
+    [
+     2,
+     {
+      "comfortZones": [
+       0,
+       5,
+       4,
+       2,
+       1
+      ],
+      "ability1Duration": 10000,
+      "ability1Cooldown": 8000,
+      "canClimbRock": true,
+      "animalResource": {
+       "type": 0,
+       "max": 150
+      },
+      "minimumSize": 38,
+      "maximumSize": 66.5,
+      "shieldMultiplier": 0.5
+     }
+    ],
+    [
+     3,
+     {
+      "comfortZones": [
+       0,
+       5,
+       4,
+       2,
+       1
+      ],
+      "ability1Duration": 12500,
+      "ability1Cooldown": 10000,
+      "canClimbRock": true,
+      "animalResource": {
+       "type": 0,
+       "max": 150
+      },
+      "minimumSize": 37.2,
+      "maximumSize": 65.10000000000001,
+      "shieldMultiplier": 0.5
+     }
+    ]
+   ]
+  },
+  "shark": {
+   "comfortZones": [
+    1
+   ],
+   "ability1Cooldown": 9000,
+   "ability1Duration": 5000,
+   "ability1InputMode": "toggle",
+   "ability1CancelCooldown": 1000,
+   "biome": "ocean",
+   "biomes": [
+    "leftOcean",
+    "rightOcean"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 80,
+   "uiOffset": {
+    "x": 0,
+    "y": 0,
+    "scale": 1.2
+   }
+  },
+  "markhor": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Cooldown": 7000,
+   "ability1Duration": "inf",
+   "ability1InputMode": "toggle",
+   "biome": "arctic",
+   "biomes": [
+    "arctic"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 80,
+   "canClimbHill": true,
+   "canClimbRock": true,
+   "canClimbTree": true,
+   "iceGrip": 0.5,
+   "subspeciesRarities": [
+    685,
+    15
+   ],
+   "subspeciesOverrides": [
+    [
+     1,
+     {
+      "ability1Cooldown": 8000,
+      "comfortZones": [
+       0,
+       2,
+       4,
+       5
+      ],
+      "minimumSize": 55.00000000000001,
+      "maximumSize": 88,
+      "shieldMultiplier": 0.55
+     }
+    ]
+   ]
+  },
+  "wolverine": {
+   "comfortZones": [
+    0,
+    1,
+    2
+   ],
+   "ability1Cooldown": 9500,
+   "ability1Duration": 900,
+   "ability1InputMode": "toggle",
+   "ability1CancelCooldown": 300,
+   "biome": "arctic",
+   "biomes": [
+    "arctic"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 80,
+   "canClimbTree": true,
+   "canEatBones": true
+  },
+  "bison": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Cooldown": 9000,
+   "ability1Duration": 3000,
+   "ability1InputMode": "hold",
+   "ability1CancelCooldown": "inf",
+   "biome": "desert",
+   "biomes": [
+    "desert"
+   ],
+   "minimumSize": 65,
+   "maximumSize": 85
+  },
+  "hippopotamus": {
+   "comfortZones": [
+    0,
+    1,
+    2
+   ],
+   "ability1Cooldown": 11500,
+   "ability1Duration": 1000,
+   "ability1InputMode": "hold",
+   "ability1CancelCooldown": "inf",
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 92,
+   "waterFlowImmune": true
+  },
+  "boa": {
+   "comfortZones": [
+    0,
+    2
+   ],
+   "ability1Cooldown": 7000,
+   "ability1Duration": 6000,
+   "ability1InputMode": "toggle",
+   "ability1CancelCooldown": 500,
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 80,
+   "canClimbHill": true,
+   "canClimbTree": true
+  },
+  "ostrich": {
+   "comfortZones": [
+    0,
+    2
+   ],
+   "ability1Cooldown": 3000,
+   "ability1Duration": 3000,
+   "ability1InputMode": "hold",
+   "ability1CancelCooldown": 0,
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 60,
+   "maximumSize": 92,
+   "boostCooldown": 600
+  },
+  "ostrich_baby": {
+   "comfortZones": [
+    0,
+    2
+   ],
+   "terrainSpeedComfort": {
+    "mud": 0.85
+   },
+   "ability1Cooldown": 2000,
+   "ability1InputMode": "hold",
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 24,
+   "maximumSize": 36,
+   "showInUpgradeMenu": false,
+   "subspeciesRarities": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "orca": {
+   "comfortZones": [
+    1
+   ],
+   "ability1Cooldown": 10000,
+   "ability1Duration": 5000,
+   "ability1InputMode": "hold",
+   "biome": "ocean",
+   "biomes": [
+    "leftOcean",
+    "rightOcean"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 80
+  },
+  "sabertooth_tiger": {
+   "comfortZones": [
+    0,
+    1
+   ],
+   "ability1Cooldown": 6000,
+   "ability1Duration": 100,
+   "ability1InputMode": "hold",
+   "ability1CancelCooldown": "inf",
+   "biome": "arctic",
+   "biomes": [
+    "arctic"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 80,
+   "canClimbHill": true,
+   "iceGrip": 0.5
+  },
+  "komodo_dragon": {
+   "comfortZones": [
+    0,
+    2
+   ],
+   "ability1Cooldown": 10000,
+   "ability1Duration": 1000,
+   "ability1InputMode": "hold",
+   "ability1CancelCooldown": "inf",
+   "biome": "desert",
+   "biomes": [
+    "desert"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 80,
+   "canEatBones": true,
+   "canClimbTree": true
+  },
+  "elephant": {
+   "comfortZones": [
+    0,
+    1,
+    2
+   ],
+   "terrainSpeedComfort": {
+    "water": 0.75,
+    "mud": 0.8
+   },
+   "ability1Cooldown": 5500,
+   "ability1Duration": 200,
+   "ability1InputMode": "toggle",
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 96,
+   "maximumSize": 110
+  },
+  "cassowary": {
+   "comfortZones": [
+    0,
+    1,
+    2
+   ],
+   "terrainSpeedComfort": {
+    "water": 0.85,
+    "mud": 0.8
+   },
+   "ability1Cooldown": 8000,
+   "ability1Duration": 5500,
+   "ability1InputMode": "hold",
+   "ability1CancelCooldown": 500,
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 56,
+   "maximumSize": 88
+  },
+  "giant_spider": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Cooldown": 8000,
+   "ability1Duration": 15000,
+   "ability1InputMode": "hold",
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 80,
+   "canClimbHill": true,
+   "canClimbTree": true
+  },
+  "blue_whale": {
+   "comfortZones": [
+    1
+   ],
+   "ability1Cooldown": 5500,
+   "ability1Duration": 800,
+   "ability1InputMode": "hold",
+   "ability1CancelCooldown": "inf",
+   "biome": "ocean",
+   "biomes": [
+    "leftOcean",
+    "rightOcean"
+   ],
+   "minimumSize": 100,
+   "maximumSize": 120,
+   "oxygenDecreaseAmount": 5
+  },
+  "mammoth": {
+   "comfortZones": [
+    0,
+    1
+   ],
+   "terrainSpeedComfort": {
+    "water": 0.8
+   },
+   "ability1Cooldown": 6000,
+   "ability1Duration": 1250,
+   "ability1CancelCooldown": "inf",
+   "ability1InputMode": "hold",
+   "biome": "arctic",
+   "biomes": [
+    "arctic"
+   ],
+   "minimumSize": 100,
+   "maximumSize": 120,
+   "iceGrip": 0.5
+  },
+  "black_widow": {
+   "comfortZones": [
+    0,
+    2
+   ],
+   "ability1Cooldown": 8000,
+   "ability1Duration": "inf",
+   "ability1InputMode": "toggle",
+   "biome": "desert",
+   "biomes": [
+    "desert"
+   ],
+   "minimumSize": 50,
+   "maximumSize": 80,
+   "canClimbHill": true,
+   "canClimbRock": true,
+   "canClimbTree": true
+  },
+  "dragon": {
+   "comfortZones": [
+    0,
+    2,
+    1,
+    3
+   ],
+   "ability1Cooldown": 2000,
+   "ability1InputMode": "hold",
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 86,
+   "maximumSize": 126,
+   "canClimbHill": true,
+   "canClimbRock": true,
+   "hoveringTerrain": true
+  },
+  "phoenix": {
+   "comfortZones": [
+    0,
+    2,
+    3
+   ],
+   "ability1Cooldown": 9500,
+   "ability1Duration": 3000,
+   "ability1InputMode": "hold",
+   "ability1CancelCooldown": 0,
+   "biome": "volcano",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 80,
+   "maximumSize": 126,
+   "canClimbHill": true,
+   "canClimbRock": true,
+   "hoveringTerrain": true,
+   "animalResource": {
+    "type": 1,
+    "max": 100
+   }
+  },
+  "trex": {
+   "comfortZones": [
+    0,
+    2,
+    5
+   ],
+   "ability1Cooldown": 10000,
+   "ability1Duration": 5500,
+   "ability1InputMode": "toggle",
+   "ability1CancelCooldown": 1000,
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 100,
+   "maximumSize": 130,
+   "canEatBones": true,
+   "spriteOffset": {
+    "x": 0.135,
+    "y": 0.015
+   },
+   "uiOffset": {
+    "x": -0.015,
+    "y": 0.1
+   }
+  },
+  "king_crab": {
+   "comfortZones": [
+    1,
+    0
+   ],
+   "terrainSpeedComfort": {
+    "land": 0.42,
+    "mud": 0.21
+   },
+   "ability1Cooldown": 8000,
+   "ability1Duration": 450,
+   "ability1InputMode": "hold",
+   "ability1CancelCooldown": "inf",
+   "biome": "ocean",
+   "biomes": [
+    "leftOcean",
+    "rightOcean"
+   ],
+   "minimumSize": 76,
+   "maximumSize": 110,
+   "canClimbHill": true,
+   "canClimbRock": true,
+   "waterFlowImmune": true,
+   "oxygenDecreaseAmount": 3
+  },
+  "kraken": {
+   "comfortZones": [
+    1
+   ],
+   "ability1Cooldown": 10000,
+   "ability1Duration": 3500,
+   "ability1InputMode": "hold",
+   "ability1CancelCooldown": "inf",
+   "biome": "ocean",
+   "biomes": [
+    "leftOcean",
+    "rightOcean"
+   ],
+   "minimumSize": 80,
+   "maximumSize": 120,
+   "oxygenDecreaseAmount": 3
+  },
+  "yeti": {
+   "comfortZones": [
+    0,
+    4
+   ],
+   "ability1Cooldown": 8000,
+   "ability1Duration": "inf",
+   "ability1InputMode": "toggle",
+   "ability1CancelCooldown": 0,
+   "biome": "arctic",
+   "biomes": [
+    "arctic"
+   ],
+   "minimumSize": 70,
+   "maximumSize": 90,
+   "canClimbHill": true,
+   "iceGrip": 0.5,
+   "subspeciesRarities": [
+    289,
+    10,
+    1
+   ],
+   "subspeciesOverrides": [
+    [
+     1,
+     {
+      "canClimbRock": true
+     }
+    ],
+    [
+     2,
+     {
+      "shieldMultiplier": 0.8,
+      "comfortZones": [
+       0,
+       2,
+       4,
+       1
+      ],
+      "ability1Cooldown": 7000,
+      "canClimbRock": true
+     }
+    ]
+   ]
+  },
+  "pterodactyl": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Cooldown": 16000,
+   "ability1Duration": "inf",
+   "ability1InputMode": "toggle",
+   "biome": "desert",
+   "biomes": [
+    "desert"
+   ],
+   "minimumSize": 72,
+   "maximumSize": 100,
+   "canClimbHill": true,
+   "canClimbRock": true,
+   "canClimbTree": true,
+   "canEatBones": true,
+   "animalResource": {
+    "max": 100,
+    "type": 2
+   },
+   "spriteOffset": {
+    "x": 0.055,
+    "y": 0
+   },
+   "uiOffset": {
+    "x": 0,
+    "y": 0.055
+   }
+  },
+  "dino_monster": {
+   "comfortZones": [
+    0,
+    2,
+    5
+   ],
+   "ability1Cooldown": 12000,
+   "ability1Duration": 2500,
+   "ability1InputMode": "hold",
+   "ability1CancelCooldown": "inf",
+   "biome": "land",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 110,
+   "maximumSize": 150,
+   "canClimbHill": true,
+   "waterFlowImmune": true,
+   "canEatBones": true
+  },
+  "lava_monster": {
+   "comfortZones": [
+    0,
+    2,
+    3
+   ],
+   "ability1Cooldown": 9000,
+   "ability1Duration": 4000,
+   "ability1CancelCooldown": "inf",
+   "ability1InputMode": "hold",
+   "biome": "volcano",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 90,
+   "maximumSize": 150,
+   "canClimbHill": true,
+   "canClimbRock": true,
+   "waterFlowImmune": true,
+   "hoveringTerrain": true,
+   "canEatBones": true,
+   "animalResource": {
+    "type": 1,
+    "max": 100
+   }
+  },
+  "sea_monster": {
+   "comfortZones": [
+    1
+   ],
+   "ability1Cooldown": 10000,
+   "ability1Duration": 4500,
+   "ability1InputMode": "hold",
+   "ability1CancelCooldown": "inf",
+   "biome": "ocean",
+   "biomes": [
+    "leftOcean",
+    "rightOcean"
+   ],
+   "minimumSize": 90,
+   "maximumSize": 150,
+   "waterFlowImmune": true,
+   "oxygenDecreaseAmount": 2,
+   "canEatBones": true
+  },
+  "ice_monster": {
+   "comfortZones": [
+    0
+   ],
+   "ability1Cooldown": 3000,
+   "ability1InputMode": "hold",
+   "biome": "arctic",
+   "biomes": [
+    "arctic"
+   ],
+   "minimumSize": 90,
+   "maximumSize": 150,
+   "canClimbHill": true,
+   "canClimbRock": true,
+   "waterFlowImmune": true,
+   "canEatBones": true,
+   "iceGrip": 0.5,
+   "terrainSpeedComfort": {
+    "water": 0.8
+   }
+  },
+  "giant_scorpion": {
+   "comfortZones": [
+    0,
+    2,
+    3
+   ],
+   "ability1Cooldown": 8000,
+   "ability1Duration": 2500,
+   "ability1InputMode": "hold",
+   "ability1CancelCooldown": "inf",
+   "biome": "desert",
+   "biomes": [
+    "desert"
+   ],
+   "minimumSize": 110,
+   "maximumSize": 150,
+   "canClimbHill": true,
+   "canClimbRock": true,
+   "waterFlowImmune": true,
+   "canEatBones": true
+  },
+  "black_dragon": {
+   "comfortZones": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "ability1Cooldown": 2000,
+   "ability1InputMode": "hold",
+   "ability2Cooldown": 14000,
+   "ability2Duration": "inf",
+   "ability2InputMode": "toggle",
+   "ability2CancelCooldown": 3000,
+   "hasAbility2": true,
+   "biome": "volcano",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 160,
+   "maximumSize": 220,
+   "canClimbHill": true,
+   "canClimbRock": true,
+   "hoveringTerrain": true,
+   "canEatBones": true,
+   "iceGrip": 0.5,
+   "animalResource": {
+    "type": 1,
+    "max": 100
+   }
+  },
+  "king_dragon": {
+   "comfortZones": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "ability1Cooldown": 4000,
+   "ability1Duration": 1000,
+   "ability1CancelCooldown": "inf",
+   "ability2Cooldown": 15000,
+   "ability2Duration": 600,
+   "ability2InputMode": "hold",
+   "ability2CancelCooldown": "inf",
+   "hasAbility2": true,
+   "ability1InputMode": "hold",
+   "showInUpgradeMenu": false,
+   "biome": "volcano",
+   "biomes": [
+    "land"
+   ],
+   "minimumSize": 200,
+   "maximumSize": 256,
+   "canClimbHill": true,
+   "canClimbRock": true,
+   "hoveringTerrain": true,
+   "canEatBones": true,
+   "iceGrip": 0.5,
+   "animalResource": {
+    "type": 1,
+    "max": 125
+   }
+  }
+ }
+}

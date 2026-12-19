@@ -12,6 +12,10 @@
     return i.complete && i.naturalWidth > 0 ? i : null;
   } };
 
+  /* default look for animals whose original sprite files are not in any archive: the modern live `<animal>_classic` art (delta #39) */
+  var baseMap = null; fetch("store/base-sprites.json").then(function (r) { return r.json(); }).then(function (m) { baseMap = m; }, function () { baseMap = {}; });
+  window.MopeStore.base = function (aniName) { var id = baseMap && baseMap[String(aniName || "").toLowerCase()]; return id ? window.MopeStore.img(id) : null; };
+
   function token() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function api(method, path, body) {
     var t = token(); return fetch(base + path, { method: method, headers: Object.assign({ "content-type": "application/json" }, t ? { authorization: "Bearer " + t } : {}), body: body ? JSON.stringify(body) : undefined })

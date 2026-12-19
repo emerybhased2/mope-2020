@@ -50,11 +50,15 @@ export function writeUpdObj(w: Writer, o: UpdObj) {
     w.string(a.name).u8(0).u8(Math.round((((a.angleDeg + 90) % 360) + 360) % 360 / 2)); g.write(w);
   }
 }
-export interface WorldUpdate { camX: number; camY: number; zoom: number; hud?: { waterPct: number; xp: number; xpPct: number }; added: NewObj[]; updated: UpdObj[]; removed: { id: number; killerId?: number }[] }
+export interface WorldUpdate { camX: number; camY: number; zoom: number; hud?: { waterPct: number; xp: number; xpPct: number; abilities?: { possible: boolean; usable: boolean; recharging: boolean; active: boolean }[] }; added: NewObj[]; updated: UpdObj[]; removed: { id: number; killerId?: number }[] }
 export function encodeWorldUpdate(u: WorldUpdate): Buffer {
   const w = new Writer().u8(4).u16(u.camX * 4).u16(u.camY * 4).u16(u.zoom * 1000);
-  w.u8(u.hud ? 0 : 1);                                    // flag bit0 = "no HUD block"; bits 1,2 (ability possible) stay 0: abilities are not wired yet
-  if (u.hud) w.u8(u.hud.waterPct).u32(u.hud.xp).u8(u.hud.xpPct);
+  // header: bit0 = no HUD block, bit1/bit2 = ability 1/2 possible, bit3 = swap buttons (never), bits 4-6 = ability 1 usable/recharging/active (client `R()`)
+  const [a1, a2] = u.hud?.abilities ?? [], hb = u.hud ? (a1?.possible ? 2 | (a1.usable ? 16 : 0) | (a1.recharging ? 32 : 0) | (a1.active ? 64 : 0) : 0) | (a2?.possible ? 4 : 0) : 1;
+  w.u8(hb);
+  if (u.hud) { if (a1?.possible) w.u8(0);                                              // ability type icon id (0 = default; icons are not in the archive)
+    if (a2?.possible) w.u8((a2.usable ? 1 : 0) | (a2.recharging ? 2 : 0) | (a2.active ? 4 : 0));
+    w.u8(u.hud.waterPct).u32(u.hud.xp).u8(u.hud.xpPct); }
   w.u16(u.added.length); for (const o of u.added) writeNewObj(w, o);
   w.u16(u.updated.length); for (const o of u.updated) { w.u32(o.id); writeUpdObj(w, o); }
   w.u16(u.removed.length); for (const r of u.removed) { w.u32(r.id); if (r.killerId) w.u8(1).u32(r.killerId); else w.u8(0); }
@@ -79,4 +83,6 @@ export function encodeUpgradeMenu(mode: 0 | 1 | 5, timeoutSec: number, choices: 
 /** s2c 19: a player's chat bubble `[19][u32 object id][string]` (client: gotChat). */
 /** RECONSTRUCTED (delta #38): s2c 26 `[26][u32 entityId][string itemId]` - equipped shop skin of a visible player (empty string = none). */
 export const encodeSkin = (id: number, item: string) => new Writer().u8(26).u32(id).string(item).done();
+/** s2c 25: ability recharge started `[25][u8 slot(1 = second)][u8 seconds*10]` (client sets the recharge bar) */
+export const encodeRecharge = (slot: number, ms: number) => new Writer().u8(25).u8(slot ? 1 : 0).u8(Math.min(255, Math.round(ms / 100))).done();
 export const encodeChat = (id: number, text: string) => new Writer().u8(19).u32(id).string(text).done();

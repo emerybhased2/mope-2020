@@ -3,7 +3,7 @@ import { Game, TICK_HZ, type GameMode } from "./game.js";
 import { OP, decodeMove, decodeSpawn, encodeInfo, encodeSpawnResult } from "./protocol.js";
 import { AccountLink } from "./accounts-link.js";
 import { Session, broadcastInfo, buildTick } from "./session.js";
-import { encodeChat, encodeSkin, encodeDeath, encodeLeaderboard } from "./wire.js";
+import { encodeChat, encodeSkin, encodeRecharge, encodeDeath, encodeLeaderboard } from "./wire.js";
 
 export interface ServerOptions { port: number; host?: string; maxPlayers?: number; netEvery?: number; seed?: number; mode?: GameMode; accounts?: AccountLink; maxPacketsPerSecond?: number; log?: (m: string) => void }
 export class GameServer {
@@ -48,6 +48,8 @@ export class GameServer {
   }
   private tickInner() {
     const g = this.game; const s0 = performance.now(); g.step(); this.perf.stepMs += performance.now() - s0;
+    if (g.abilityEvents.length) for (const ev of g.abilityEvents) for (const [ws, s] of this.conns) if (s.id === ev.id && ws.readyState === ws.OPEN) ws.send(encodeRecharge(ev.slot, ev.ms));
+    g.abilityEvents.length = 0;
     const deaths = new Set(g.events.filter(e => e.type === "killed").map(e => (e as { victim: number }).victim));
     const info = g.tick % (TICK_HZ * 2) === 0 ? broadcastInfo(g) : null;
     // leaderboard computed once per broadcast (was an O(n log n) sort per connection): sorted XP of living players + binary-search rank
@@ -93,6 +95,7 @@ export class GameServer {
       case OP.C2S_MOVE: { const m = decodeMove(msg); this.game.setTarget(id, m.x, m.y); break; }
       case OP.C2S_AUTH: { if (!this.o.accounts || sess.accountId) break; const t = Buffer.from(msg.subarray(3, 3 + ((msg[1] << 8) | msg[2]))).toString("utf8"); void this.o.accounts.verify(t).then(v => { if (v && !sess.accountId) { sess.accountId = v.id; sess.accountNick = v.nickname; sess.skins = v.skins; } }); break; }
       case OP.C2S_CHAT: this.chat(sess, msg); break;
+      case OP.C2S_ABILITY1: case OP.C2S_ABILITY2: if (msg.length >= 2) this.game.abilityInput(id, msg[0] === OP.C2S_ABILITY1 ? 0 : 1, msg[1] === 1); break;
       case 24: { const name = this.game.pickUpgrade(id, msg[1]); if (name) sess.menuOpen = true; break; }   // menu closes (opcode 24/5) in the next tick
       default: break;   // other opcodes (chat, abilities, ...) arrive with Task 14
     }

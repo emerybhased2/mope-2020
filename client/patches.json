@@ -68,8 +68,8 @@
    "id": "C10-skin-draw",
    "count": 1,
    "regex": "o=f\\(\\\"\\./skins/\\\"\\+i\\+\\\"\\.png\\\"\\)\\)",
-   "replace": "o=(this.skinItem&&window.MopeStore&&window.MopeStore.img(this.skinItem))||f(\"./skins/\"+i+\".png\"))",
-   "reason": "RECONSTRUCTED (delta #38): draw the equipped shop skin sprite (store-ui.js MopeStore.img) instead of the built-in skin for that animal."
+   "replace": "o=(this.skinItem&&window.MopeStore&&window.MopeStore.img(this.skinItem))||f(\"./skins/\"+i+\".png\")||(window.MopeStore&&window.MopeStore.base(W(this.type).aniName)))",
+   "reason": "RECONSTRUCTED (delta #38/#39): draw the equipped shop skin; else the archived 2020 skin file; else (those files are missing from every archive) the modern live 'classic' sprite for the animal (store-ui.js MopeStore.base)."
   }
  ],
  "index.html": [
