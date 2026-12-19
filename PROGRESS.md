@@ -7,4 +7,5 @@
 | 4 | Repositories | **Done** — organized under repositories/ with pinned commits, license verdicts, 2 licensed repos committed, 2 unlicensed as pointers, 4 rejected (repositories/README.md). Roams.io/BetterMope: no source exists publicly |
 | 5 | Repository analysis | **Done** — tested against 2018 client; verdicts in docs/TASK-05-REPO-ANALYSIS.md; protocol facts in shared/protocol/baseline-2018.json |
 | 6 | Game data extraction | **Partial** — animals(59)/abilities(37)/object types(61) extracted reproducibly + stack documented; evolution tree, tier 1–12, stats, food values, biome/map config NOT recoverable from client (docs/TASK-06-GAME-DATA.md) |
-| 7–30 | — | Not started |
+| 7 | Client interface | **Partial** — patched 2018 baseline + 2020 page boots and sends spawn in headless test (tests/client-boot.mjs passes); 2020-only UI inert; 36 sprites unobtainable; see docs/TASK-07-CLIENT.md |
+| 8–30 | — | Not started |

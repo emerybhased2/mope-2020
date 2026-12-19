@@ -1,0 +1,63 @@
+{
+ "_about": "Every deviation from the untouched baselines. client.js patches apply to original/baseline-2018-client/client.js; html patches apply to original/untouched-2020-snapshot/index.html. Each must match exactly `count` times or the build fails.",
+ "client.js": [
+  {
+   "id": "C1-server-list",
+   "count": 1,
+   "regex": "i=\"USA-East\";(?:i=\"[^\"]+\";|s\\(\"[^\"]*\",\"[^\"]*\",i\\);)+",
+   "replace": "ge.length=0;fe={};(window.MOPE_CONFIG.servers||[]).forEach(function(v){fe[v.region]||(fe[v.region]=[],ge.push(v.region));i=v.region;s(v.name,v.host,i)});i=ge[0]||\"USA-East\";",
+   "reason": "Replace the 49 hard-coded production server IPs (4 regions assignments) with the deployment's own list from config.js. Nothing connects to Wolfpack's servers."
+  },
+  {
+   "id": "C2-game-ports",
+   "count": 2,
+   "regex": "\\(\"wss://\"==(\\w)\\?7021:7020\\)",
+   "replace": "(\"wss://\"==\\1?window.MOPE_CONFIG.gameWssPort:window.MOPE_CONFIG.gamePort)",
+   "reason": "Game WebSocket ports (ping tester + game socket) become configurable; defaults stay 7020/7021."
+  },
+  {
+   "id": "C3-master",
+   "count": 1,
+   "regex": "e\\+\"master1\\.mope\\.io:\"\\+\\(\"wss://\"==e\\?7501:7500\\)",
+   "replace": "e+window.MOPE_CONFIG.masterHost+\":\"+(\"wss://\"==e?window.MOPE_CONFIG.masterWssPort:window.MOPE_CONFIG.masterPort)",
+   "reason": "Master server host/ports become configurable (default master1.mope.io:7500/7501 is replaced by our master)."
+  },
+  {
+   "id": "C4-no-video-ads",
+   "count": 1,
+   "regex": "function te\\(\\)\\{var e;",
+   "replace": "function te(){return!1;var e;",
+   "reason": "Disable the pre-roll video-ad gate (te()). The 2020 page's ad stack (dfp.js, adplayer) is not archived/reproduced; Play spawns directly."
+  }
+ ],
+ "index.html": [
+  {
+   "id": "H1-no-google-signin-sdk",
+   "count": 2,
+   "regex": "<script src=\"https://apis\\.google\\.com/js/platform\\.js\"></script>\\s*",
+   "replace": "",
+   "reason": "No third-party SDK; login is handled by our account server (Task 15)."
+  },
+  {
+   "id": "H2-no-cloudflare-injected",
+   "count": 1,
+   "regex": "<script src=\"/cdn-cgi/apps/head/[^\"]+\"></script>\\s*",
+   "replace": "",
+   "reason": "Cloudflare-injected script of the archived copy, not part of the game."
+  },
+  {
+   "id": "H3-no-ad-script",
+   "count": 1,
+   "regex": "<script src=\"/dfp.js\" type=\"text/javascript\"></script>\\s*",
+   "replace": "",
+   "reason": "Google ad tag; the reconstruction serves no ads."
+  },
+  {
+   "id": "H4-config-and-compat",
+   "count": 1,
+   "regex": "(<script>\\s*var script = document\\.createElement\\('script'\\);)",
+   "replace": "<script src=\"config.js\"></script>\n<script src=\"mope-compat.js\"></script>\n\\1",
+   "reason": "Load deployment config and the 2018->2020 DOM compatibility shim right before client.js is injected."
+  }
+ ]
+}

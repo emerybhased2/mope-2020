@@ -20,3 +20,4 @@ bin-release/
 /asset-fetcher/output/
 __pycache__/
 *.pyc
+/client/public/
