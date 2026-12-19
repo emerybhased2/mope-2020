@@ -12,7 +12,7 @@ const shot = process.argv.includes("--screenshot") ? process.argv[process.argv.i
 const browser = await chromium.launch(); const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
 const errors = [], wsUrls = [], sent = [], external = [];
 const mediaWarn = [];   // Audio .play() rejections: sound files are a known asset gap (docs/TASK-07-CLIENT.md), not a code fault
-page.on("pageerror", e => (/no supported sources|NotSupportedError|NotAllowedError/.test(e.message) ? mediaWarn : errors).push(process.env.STACK ? e.stack : e.message));
+page.on("pageerror", e => (/no supported source|NotSupportedError|NotAllowedError/.test(e.message) ? mediaWarn : errors).push(process.env.STACK ? e.stack : e.message));
 page.on("request", r => { const u = new URL(r.url()); if (u.hostname !== "127.0.0.1") external.push(u.hostname); });
 await page.route(u => new URL(u).hostname !== "127.0.0.1", r => r.abort());          // nothing leaves the machine
 await page.routeWebSocket(/.*/, ws => {

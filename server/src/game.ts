@@ -1,0 +1,84 @@
+import { generateWorld, biomeAt, encodeMapInfo, Rng, type World, type WorldConfig } from "../../world-generation/src/index.js";
+import { spawnFood, canEat, xpFor, type FoodItem } from "../../food/src/food.js";
+import { FOOD, AI_TYPES } from "../../food/src/data.js";
+import { spawnAi, stepAi, type AiCreature } from "../../food/src/ai.js";
+import { spawnAnimal, gainXp, relation, killReward, respawn, type Player as Progress } from "../../gameplay/src/rules.js";
+
+export const TICK_HZ = 25;
+/** Reconstructed physics (NOT sourced): world units per tick, body radius by tier, pickup radius of food/AI. */
+export const PHYS = { baseSpeed: 6.5, speedPerTier: 0.12, minSpeed: 3, radiusBase: 18, radiusPerTier: 2.6, foodRadius: 12, aiRadius: 18, foodRespawnTicks: TICK_HZ * 30 } as const;
+export const speedOf = (tier: number) => Math.max(PHYS.minSpeed, PHYS.baseSpeed - PHYS.speedPerTier * tier);
+export const radiusOf = (tier: number) => PHYS.radiusBase + PHYS.radiusPerTier * tier;
+
+export interface Entity { id: number; name: string; prog: Progress; x: number; y: number; tx: number; ty: number; alive: boolean; spectating: boolean; kills: number; invulnUntilTick: number }
+export type GameEvent = { type: "ate"; id: number; food: string; xp: number } | { type: "killed"; killer: number; victim: number } | { type: "levelup"; id: number; choices: string[] };
+
+export class Game {
+  readonly world: World; tick = 0; events: GameEvent[] = [];
+  readonly players = new Map<number, Entity>(); food = new Map<number, FoodItem>(); ai: AiCreature[];
+  private nextId = 1; private rng: Rng; private foodRespawn: { atTick: number; type: string; biome: string }[] = []; private grid = new Map<string, number[]>();
+  constructor(cfg: Partial<WorldConfig> = {}) {
+    this.world = generateWorld(cfg); this.rng = new Rng((cfg.seed ?? 1) ^ 0xabcdef);
+    for (const f of spawnFood(this.world)) this.food.set(f.id, f); this.nextId = this.food.size + 1; this.ai = spawnAi(this.world); this.rebuildGrid();
+  }
+  get playerCount() { return [...this.players.values()].filter(p => p.alive).length; }
+
+  join(name: string, spectating: boolean): Entity {
+    const sp = this.world.spawn.land, id = this.nextId++;
+    const e: Entity = { id, name: name.replace(/[<>]/g, "").slice(0, 20) || "Mope", prog: spawnAnimal("Mouse"), x: this.rng.range(sp.x - sp.w / 2, sp.x + sp.w / 2), y: this.rng.range(sp.y - sp.h / 2, sp.y + sp.h / 2), tx: 0, ty: 0, alive: !spectating, spectating, kills: 0, invulnUntilTick: this.tick + TICK_HZ * 3 };
+    e.tx = e.x; e.ty = e.y; this.players.set(id, e); return e;
+  }
+  /** A spectator who presses Play becomes a live Mouse. */
+  play(id: number, name: string) { const e = this.players.get(id); if (!e) return; if (e.spectating || !e.alive) { e.spectating = false; e.alive = true; e.name = name.replace(/[<>]/g, "").slice(0, 20) || e.name; e.prog = spawnAnimal("Mouse"); const sp = this.world.spawn.land; e.x = e.tx = this.rng.range(sp.x - sp.w / 2, sp.x + sp.w / 2); e.y = e.ty = this.rng.range(sp.y - sp.h / 2, sp.y + sp.h / 2); e.invulnUntilTick = this.tick + TICK_HZ * 3; } }
+  leave(id: number) { this.players.delete(id); }
+  setTarget(id: number, x: number, y: number) { const e = this.players.get(id); if (e?.alive) { e.tx = x; e.ty = y; } }
+  mapBlock() { return encodeMapInfo(this.world); }
+
+  reindex() { this.rebuildGrid(); }
+  private rebuildGrid() { this.grid.clear(); for (const f of this.food.values()) { const k = `${f.x / 200 | 0},${f.y / 200 | 0}`; (this.grid.get(k) ?? this.grid.set(k, []).get(k)!).push(f.id); } }
+  private nearbyFood(x: number, y: number, r: number): FoodItem[] {
+    const out: FoodItem[] = []; const cx = x / 200 | 0, cy = y / 200 | 0, n = Math.ceil(r / 200);
+    for (let i = cx - n; i <= cx + n; i++) for (let j = cy - n; j <= cy + n; j++) for (const id of this.grid.get(`${i},${j}`) ?? []) { const f = this.food.get(id); if (f && (f.x - x) ** 2 + (f.y - y) ** 2 <= r * r) out.push(f); }
+    return out;
+  }
+  step(): void {
+    this.tick++; this.events = []; const { width: W, height: H } = this.world.config;
+    const live = [...this.players.values()].filter(p => p.alive);
+    for (const p of live) {                                    // movement toward the mouse target, clamped to the map
+      const dx = p.tx - p.x, dy = p.ty - p.y, d = Math.hypot(dx, dy), s = Math.min(d, speedOf(p.prog.tier));
+      if (d > 1) { p.x = Math.min(W, Math.max(0, p.x + (dx / d) * s)); p.y = Math.min(H, Math.max(0, p.y + (dy / d) * s)); }
+    }
+    for (const p of live) {                                    // eat food
+      const R = radiusOf(p.prog.tier) + PHYS.foodRadius;
+      for (const f of this.nearbyFood(p.x, p.y, R)) {
+        const t = FOOD.find(x => x.key === f.type)!; if (!canEat(t, p.prog.tier)) continue;
+        const xp = xpFor(t, p.prog.tier); this.eatFood(f); this.award(p, xp); this.events.push({ type: "ate", id: p.id, food: f.type, xp });
+      }
+    }
+    for (const c of this.ai) {                                 // AI creatures wander/flee, can be eaten
+      stepAi(c, this.world, live.map(p => ({ x: p.x, y: p.y, tier: p.prog.tier })), this.rng);
+      const t = AI_TYPES.find(a => a.key === c.type)!;
+      for (const p of live) if (canEat(t, p.prog.tier) && (p.x - c.x) ** 2 + (p.y - c.y) ** 2 <= (radiusOf(p.prog.tier) + PHYS.aiRadius) ** 2) {
+        this.award(p, xpFor(t, p.prog.tier)); this.events.push({ type: "ate", id: p.id, food: c.type, xp: xpFor(t, p.prog.tier) });
+        const sp = this.world.biomes.find(b => b.biome === t.biomes[0])!; c.x = this.rng.range(sp.x - sp.w / 2, sp.x + sp.w / 2); c.y = this.rng.range(sp.y - sp.h / 2, sp.y + sp.h / 2); break;
+      }
+    }
+    for (const a of live) for (const b of live) {              // predator eats prey on contact (tail-bites/HP: Task 14+)
+      if (a === b || !a.alive || !b.alive || b.invulnUntilTick > this.tick || a.invulnUntilTick > this.tick) continue;
+      if (relation(a.prog.tier, b.prog.tier) === "prey" && Math.hypot(a.x - b.x, a.y - b.y) < radiusOf(a.prog.tier) * 0.8 + radiusOf(b.prog.tier) * 0.2) {
+        this.award(a, killReward(b.prog)); a.kills++; b.alive = false; this.events.push({ type: "killed", killer: a.id, victim: b.id });
+      }
+    }
+    this.foodRespawn = this.foodRespawn.filter(r => { if (r.atTick > this.tick) return true; this.spawnOne(r.type, r.biome); return false; });
+  }
+  /** After death the client sees the death screen; pressing Play calls play(). The kept-XP rule lives in gameplay `respawn`. */
+  respawnPreview(id: number) { const e = this.players.get(id); return e ? respawn(e.prog) : null; }
+
+  private award(p: Entity, xp: number) { const before = p.prog.pendingChoices; gainXp(p.prog, xp); if (!before && p.prog.pendingChoices) this.events.push({ type: "levelup", id: p.id, choices: p.prog.pendingChoices }); }
+  private eatFood(f: FoodItem) { this.food.delete(f.id); const biome = biomeAt(this.world, f.x, f.y) ?? "land"; this.foodRespawn.push({ atTick: this.tick + PHYS.foodRespawnTicks, type: f.type, biome }); const k = `${f.x / 200 | 0},${f.y / 200 | 0}`; this.grid.set(k, (this.grid.get(k) ?? []).filter(i => i !== f.id)); }
+  private spawnOne(type: string, biome: string) {
+    const b = this.world.biomes.find(x => x.biome === biome); if (!b) return;
+    const f: FoodItem = { id: this.nextId++, type, x: this.rng.range(b.x - b.w / 2, b.x + b.w / 2), y: this.rng.range(b.y - b.h / 2, b.y + b.h / 2) };
+    this.food.set(f.id, f); const k = `${f.x / 200 | 0},${f.y / 200 | 0}`; (this.grid.get(k) ?? this.grid.set(k, []).get(k)!).push(f.id);
+  }
+}

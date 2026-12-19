@@ -14,4 +14,5 @@
 | 11 | Food & AI creatures | **Partial** — 33 food types + 5 AI creatures (data from wiki, linked to 2018 ids where possible), TS spawn/XP/AI-step module, 4 tests; densities/AI constants reconstructed; Snail/Duck/Lemming reclassified as AI; see docs/TASK-11-FOOD-AI.md |
 | 12 | Core mechanics | **Partial** — sourced XP thresholds, upgrade edges, predator/prey windows (`shared/data/progression-2020.json`) + `gameplay/` TS rules (relation, XP/evolve, bites, tail bite, respawn), 7 tests; HP/damage and death-XP rule unsourced; see docs/TASK-12-MECHANICS.md |
 | 12b | Live tier XP / food extraction | **Done (live data)** — `asset-fetcher/extract_live_game_data.py` + evidence + `shared/data/tier-xp.json`; 17 tier thresholds and 45 foods with eater tiers; per-food XP not in client; see docs/TASK-12b-LIVE-TIER-XP.md |
-| 13–30 | — | Not started |
+| 13 | Game server | **Partial** — `server/` (TS, `ws`, 25 Hz authoritative sim: movement, eating, XP, AI, predator/prey kills), 7 tests + real-client↔real-server E2E (`tests/client-vs-server.mjs`) pass; no per-tick world updates yet (Task 14); see docs/TASK-13-SERVER.md |
+| 14–30 | — | Not started |

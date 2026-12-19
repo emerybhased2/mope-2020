@@ -1,6 +1,8 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-const read = (f: string) => JSON.parse(readFileSync(fileURLToPath(new URL(`../../../../${f}`, import.meta.url)), "utf8"));
+const repoRoot = (() => { let d = dirname(fileURLToPath(import.meta.url)); while (!existsSync(join(d, "PROGRESS.md"))) { const p = dirname(d); if (p === d) throw new Error("repo root not found"); d = p; } return d; })();
+const read = (f: string) => JSON.parse(readFileSync(join(repoRoot, f), "utf8"));
 export interface Prog { animal: string; tier: number; xpToEnter: number | null; xpToEvolve: number | null; evolvesInto: string[] | null; upgradesFrom: string[] | null }
 export interface RosterAnimal { id: number; name: string; tier: number | null; biome: string; aiCreature?: boolean }
 const prog = read("shared/data/progression-2020.json");
