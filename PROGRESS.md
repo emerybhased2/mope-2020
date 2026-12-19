@@ -8,5 +8,5 @@
 | 5 | Repository analysis | **Done** — tested against 2018 client; verdicts in docs/TASK-05-REPO-ANALYSIS.md; protocol facts in shared/protocol/baseline-2018.json |
 | 6 | Game data extraction | **Partial** — animals(59)/abilities(37)/object types(61) extracted reproducibly + stack documented; evolution tree, tier 1–12, stats, food values, biome/map config NOT recoverable from client (docs/TASK-06-GAME-DATA.md) |
 | 7 | Client interface | **Partial** — patched 2018 baseline + 2020 page boots and sends spawn in headless test (tests/client-boot.mjs passes); 2020-only UI inert; 36 sprites unobtainable; see docs/TASK-07-CLIENT.md |
-| 8 | Animals & evolution | **Partial** — tiers/biomes from Fandom wiki (93 animals, 17 tiers; `shared/data/tiers-wiki.json`, raw in docs/evidence/fandom-tiers) applied to the 2018 roster; 5 tests pass. Open: 2020 cut-off for the 37 post-2018 animals, upgrade edges (rule only), stats/XP |
+| 8 | Animals & evolution | **Partial** — tiers/biomes from Fandom wiki (93 animals, 17 tiers; `shared/data/tiers-wiki.json`, raw in docs/evidence/fandom-tiers) applied to the 2018 roster; 5 tests pass. Roster decided: `shared/data/roster-2020.json` = 59 (2018) + 16 desert + Giant Scorpion = 76 (3 tests pass). Open: upgrade edges (rule only), stats/XP, real desert ids, Snail/Duck/Lemming tiers (guessed) |
 | 9–30 | — | Not started |
