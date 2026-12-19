@@ -8,4 +8,5 @@
 | 5 | Repository analysis | **Done** — tested against 2018 client; verdicts in docs/TASK-05-REPO-ANALYSIS.md; protocol facts in shared/protocol/baseline-2018.json |
 | 6 | Game data extraction | **Partial** — animals(59)/abilities(37)/object types(61) extracted reproducibly + stack documented; evolution tree, tier 1–12, stats, food values, biome/map config NOT recoverable from client (docs/TASK-06-GAME-DATA.md) |
 | 7 | Client interface | **Partial** — patched 2018 baseline + 2020 page boots and sends spawn in headless test (tests/client-boot.mjs passes); 2020-only UI inert; 36 sprites unobtainable; see docs/TASK-07-CLIENT.md |
-| 8–30 | — | Not started |
+| 8 | Animals & evolution | **Started, low confidence** — `shared/data/evolution-2020.json` (59 animals, tier/biome/upgradesFrom) is a *reconstruction from general game knowledge*, not archive-derived; graph tests pass (3). Stats, XP, 2020-only animals (Scorpion, Snowman, IDs>61) still missing |
+| 9–30 | — | Not started |
