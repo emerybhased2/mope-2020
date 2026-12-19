@@ -19,6 +19,9 @@ export const server = http.createServer((q, r) => {
   r.writeHead(200, { "content-type": T[path.extname(p)] ?? "application/octet-stream" }); fs.createReadStream(p).pipe(r);
 });
 const wss = new WebSocketServer({ server, path: "/play" });
-wss.on("connection", (ws, req) => { frames.push({ wsOpen: req.url });
+// GAME=0 -> only record frames (handshake probe); default: run the decoded-protocol game server (modern-protocol/)
+let game = null;
+if (process.env.GAME !== "0") { const { ModernGame } = await import("../modern-protocol/dist/src/game.js"); game = new ModernGame(); game.log = m => frames.push({ log: m }); game.start(); }
+wss.on("connection", (ws, req) => { frames.push({ wsOpen: req.url }); game?.attach(ws);
   ws.on("message", (d, bin) => { frames.push({ bin, hex: Buffer.from(d).toString("hex").slice(0, 200), len: d.length }); }); });
 if (process.argv[1] === new URL(import.meta.url).pathname) server.listen(port, () => console.log(`modern client on http://localhost:${port}/`));

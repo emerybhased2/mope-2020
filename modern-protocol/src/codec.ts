@@ -19,7 +19,9 @@ export class BitWriter {
       n += o; this.a = (this.a + o) & 7;
     }
   }
+  u8(v: number) { this.ensure(1); this.buf[this.r++] = v & 255; }
   u16(v: number) { this.ensure(2); this.buf[this.r++] = v & 255; this.buf[this.r++] = (v >> 8) & 255; }
+  u32(v: number) { this.ensure(4); new DataView(this.buf.buffer).setUint32(this.r, v >>> 0, true); this.r += 4; }
   f32(v: number) { this.ensure(4); new DataView(this.buf.buffer).setFloat32(this.r, v, true); this.r += 4; }
   str(s: string) { const b = new TextEncoder().encode(s); if (b.length > 65535) throw new RangeError("string too long"); this.u16(b.length); this.ensure(b.length); this.buf.set(b, this.r); this.r += b.length; }
   bytes() { return this.buf.slice(0, this.r); }
