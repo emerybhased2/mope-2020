@@ -14,7 +14,7 @@ test("biomes tile the map without overlap and cover it", () => {
 test("expected layout facts", () => {
   const w = generateWorld({}); const at = (x: number, y: number) => biomeAt(w, x, y);
   assert.equal(at(4500, 500), "arctic"); assert.equal(at(500, 4000), "ocean"); assert.equal(at(8500, 4000), "ocean");
-  assert.equal(at(4500, 4000), "land"); assert.equal(at(4500, 7500), "desert");
+  assert.equal(at(4500, 4000), "land"); assert.equal(at(4500, 7500), "desert"); assert.equal(at(500, 7500), "desert"); assert.equal(at(8800, 7900), "desert"); assert.equal(at(500, 5900), "ocean");
   assert.equal(generateWorld({ desert: false }).biomes.some(b => b.biome === "desert"), false);
 });
 test("objects stay in the world; mud/lakes lie on land or arctic", () => {

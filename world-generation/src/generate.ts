@@ -11,10 +11,10 @@ const inside = (r: Rect, x: number, y: number, m = 0) => Math.abs(x - r.x) <= r.
 
 /**
  * Layout (RECONSTRUCTED, see docs/TASK-10-WORLD.md):
- *  - ocean: two full-height strips (W/4.5 wide) at the left/right edges      [2018 client minimap + universalmope]
+ *  - ocean: two strips (2000 wide) at the left/right edges between arctic and desert [2018 client minimap + universalmope]
  *  - arctic: top band, height H/4                                            [universalmope arcticbiome.js]
  *  - land: centre; spans between the oceans, below arctic                    [universalmope landbiome.js]
- *  - desert: bottom band, height H/4 — POSITION UNSOURCED (universalmope has no desert)
+ *  - desert: full-width bottom band, height H/4 — position CONFIRMED by the project owner ("covered the bottom of the map"); exact height/width unsourced
  *  - two horizontal rivers crossing the land; mud/lakes/hills scattered       [universalmope map.js, positions re-fitted for desert]
  */
 export function generateWorld(partial: Partial<WorldConfig> = {}): World {
@@ -27,11 +27,11 @@ export function generateWorld(partial: Partial<WorldConfig> = {}): World {
 
   const biomes: BiomeRect[] = [
     { biome: "arctic", x: W / 2, y: arcticH / 2, w: W, h: arcticH },
-    { biome: "ocean", x: oceanW / 2, y: (landTop + H) / 2, w: oceanW, h: H - landTop },
-    { biome: "ocean", x: W - oceanW / 2, y: (landTop + H) / 2, w: oceanW, h: H - landTop },
+    { biome: "ocean", x: oceanW / 2, y: (landTop + landBottom) / 2, w: oceanW, h: landBottom - landTop },
+    { biome: "ocean", x: W - oceanW / 2, y: (landTop + landBottom) / 2, w: oceanW, h: landBottom - landTop },
     { biome: "land", x: W / 2, y: (landTop + landBottom) / 2, w: landX1 - landX0, h: landBottom - landTop },
   ];
-  if (config.desert) biomes.push({ biome: "desert", x: W / 2, y: H - desertH / 2, w: landX1 - landX0, h: desertH });
+  if (config.desert) biomes.push({ biome: "desert", x: W / 2, y: H - desertH / 2, w: W, h: desertH });
   const land = biomes.find(b => b.biome === "land")!;
 
   const beaches: Rect[] = [0, 1].map(i => ({ x: i ? oceanW + 150 : W - oceanW - 150, y: (landTop + landBottom) / 2, w: 300, h: landBottom - landTop }));

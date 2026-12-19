@@ -12,7 +12,7 @@
 | Biome ids/colours: land #09992F, water #007ec0, arctic grey | 2018 client constants |
 
 ## Reconstructed (NOT archived) — do not treat as fact
-1. **Desert placement**: universalmope has no desert and the 2018 map block has no field for one. I put it as a bottom band (H/4) mirroring the arctic, shrinking the land to y 2000–6000. Real 2020 position unknown. `desert:false` reproduces the universalmope/2018 shape.
+1. **Desert placement — CONFIRMED by the project owner: the desert covered the bottom of the map.** Implemented as a full-width band (H/4 tall, mirroring the arctic); land and the two ocean strips occupy y 2000–6000. Exact band height is still unsourced. `desert:false` reproduces the universalmope/2018 shape.
 2. River y positions (25%/75% of land height) re-fitted from universalmope's 3500/6500 because of the desert band.
 3. Circle radii for mud/lakes/hills, berry-spot count, and spawn zones are plausible values, not sourced.
 4. Map size in Dec 2020 unknown (9000×8000 is a 2021 hobbyist value).
