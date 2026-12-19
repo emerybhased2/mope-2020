@@ -1,6 +1,6 @@
 # Task 1 — 2020 snapshot selection (PROVISIONAL, blocked on client.js)
 
-Status: **in progress — not complete.** The HTML shell and most assets of 2020 are
+Status: **selected (2026-12-19): 20201203172055.** Owner decided one capture suffices; client.js gap carried into Task 2.
 recoverable from Arquivo.pt, but **no 2020 capture of `client.js` exists there**.
 
 ## Evidence (Arquivo.pt CDX, queried 2026-12-19)

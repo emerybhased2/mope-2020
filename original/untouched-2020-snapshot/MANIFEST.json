@@ -1,0 +1,218 @@
+[
+ {
+  "url": "https://mope.io/",
+  "ts": "20201203172055",
+  "path": "index.html",
+  "bytes": 22621,
+  "sha256": "3f390e7e9671df6c345ad66fb62248eebb73f132e6d0b6e7c7594ef563bc099b",
+  "mime": "text/html"
+ },
+ {
+  "url": "https://mope.io/adblockdet/ads.js",
+  "ts": "20201203172116",
+  "path": "adblockdet/ads.js",
+  "bytes": 22,
+  "sha256": "bbf7cae2fdfeb5c62fb6ae8946f612c22ab6a1b233323382af789f94f93a62d3",
+  "mime": "application/javascript"
+ },
+ {
+  "url": "https://mope.io/assets/s/1/skins/forest/turkey/0/turkey_full.png",
+  "ts": "20201203172123",
+  "path": "assets/s/1/skins/forest/turkey/0/turkey_full.png",
+  "bytes": 94818,
+  "sha256": "8f275fbfef38fc115f7d1fd839ed4a0d4ad8507ed4b800b7c906e20e4c31081a",
+  "mime": "image/png"
+ },
+ {
+  "url": "https://mope.io/assets/s/1/skins/forest/turkey/pumpkinpie.png",
+  "ts": "20201203172134",
+  "path": "assets/s/1/skins/forest/turkey/pumpkinpie.png",
+  "bytes": 85179,
+  "sha256": "55121d73a41818ffd4cbbf3132eab0a529903282843b1b40f776f26a72082e19",
+  "mime": "image/png"
+ },
+ {
+  "url": "https://mope.io/assets/s/1/skins/forest/turkey/turkeybaked.png",
+  "ts": "20201203172130",
+  "path": "assets/s/1/skins/forest/turkey/turkeybaked.png",
+  "bytes": 92491,
+  "sha256": "c6989182fe20972c94ef41d6153702714b034876c9db3fd7de0e647799f04b34",
+  "mime": "image/png"
+ },
+ {
+  "url": "https://mope.io/assets/s/1/skins/forest/turkey/turkeyleg.png",
+  "ts": "20201203172139",
+  "path": "assets/s/1/skins/forest/turkey/turkeyleg.png",
+  "bytes": 36680,
+  "sha256": "2b85aca453b53c801e56441908d71d973837887bb60acc2a87340669dd584d23",
+  "mime": "image/png"
+ },
+ {
+  "url": "https://mope.io/assets/s/1/skins/forest/whitegiraffe/1/giraffe.png",
+  "ts": "20201203172127",
+  "path": "assets/s/1/skins/forest/whitegiraffe/1/giraffe.png",
+  "bytes": 101212,
+  "sha256": "eaf90c8d9702ad726fe8d08bebb3457a8688c51245fcb928e6d8218dbbb93525",
+  "mime": "image/png"
+ },
+ {
+  "url": "https://mope.io/assets/s/1/skins/forest/whitegiraffe/2/giraffe_family.png",
+  "ts": "20201203172144",
+  "path": "assets/s/1/skins/forest/whitegiraffe/2/giraffe_family.png",
+  "bytes": 124436,
+  "sha256": "b3ef0904b50e65b6c28ab3e873ca89604905b25912309543c6f22bfc287faca2",
+  "mime": "image/png"
+ },
+ {
+  "url": "https://mope.io/assets/s/1/skins/land/giraffe/3/giraffe_family.png",
+  "ts": "20201203172148",
+  "path": "assets/s/1/skins/land/giraffe/3/giraffe_family.png",
+  "bytes": 83620,
+  "sha256": "2d47a78b764a029702c218e19023e3e6fe40c6477f08512aad00e0af008d3ec6",
+  "mime": "image/png"
+ },
+ {
+  "url": "https://mope.io/assets/s/1/skins/mouse.png",
+  "ts": "20201203172211",
+  "path": "assets/s/1/skins/mouse.png",
+  "bytes": 48182,
+  "sha256": "8f00fe894aa3dc48829d4ee8e2d2d5de6bb00330ddae45976c70b1d7b1ddc733",
+  "mime": "image/png"
+ },
+ {
+  "url": "https://mope.io/cdn-cgi/apps/head/X2NGd4C5a3tonHwpUwe1lo9cVCc.js",
+  "ts": "20201203172104",
+  "path": "cdn-cgi/apps/head/X2NGd4C5a3tonHwpUwe1lo9cVCc.js",
+  "bytes": 24536,
+  "sha256": "f70f4c91117eacb81a9ec62f944ce152e700a4fd194cc30e37ddd9eab8424d8d",
+  "mime": "application/javascript"
+ },
+ {
+  "url": "https://mope.io/dfp.js",
+  "ts": "20201203172235",
+  "path": "dfp.js",
+  "bytes": 139,
+  "sha256": "9886dcc57a695cf9657cc94b9c6c205682ec8445c5c68bc1e764ed6f0b774984",
+  "mime": "application/javascript"
+ },
+ {
+  "url": "https://mope.io/favicon.ico",
+  "ts": "20201203172100",
+  "path": "favicon.ico",
+  "bytes": 15086,
+  "sha256": "5aa2784666c5966002a223ec84036d6882c0c84a38c7d463b37d9cdb0aa49f50",
+  "mime": "image/vnd.microsoft.icon"
+ },
+ {
+  "url": "https://mope.io/img/appAd_and.png",
+  "ts": "20201203172231",
+  "path": "img/appAd_and.png",
+  "bytes": 2547,
+  "sha256": "298bcdb242285a0ecf86a70c3f390ba12f5f0e8707dc38d49058e0940dbd4f0b",
+  "mime": "image/png"
+ },
+ {
+  "url": "https://mope.io/img/appAd_ios.png",
+  "ts": "20201203172227",
+  "path": "img/appAd_ios.png",
+  "bytes": 3351,
+  "sha256": "bfaabf34384d1ffadca42f0592e6803f8b0c1b5508cc7f3ff9dc8ec1bf16e00f",
+  "mime": "image/png"
+ },
+ {
+  "url": "https://mope.io/img/logo.png",
+  "ts": "20201203172204",
+  "path": "img/logo.png",
+  "bytes": 12605,
+  "sha256": "9dca9eefd37c255ea5a0235a027e66862f2ea61f546d131a7476b90a701a5627",
+  "mime": "image/png"
+ },
+ {
+  "url": "https://mope.io/img/settings.png",
+  "ts": "20201203172208",
+  "path": "img/settings.png",
+  "bytes": 956,
+  "sha256": "ec0a0e82050a0fb6604834ada350a528f85cb7cb6907173695fe45dd563b1713",
+  "mime": "image/png"
+ },
+ {
+  "url": "https://mope.io/img/sound_on.png",
+  "ts": "20201203172223",
+  "path": "img/sound_on.png",
+  "bytes": 1224,
+  "sha256": "2a9a25bc4b2825d073d24ae1069db23ea51affac42503b1e0005b41f4191b4ee",
+  "mime": "image/png"
+ },
+ {
+  "url": "https://mope.io/img/updates/20201126/arena-options1.png",
+  "ts": "20201203172200",
+  "path": "img/updates/20201126/arena-options1.png",
+  "bytes": 26581,
+  "sha256": "c3539aae9a067c821534dfe16af39f12ce3aaaa7712c45c1026bb8c7682c47b7",
+  "mime": "image/png"
+ },
+ {
+  "url": "https://mope.io/img/updates/20201126/arena-options2.png",
+  "ts": "20201203172157",
+  "path": "img/updates/20201126/arena-options2.png",
+  "bytes": 20099,
+  "sha256": "95cbd352faae1a2461ac5253e18d9fd4632c2b370b05d0e4c078942be87603de",
+  "mime": "image/png"
+ },
+ {
+  "url": "https://mope.io/img/updates/20201126/ocean-islands.png",
+  "ts": "20201203172152",
+  "path": "img/updates/20201126/ocean-islands.png",
+  "bytes": 524288,
+  "sha256": "135b367ee986440022aeb7b6a2c35a89e5333503ab9e1864d639a824421f6f2d",
+  "mime": "image/png"
+ },
+ {
+  "url": "https://mope.io/img/x.png",
+  "ts": "20201203172219",
+  "path": "img/x.png",
+  "bytes": 2200,
+  "sha256": "a83937addbfdbc1c6db10f6e49589b1d0e81a59a311ad1bbf2dd1c95378adefc",
+  "mime": "image/png"
+ },
+ {
+  "url": "https://mope.io/jquery_3_3_1.js",
+  "ts": "20201203172111",
+  "path": "jquery_3_3_1.js",
+  "bytes": 86927,
+  "sha256": "160a426ff2894252cd7cebbdd6d6b7da8fcd319c65b70468f10b6690c45d02ef",
+  "mime": "application/javascript"
+ },
+ {
+  "url": "https://mope.io/main.css?v=1.255",
+  "ts": "20201203172108",
+  "path": "main.css",
+  "bytes": 66712,
+  "sha256": "75e80891333a59a17f0b8aeb59eb9c07deaba110e28715b1f31c7d62997de23a",
+  "mime": "text/css"
+ },
+ {
+  "url": "https://mope.io/robots.txt",
+  "ts": "20201203172051",
+  "path": "robots.txt",
+  "bytes": 25,
+  "sha256": "5eee32e576be79019f9135c18948f4511923067570572307e627ebc8c93e0d17",
+  "mime": "text/plain"
+ },
+ {
+  "url": "https://mope.io/shop/close.png",
+  "ts": "20201203172120",
+  "path": "shop/close.png",
+  "bytes": 3480,
+  "sha256": "41c320ec8a9287c80688091727b62a0cc4148f90d4a5cd94db9132fbb95a5cf1",
+  "mime": "image/png"
+ },
+ {
+  "url": "https://mope.io/shop/mopecoin.png",
+  "ts": "20201203172215",
+  "path": "shop/mopecoin.png",
+  "bytes": 9705,
+  "sha256": "9b538a509353acb39dff0e94ef4b3ccd267250992485b6ceb6db5a3573689084",
+  "mime": "image/png"
+ }
+]

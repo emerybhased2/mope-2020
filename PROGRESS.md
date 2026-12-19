@@ -1,5 +1,6 @@
 # mopeio-2020 progress
 | # | Task | Status |
 |---|------|--------|
-| 1 | Select 2020 snapshot | **Blocked** — page/assets selectable; no 2020 client.js in Arquivo or the two approved GitHub repos (see docs/TASK-01-SNAPSHOT-SELECTION.md) |
-| 2–30 | — | Not started |
+| 1 | Select 2020 snapshot | **Done** — Arquivo.pt 20201203172055 (decided: one capture suffices) |
+| 2 | Recover original files | **Partial** — 27 files recovered + manifest; client.js absent from capture (documented gap) |
+| 3–30 | — | Not started |
