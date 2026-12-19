@@ -47,9 +47,10 @@
     "#mopeShop .card small{color:#666}#mopeShop button.act{border:0;border-radius:8px;padding:6px;font-weight:bold;cursor:pointer;background:#2e9d3b;color:#fff}#mopeShop button.act[disabled]{background:#aaa;cursor:default}" +
     "#mopeShop .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}#mopeShop .bar input,#mopeShop .bar select{padding:5px;border-radius:6px;border:1px solid #aaa}" +
     "#mopeShop .deal{background:#fff;border-radius:10px;padding:10px;margin-bottom:10px}#mopeShop .deal .strip{display:flex;gap:4px;overflow:auto;margin:6px 0}#mopeShop .deal .strip img{width:44px;height:44px}" +
+    "#xsollaStoreInnerDiv #mopeShop{position:static;display:block;background:none;height:calc(100% - 50px);z-index:auto}#xsollaStoreInnerDiv #mopeShop .box{position:static;height:100%;border-radius:6px;box-shadow:none;text-align:left}#xsollaStoreInnerDiv #mopeShop header{background:#09992f}#xsollaStoreInnerDiv #mopeShop button{font:bold 14px Arial,sans-serif;height:auto;width:auto;margin:0;text-transform:none;box-shadow:none}#xsollaStoreInnerDiv #mopeShop nav button{padding:8px 14px}#xsollaStoreInnerDiv #mopeShop button.act{padding:6px 10px}#xsollaStoreAndButton{overflow:hidden}" +
     "#mopeToast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:100002;background:#222;color:#fff;padding:8px 16px;border-radius:10px;font:14px Arial;display:none}";
 
-  var tab = "daily", filt = { q: "", rarity: "", animal: "", only2020: false, page: 0 }, bar, modal, bodyEl, toastEl, timer;
+  var wrap = null, tab = "daily", filt = { q: "", rarity: "", animal: "", only2020: false, page: 0 }, bar, modal, bodyEl, toastEl, timer;
   function toast(m) { toastEl.textContent = m; toastEl.style.display = "block"; clearTimeout(timer); timer = setTimeout(function () { toastEl.style.display = "none"; }, 2800); }
   var skinById = function (id) { return cat.skins.filter(function (s) { return s.id === id; })[0]; };
   var owned = function (id) { return view.owned.indexOf(id) >= 0; };
@@ -105,15 +106,19 @@
   }
   var paintBar = function () {
     bar.textContent = ""; if (!view) return;
+    var ww = document.getElementById("mopeShopWallet"); if (ww) { ww.textContent = ""; ww.appendChild(icon("MOPECOINS")); ww.appendChild(document.createTextNode(" " + fmt(view.wallet.MOPECOINS) + "   ")); ww.appendChild(icon("GEMS")); ww.appendChild(document.createTextNode(" " + fmt(view.wallet.GEMS))); }
     bar.appendChild(el("span", {}, [icon("MOPECOINS"), el("span", { text: " " + fmt(view.wallet.MOPECOINS) })])); bar.appendChild(el("span", {}, [icon("GEMS"), el("span", { text: " " + fmt(view.wallet.GEMS) })]));
     bar.appendChild(el("button", { text: "Shop", on: { click: open } }));
   }
   function refresh() {
     if (!base || !token()) { if (bar) bar.style.display = "none"; return Promise.resolve(); }
+    if (wrap) bar.style.display = "none";
     return Promise.all([cat ? 0 : fetch("store/catalog.json").then(function (r) { return r.json(); }).then(function (c) { cat = c; }), api("GET", "/api/store").then(function (v) { view = v; })])
-      .then(function () { bar.style.display = "flex"; paintBar(); }, function () { bar.style.display = "none"; });
+      .then(function () { bar.style.display = wrap ? "none" : "flex"; paintBar(); }, function () { bar.style.display = "none"; });
   }
-  function open() { refresh().then(function () { modal.style.display = "block"; render(); }); }
+  function spin(on) { var l = document.getElementById("loadingAnim_xsolla"); if (l) l.style.display = on ? "block" : "none"; }
+  function open() { if (wrap) { wrap.style.display = "block"; spin(true); } refresh().then(function () { spin(false); if (wrap) wrap.style.display = "block"; else modal.style.display = "block"; render(); }, function () { spin(false); }); }
+  function hide() { (wrap || modal).style.display = "none"; }
   function build() {
     document.head.appendChild(el("style", { text: css }));
     bar = el("div", { id: "mopeShopBar" }); toastEl = el("div", { id: "mopeToast" }); bodyEl = el("div", { class: "body" });
@@ -121,10 +126,18 @@
     modal = el("div", { id: "mopeShop" }, [el("div", { class: "box" }, [el("header", {}, [el("h2", { text: "Shop" }), el("span", { id: "mopeShopWallet" }),
       el("button", { class: "act", text: "Close ✕", style: "background:#1d6e27", on: { click: function () { modal.style.display = "none"; } } })]),
       el("nav", {}, tabs.map(function (t) { return el("button", { "data-t": t[0], text: t[1], on: { click: function () { tab = t[0]; render(); } } }); })), bodyEl])]);
-    modal.addEventListener("click", function (e) { if (e.target === modal) modal.style.display = "none"; });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") modal.style.display = "none"; });
-    [bar, modal, toastEl].forEach(function (n) { document.body.appendChild(n); });
-    refresh(); setInterval(function () { if (modal.style.display !== "block") refresh(); }, 15000); window.addEventListener("storage", refresh);
+    // The 2020 page ships its own shop popup (#xsollaStoreFrameWrapper: dark overlay, green panel, close button, loading animation) that
+    // originally hosted the Xsolla iframe. Our shop renders INSIDE it (delta #44); without that markup it falls back to a full-page modal.
+    wrap = document.getElementById("xsollaStoreFrameWrapper"); var inner = document.getElementById("xsollaStoreInnerDiv");
+    if (wrap && inner) {
+      inner.appendChild(modal); spin(false);
+      var cb = document.getElementById("xsollaStoreCloseButton"); if (cb) cb.addEventListener("click", hide);
+      modal.querySelector("header button.act").style.display = "none";   // the 2020 close button replaces ours
+      wrap.addEventListener("click", function (e) { if (e.target === wrap) hide(); });
+      [bar, toastEl].forEach(function (n) { document.body.appendChild(n); });
+    } else { wrap = null; modal.addEventListener("click", function (e) { if (e.target === modal) hide(); }); [bar, modal, toastEl].forEach(function (n) { document.body.appendChild(n); }); }
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
+    refresh(); setInterval(function () { if ((wrap || modal).style.display !== "block") refresh(); }, 15000); window.addEventListener("storage", refresh);
     window.MopeStore.refresh = refresh;
     // The 2020 page's own shop controls drive the same shop (delta #42): Shop button -> Daily, "+coins" -> Coins & Gems, balance labels show MopeCoins.
     function enter(t) { return function (e) { if (e) e.preventDefault(); if (!token()) return toast("Log in to use the shop"); tab = t; open(); }; }

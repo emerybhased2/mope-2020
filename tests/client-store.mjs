@@ -16,17 +16,19 @@ try {
   await A("POST", `/admin/accounts/${login.account.id}/wallet`, { currency: "MOPECOINS", amount: 5000 }, adm); await A("POST", `/admin/accounts/${login.account.id}/wallet`, { currency: "GEMS", amount: 100 }, adm);
   const b = await chromium.launch(), pg = await b.newPage({ viewport: { width: 1280, height: 760 } }), errs = [], reqs = []; pg.on("pageerror", e => { if (!/no supported source|NotSupportedError|NotAllowedError/.test(e.message)) errs.push(e.message); }); pg.on("request", r => reqs.push(r.url()));
   await pg.route(u => !["127.0.0.1", "localhost"].includes(new URL(u).hostname), r => r.abort()); await pg.addInitScript(t => localStorage.setItem("mope2020.token", t), login.token);
-  await pg.goto(`http://127.0.0.1:${web.address().port}/`); await pg.waitForSelector("#mopeShopBar button", { state: "visible", timeout: 8000 });
-  assert.match(await pg.locator("#mopeShopBar").innerText(), /5,000[\s\S]*100/, "wallet shows both currencies");
+  await pg.goto(`http://127.0.0.1:${web.address().port}/`); await pg.waitForFunction(() => /5,000/.test(document.getElementById("plusCoinsLabel").textContent), null, { timeout: 8000 });
+  assert.equal(await pg.evaluate(() => getComputedStyle(document.getElementById("mopeShopBar")).display), "none", "no separate top bar: the 2020 page controls are used");
   // live animal frames (delta #43): all 76 roster animals resolve, including the four that have no classic shop skin
   await pg.waitForFunction(() => window.MopeStore && window.MopeStore.base("Snail"), null, { timeout: 8000 });
   assert.deepEqual(await pg.evaluate(async () => { const m = await (await fetch("store/animal-frame-map.json")).json(); const miss = []; for (const k of Object.keys(m)) { const i = window.MopeStore.base(k); await new Promise(r => { if (i.complete) r(); else { i.onload = i.onerror = r; } }); if (!i.naturalWidth) miss.push(k); } return [Object.keys(m).length, miss]; }), [76, []], "every roster animal has a loadable live frame");
   // the 2020 page's own shop controls open the same shop (delta #42)
   assert.match(await pg.locator("#plusCoinsLabel").innerText(), /5,000/, "2020 coin label shows the MopeCoins balance");
   await pg.evaluate(() => document.getElementById("shopbutton2").click()); await pg.waitForSelector("#mopeShop .grid .card", { timeout: 5000 }); assert.equal(await pg.locator("#mopeShop .grid .card").count(), 6, "2020 Shop button -> daily shelf");
+  assert.equal(await pg.evaluate(() => { const w = document.getElementById("xsollaStoreFrameWrapper"); return getComputedStyle(w).display + "|" + (document.getElementById("xsollaStoreInnerDiv").contains(document.getElementById("mopeShop")) ? "inside" : "outside"); }), "block|inside", "shop renders inside the 2020 xsolla shop popup"); if (shot) await pg.screenshot({ path: shot.replace(/\.png$/, "-shop.png") });
+  assert.match(await pg.locator("#mopeShopWallet").innerText(), /5,000[\s\S]*100/, "panel header shows both currencies");
   await pg.click("#mopeShop nav button[data-t=skins]"); assert.match(await pg.locator("#mopeShop .body").innerText(), new RegExp(`${cat.skins.length} skins`), "All skins lists the whole live catalogue"); await pg.keyboard.press("Escape");
   await pg.evaluate(() => document.getElementById("addCoins").click()); await pg.waitForSelector("#mopeShop button[disabled]", { timeout: 5000 }); assert.equal(await pg.locator("#mopeShop nav button.on").getAttribute("data-t"), "packs", "2020 +coins -> Coins & Gems"); await pg.click("#mopeShop nav button[data-t=daily]"); await pg.keyboard.press("Escape");
-  await pg.click("#mopeShopBar button"); await pg.waitForSelector("#mopeShop .grid .card", { timeout: 5000 }); assert.equal(await pg.locator("#mopeShop .grid .card").count(), 6, "daily shelf: 6 skins");
+  await pg.evaluate(() => document.getElementById("shopbutton2").click()); await pg.waitForSelector("#mopeShop .grid .card", { timeout: 5000 }); assert.equal(await pg.locator("#mopeShop .grid .card").count(), 6, "daily shelf: 6 skins");
   await pg.click("#mopeShop nav button[data-t=deals]"); assert.equal(await pg.locator("#mopeShop .deal").count(), 3, "three deals"); await pg.click("#mopeShop nav button[data-t=packs]"); assert.equal(await pg.locator("#mopeShop .card").count(), 12, "12 currency packs");
   assert.ok(await pg.locator("#mopeShop button[disabled]").count() >= 12, "packs cannot be bought (no payments)");
   await pg.click("#mopeShop nav button[data-t=skins]"); await pg.fill("#mopeShop input[type=search]", skin.animal); await sleep(600);
