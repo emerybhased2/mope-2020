@@ -7,7 +7,7 @@ Reproduce: `npx prettier@3 --parser babel original/baseline-2018-client/client.j
 |---|---|---|---|
 | `animals/animals-2018.json` | 59 | id, name, colour, sprite name, upgrade hint text (carries ability hints, e.g. Rabbit "Press W to burrow a hole") | Names/IDs: **medium** — 2020 added animals (see below). Texts may have changed. |
 | `abilities/abilities-2018.json` | 37 | ability-type id → label + icon (Dive=100, Jaws Bite=37/46, Stomp=42, Fire=19/30 …) | **medium**; IDs cross-check with universalmope (37 = trex bite) |
-| `food/objects-2018.json` | 61 | world-object type id → sprite or "procedural". Sprite-identified: 18 fire, 19 snowball, 23 lillypad, 29 banana, 30 coconut, 31 raspberry, 32 pear, 35 seaweed, 36 starfish, 37 kelp, 38 clam, 39 conch, 40 riverCurrent, 46 healingStone, 48 arcticNut, 49 carrot, 50 watermelon, 51 watermelonSlice, 52/53 meat, 57 spiderWeb, 60 cloudberry, 64 sleigh, 65 quill | **medium** |
+| `food/objects-2018.json` | 61 | world-object type id → sprite or "procedural". Sprite-identified: 18 fire, 19 snowball, 23 lillypad, 29 banana, 30 coconut, 31 raspberry, 32 pear, 35 seaweed, 36 starfish, 37 kelp, 38 clam, 39 conch, 40 riverCurrent, 46 healingStone, 48 arcticNut, 49 carrot, 50 watermelon, 51 watermelonSlice, 52/53 meat, 57 spiderWeb, 60 cloudberry, 63 and 21 santa gifts (partial path `img/santa/gifts/`), 64 sleigh, 65 quill | **medium** |
 Cross-source: 10 animals carry `tierHint` (tier 13–16) from GoldenDr/universalmope (2021 hobbyist reconstruction): Elephant, Giant Spider, Mammoth, Blue Whale = tier 13; Dragon, T-REX, Kraken, Yeti, King Crab = 14; Black Dragon = 16. **Low confidence**, unverified for 2020.
 
 ## What the client does NOT contain (server-side or unrecovered) — OPEN GAPS
@@ -15,7 +15,7 @@ Cross-source: 10 animals carry `tierHint` (tier 13–16) from GoldenDr/universal
 - **Per-animal stats** (HP, speed, size, bite damage, XP thresholds): not in the client. universalmope has tier 13–16 values only (XP to next: 500k / 1M / 10M / 30M; max HP 150 / 250 for tiers 15/16; turn speed 28/25/23/20; camera 1.75→1.5) — 2021, hobbyist, **unverified**.
 - **Food values / who eats what**: edibility is flagged by the server (`isEdibleOutlined`); values not in the client. universalmope lists food ids per tier (e.g. 50,51,83,82,35,37,32,48,22,24,21) — different numbering than client object types beyond 65, unverified.
 - **Biomes & map**: the client receives world width/height as two u16 from the server (opcode 2) so map size is server config. Biome tint constants exist client-side (curBiome 1 and 2 seen in draw code) but the numbering disagrees with universalmope's (land 0 / sea 1 / ice 2 / lava 3), so **not merged**. Water-bar text "LOW Lava" shows a lava mechanic exists in 2018 code. Types 1 and 16 are rectangular land/arctic zones, type 2 is the animal draw call, 12 is the ocean zone (corroborated by universalmope's entity types).
-- 32 of 61 object types are drawn procedurally and still **unnamed** (colours/shapes only); Task 7/11 must name them from rendered output.
+- 34 of 61 object types are drawn procedurally and still **unnamed** (colours/shapes only); Task 7/11 must name them from rendered output.
 - IDs 5 and 59 are absent from the client table (unknown).
 
 ## 2018 → 2020 evidence found (added to docs/2018-to-2020-deltas.md)
