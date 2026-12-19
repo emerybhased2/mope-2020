@@ -10,6 +10,9 @@ export class GameServer {
   stats = { packetsIn: 0, badPackets: 0, spawns: 0 };
   constructor(private o: ServerOptions) { this.game = new Game({ seed: o.seed ?? 1 }, o.mode ?? "normal"); }
   /** Disconnect everybody (sandbox reset); clients reconnect to a fresh world. */
+  /** Disconnect one real player by entity id. */
+  kickPlayer(id: number): boolean { for (const [ws, s] of this.conns) if (s.id === id) { ws.close(); return true; } return false; }
+  isConnected(id: number): boolean { for (const s of this.conns.values()) if (s.id === id) return true; return false; }
   kickAll() { for (const ws of this.conns.keys()) ws.close(); }
   get connectionCount(): number { return this.conns.size; }
   get port(): number { return (this.wss.address() as { port: number }).port; }

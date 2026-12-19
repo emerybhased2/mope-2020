@@ -11,7 +11,14 @@ import type { GameServer } from "./net.js";
 export class SandboxError extends Error { constructor(public status: number, m: string) { super(m); } }
 const RULE_KEYS: Record<keyof Rules, "boolean" | "number"> = { paused: "boolean", peaceful: "boolean", xpMultiplier: "number", invulnerable: "boolean" };
 
+export interface AuditEntry { at: number; action: string; args: unknown; ok: boolean; result?: unknown; error?: string }
 export class Sandbox {
+  audit: AuditEntry[] = [];
+  /** Run an admin action and record it (last 200 kept). */
+  private run<T>(action: string, args: unknown, f: () => T): T {
+    const rec: AuditEntry = { at: Date.now(), action, args, ok: true };
+    try { const r = f(); rec.result = r; return r; } catch (e) { rec.ok = false; rec.error = (e as Error).message; throw e; } finally { this.audit.push(rec); if (this.audit.length > 200) this.audit.shift(); }
+  }
   constructor(private srv: GameServer) { if (srv.game.mode !== "sandbox") throw new SandboxError(403, "not_a_sandbox_server"); }
   private get game(): Game { return this.srv.game; }
   status() {
@@ -162,4 +169,56 @@ export class Sandbox {
     if (next.speedMul === 1 && next.radiusMul === 1) this.game.animalMods.delete(modKey(a.name)); else this.game.animalMods.set(modKey(a.name), next); return { animal: a.name, mods: next };
   }
   resetAnimalConfig(animal?: unknown) { if (animal === undefined) this.game.animalMods.clear(); else this.game.animalMods.delete(modKey(this.animal(animal).name)); return { ok: true }; }
+
+  // ---- Task 22: player administration ----
+  playerInfo(id: unknown) {
+    const e = this.entity(id), p = progOf.get(canon(e.prog.name));
+    return { id: e.id, name: e.name, bot: !!e.bot, alive: e.alive, spectating: e.spectating, animal: e.prog.name, tier: e.prog.tier, xp: Math.floor(e.prog.xp), xpToEvolve: p?.xpToEvolve ?? null, pendingChoices: e.prog.pendingChoices,
+      hp: e.hp, god: !!e.god, frozen: !!e.frozen, kills: e.kills, x: Math.round(e.x), y: Math.round(e.y), connected: !e.bot && this.srv.isConnected(e.id) };
+  }
+  /** Set (xp) or change (delta) XP of a player/bot. Crossing the evolve threshold opens the normal upgrade menu; lowering XP never devolves. 0..10,000,000. */
+  setXp(id: unknown, o: { xp?: unknown; delta?: unknown }) {
+    return this.run("xp", { id, ...o }, () => {
+      const e = this.entity(id); if ((o.xp === undefined) === (o.delta === undefined)) throw new SandboxError(400, "give_xp_or_delta");
+      const next = o.xp !== undefined ? this.num(o.xp, 0, 10_000_000, "xp") : e.prog.xp + this.num(o.delta, -10_000_000, 10_000_000, "delta");
+      e.prog.xp = Math.min(10_000_000, Math.max(0, next)); this.game.award(e, 0, true); return { id: e.id, xp: Math.floor(e.prog.xp), pendingChoices: e.prog.pendingChoices };
+    });
+  }
+  /** Health is a display percentage in this reconstruction (damage model unrecovered): 0 kills. */
+  setHealth(id: unknown, pct: unknown) {
+    return this.run("health", { id, pct }, () => { const e = this.entity(id), v = this.num(pct, 0, 100, "health"); e.hp = v; if (v === 0) this.game.killEntity(e.id); return { id: e.id, hp: e.hp, alive: e.alive }; });
+  }
+  heal(id: unknown) { return this.setHealth(id, 100); }
+  kill(id: unknown) { return this.run("kill", { id }, () => { const e = this.entity(id); if (!this.game.killEntity(e.id)) throw new SandboxError(409, "not_alive"); return { id: e.id, alive: false }; }); }
+  /** Bring a dead player/bot back with the normal respawn rule (kept XP). */
+  revive(id: unknown) { return this.run("revive", { id }, () => { const e = this.entity(id); if (e.alive) throw new SandboxError(409, "already_alive"); this.game.play(e.id, e.name); e.invulnUntilTick = this.game.tick + 75; return { id: e.id, alive: e.alive, xp: Math.floor(e.prog.xp), animal: e.prog.name }; }); }
+  setGod(id: unknown, on: unknown) { return this.run("god", { id, on }, () => { const e = this.entity(id); if (typeof on !== "boolean") throw new SandboxError(400, "bad_value:on"); e.god = on; return { id: e.id, god: on }; }); }
+  setFrozen(id: unknown, on: unknown) { return this.run("freeze", { id, on }, () => { const e = this.entity(id); if (typeof on !== "boolean") throw new SandboxError(400, "bad_value:on"); e.frozen = on; e.tx = e.x; e.ty = e.y; return { id: e.id, frozen: on }; }); }
+  /** Teleport to (x,y) or next to another entity (`to`). The movement target is reset so the animal stays there. */
+  teleport(id: unknown, o: { x?: unknown; y?: unknown; to?: unknown }) {
+    return this.run("teleport", { id, ...o }, () => {
+      const e = this.entity(id), { width: W, height: H } = this.game.world.config; let x: number, y: number;
+      if (o.to !== undefined) { const t = this.entity(o.to); x = t.x + 60; y = t.y; } else { x = this.num(o.x, 0, W, "x"); y = this.num(o.y, 0, H, "y"); }
+      e.x = e.tx = Math.min(W, Math.max(0, x)); e.y = e.ty = Math.min(H, Math.max(0, y)); return { id: e.id, x: Math.round(e.x), y: Math.round(e.y) };
+    });
+  }
+  kick(id: unknown) { return this.run("kick", { id }, () => { const e = this.entity(id); if (e.bot) throw new SandboxError(409, "is_bot"); if (!this.srv.kickPlayer(e.id)) throw new SandboxError(409, "not_connected"); return { id: e.id, kicked: true }; }); }
+  /** Text command front-end for the same actions: `xp 5 +100`, `xp 5 =2000`, `tp 5 100 200`, `tp 5 @7`, `hp 5 50`, `heal 5`, `kill 5`, `revive 5`, `god 5 on`, `freeze 5 off`, `kick 5`, `evolve 5`, `animal 5 Fox`. */
+  command(line: unknown) {
+    if (typeof line !== "string" || line.length > 200) throw new SandboxError(400, "bad_command");
+    const [cmd, ...a] = line.trim().split(/\s+/), id = a[0] === undefined ? undefined : Number(a[0]); const flag = (v?: string) => v === "on" ? true : v === "off" ? false : undefined;
+    if (!cmd) throw new SandboxError(400, "bad_command");
+    if (cmd === "players") return { players: this.status().players };
+    if (id === undefined || !Number.isInteger(id)) throw new SandboxError(400, "usage:id_required");
+    switch (cmd) {
+      case "info": return this.playerInfo(id);
+      case "xp": { const v = a[1] ?? ""; if (!/^[+=-]?\d+(\.\d+)?$/.test(v)) throw new SandboxError(400, "usage:xp <id> <n|+n|-n|=n>"); return this.setXp(id, v[0] === "+" || v[0] === "-" ? { delta: Number(v) } : { xp: Number(v.replace("=", "")) }); }
+      case "tp": return this.teleport(id, a[1]?.startsWith("@") ? { to: Number(a[1].slice(1)) } : { x: Number(a[1]), y: Number(a[2]) });
+      case "hp": return this.setHealth(id, Number(a[1]));
+      case "heal": return this.heal(id); case "kill": return this.kill(id); case "revive": return this.revive(id); case "kick": return this.kick(id);
+      case "god": return this.setGod(id, flag(a[1])); case "freeze": return this.setFrozen(id, flag(a[1]));
+      case "evolve": return this.evolve(id, a.slice(1).join(" ") || undefined); case "animal": return this.select(id, a.slice(1).join(" "));
+      default: throw new SandboxError(400, `unknown_command:${cmd}`);
+    }
+  }
 }

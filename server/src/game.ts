@@ -25,7 +25,7 @@ export const DEFAULT_RULES: Readonly<Rules> = { paused: false, peaceful: false, 
 
 export type BotBehavior = "idle" | "wander";
 export interface AnimalMods { speedMul: number; radiusMul: number }
-export interface Entity { bot?: BotBehavior; id: number; name: string; prog: Progress; x: number; y: number; tx: number; ty: number; alive: boolean; spectating: boolean; kills: number; invulnUntilTick: number; keptXp: number; deathReason: number; upgradeQueuedTick: number }
+export interface Entity { bot?: BotBehavior; /** Sandbox admin state (Task 22): hp is a display percentage (the original damage model is unknown, nothing lowers it in normal play), god = cannot be eaten, frozen = cannot move */ hp: number; god?: boolean; frozen?: boolean; id: number; name: string; prog: Progress; x: number; y: number; tx: number; ty: number; alive: boolean; spectating: boolean; kills: number; invulnUntilTick: number; keptXp: number; deathReason: number; upgradeQueuedTick: number }
 export type GameEvent = { type: "ate"; id: number; food: string; xp: number } | { type: "killed"; killer: number; victim: number } | { type: "levelup"; id: number; choices: string[] };
 
 export interface StaticObj { id: number; otype: number; x: number; y: number; rad: number; rect?: { w: number; h: number }; riverSpec?: number; biome: number }
@@ -53,6 +53,12 @@ export class Game {
     const e = this.join(animal, false), a = byName.get(canon(animal))!; e.prog = { name: a.name, tier: a.tier!, xp: progOf.get(canon(animal))?.xpToEnter ?? 0, pendingChoices: null };
     e.x = e.tx = x; e.y = e.ty = y; e.bot = behavior; e.name = a.name; return e;
   }
+  private pendingEvents: GameEvent[] = [];
+  /** Kill an entity out of band (admin); the death packet goes out with the next tick. */
+  killEntity(id: number, killer = 0): boolean {
+    const e = this.players.get(id); if (!e || !e.alive) return false;
+    e.alive = false; e.deathReason = 1; e.keptXp = respawn(e.prog).xp; this.pendingEvents.push({ type: "killed", killer, victim: id }); return true;
+  }
   // ---- world administration primitives (Task 21; used by the sandbox, harmless otherwise) ----
   addFood(type: string, x: number, y: number): FoodItem {
     if (!SPAWNABLE_FOOD(type)) throw new Error("unknown_food"); const f: FoodItem = { id: this.nextId++, type, x, y }; this.food.set(f.id, f); this.rebuildGrid(); return f;
@@ -69,11 +75,11 @@ export class Game {
 
   join(name: string, spectating: boolean): Entity {
     const sp = this.world.spawn.land, id = this.nextId++;
-    const e: Entity = { id, name: name.replace(/[<>]/g, "").slice(0, 20) || "Mope", prog: spawnAnimal("Mouse"), x: this.rng.range(sp.x - sp.w / 2, sp.x + sp.w / 2), y: this.rng.range(sp.y - sp.h / 2, sp.y + sp.h / 2), tx: 0, ty: 0, alive: !spectating, spectating, kills: 0, invulnUntilTick: this.tick + TICK_HZ * 3, keptXp: 0, deathReason: 0, upgradeQueuedTick: -1 };
+    const e: Entity = { id, name: name.replace(/[<>]/g, "").slice(0, 20) || "Mope", prog: spawnAnimal("Mouse"), x: this.rng.range(sp.x - sp.w / 2, sp.x + sp.w / 2), y: this.rng.range(sp.y - sp.h / 2, sp.y + sp.h / 2), tx: 0, ty: 0, alive: !spectating, spectating, kills: 0, invulnUntilTick: this.tick + TICK_HZ * 3, keptXp: 0, hp: 100, deathReason: 0, upgradeQueuedTick: -1 };
     e.tx = e.x; e.ty = e.y; this.players.set(id, e); return e;
   }
   /** A spectator who presses Play becomes a live Mouse. */
-  play(id: number, name: string) { const e = this.players.get(id); if (!e) return; if (e.spectating || !e.alive) { e.spectating = false; e.alive = true; e.name = name.replace(/[<>]/g, "").slice(0, 20) || e.name; e.prog = e.keptXp > 0 ? respawnWithXp(e.keptXp, "Mouse", CLIENT_COMPATIBLE) : spawnAnimal("Mouse"); e.keptXp = 0; const sp = this.world.spawn.land; e.x = e.tx = this.rng.range(sp.x - sp.w / 2, sp.x + sp.w / 2); e.y = e.ty = this.rng.range(sp.y - sp.h / 2, sp.y + sp.h / 2); e.invulnUntilTick = this.tick + TICK_HZ * 3; } }
+  play(id: number, name: string) { const e = this.players.get(id); if (!e) return; if (e.spectating || !e.alive) { e.spectating = false; e.alive = true; e.hp = 100; e.name = name.replace(/[<>]/g, "").slice(0, 20) || e.name; e.prog = e.keptXp > 0 ? respawnWithXp(e.keptXp, "Mouse", CLIENT_COMPATIBLE) : spawnAnimal("Mouse"); e.keptXp = 0; const sp = this.world.spawn.land; e.x = e.tx = this.rng.range(sp.x - sp.w / 2, sp.x + sp.w / 2); e.y = e.ty = this.rng.range(sp.y - sp.h / 2, sp.y + sp.h / 2); e.invulnUntilTick = this.tick + TICK_HZ * 3; } }
   leave(id: number) { this.players.delete(id); }
   setTarget(id: number, x: number, y: number) { const e = this.players.get(id); if (e?.alive) { e.tx = x; e.ty = y; } }
   mapBlock() { return encodeMapInfo(this.world); }
@@ -87,10 +93,10 @@ export class Game {
     return out;
   }
   step(): void {
-    this.tick++; this.events = []; if (this.rules.paused) return; const { width: W, height: H } = this.world.config;
+    this.tick++; this.events = this.pendingEvents; this.pendingEvents = []; if (this.rules.paused) return; const { width: W, height: H } = this.world.config;
     const live = [...this.players.values()].filter(p => p.alive);
     for (const p of live) if (p.bot === "wander" && (this.tick + p.id) % 75 === 0) { const a = this.rng.range(0, Math.PI * 2), d = this.rng.range(200, 900); p.tx = Math.min(W, Math.max(0, p.x + Math.cos(a) * d)); p.ty = Math.min(H, Math.max(0, p.y + Math.sin(a) * d)); }
-    for (const p of live) {                                    // movement toward the mouse target, clamped to the map
+    for (const p of live) if (!p.frozen) {                     // movement toward the mouse target, clamped to the map
       const inMud = this.world.mud.some(m => (m.x - p.x) ** 2 + (m.y - p.y) ** 2 <= m.r * m.r);
       const dx = p.tx - p.x, dy = p.ty - p.y, d = Math.hypot(dx, dy), s = Math.min(d, this.speedFor(p) * (inMud ? this.env.mudSpeed : 1));
       if (d > 1) { p.x = Math.min(W, Math.max(0, p.x + (dx / d) * s)); p.y = Math.min(H, Math.max(0, p.y + (dy / d) * s)); }
@@ -112,7 +118,7 @@ export class Game {
       }
     }
     for (const a of live) for (const b of live) {              // predator eats prey on contact (tail-bites/HP: Task 14+)
-      if (this.rules.peaceful || a === b || !a.alive || !b.alive || this.rules.invulnerable || b.invulnUntilTick > this.tick || a.invulnUntilTick > this.tick) continue;
+      if (this.rules.peaceful || a === b || !a.alive || !b.alive || this.rules.invulnerable || b.god || b.invulnUntilTick > this.tick || a.invulnUntilTick > this.tick) continue;
       if (relation(a.prog.tier, b.prog.tier) === "prey" && Math.hypot(a.x - b.x, a.y - b.y) < this.radiusFor(a) * 0.8 + this.radiusFor(b) * 0.2) {
         this.award(a, killReward(b.prog)); a.kills++; b.alive = false; b.deathReason = 1; b.keptXp = respawn(b.prog).xp; this.events.push({ type: "killed", killer: a.id, victim: b.id });
       }
@@ -153,7 +159,7 @@ export class Game {
   /** After death the client sees the death screen; pressing Play calls play(). The kept-XP rule lives in gameplay `respawn`. */
   respawnPreview(id: number) { const e = this.players.get(id); return e ? respawn(e.prog) : null; }
 
-  private award(p: Entity, xp: number) { xp *= this.rules.xpMultiplier; const before = p.prog.pendingChoices; gainXp(p.prog, xp); if (p.bot && p.prog.pendingChoices) { const c = p.prog.pendingChoices.find(CLIENT_COMPATIBLE) ?? p.prog.pendingChoices[0]; chooseUpgrade(p.prog, c); p.name = p.prog.name; return; } if (!before && p.prog.pendingChoices) this.events.push({ type: "levelup", id: p.id, choices: p.prog.pendingChoices }); }
+  award(p: Entity, xp: number, raw = false) { if (!raw) xp *= this.rules.xpMultiplier; const before = p.prog.pendingChoices; gainXp(p.prog, xp); if (p.bot && p.prog.pendingChoices) { const c = p.prog.pendingChoices.find(CLIENT_COMPATIBLE) ?? p.prog.pendingChoices[0]; chooseUpgrade(p.prog, c); p.name = p.prog.name; return; } if (!before && p.prog.pendingChoices) this.events.push({ type: "levelup", id: p.id, choices: p.prog.pendingChoices }); }
   private eatFood(f: FoodItem) { this.food.delete(f.id); const biome = biomeAt(this.world, f.x, f.y) ?? "land"; if (this.env.foodEnabled && (this.env.biomeFoodMul[biome] ?? 1) > 0) this.foodRespawn.push({ atTick: this.tick + Math.round(this.env.foodRespawnSeconds * TICK_HZ), type: f.type, biome }); const k = `${f.x / 200 | 0},${f.y / 200 | 0}`; this.grid.set(k, (this.grid.get(k) ?? []).filter(i => i !== f.id)); }
   private spawnOne(type: string, biome: string) {
     const b = this.world.biomes.find(x => x.biome === biome); if (!b) return;

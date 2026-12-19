@@ -40,10 +40,10 @@ export function buildTick(game: Game, e: Entity, s: Session): Buffer[] {
   if (s.menuOpen && !e.prog.pendingChoices) { out.push(encodeUpgradeMenu(5, 0, [])); s.menuOpen = false; }
 
   const added: NewObj[] = [], updated: UpdObj[] = [], visible = new Set<number>();
-  const animalObj = (id: number, name: string, type: number, x: number, y: number, rad: number, hide = false) => {
+  const animalObj = (id: number, name: string, type: number, x: number, y: number, rad: number, hide = false, hp = 100, god = false) => {
     visible.add(id);
     if (!s.known.has(id)) added.push({ id, otype: OTYPE.animal, x, y, rad, animal: { type, name } });
-    else updated.push({ id, x, y, rad, animal: { name, angleDeg: 0, biome: 0, flags: { invincible: id === e.id && e.invulnUntilTick > game.tick }, type } });
+    else updated.push({ id, x, y, rad, hpPct: hp < 100 ? Math.max(0, Math.round(hp)) : undefined, animal: { name, angleDeg: 0, biome: 0, flags: { invincible: god || (id === e.id && e.invulnUntilTick > game.tick) }, type } });
     void hide;
   };
   for (const o of game.statics) {
@@ -51,7 +51,7 @@ export function buildTick(game: Game, e: Entity, s: Session): Buffer[] {
     visible.add(o.id); if (!s.known.has(o.id)) added.push({ id: o.id, otype: o.otype, x: o.x, y: o.y, rad: o.rad, rect: o.rect, riverSpec: o.riverSpec });
   }
   for (const f of game.foodNear(e.x, e.y, R * VIEW_HYSTERESIS)) { if (!s.known.has(f.id) && !near(f.x, f.y)) continue; const ot = FOOD_OTYPE[f.type]; if (!ot) continue; visible.add(f.id); if (!s.known.has(f.id)) added.push({ id: f.id, otype: ot, x: f.x, y: f.y, rad: 12 }); }
-  for (const p of game.players.values()) if (p.alive && (p.id === e.id || near(p.x, p.y, 0, p.id))) animalObj(p.id, p.name, clientAnimalId(p.prog.name) ?? 1, p.x, p.y, game.radiusFor(p));
+  for (const p of game.players.values()) if (p.alive && (p.id === e.id || near(p.x, p.y, 0, p.id))) animalObj(p.id, p.name, clientAnimalId(p.prog.name) ?? 1, p.x, p.y, game.radiusFor(p), false, p.hp, !!p.god);
   for (const c of game.ai) if (near(c.x, c.y, 0, 1_000_000_000 + c.id)) animalObj(1_000_000_000 + c.id, "", AI_CLIENT_ID[c.type] ?? 45, c.x, c.y, radiusOf(2));
   const removed = [...s.known].filter(id => !visible.has(id)).map(id => ({ id }));
   s.known = visible;

@@ -34,6 +34,18 @@ export function createControl(srv: GameServer, secret: string): http.Server {
       if (key === "POST /food/clear") return send(200, sb.clearFood(b));
       if (key === "POST /food/rescatter") return send(200, sb.rescatterFood());
       if (key === "POST /ai/population") return send(200, sb.setAiPopulation(b.perBiome));
+      if (key === "GET /audit") return send(200, { audit: sb.audit });
+      if (key === "POST /command") return send(200, { result: sb.command(b.line) });
+      if (key === "GET /player") return send(200, sb.playerInfo(Number(u.searchParams.get("id"))));
+      if (key === "POST /player/xp") return send(200, sb.setXp(b.id, b));
+      if (key === "POST /player/health") return send(200, sb.setHealth(b.id, b.hp));
+      if (key === "POST /player/heal") return send(200, sb.heal(b.id));
+      if (key === "POST /player/kill") return send(200, sb.kill(b.id));
+      if (key === "POST /player/revive") return send(200, sb.revive(b.id));
+      if (key === "POST /player/god") return send(200, sb.setGod(b.id, b.on));
+      if (key === "POST /player/freeze") return send(200, sb.setFrozen(b.id, b.on));
+      if (key === "POST /player/teleport") return send(200, sb.teleport(b.id, b));
+      if (key === "POST /player/kick") return send(200, sb.kick(b.id));
       send(404, { error: "not_found" });
     } catch (e) { if (e instanceof SandboxError) return send(e.status, { error: e.message }); if (e instanceof SyntaxError) return send(400, { error: "bad_json" }); console.error(e); send(500, { error: "internal" }); }
   });

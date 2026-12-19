@@ -31,12 +31,22 @@ assert.equal((await (await ctl("POST", "/animal/select", { id: me0.id, animal: "
 assert.equal((await ctl("POST", "/animal/evolve", { id: me0.id })).status, 200); assert.equal((await ctl("POST", "/animal-config", { animal: "Mouse", speedMul: 2 })).status, 200);
 assert.deepEqual(await (await ctl("POST", "/despawn", { all: true })).json(), { removed: 3 });
 
+// Task 22: player administration on the live WebSocket player
+const got = []; ws.on("message", d => got.push(Buffer.from(d))); const pid = (await me()).id;
+assert.equal((await (await ctl("POST", "/command", { line: `xp ${pid} =149` })).json()).result.xp, 149);
+assert.deepEqual((await (await ctl("POST", "/player/teleport", { id: pid, x: 3000, y: 2500 })).json()), { id: pid, x: 3000, y: 2500 }); await sleep(300); assert.ok(Math.abs((await me()).x - 3000) < 5, "stays where teleported");
+assert.equal((await (await ctl("POST", "/player/god", { id: pid, on: true })).json()).god, true); assert.equal((await ctl("POST", "/player/god", { id: pid, on: "x" })).status, 400);
+assert.equal((await ctl("POST", "/player/kill", { id: pid })).status, 200); await until(() => got.some(b => b[0] === 14), 3000);
+assert.equal((await (await ctl("POST", "/player/revive", { id: pid })).json()).alive, true);
+assert.ok((await (await ctl("GET", "/audit")).json()).audit.length >= 5); assert.equal((await ctl("POST", "/command", { line: "bogus 1" })).status, 400);
 // Task 21: world administration over HTTP
 const wi = await (await ctl("GET", "/world")).json(); assert.equal(wi.config.width, 9000); assert.ok(wi.food.total > 1000);
 assert.equal((await ctl("POST", "/environment", { foodRespawnSeconds: 5, mudSpeed: 0.4 })).status, 200); assert.equal((await ctl("POST", "/environment", { bogus: 1 })).status, 400);
 assert.equal((await (await ctl("POST", "/food/spawn", { type: "banana", count: 5, x: 4500, y: 4000 })).json()).spawned, 5);
 assert.equal((await (await ctl("POST", "/biome/food", { biome: "arctic", multiplier: 0 })).json()).multiplier, 0); assert.equal(Object.keys((await (await ctl("GET", "/world")).json()).food.byBiome).includes("arctic"), false);
-assert.equal((await ctl("POST", "/world/generate", { width: 6000, height: 5000, seed: 21, desert: false })).status, 200); await new Promise(r => ws.on("close", r));
+assert.equal((await ctl("POST", "/player/kick", { id: pid })).status, 200); await new Promise(r => ws.on("close", r)); await sleep(100);
+const ws2 = new WebSocket("ws://127.0.0.1:7030"); await new Promise(r => ws2.on("open", r));
+assert.equal((await ctl("POST", "/world/generate", { width: 6000, height: 5000, seed: 21, desert: false })).status, 200); await new Promise(r => ws2.on("close", r));
 const w2 = await (await ctl("GET", "/world")).json(); assert.deepEqual([w2.config.width, w2.config.height, w2.config.seed, w2.config.desert], [6000, 5000, 21, false]); assert.equal(w2.environment.mudSpeed, 0.4);
 assert.equal((await ctl("POST", "/reset", { seed: 11 })).status, 200); await sleep(100); await new Promise(r => setTimeout(r, 50)); assert.equal((await st()).seed, 11); new Promise(r => ws.on("close", r)); assert.equal((await st()).seed, 11);
 kids.forEach(k => k.kill("SIGTERM")); await sleep(1500); kids.forEach(k => k.kill()); console.log("sandbox-integration OK");
