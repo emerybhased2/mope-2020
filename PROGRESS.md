@@ -28,9 +28,9 @@
 | 22 | Sandbox player admin | **Done** — XP, health (display), kill/revive, god, freeze, teleport, kick, text commands, audit log; 41 server tests + integration. `docs/TASK-22-SANDBOX-PLAYERS.md` |
 | 23 | Sandbox settings | **Done** (abilities stored, not enforced) — unified validated settings document, presets, autosave/restore, gameplay/animal/food/server tunables; 49 server tests + integration. `docs/TASK-23-SANDBOX-SETTINGS.md` |
 | 24 | Admin dashboard | **Done** — `admin-dashboard/`: authenticated web UI over master, region manager, account server and sandbox control APIs (servers, instances, sandbox, accounts, audit); account-server admin API + bans; 6 unit tests + real-browser integration. `docs/TASK-24-DASHBOARD.md` |
-| 25 | Testing & CI | **Done** — `npm run test:all` (5 TS unit suites + Python tools + 11 integration suites incl. real Chromium), GitHub Actions workflow; see docs/TASK-25-30-RELEASE.md |
-| 26 | Load test & optimisation | **Done** — `tests/load-test.mjs`; 100 bots avg 13.4 ms/tick of 40 ms; tick metrics; leaderboard/grid optimisations |
-| 27 | Docker | **Written, not built here** — Dockerfile, compose, .dockerignore, .env.example; no Docker daemon in this environment (CI `docker` job will verify) |
-| 28 | Sevalla deployment | **Documented, not deployed** — per-service env/ports guide; entrypoint verified by `tests/deploy-smoke.mjs`; nothing was deployed |
-| 29 | Hardening | **Done** — env check refuses weak secrets/wildcard CORS/insecure cookie; web server traversal/NUL fix; non-root container |
-| 30 | Final release | **Done** — README + release notes (docs/TASK-25-30-RELEASE.md); remaining gaps listed honestly |
+| 25 | Testing | **Done** — `npm run test:all` (5 TS unit suites + Python tools + 11 integration suites incl. real Chromium); GitHub Actions workflow (not yet run on GitHub) |
+| 26 | Load testing | **Done** — `tests/load-test.mjs`; 100 bots avg 13.4 ms/tick of the 40 ms budget, 0 overruns |
+| 27 | Optimization | **Done** — tick-timing metrics, leaderboard computed once per broadcast, numeric spatial-hash keys, packet rate limit |
+| 28 | Deployment work (hardening/config) | **Done** — env checks refuse weak secrets/wildcard CORS/insecure cookie, config.js generated from env, web server traversal/NUL fix, entrypoint verified by `tests/deploy-smoke.mjs` |
+| 29 | Docker + Sevalla deployment | **Written, not built/deployed** — Dockerfile, compose, `.env.example`, per-service Sevalla guide; no Docker daemon here, nothing deployed (Sevalla API reachable) |
+| 30 | Final release | **Done (docs)** — README, release notes (docs/TASK-25-30-RELEASE.md); gaps listed honestly |

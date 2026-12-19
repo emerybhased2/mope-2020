@@ -1,16 +1,15 @@
 # Tasks 25–30 — testing, performance, Docker, Sevalla, hardening, release
 
-The master prompt's exact wording for 25–30 was not available; these were built from its outline
-(testing, optimisation, Docker/Sevalla deployment, final release). Mapping used:
+Confirmed scope: 25–28 = testing, optimisation and deployment work; 29–30 = Docker/Sevalla deployment and the final release. Mapping used:
 
 | Task | Scope | Deliverable |
 |---|---|---|
-| 25 | Unified test suite + CI | `npm run test:all` → `tests/run-all.mjs` (5 TS unit suites, Python tool tests, 11 Chromium/integration suites); `.github/workflows/ci.yml` |
-| 26 | Load testing & optimisation | `tests/load-test.mjs`, tick-timing metrics (`GameServer.perf`, env `METRICS_INTERVAL`), leaderboard computed once per broadcast, numeric spatial-hash keys |
-| 27 | Docker | `Dockerfile` (multi-stage, non-root, one image / six services), `docker-compose.yml`, `.dockerignore`, `.env.example` |
-| 28 | Sevalla deployment | this file §Sevalla; `deploy/entrypoint.sh`, `deploy/web.mjs` (config.js generated from env) |
-| 29 | Production hardening | `deploy/check-env.mjs` (refuses weak/default secrets, wildcard CORS, insecure dashboard cookie), web-server traversal/NUL fixes, rate limits (Tasks 15/18) |
-| 30 | Final release | README, this document, PROGRESS.md, honest status of unrecoverable data |
+| 25 | Testing | `npm run test:all` → `tests/run-all.mjs`; `.github/workflows/ci.yml` |
+| 26 | Load testing | `tests/load-test.mjs` |
+| 27 | Optimisation | tick metrics (`GameServer.perf`, `METRICS_INTERVAL`), leaderboard once per broadcast, numeric grid keys |
+| 28 | Deployment work | `deploy/check-env.mjs`, `deploy/web.mjs` (config.js from env), `deploy/entrypoint.sh`, `tests/deploy-smoke.mjs` |
+| 29 | Docker + Sevalla | `Dockerfile`, `docker-compose.yml`, `.env.example`, §Sevalla below (written; not built or deployed) |
+| 30 | Final release | README, this document, PROGRESS.md |
 
 ## Verified vs not verified
 * **Verified here:** all test suites (`npm run test:all`), `tests/deploy-smoke.mjs` which runs `deploy/entrypoint.sh` exactly as the container does (`APP_DIR=repo`): unsafe configs are refused, web server + generated `config.js`, account + master + region manager (spawning a normal and a sandbox game server that registers with master) + dashboard.
