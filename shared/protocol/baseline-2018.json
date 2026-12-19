@@ -1,0 +1,41 @@
+{
+  "_about": "Facts read directly from original/baseline-2018-client/client.js (Arquivo 2018-04-21, sha256 ffcf5503...). NOT verified against any 2020 client (none exists). 'reads'/'writes' are the first-level field sequence only; branches inside opcodes 2, 14, 18, 23 are not yet decoded (Task 14).",
+  "transport": {
+    "gameWs": {"ws": 7020, "wss": 7021, "binaryType": "arraybuffer"},
+    "masterWs": {"host": "master1.mope.io", "ws": 7500, "wss": 7501},
+    "byteOrder": "big-endian (DataView get*/ set* with littleEndian=false)",
+    "string": "u16 length N, then N bytes; the 2018 reader DROPS the last byte (expects a terminator inside N); text is UTF-8 via decodeURIComponent(escape())",
+    "protocolVersion": "client reloads the page if server reports > 209; logs 'Old server version' if < 209 and continues",
+    "serverList": "hard-coded in client; master server only supplies player counts",
+    "ping": "client sends [255] on game port, expects [255] echoed; averages 3 round-trips to pick the best server"
+  },
+  "masterProtocol": {
+    "c2s": {"200": []},
+    "s2c": {"100": ["u32 totalPlayers", "u16 count", "count x {u32 ipv4, u16 players (60000 = unknown)}"]}
+  },
+  "s2c": {
+    "1":   {"name": "serverInfo", "reads": ["u16 players", "u16 serverVersion"]},
+    "2":   {"name": "spawnResult", "reads": ["u8 status(1=ok,0=full,..)", "u8 mode(2=spectate)", "u16", "u16", "u8 gameMode", "u16 camX/4", "u16 camY/4", "u16 zoom/1000", "...(own-animal block H(e))"], "partial": true},
+    "4":   {"name": "worldUpdate", "reads": ["u16 camX/4", "u16 camY/4", "u16 zoom/1000", "u8 flagBits(ability/dive)", "..."], "partial": true},
+    "8":   {"name": "leaderboard", "reads": ["u16 ownRank", "u8 count", "count x {u16 rank, string name, u32 score}"]},
+    "10":  {"name": "unknown10", "reads": ["u16"]},
+    "14":  {"name": "death", "reads": ["u8 reason", "u32 ...", "..."], "partial": true},
+    "18":  {"name": "animalChanged", "reads": ["u8", "u8", "u32", "u32", "u8 x8", "..."], "partial": true},
+    "19":  {"name": "chat", "reads": ["u32 entityId", "string message"]},
+    "23":  {"name": "message", "reads": ["u8 kind", "string"], "partial": true},
+    "24":  {"name": "upgradeMenu", "reads": ["u8 mode(0,1;5=close)", "u8 timeoutSec", "u8 count", "count x {u8 a, u8 b}"]},
+    "25":  {"name": "countdownTimer", "reads": ["u8 isSecondary", "u8 tenthsOfSecond"]},
+    "255": {"name": "ping", "reads": []}
+  },
+  "c2s": {
+    "2":  {"name": "spawn", "writes": ["u8", "string name", "u16", "u16", "u8"]},
+    "5":  {"name": "movement", "writes": ["u8", "i16", "i16", "i16"]},
+    "17": {"name": "resize", "writes": ["u8", "u16 w", "u16 h"]},
+    "19": {"name": "chat", "writes": ["u8", "string"]},
+    "20": {"name": "abilityW", "writes": ["u8", "u8"]},
+    "21": {"name": "boost", "writes": ["u8", "u8"]},
+    "24": {"name": "upgradeChoice", "writes": ["u8", "u8"]},
+    "28": {"name": "abilitySecondary", "writes": ["u8"]},
+    "255": {"name": "ping", "writes": []}
+  }
+}
