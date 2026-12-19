@@ -22,5 +22,14 @@ const me = async () => (await st()).players.find(p => p.alive);
 await until(me); const p0 = await me(); ws.send(Buffer.from([5, 0x23, 0x28, 0x0f, 0xa0, 0, 0])); await until(async () => Math.abs((await me()).x - p0.x) > 20);
 await ctl("POST", "/pause"); await sleep(200); const a = await me(); await sleep(600); const b = await me(); assert.equal(a.x, b.x, "paused world does not move"); assert.equal((await st()).rules.paused, true);
 await ctl("POST", "/resume"); await until(async () => (await me()).x !== b.x);
+// Task 20: animals over the control API, visible to the live player
+const list = (await (await ctl("GET", "/animals")).json()).animals; assert.ok(list.some(a => a.name === "Mouse" && a.xpToEvolve === 150));
+const me0 = await me(); const sp = await (await ctl("POST", "/spawn", { animal: "Rabbit", count: 3, near: me0.id, behavior: "idle" })).json(); assert.equal(sp.spawned.length, 3);
+assert.equal((await ctl("POST", "/spawn", { animal: "Nope" })).status, 400);
+assert.equal((await st()).players.filter(p => p.bot && p.animal === "Rabbit").length, 3);
+assert.equal((await (await ctl("POST", "/animal/select", { id: me0.id, animal: "Rabbit" })).json()).tier, 2); assert.equal((await me()).animal, "Rabbit");
+assert.equal((await ctl("POST", "/animal/evolve", { id: me0.id })).status, 200); assert.equal((await ctl("POST", "/animal-config", { animal: "Mouse", speedMul: 2 })).status, 200);
+assert.deepEqual(await (await ctl("POST", "/despawn", { all: true })).json(), { removed: 3 });
+
 assert.equal((await ctl("POST", "/reset", { seed: 11 })).status, 200); await new Promise(r => ws.on("close", r)); assert.equal((await st()).seed, 11);
 kids.forEach(k => k.kill("SIGTERM")); await sleep(1500); kids.forEach(k => k.kill()); console.log("sandbox-integration OK");
