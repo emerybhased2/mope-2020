@@ -8,4 +8,4 @@ s.start().then(() => {
   if (env.MASTER_URL) reg = startRegistration({ url: env.MASTER_URL, secret: env.MASTER_SECRET ?? "", id: env.SERVER_ID ?? "local-1", name: env.SERVER_NAME ?? env.SERVER_ID ?? "Local 1",
     region: env.SERVER_REGION ?? "USA-East", host: env.PUBLIC_HOST ?? "localhost", port: s.port, wssPort: Number(env.WSS_PORT ?? 7021), capacity: Number(env.MAX_PLAYERS ?? 100) }, () => s.connectionCount);
 });
-for (const sig of ["SIGINT", "SIGTERM"] as const) process.on(sig, async () => { await reg?.stop(); await s.stop(); process.exit(0); });
+for (const sig of ["SIGINT", "SIGTERM"] as const) process.on(sig, async () => { const t0 = Date.now(); await reg?.stop(); await Promise.race([s.stop(), new Promise(r => setTimeout(r, 2000))]); process.exit(0); /* lingering raw TCP sockets must not block shutdown */ });
