@@ -1,0 +1,13 @@
+{
+ "1": "u16 u16",
+ "2": "u8 IF{u8 u16 u16 u8 u16 u16 u16 H(LOOP{u16 u16 u16} u16 LOOP{u16 u16 u16 u16} u16 LOOP{u8 u16 u16} u16 LOOP{u8 u8 u8} u16 LOOP{u8 u8 u8} u16 LOOP{u8 u8 u8} u16 LOOP{u8 u8 u8} u16 LOOP{u8 u8 u8} u16 LOOP{u8 u8} u16 LOOP{u8 u8})}",
+ "4": "R(u16 u16 u16 u8 IF{u8 IF{u8} u8 u32 u8} u16 LOOP{u8 u32 u16 u16 u16} u16 LOOP{u32} u16 LOOP{u32})",
+ "8": "u16 u8 LOOP{u16 str u32}",
+ "10": "u16",
+ "14": "u8 u32",
+ "18": "u8 u8 u32 u32 u8 LOOP{u8} u8 LOOP{u8} u8 LOOP{u8} u8 LOOP{u8}",
+ "19": "u32 IF{str}",
+ "23": "u8 IF{SW{255:str}}",
+ "24": "u8 IF{u8 u8 LOOP{u8 u8}}",
+ "25": "u8 u8"
+}
