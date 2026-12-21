@@ -75,12 +75,22 @@ export function encodeSpawnResult(ok: boolean, msg = ""): Buffer { return new Wr
 
 export interface MapInfo {
   width: number; height: number; ocean: [number, number]; snow: [number, number]; desert: [number, number]; land: [number, number];
+  /** minimap decorations in world units (rect = centre + size, circle = centre + radius); missing = none */
+  rivers?: { x: number; y: number; w: number; h: number }[]; lakes?: { x: number; y: number; r: number }[]; mud?: { x: number; y: number; r: number }[];
 }
 /** s2c 3: join/respawn state + the minimap description (client a0_0x6dfe91). Minimap decoration groups are written empty. */
 export function encodeMap(o: { spectating: boolean; map: MapInfo; gameMode: number; camX: number; camY: number; zoom: number }): Buffer {
   const m = o.map, w = new Writer().u8(OP2020.MAP).u8(o.spectating ? 1 : 0).u16(m.width).u16(m.height).u8(o.gameMode).u16(o.camX * 4).u16(o.camY * 4).u16(o.zoom * 1000);
   w.u16(m.ocean[0]).u16(m.ocean[1]).u16(m.snow[0]).u16(m.snow[1]).u16(m.desert[0]).u16(m.desert[1]).u16(m.land[0]).u16(m.land[1]);
-  for (let i = 0; i < 12; i++) w.u16(0);   // 12 minimap decoration groups (lake rects, mud, hills, ... trees, river rects), each u16 count + entries
+  // 12 minimap groups (client a0_0x6dfe91). 1 water rects `u16 w,h,cx,cy` (world units); 2 `u8 r/5,u16 x,u16 y`; 3 lakes / 4 mud / 5 ice / 6 / 7 `u8 x,u8 y,u8 r/5` (x,y in 1/200 of the map);
+  // 8 / 9 `u8 x,u8 y` fixed-size dots; 10 / 11 like 3; 12 forest rects like 1. Rivers go to 1, lakes to 3, mud to 4; the rest stay empty.
+  const cell = (v: number, size: number) => Math.max(0, Math.min(255, Math.round(v / size * 200))), rad = (r: number) => Math.max(0, Math.min(255, Math.round(r / 5)));
+  const rivers = m.rivers ?? [], lakes = m.lakes ?? [], mud = m.mud ?? [];
+  w.u16(rivers.length); for (const r of rivers) w.u16(r.w).u16(r.h).u16(r.x).u16(r.y);
+  w.u16(0);
+  w.u16(lakes.length); for (const c of lakes) w.u8(cell(c.x, m.width)).u8(cell(c.y, m.height)).u8(rad(c.r));
+  w.u16(mud.length); for (const c of mud) w.u8(cell(c.x, m.width)).u8(cell(c.y, m.height)).u8(rad(c.r));
+  for (let i = 0; i < 8; i++) w.u16(0);
   return w.done();
 }
 export const encodeAlive = () => Buffer.from([OP2020.ALIVE]);

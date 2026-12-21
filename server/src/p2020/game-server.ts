@@ -27,7 +27,7 @@ export class GameServer2020 {
   private mapInfo(): MapInfo {
     const w = this.game.world, W = w.config.width, H = w.config.height, b = (k: string) => w.biomes.find(x => x.biome === k);
     const dim = (k: string): [number, number] => { const r = b(k); return r ? [Math.round(r.w), Math.round(r.h)] : [0, 0]; };
-    return { width: W, height: H, ocean: dim("ocean"), snow: dim("arctic"), desert: dim("desert"), land: dim("land") };
+    return { width: W, height: H, ocean: dim("ocean"), snow: dim("arctic"), desert: dim("desert"), land: dim("land"), rivers: w.rivers, lakes: w.lakes, mud: w.mud };
   }
   private onConnect(ws: WebSocket) {
     if (this.conns.size >= (this.o.maxPlayers ?? 50)) { ws.send(Buffer.from([102, 0, 0])); ws.close(); return; }

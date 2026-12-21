@@ -46,7 +46,7 @@ Gameplay opcodes not listed (11,16,19,23,25,56,58,59 …) are tabulated in `docs
 
 ### Minimap block (op 3, after the camera)
 `8×u16`: oceanW, oceanH, snowW, snowH, desertW, desertH, landW, landH; then 12 groups, each `u16 count` + entries:
-1 lake rects `4×u16`; 2 `{u8 r/5, u16 x, u16 y}`; 3–7 `{u8 x, u8 y, u8 r/5}` (x,y in 1/200 of the map); 8–9 `{u8 x, u8 y}`; 10–11 `{u8,u8,u8}`; 12 river/forest rects `4×u16`. Empty groups are valid [verified].
+1 lake rects `4×u16`; 2 `{u8 r/5, u16 x, u16 y}`; 3–7 `{u8 x, u8 y, u8 r/5}` (x,y in 1/200 of the map); 8–9 `{u8 x, u8 y}`; 10–11 `{u8,u8,u8}`; 12 river/forest rects `4×u16`. Empty groups are valid [verified]. Group meanings/colours from the client: 1 water rects (`u16 w,h,cx,cy` world units), 2 orange circles `u8 r/5,u16 x,u16 y`, 3 blue (lakes), 4 brown #907A33 (mud), 5 ice #7BB7BB, 6 green, 7 sand #A89937, 8 red dots r=40, 9 blue dots r=50, 10 olive, 11 teal, 12 dark-green rects. Both servers fill 1 (rivers), 3 (lakes) and 4 (mud) from the world [verified in a screenshot]; the rest stay empty.
 
 ### World update (op 4)
 Header: `u16 camX*4, u16 camY*4, u16 zoom*1000`; BitGroup `{admin overlay, [2 more bits if set], hasKingOfArena}` (+ `u32 id, u16 x*4, u16 y*4`); `u8 n` × `{u16 x*4, u16 y*4, u8 inHole}`; `u8 flags`

@@ -50,6 +50,12 @@ class P2020ParityTest {
         assertNull(Codec2020.foodOType("plankton", Wire.FOOD_OTYPE)); assertNull(Codec2020.foodOType("mushroom_bush", Wire.FOOD_OTYPE));
         assertEquals(List.of(82, 90, 91, 92, 93, 95, 96, 97), Codec2020.DESERT_FOOD_OTYPE.values().stream().sorted().toList());
     }
+    @Test void minimapDecorations() {
+        var mi = new MapInfo(14000, 12000, new int[] { 800, 3600 }, new int[] { 1800, 700 }, new int[] { 1500, 600 }, new int[] { 3000, 2500 },
+            List.of(new io.mope2020.world.Shapes.River(7000, 3621.6, 6664, 240, 0)), List.of(new io.mope2020.world.Shapes.Circle(4143.87, 6872.04, 297.58)),
+            List.of(new io.mope2020.world.Shapes.Circle(8876.33, 4984.9, 121.04), new io.mope2020.world.Shapes.Circle(13990, 11990, 9000)));
+        same("mapDeco", Codec2020.encodeMap(false, mi, 0, 1, 2, 1));
+    }
     @Test void chat() {
         same("chat", Codec2020.encodeChat(17763, "h\u00e9llo"));
         assertEquals(g.get("sanitized").asText(), Codec2020.sanitizeChat("  hi <b>there</b>\u0007 " + "x".repeat(100)));

@@ -42,7 +42,7 @@ public final class GameServer2020 {
     private MapInfo mapInfo() {
         var w = game.world; var cfg = w.config();
         java.util.function.Function<Biome, int[]> dim = k -> { var r = w.biome(k); return r == null ? new int[] { 0, 0 } : new int[] { (int) Math.round(r.w()), (int) Math.round(r.h()) }; };
-        return new MapInfo(cfg.width(), cfg.height(), dim.apply(Biome.OCEAN), dim.apply(Biome.ARCTIC), dim.apply(Biome.DESERT), dim.apply(Biome.LAND));
+        return new MapInfo(cfg.width(), cfg.height(), dim.apply(Biome.OCEAN), dim.apply(Biome.ARCTIC), dim.apply(Biome.DESERT), dim.apply(Biome.LAND), w.rivers(), w.lakes(), w.mud());
     }
 
     public final class Handler implements Listener.AutoDemanding {
