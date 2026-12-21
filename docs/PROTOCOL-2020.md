@@ -100,7 +100,10 @@ Update: `u16 x*4, u16 y*4, u32 rad*10, u8 specType`, (non-animals, non-14: `u8 s
 * **Invites arrive in the op 4 header**, not in their own packet: BitGroup bit 2 = `can1v1` (shows the 1v1 button), then `u8 ?`, `u8 n` × `{u8 id, str requestee, u8 aniType, u8 wins, u8 rank, u8 kills, u16 seconds*100}`. The client draws a "1v1 REQUEST" panel with Accept/Reject/Ignore.
 * **c2s 52** `u8 0` = ask for a 1v1 (ignored if `disable1v1Button`). **c2s 53** `u8 action (1 accept, 0 reject, 2 ignore), u8 requestId`. **c2s 56** (no body) = BACK button of spectate mode.
 * **s2c 56** `u8 on` toggles spectate mode (banner "SPECTATE MODE" + BACK button). **s2c 58** `u8 fontSize, str text` = banner for 3.5 s. **s2c 59** `u8 type` opens a custom player interface; a second 59 while one is open closes it. Type 1 "APEX KILLS": `u8 seconds, 13 × u8 animalId`; types 2/3 "CHOOSE MAIN/PASSIVE ABILITY": `u8 seconds, u8 selected, 3 × u8`.
-* Our engine has no 1v1 arena: both servers encode these packets (golden-parity tested) and answer c2s 52 with a banner "1v1 arenas are not available"; invites are never issued.
+* **Gameplay (both servers, `server/src/arena1v1.ts` / `Arena1v1.java`, verified with the real client)**: c2s 52 challenges the nearest free player within view radius -> that player gets an invite in the op 4 header
+  (15 s, panel "1v1 REQUEST" with Accept/Reject/Ignore) plus an s2c 58 banner -> accept (c2s 53 `1, id`) moves both to the middle of the land biome, 250 px apart, with full HP and untouchable by others;
+  contact damage each tick (0.5 x tier ratio x facing 0.3..1.3, so aiming matters) until one is at 0 HP or 60 s pass (more HP wins, tie = draw) -> both are put back where they were with full HP and 3 s of protection;
+  the winner's win counter rises (animal update `wins`, shown by the client) and animals in a match carry the `isInArena` flag. Reject/ignore/expiry just drop the invite; leaving or dying ends a match.
 
 ## Per-animal extras (secondary types) [decoded from each class's readCustomData_*; verified for desync with an independent reader]
 

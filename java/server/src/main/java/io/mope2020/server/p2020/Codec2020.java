@@ -84,7 +84,7 @@ public final class Codec2020 {
         else if (o.otype == 70) w.u8(o.species);
         if (o.otype == 2) { AnimalNew a = o.animal; w.string(a.nick).u8(a.species).u8(a.subSpecies).u8(a.premiumSkin).u8(a.skinTheme); if (gameMode == 3) w.u8(0); zeros(w, ANIMAL_EXTRA_NEW.get(o.secondary)); }
     }
-    public record AnimalUpd(double angle, int biome, Set<String> flags) {}
+    public record AnimalUpd(double angle, int biome, Set<String> flags, int wins) { public AnimalUpd(double angle, int biome, Set<String> flags) { this(angle, biome, flags, 0); } }
     /** hp < 0: not sent; angle NaN: not sent. */
     public record UpdObj(long id, int otype, int secondary, double x, double y, double rad, int hp, boolean hurt, double angle, AnimalUpd animal) {}
     public static void writeUpdObj(Writer w, UpdObj o) {
@@ -96,7 +96,7 @@ public final class Codec2020 {
             double deg = (((a.angle + 90) % 360) + 360) % 360;
             w.u8(0).u8(0).u8(Math.floor(deg / 2 + 0.5)).u32(0); g.write(w);
             if (a.flags.contains("isDevMode")) w.u8(0);
-            w.u8(0).u8(0);
+            w.u8(a.wins).u8(0);
             if (a.flags.contains("statue")) w.u8(0); if (a.flags.contains("constricted")) w.u8(0); if (a.flags.contains("webStuck")) w.u8(0); if (a.flags.contains("dirty")) w.u8(0); if (a.flags.contains("virusInfection")) w.u8(0);
             w.u32(0).u16(0); if (a.flags.contains("zombieInfection")) w.u8(0);
             extraUpd(w, o.secondary, a.flags);

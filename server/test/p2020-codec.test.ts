@@ -61,3 +61,21 @@ test("food oTypes on the 2020 wire: shared ids <= 70 pass through, desert foods 
   assert.equal(foodOType2020("plankton", FOOD_OTYPE), undefined); assert.equal(foodOType2020("mushroom_bush", FOOD_OTYPE), undefined);
   assert.deepEqual(Object.values(DESERT_FOOD_OTYPE_2020).sort((a, b) => a - b), [82, 90, 91, 92, 93, 95, 96, 97]);
 });
+
+test("1v1 duel: request -> invite in the header -> accept -> fight -> winner banner, wins counter, both returned", async () => {
+  const gs = new GameServer2020({ port: 0, host: "127.0.0.1", netEvery: 1 }); await gs.start(); const w16 = (n: number) => [n >> 8, n & 255];
+  const mk = async (name: string) => { const ws = new WebSocket(`ws://127.0.0.1:${gs.port}`); const banners: string[] = []; const known = new Map(); const errs: string[] = [];
+    ws.on("message", (d: Buffer) => { const b = new Uint8Array(d); if (b[0] === 58) banners.push(Buffer.from(b.subarray(4, 3 + ((b[2] << 8) | b[3]))).toString()); if (b[0] === 4) { try { parseWorld(b, ANIMAL_EXTRA_NEW, {}, known); } catch (e) { errs.push((e as Error).message); } } });
+    await new Promise(r => ws.on("open", r)); ws.send(Buffer.from([1, 0, 0, 0, 1, 5, 66, 186, 55, 0, 0])); ws.send(Buffer.from([2, 0, ...w16(name.length), ...Buffer.from(name), ...w16(1280), ...w16(720), 0])); return { ws, banners, errs }; };
+  const a = await mk("alice"), b = await mk("bobby"); await new Promise(r => setTimeout(r, 500));
+  const ents = [...gs.game.players.values()]; const ea = ents.find(p => p.name === "alice")!, eb = ents.find(p => p.name === "bobby")!; eb.x = ea.x + 200; eb.y = ea.y; eb.invulnUntilTick = 0; ea.invulnUntilTick = 0;
+  a.ws.send(Buffer.from([52, 0])); await new Promise(r => setTimeout(r, 400));
+  assert.ok(b.banners.some(t => /challenges you/.test(t)), "bobby was told: " + b.banners.join("|")); const inv = gs.arena.invites[0]; assert.equal(inv?.to, eb.id);
+  b.ws.send(Buffer.from([53, 1, inv.id])); await new Promise(r => setTimeout(r, 300));
+  assert.ok(gs.arena.matchOf(ea.id), "match started"); assert.ok(a.banners.some(t => /FIGHT/.test(t)));
+  eb.x = ea.x + 5; eb.y = ea.y; eb.tx = eb.x; eb.ty = eb.y; ea.angle = 0; eb.angle = 0;   // alice faces bobby, bobby faces away      // they touch: contact damage until one drops
+  await new Promise(r => setTimeout(r, 9000));
+  assert.equal(gs.arena.matchOf(ea.id), undefined, "match over"); const won = [a, b].filter(x => x.banners.some(t => /won the 1v1/.test(t))); assert.equal(won.length, 1, "exactly one winner banner");
+  assert.equal(gs.arena.winsOf(ea.id) + gs.arena.winsOf(eb.id), 1); assert.equal(ea.hp, 100); assert.equal(eb.hp, 100);
+  assert.deepEqual([...a.errs, ...b.errs], []); a.ws.close(); b.ws.close(); await gs.stop();
+});

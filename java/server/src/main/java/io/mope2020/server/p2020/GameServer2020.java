@@ -22,11 +22,11 @@ public final class GameServer2020 {
         final org.eclipse.jetty.websocket.api.Session ws; final int id; final String sessionId; Set<Long> known = new HashSet<>(); String lastAnimal = ""; boolean menuOpen, spectating = true; long lastChat; final Map<Integer, Boolean> keys = new HashMap<>();
         Conn2020(org.eclipse.jetty.websocket.api.Session ws, int id, String sessionId) { this.ws = ws; this.id = id; this.sessionId = sessionId; }
     }
-    private final Options o; public final Object lock = new Object(); public volatile Game game;
+    public Arena1v1 arena; private final Options o; public final Object lock = new Object(); public volatile Game game;
     private final Map<org.eclipse.jetty.websocket.api.Session, Conn2020> conns = new ConcurrentHashMap<>();
     private Server server; private ServerConnector connector; private ScheduledExecutorService timer; private final SecureRandom rnd = new SecureRandom();
 
-    public GameServer2020(Options o) { this.o = o; this.game = new Game(io.mope2020.world.WorldConfig.original(o.seed), Game.GameMode.NORMAL); }
+    public GameServer2020(Options o) { this.o = o; this.game = new Game(io.mope2020.world.WorldConfig.original(o.seed), Game.GameMode.NORMAL); this.arena = new Arena1v1(this.game); }
     public int port() { return connector.getLocalPort(); }
     public int connectionCount() { return conns.size(); }
 
@@ -63,7 +63,7 @@ public final class GameServer2020 {
             if (c == null) return; byte[] m = new byte[payload.remaining()]; payload.get(m);
             try { synchronized (lock) { onMessage(c, m); } } catch (RuntimeException e) { o.log.accept("bad packet: " + e.getMessage()); }
         }
-        @Override public void onWebSocketClose(int code, String reason) { if (c == null) return; synchronized (lock) { game.leave(c.id); conns.remove(ws); } }
+        @Override public void onWebSocketClose(int code, String reason) { if (c == null) return; synchronized (lock) { arena.forget(c.id); game.leave(c.id); conns.remove(ws); } }
         @Override public void onWebSocketError(Throwable cause) { if (ws != null) ws.disconnect(); }
     }
 
@@ -79,8 +79,8 @@ public final class GameServer2020 {
                 send(c.ws, Codec2020.encodeMap(false, mapInfo(), 0, e.x, e.y, 1)); send(c.ws, Codec2020.encodeAlive()); send(c.ws, Codec2020.encodeSpawnResult(true, ""));
             }
             case Codec2020.STEER -> { Steer s = Codec2020.decodeSteer(m); g.setTarget(c.id, s.x(), s.y()); }
-            case 52 -> { if (!c.spectating) send(c.ws, Codec2020.encodeBanner(30, "1v1 arenas are not available on this server")); }
-            case 53 -> Codec2020.decode1v1Reply(m);
+            case 52 -> { if (!c.spectating) banners(arena.request(c.id)); }
+            case 53 -> { var r = Codec2020.decode1v1Reply(m); banners(arena.reply(c.id, r.reqId(), r.action())); }
             case 56, 59 -> {}
             case Codec2020.CHAT -> chat(c, m);
             case 26, 27, 28, 29, 30 -> c.keys.put(m[0] & 255, m.length < 2 || m[1] == 1);   // 26/27 admin-only, 28/29/30 held S/E/D: state tracked only
@@ -98,8 +98,9 @@ public final class GameServer2020 {
         for (Conn2020 o : conns.values()) { Entity p = g.players.get(o.id); if (p != null && o.ws.isOpen() && !o.spectating && (o.id == c.id || Math.pow(p.x - e.x, 2) + Math.pow(p.y - e.y, 2) <= R2)) send(o.ws, pkt); }
     }
 
+    private void banners(List<Arena1v1.Event> evs) { for (var ev : evs) for (Conn2020 c : conns.values()) if (c.id == ev.to() && c.ws.isOpen()) send(c.ws, Codec2020.encodeBanner(30, ev.text())); }
     private void tick() {
-        Game g = game; g.step();
+        Game g = game; g.step(); banners(arena.step());
         Map<Integer, Integer> deaths = new HashMap<>(); for (Game.GameEvent ev : g.events) if (ev instanceof Game.Killed k) deaths.put(k.victim(), k.killer());
         boolean info = g.tick % (Game.TICK_HZ * 2) == 0; List<Entity> alive = new ArrayList<>();
         if (info) { for (Entity p : g.players.values()) if (p.alive) alive.add(p); alive.sort((a, b) -> Double.compare(b.prog.xp, a.prog.xp)); }
@@ -140,13 +141,14 @@ public final class GameServer2020 {
         for (var a : g.ai) { long id = Session.AI_ID_BASE + (long) a.id; if (near.test(new double[] { a.x, a.y, 0 }, id)) { Integer t = Game.AI_CLIENT_ID.get(a.type); animal(g, c, news, upds, visible, id, "", t != null ? t : 45, a.x, a.y, Game.radiusOf(2), 100, false, a.angle * 180 / Math.PI); } }
         List<Removed> removed = new ArrayList<>(); for (long id : c.known) if (!visible.contains(id)) removed.add(new Removed(id, 0));
         c.known = visible;
-        out.add(0, Codec2020.encodeWorld(new Header(e.x, e.y, 1, (long) Math.floor(e.prog.xp), 100, 0, "", null, null), news, upds, removed, 0));
+        List<Invite1v1> invites = new ArrayList<>(); for (var i : arena.invitesFor(e.id)) { Entity f = g.players.get(i.from); if (f != null) invites.add(new Invite1v1(i.id, f.name, Optional.ofNullable(Game.clientAnimalId(f.prog.name)).orElse(1), arena.winsOf(f.id), 0, f.kills, arena.secondsLeft(i))); }
+        out.add(0, Codec2020.encodeWorld(new Header(e.x, e.y, 1, (long) Math.floor(e.prog.xp), 100, 0, "", null, null), news, upds, removed, 0, arena.canChallenge(e.id) && g.players.size() > 1, invites));
         return out;
     }
     private void animal(Game g, Conn2020 c, List<NewObj> news, List<UpdObj> upds, Set<Long> visible, long id, String nick, int type, double x, double y, double rad, double hp, boolean god, double angle) {
         visible.add(id);
         if (!c.known.contains(id)) { news.add(new NewObj(id, 2, type, x, y, rad, 0, 0, Double.NaN, 1, null, null, 0, new AnimalNew(nick, 0, 0, 0, 0))); return; }
-        Set<String> flags = new HashSet<>(); if (god) flags.add("invincible");
-        upds.add(new UpdObj(id, 2, type, x, y, rad, hp < 100 ? (int) Math.max(0, Math.floor(hp + 0.5)) : -1, false, Double.NaN, new AnimalUpd(angle, 0, flags)));
+        Set<String> flags = new HashSet<>(); if (god) flags.add("invincible"); if (arena.matchOf((int) id) != null) flags.add("isInArena");
+        upds.add(new UpdObj(id, 2, type, x, y, rad, hp < 100 ? (int) Math.max(0, Math.floor(hp + 0.5)) : -1, false, Double.NaN, new AnimalUpd(angle, 0, flags, arena.winsOf((int) id))));
     }
 }

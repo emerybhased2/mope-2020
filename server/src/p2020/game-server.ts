@@ -1,5 +1,6 @@
 /** 2020-protocol front end for the one game engine (server/src/game.ts): the same worlds, food, AI, evolution and abilities,
  *  replicated with the 2020 client's wire format. Object-type ids are the shared numbering of the 2018 and 2020 clients (verified visually by tests/client-2020-live.mjs). */
+import { Arena1v1, type ArenaEvent } from "../arena1v1.js";
 import { WebSocketServer, type WebSocket } from "ws";
 import { randomBytes } from "node:crypto";
 import { Game, TICK_HZ, AI_CLIENT_ID, clientAnimalId, CLIENT_COMPATIBLE, radiusOf, type Entity } from "../game.js";
@@ -14,7 +15,9 @@ const STATIC_OTYPE_AS_IS = true;
 
 export class GameServer2020 {
   readonly game: Game; private wss!: WebSocketServer; private conns = new Map<WebSocket, Conn>(); private timer?: NodeJS.Timeout;
-  constructor(private o: GameServer2020Options) { this.game = new Game({ seed: o.seed ?? 1 }, "normal"); }
+  readonly arena: Arena1v1;
+  constructor(private o: GameServer2020Options) { this.game = new Game({ seed: o.seed ?? 1 }, "normal"); this.arena = new Arena1v1(this.game); }
+  private banners(evs: ArenaEvent[]) { for (const ev of evs) for (const c of this.conns.values()) if (c.id === ev.to && c.ws.readyState === c.ws.OPEN) c.ws.send(encodeBanner(30, ev.text)); }
   get port() { return (this.wss.address() as { port: number }).port; }
   get connectionCount() { return this.conns.size; }
   start(): Promise<void> {
@@ -42,7 +45,7 @@ export class GameServer2020 {
     const c: Conn = { ws, id: e.id, sessionId: randomBytes(8).toString("hex"), known: new Set(), lastAnimal: "", menuOpen: false, spectating: true, lastPing: 0, lastChat: 0, keys: {} };
     this.conns.set(ws, c);
     ws.on("message", (d: Buffer) => { try { this.onMessage(c, new Uint8Array(d)); } catch (err) { this.o.log?.("bad packet: " + (err as Error).message); } });
-    ws.on("close", () => { this.game.leave(c.id); this.conns.delete(ws); }); ws.on("error", () => ws.terminate());
+    ws.on("close", () => { this.arena.forget(c.id); this.game.leave(c.id); this.conns.delete(ws); }); ws.on("error", () => ws.terminate());
   }
   private onMessage(c: Conn, m: Uint8Array) {
     const g = this.game;
@@ -56,8 +59,8 @@ export class GameServer2020 {
         c.ws.send(encodeMap({ spectating: false, map: this.mapInfo(), gameMode: 0, camX: e.x, camY: e.y, zoom: 1 })); c.ws.send(encodeAlive()); c.ws.send(encodeSpawnResult(true)); break;
       }
       case OP2020.STEER: { const s = decodeSteer(m); g.setTarget(c.id, s.x, s.y); break; }
-      case 52: if (!c.spectating) c.ws.send(encodeBanner(30, "1v1 arenas are not available on this server")); break;   // the engine has no 1v1 arena; invites are never issued
-      case 53: decode1v1Reply(m); break;                                                                                                              // replies to invites we never send
+      case 52: if (!c.spectating) this.banners(this.arena.request(c.id)); break;
+      case 53: { const r = decode1v1Reply(m); this.banners(this.arena.reply(c.id, r.reqId, r.action)); break; }
       case 56: case 59: break;   // 56: leave spectate (client handled it); 59: Black Dragon's APEX KILLS toggle (that animal is not in our roster)                                                                                                                                  // leave spectate mode (client already handled it)
       case OP2020.CHAT: this.chat(c, m); break;
       case 26: case 27: case 28: case 29: case 30: { const k = decodeKeyOp(m); c.keys[k.op] = k.pressed; break; }   // 26/27 are admin-overlay-only (dev camera up/down), 28/29/30 are S/E/D held-key state; no animal in the playable roster consumes them, so only the state is tracked
@@ -74,7 +77,7 @@ export class GameServer2020 {
     for (const o of this.conns.values()) { const p = g.players.get(o.id); if (p && o.ws.readyState === o.ws.OPEN && !o.spectating && (o.id === c.id || (p.x - e.x) ** 2 + (p.y - e.y) ** 2 <= R2)) o.ws.send(pkt); }
   }
   private tick() {
-    const g = this.game; g.step();
+    const g = this.game; g.step(); this.banners(this.arena.step());
     const deaths = new Map<number, number>(); for (const ev of g.events) if (ev.type === "killed") deaths.set(ev.victim, ev.killer);
     const info = g.tick % (TICK_HZ * 2) === 0;
     const alive = info ? [...g.players.values()].filter(p => p.alive).sort((a, b) => b.prog.xp - a.prog.xp) : [];
@@ -100,7 +103,7 @@ export class GameServer2020 {
     const animal = (id: number, nick: string, type: number, x: number, y: number, rad: number, angle = 0, hp = 100, god = false) => {
       visible.add(id);
       if (!c.known.has(id)) news.push({ id, otype: 2, secondary: type, x, y, rad, animal: { nick, species: 0, subSpecies: 0, premiumSkin: 0, skinTheme: 0 } });
-      else upds.push({ id, otype: 2, secondary: type, x, y, rad, hp: hp < 100 ? Math.max(0, Math.round(hp)) : undefined, animal: { angle, biome: 0, clientId: 0, flags: { invincible: god } } });
+      else upds.push({ id, otype: 2, secondary: type, x, y, rad, hp: hp < 100 ? Math.max(0, Math.round(hp)) : undefined, animal: { angle, biome: 0, clientId: 0, wins: this.arena.winsOf(id), flags: { invincible: god, isInArena: !!this.arena.matchOf(id) } } });
     };
     for (const o of g.statics) {
       const big = !!o.rect; if (!big && !near(o.x, o.y, o.rad, o.id)) continue; visible.add(o.id);
@@ -112,7 +115,8 @@ export class GameServer2020 {
     for (const a of g.ai) { const id = 1_000_000_000 + a.id; if (near(a.x, a.y, 0, id)) animal(id, "", AI_CLIENT_ID[a.type] ?? 45, a.x, a.y, radiusOf(2), a.angle * 180 / Math.PI); }
     const removed = [...c.known].filter(id => !visible.has(id)).map(id => ({ id })); c.known = visible;
     const xp = Math.floor(e.prog.xp); void STATIC_OTYPE_AS_IS; void byName; void canon;
-    out.unshift(encodeWorld({ camX: e.x, camY: e.y, zoom: 1, xp, water: 100, abilities: undefined }, news, upds, removed));
+    const invites = this.arena.invitesFor(e.id).map(i => { const f = g.players.get(i.from)!; return { id: i.id, from: f.name, aniType: clientAnimalId(f.prog.name) ?? 1, wins: this.arena.winsOf(f.id), rank: 0, kills: f.kills, seconds: i.seconds }; });
+    out.unshift(encodeWorld({ camX: e.x, camY: e.y, zoom: 1, xp, water: 100, abilities: undefined, can1v1: this.arena.canChallenge(e.id) && g.players.size > 1, invites }, news, upds, removed));
     return out;
   }
 }
