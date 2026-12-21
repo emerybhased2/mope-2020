@@ -87,7 +87,16 @@ export function encodeAnimal(o: { animalType: number; species: number; kind: num
 
 /** Extra fields some animal classes append after the shared animal data (read from each class's readCustomData_*; written as zeros). Widths in bytes. */
 export const ANIMAL_EXTRA_NEW: Record<number, number[]> = { 69: [4], 58: [1], 77: [1], 89: [1], 32: [1], 101: [1, 1, 2] };
-export const ANIMAL_EXTRA_UPD: Record<number, number[]> = { 29: [1, 2], 58: [1], 72: [1, 2, 2], 76: [2, 1], 77: [1], 89: [1], 32: [1], 101: [1, 1, 2], 106: [1, 1, 1] };
+/** Update-time extras per secondary type, from each class's readCustomData_onUpdate. Conditional/variable ones are written by writeAnimalExtraUpd:
+ *  29 (octopus-like, a0_0x394681) `if usingAbility: u8 isAnimal, u16 objType`; 72 (crystal-bearer) `u8 n, n x {i16 x*100, i16 y*100, u16 rad*100, u16 angle*100}`;
+ *  76 (disguise) `if usingAbility && !flying: u16 animalType, u8 species`. */
+const ANIMAL_EXTRA_UPD_FIXED: Record<number, number[]> = { 58: [1], 77: [1], 89: [1], 32: [1], 101: [1, 1, 2], 106: [1, 1, 1] };
+export function writeAnimalExtraUpd(w: Writer, secondary: number, f: Partial<Record<AnimalFlag2020, boolean>>) {
+  if (secondary === 29) { if (f.usingAbility) writeZeros(w, [1, 2]); }
+  else if (secondary === 72) w.u8(0);
+  else if (secondary === 76) { if (f.usingAbility && !f.flying) writeZeros(w, [2, 1]); }
+  else writeZeros(w, ANIMAL_EXTRA_UPD_FIXED[secondary]);
+}
 const writeZeros = (w: Writer, widths: number[] | undefined) => { for (const n of widths ?? []) for (let i = 0; i < n; i++) w.u8(0); };
 export interface NewObj2020 { rect?: { w: number; h: number }; riverSpec?: number; id: number; otype: number; secondary?: number; x: number; y: number; rad: number; biome?: number; species?: number; angle?: number; seasonId?: number; animal?: { nick: string; species: number; subSpecies: number; premiumSkin: number; skinTheme: number; team?: number } }
 export function writeNewObj2020(w: Writer, o: NewObj2020, gameMode = 0) {
@@ -116,7 +125,7 @@ export function writeUpdObj2020(w: Writer, o: UpdObj2020) {
     w.u8(a.wins ?? 0).u8(a.playerNum ?? 0);
     if (f.statue) w.u8(0); if (f.constricted) w.u8(0); if (f.webStuck) w.u8(0); if (f.dirty) w.u8(0); if (f.virusInfection) w.u8(0);
     w.u32(0).u16(0); if (f.zombieInfection) w.u8(0);
-    writeZeros(w, ANIMAL_EXTRA_UPD[o.secondary ?? 0]);
+    writeAnimalExtraUpd(w, o.secondary ?? 0, f);
   }
 }
 

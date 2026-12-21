@@ -1,14 +1,14 @@
 import { test } from "node:test"; import assert from "node:assert/strict";
 import { GameServer2020 } from "../src/p2020/game-server.js";
 import { encodeWorld, encodeBanner, encodeSpectateMode, encodePlayerInterface, decode1v1Reply } from "../src/p2020/codec.js";
-import { ANIMAL_EXTRA_NEW, ANIMAL_EXTRA_UPD } from "../src/p2020/codec.js";
+import { ANIMAL_EXTRA_NEW } from "../src/p2020/codec.js";
 import { parseWorld } from "./p2020-reader.js";
 import WebSocket from "ws";
 
 test("every op 4 the 2020 game server sends parses with an independent reader (no desync, no trailing bytes)", async () => {
   const gs = new GameServer2020({ port: 0, host: "127.0.0.1" }); await gs.start();
   const ws = new WebSocket(`ws://127.0.0.1:${gs.port}`); const known = new Map(); let worlds = 0, other = new Set<number>(); const errs: string[] = [];
-  ws.on("message", (d: Buffer) => { const b = new Uint8Array(d); if (b[0] === 4) { try { parseWorld(b, ANIMAL_EXTRA_NEW, ANIMAL_EXTRA_UPD, known); worlds++; } catch (e) { errs.push((e as Error).message); } } else other.add(b[0]); });
+  ws.on("message", (d: Buffer) => { const b = new Uint8Array(d); if (b[0] === 4) { try { parseWorld(b, ANIMAL_EXTRA_NEW, {}, known); worlds++; } catch (e) { errs.push((e as Error).message); } } else other.add(b[0]); });
   await new Promise(r => ws.on("open", r));
   const w16 = (n: number) => [n >> 8, n & 255];
   ws.send(Buffer.from([1, 0, 0, 0, 1, 5, 66, 186, 55, 0, 0]));
@@ -44,4 +44,13 @@ test("1v1 / banner / interface packets have the layouts the client reads", () =>
   const base = encodeWorld({ camX: 0, camY: 0, zoom: 1, xp: 0, water: 0 }, [], [], []).length;
   const withInv = encodeWorld({ camX: 0, camY: 0, zoom: 1, xp: 0, water: 0, can1v1: true, invites: [{ id: 3, from: "Bob", aniType: 5, wins: 2, rank: 1, kills: 4, seconds: 12.5 }] }, [], [], []);
   assert.equal(withInv.length - base, 13, "invite record size");
+});
+
+test("every animal secondary type with custom data round-trips through the independent reader (flag-conditional extras included)", () => {
+  const secs = [29, 58, 69, 72, 76, 77, 89, 32, 101, 106, 1]; const mk = (flags: Record<string, boolean | undefined>) => {
+    const news = secs.map((s, i) => ({ id: 100 + i, otype: 2, secondary: s, x: 10, y: 10, rad: 20, animal: { nick: "a", species: 0, subSpecies: 0, premiumSkin: 0, skinTheme: 0 } }));
+    const upds = secs.map((s, i) => ({ id: 100 + i, otype: 2, secondary: s, x: 11, y: 10, rad: 20, animal: { angle: 0, biome: 0, flags } }));
+    return encodeWorld({ camX: 0, camY: 0, zoom: 1, xp: 0, water: 0 }, news as never, upds as never, []); };
+  for (const flags of [{} as Record<string, boolean>, { usingAbility: true }, { usingAbility: true, flying: true }, { statue: true, constricted: true }])
+    parseWorld(new Uint8Array(mk(flags)), ANIMAL_EXTRA_NEW, {}, new Map());
 });

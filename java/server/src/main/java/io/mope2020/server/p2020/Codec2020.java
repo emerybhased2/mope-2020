@@ -17,9 +17,14 @@ public final class Codec2020 {
         "fliesLikeDragon", "isInMud", "statue", "isOnTree", "isUnderTree", "speared", "dirty", "virusInfection", "wearingMask", "sanitized", "viewing1v1Invite", "ytmode",
         "zombieInfection", "isZombie", "can1v1", "isInArena");
     public static final Map<Integer, int[]> ANIMAL_EXTRA_NEW = Map.of(69, new int[] { 4 }, 58, new int[] { 1 }, 77, new int[] { 1 }, 89, new int[] { 1 }, 32, new int[] { 1 }, 101, new int[] { 1, 1, 2 });
-    public static final Map<Integer, int[]> ANIMAL_EXTRA_UPD = Map.of(29, new int[] { 1, 2 }, 58, new int[] { 1 }, 72, new int[] { 1, 2, 2 }, 76, new int[] { 2, 1 }, 77, new int[] { 1 }, 89, new int[] { 1 }, 32, new int[] { 1 }, 101, new int[] { 1, 1, 2 });
-    // 106 is added below (Map.of is limited to 10 pairs)
-    private static int[] extraUpd(int t) { return t == 106 ? new int[] { 1, 1, 1 } : ANIMAL_EXTRA_UPD.get(t); }
+    /** Update-time extras per secondary type (see writeAnimalExtraUpd in the TS codec): 29 and 76 only exist while usingAbility (76 also not flying); 72 is `u8 n` + n records. */
+    private static final Map<Integer, int[]> EXTRA_UPD_FIXED = Map.of(58, new int[] { 1 }, 77, new int[] { 1 }, 89, new int[] { 1 }, 32, new int[] { 1 }, 101, new int[] { 1, 1, 2 }, 106, new int[] { 1, 1, 1 });
+    private static void extraUpd(Writer w, int sec, Set<String> f) {
+        if (sec == 29) { if (f.contains("usingAbility")) zeros(w, new int[] { 1, 2 }); }
+        else if (sec == 72) w.u8(0);
+        else if (sec == 76) { if (f.contains("usingAbility") && !f.contains("flying")) zeros(w, new int[] { 2, 1 }); }
+        else zeros(w, EXTRA_UPD_FIXED.get(sec));
+    }
     private static void zeros(Writer w, int[] widths) { if (widths != null) for (int n : widths) for (int i = 0; i < n; i++) w.u8(0); }
 
     // ---- client -> server ----
@@ -80,7 +85,7 @@ public final class Codec2020 {
             w.u8(0).u8(0);
             if (a.flags.contains("statue")) w.u8(0); if (a.flags.contains("constricted")) w.u8(0); if (a.flags.contains("webStuck")) w.u8(0); if (a.flags.contains("dirty")) w.u8(0); if (a.flags.contains("virusInfection")) w.u8(0);
             w.u32(0).u16(0); if (a.flags.contains("zombieInfection")) w.u8(0);
-            zeros(w, extraUpd(o.secondary));
+            extraUpd(w, o.secondary, a.flags);
         }
     }
     public record Ability(boolean possible, boolean usable, boolean recharging, boolean active, int type) {}

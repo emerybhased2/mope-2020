@@ -1,3 +1,4 @@
+import { ANIMAL_FLAGS_2020 } from "../src/p2020/codec.js";
 /** Independent reader for server->client op 4, written from the 2020 client's reader functions (not from the encoder), used to check the encoder. */
 export class R {
   i = 0; constructor(public b: Uint8Array) {}
@@ -37,9 +38,13 @@ export function parseWorld(buf: Uint8Array, extraNew: Record<number, number[]>, 
     const h = r.bits(); const hp = h.bool(); h.bool(); if (hp) r.u8(); if (o.angle) r.u8();
     if (o.otype === 2) {
       r.u8(); r.u8(); r.u8(); r.u32(); const f = r.bits(); f.int(3); const flags: boolean[] = []; for (let k = 0; k < FLAGS; k++) flags.push(f.bool());
-      const idx = (n: string) => ["lowWat", "inHomeBiome", "underWater", "invincible", "usingAbility", "tailBitten", "stunned", "iceSliding", "frozen", "onFire", "healing", "poison", "constricted", "webStuck", "stealth", "bleeding", "flying", "isGrabbed", "aniInClaws", "stunk", "cold", "inWater", "inLava", "canClimbHill", "isDevMode"].indexOf(n);
-      if (flags[idx("isDevMode")]) { f.bool(); r.u8(); } r.u8(); r.u8(); r.u32(); r.u16();
-      for (const w of extraUpd[o.secondary] ?? []) for (let k = 0; k < w; k++) r.u8();
+      const idx = (n: string) => (ANIMAL_FLAGS_2020 as readonly string[]).indexOf(n);
+      if (flags[idx("isDevMode")]) { f.bool(); r.u8(); } r.u8(); r.u8(); for (const k of ["statue", "constricted", "webStuck", "dirty", "virusInfection"]) if (flags[idx(k)]) r.u8(); r.u32(); r.u16(); if (flags[idx("zombieInfection")]) r.u8();
+      const fl = (n: string) => flags[idx(n)], sec = o.secondary;   // per-class readers, transcribed from the client (not shared with the encoder)
+      if (sec === 29) { if (fl("usingAbility")) { r.u8(); r.u16(); } }
+      else if (sec === 72) { for (let c = r.u8(); c > 0; c--) { r.u16(); r.u16(); r.u16(); r.u16(); } }
+      else if (sec === 76) { if (fl("usingAbility") && !fl("flying")) { r.u16(); r.u8(); } }
+      else if ([58, 77, 89, 32].includes(sec)) r.u8(); else if (sec === 101) { r.u8(); r.u8(); r.u16(); } else if (sec === 106) { r.u8(); r.u8(); r.u8(); }
     }
     out.upds.push(id);
   }

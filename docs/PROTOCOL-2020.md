@@ -99,3 +99,10 @@ Update: `u16 x*4, u16 y*4, u32 rad*10, u8 specType`, (non-animals, non-14: `u8 s
 * **c2s 52** `u8 0` = ask for a 1v1 (ignored if `disable1v1Button`). **c2s 53** `u8 action (1 accept, 0 reject, 2 ignore), u8 requestId`. **c2s 56** (no body) = BACK button of spectate mode.
 * **s2c 56** `u8 on` toggles spectate mode (banner "SPECTATE MODE" + BACK button). **s2c 58** `u8 fontSize, str text` = banner for 3.5 s. **s2c 59** `u8 type` opens a custom player interface; a second 59 while one is open closes it. Type 1 "APEX KILLS": `u8 seconds, 13 × u8 animalId`; types 2/3 "CHOOSE MAIN/PASSIVE ABILITY": `u8 seconds, u8 selected, 3 × u8`.
 * Our engine has no 1v1 arena: both servers encode these packets (golden-parity tested) and answer c2s 52 with a banner "1v1 arenas are not available"; invites are never issued.
+
+## Per-animal extras (secondary types) [decoded from each class's readCustomData_*; verified for desync with an independent reader]
+
+Appended after the shared animal data. New-object extras: 69 (ostrich baby) `u32 mommyId`; 58 (duck) `u8 isAttacking`; 77/89/32 `u8` (lava/charge level); 101 `u8,u8,u16`.
+Update extras (after the zombie byte): 58 `u8`; 77/89/32 `u8`; 101 `u8,u8,u16`; 106 `u8 showHand, u8 showSpear, u8 canCreateFire`; **conditional/variable ones**
+(a fixed zero-fill here desyncs the stream, which the first implementation did): 29 `if usingAbility: u8 isAnimal, u16 objType`; 72 `u8 n, n x {i16 x*100, i16 y*100, u16 rad*100, u16 angle*100}`;
+76 `if usingAbility && !flying: u16 animalType, u8 species`. Values are still zeros (no engine state behind them), but the shapes are now exact; `writeAnimalExtraUpd` (TS) / `extraUpd` (Java).

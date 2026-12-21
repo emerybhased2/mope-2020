@@ -33,6 +33,18 @@ class P2020ParityTest {
         same("worldInvite", Codec2020.encodeWorld(h, List.of(), List.of(), List.of(), 0, true, List.of(new Invite1v1(3, "Bob", 5, 2, 1, 4, 12.5))));
         assertEquals("accept", Codec2020.decode1v1Reply(new byte[] { 53, 1, 7 }).action());
     }
+    @Test void animalExtras() {
+        int[] secs = { 29, 58, 69, 72, 76, 77, 89, 32, 101, 106, 1 }; String[] keys = { "extrasNone", "extrasUsing", "extrasFlying" };
+        List<Set<String>> sets = List.of(Set.of(), Set.of("usingAbility"), Set.of("usingAbility", "flying"));
+        for (int k = 0; k < 3; k++) {
+            List<NewObj> news = new ArrayList<>(); List<UpdObj> upds = new ArrayList<>();
+            for (int i = 0; i < secs.length; i++) {
+                news.add(new NewObj(100 + i, 2, secs[i], 10, 10, 20, 0, 0, Double.NaN, 1, null, null, 0, new AnimalNew("a", 0, 0, 0, 0)));
+                upds.add(new UpdObj(100 + i, 2, secs[i], 11, 10, 20, -1, false, Double.NaN, new AnimalUpd(0, 0, sets.get(k))));
+            }
+            same(keys[k], Codec2020.encodeWorld(new Header(0, 0, 1, 0, 0, 0, "", null, null), news, upds, List.of(), 0));
+        }
+    }
     @Test void chat() {
         same("chat", Codec2020.encodeChat(17763, "h\u00e9llo"));
         assertEquals(g.get("sanitized").asText(), Codec2020.sanitizeChat("  hi <b>there</b>\u0007 " + "x".repeat(100)));
