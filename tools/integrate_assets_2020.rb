@@ -14,6 +14,7 @@ require "fileutils"
 require "digest"
 require "optparse"
 require "pathname"
+require "uri"
 
 ROOT = Pathname.new(__dir__).parent.realpath
 opts = { out: "build/client-2020", check: false }
@@ -87,6 +88,17 @@ refs.each do |ref, lines|
   end
 end
 
+# 4b. every fetched live/store-art file stays reachable at its own path (<out>/live/..., <out>/store-art/...) next to the snapshot
+pool_links = POOLS.to_h do |kind, dir|
+  fs = files_under(dir)
+  fs.each { |f| link.call("#{kind}/#{f}", dir.join(f)) }
+  [kind, fs.size]
+end
+catalogue = ROOT.join("reference/live-art-catalogue/catalogue.json")
+cat = catalogue.file? ? JSON.parse(File.read(catalogue, encoding: "UTF-8"))["assets"].select { |a| a["exists"] } : []
+local = POOLS["live"]
+not_local = cat.map { |a| URI(a["url"]).path.sub(%r{\A/}, "") }.reject { |rel| local.join(rel).file? }
+
 # 5. every shop skin
 store = JSON.parse(File.read(ROOT.join("shared/data/store.json"), encoding: "UTF-8"))
 skin_rows = store["skins"].map do |s|
@@ -108,6 +120,6 @@ File.write(OUT.join("client.readable.annotated.js"), header + File.read(readable
 
 report = { "generated_by" => "tools/integrate_assets_2020.rb", "client_references" => refs.size, "in_snapshot" => refs.size - placed.size - missing.size,
            "linked_from_fetched_assets" => placed.size, "missing" => missing.sort, "shop_skins" => skin_rows.size, "shop_skins_with_art" => skin_rows.count { |r| r["art"] },
-           "placed" => placed }
+           "placed" => placed, "pool_files_linked" => pool_links, "catalogued_live_assets" => cat.size, "catalogued_but_not_fetched" => not_local.size }
 File.write(OUT.join("INTEGRATION.json"), JSON.pretty_generate(report))
-puts "#{OUT.relative_path_from(ROOT)}: refs=#{refs.size} snapshot=#{report['in_snapshot']} linked=#{placed.size} missing=#{missing.size} skins=#{report['shop_skins_with_art']}/#{skin_rows.size}"
+puts "#{OUT.relative_path_from(ROOT)}: refs=#{refs.size} snapshot=#{report['in_snapshot']} linked=#{placed.size} missing=#{missing.size} skins=#{report['shop_skins_with_art']}/#{skin_rows.size} pools=#{pool_links} catalogued_not_fetched=#{not_local.size}"
