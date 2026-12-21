@@ -283,34 +283,15 @@ var a0_0x48bdb7 = {
       }
       var _0x4387e2 = false;
       for (var _0x6089d9 = 0; _0x6089d9 < _0x2c3865.length; _0x6089d9++) {
-        var _0x22368b = "0|4|1|3|5|2".split("|");
-        var _0x2aa92d = 0;
-        while (true) {
-          switch (_0x22368b[_0x2aa92d++]) {
-            case "0":
-              var _0x2c2cc8 = _0x2c3865[_0x6089d9];
-              continue;
-            case "1":
-              var _0x36f364 = _0x3b6daf.length - _0x37c07f.length;
-              continue;
-            case "2":
-              if (_0x1c7703) {
-                if (_0x3b6daf.length == _0x2c2cc8.length || _0x2c2cc8.indexOf(".") === 0) {
-                  _0x4387e2 = true;
-                }
-              }
-              continue;
-            case "3":
-              var _0x538c3d = _0x3b6daf.indexOf(_0x37c07f, _0x36f364);
-              continue;
-            case "4":
-              var _0x37c07f = _0x2c2cc8[0] === String.fromCharCode(46) ? _0x2c2cc8.slice(1) : _0x2c2cc8;
-              continue;
-            case "5":
-              var _0x1c7703 = _0x538c3d !== -1 && _0x538c3d === _0x36f364;
-              continue;
+        var _0x2c2cc8 = _0x2c3865[_0x6089d9];
+        var _0x37c07f = _0x2c2cc8[0] === String.fromCharCode(46) ? _0x2c2cc8.slice(1) : _0x2c2cc8;
+        var _0x36f364 = _0x3b6daf.length - _0x37c07f.length;
+        var _0x538c3d = _0x3b6daf.indexOf(_0x37c07f, _0x36f364);
+        var _0x1c7703 = _0x538c3d !== -1 && _0x538c3d === _0x36f364;
+        if (_0x1c7703) {
+          if (_0x3b6daf.length == _0x2c2cc8.length || _0x2c2cc8.indexOf(".") === 0) {
+            _0x4387e2 = true;
           }
-          break;
         }
       }
       if (!_0x4387e2) {
@@ -2101,41 +2082,16 @@ function a0_0x5b08ed() {
       var _0x351ad4 = Math.max(0, this.abil_rechargeEndT - a0_0x20cc6c);
       this.abil_rechargeBarA += ((this.abil_recharging ? 1 : 0) - this.abil_rechargeBarA) * 0.1000000000003638;
       if (this.abil_rechargeBarA > 0.010000000000218279) {
-        var _0x2ea9f2 = "1|7|0|4|6|3|5|8|2".split("|");
-        var _0x2ecec4 = 0;
-        while (true) {
-          switch (_0x2ea9f2[_0x2ecec4++]) {
-            case "0":
-              var _0x4e41e8 = 0;
-              var _0x23b284 = 0;
-              continue;
-            case "1":
-              a0_0x25f5e3.globalAlpha = _0x2cbe97 * this.abil_rechargeBarA * 0.3500000000003638;
-              continue;
-            case "2":
-              a0_0x25f5e3.fillRect(_0x4e41e8 - _0x50fb22 / 2, _0x23b284 - _0x2d8440 / 2, _0x50fb22 * (_0x351ad4 / this.abil_rechargeTotalT), _0x2d8440);
-              continue;
-            case "3":
-              a0_0x25f5e3.fillRect(_0x4e41e8 - _0x50fb22 / 2, _0x23b284 - _0x2d8440 / 2, _0x50fb22, _0x2d8440);
-              continue;
-            case "4":
-              var _0x50fb22 = this.w * 0.8000000000001819;
-              continue;
-            case "5":
-              a0_0x25f5e3.globalAlpha = _0x2cbe97 * this.abil_rechargeBarA * 1;
-              continue;
-            case "6":
-              var _0x2d8440 = this.h * 0.5;
-              continue;
-            case "7":
-              a0_0x25f5e3.fillStyle = "#000000";
-              continue;
-            case "8":
-              a0_0x25f5e3.fillStyle = "#F3C553";
-              continue;
-          }
-          break;
-        }
+        a0_0x25f5e3.globalAlpha = _0x2cbe97 * this.abil_rechargeBarA * 0.3500000000003638;
+        a0_0x25f5e3.fillStyle = "#000000";
+        var _0x4e41e8 = 0;
+        var _0x23b284 = 0;
+        var _0x50fb22 = this.w * 0.8000000000001819;
+        var _0x2d8440 = this.h * 0.5;
+        a0_0x25f5e3.fillRect(_0x4e41e8 - _0x50fb22 / 2, _0x23b284 - _0x2d8440 / 2, _0x50fb22, _0x2d8440);
+        a0_0x25f5e3.globalAlpha = _0x2cbe97 * this.abil_rechargeBarA * 1;
+        a0_0x25f5e3.fillStyle = "#F3C553";
+        a0_0x25f5e3.fillRect(_0x4e41e8 - _0x50fb22 / 2, _0x23b284 - _0x2d8440 / 2, _0x50fb22 * (_0x351ad4 / this.abil_rechargeTotalT), _0x2d8440);
       }
       a0_0x25f5e3.restore();
     }
@@ -2424,74 +2380,33 @@ if (a0_0x5f19b0) {
 }
 a0_0x53f06c("options_noXpPopup", "Don't show +XP popups", "black");
 if (window.localStorage) {
-  var a0_0x559fd5 = "12|8|9|1|11|15|7|2|13|3|10|4|6|14|5|0|16".split("|");
-  var a0_0x3db63d = 0;
-  while (true) {
-    switch (a0_0x559fd5[a0_0x3db63d++]) {
-      case "0":
-        a0_0x3e33a4 = window.localStorage.getItem("options_muted") + 0 > 0;
-        continue;
-      case "1":
-        a0_0x3bda15 = window.localStorage.getItem("options_noImages") + 0 > 0;
-        continue;
-      case "2":
-        var a0_0x38c228 = document.getElementById("options_noJoystick");
-        continue;
-      case "3":
-        a0_0x1a509e = window.localStorage.getItem("options_leftHanded") + 0 > 0;
-        continue;
-      case "4":
-        if (a0_0x38c228) {
-          a0_0x38c228.checked = a0_0x1a509e;
-        }
-        continue;
-      case "5":
-        if (a0_0x38c228) {
-          a0_0x38c228.checked = a0_0xff006a;
-        }
-        continue;
-      case "6":
-        a0_0xff006a = window.localStorage.getItem("options_noXpPopup") + 0 > 0;
-        continue;
-      case "7":
-        a0_0x4438c1 = window.localStorage.getItem("options_noJoystick") + 0 > 0;
-        continue;
-      case "8":
-        var a0_0x38c228 = document.getElementById("options_noNames");
-        continue;
-      case "9":
-        if (a0_0x38c228) {
-          a0_0x38c228.checked = a0_0x3ee8da;
-        }
-        continue;
-      case "10":
-        var a0_0x38c228 = document.getElementById("options_leftHanded");
-        continue;
-      case "11":
-        var a0_0x38c228 = document.getElementById("options_noImages");
-        continue;
-      case "12":
-        a0_0x3ee8da = window.localStorage.getItem("options_noNames") + 0 > 0;
-        continue;
-      case "13":
-        if (a0_0x38c228) {
-          a0_0x38c228.checked = a0_0x4438c1;
-        }
-        continue;
-      case "14":
-        var a0_0x38c228 = document.getElementById("options_noXpPopup");
-        continue;
-      case "15":
-        if (a0_0x38c228) {
-          a0_0x38c228.checked = a0_0x3bda15;
-        }
-        continue;
-      case "16":
-        a0_0x55f990();
-        continue;
-    }
-    break;
+  a0_0x3ee8da = window.localStorage.getItem("options_noNames") + 0 > 0;
+  var a0_0x38c228 = document.getElementById("options_noNames");
+  if (a0_0x38c228) {
+    a0_0x38c228.checked = a0_0x3ee8da;
   }
+  a0_0x3bda15 = window.localStorage.getItem("options_noImages") + 0 > 0;
+  var a0_0x38c228 = document.getElementById("options_noImages");
+  if (a0_0x38c228) {
+    a0_0x38c228.checked = a0_0x3bda15;
+  }
+  a0_0x4438c1 = window.localStorage.getItem("options_noJoystick") + 0 > 0;
+  var a0_0x38c228 = document.getElementById("options_noJoystick");
+  if (a0_0x38c228) {
+    a0_0x38c228.checked = a0_0x4438c1;
+  }
+  a0_0x1a509e = window.localStorage.getItem("options_leftHanded") + 0 > 0;
+  var a0_0x38c228 = document.getElementById("options_leftHanded");
+  if (a0_0x38c228) {
+    a0_0x38c228.checked = a0_0x1a509e;
+  }
+  a0_0xff006a = window.localStorage.getItem("options_noXpPopup") + 0 > 0;
+  var a0_0x38c228 = document.getElementById("options_noXpPopup");
+  if (a0_0x38c228) {
+    a0_0x38c228.checked = a0_0xff006a;
+  }
+  a0_0x3e33a4 = window.localStorage.getItem("options_muted") + 0 > 0;
+  a0_0x55f990();
 }
 var a0_0x20b356 = document.getElementById("button_mute");
 if (a0_0x20b356) {
@@ -2675,28 +2590,11 @@ var a0_0x466a6e = true;
 var a0_0x755ffd = true;
 var a0_0x5bdbb1 = true;
 function a0_0x5baa5a(_0x44dd23, _0x2ba84a, _0x3f3196, _0x18d4be, _0x4a25e9, _0x42204f) {
-  var _0x4e56fb = "0|2|3|4|1".split("|");
-  var _0x4ebba5 = 0;
-  while (true) {
-    switch (_0x4e56fb[_0x4ebba5++]) {
-      case "0":
-        _0x44dd23.strokeStyle = _0x42204f;
-        continue;
-      case "1":
-        _0x44dd23.stroke();
-        continue;
-      case "2":
-        _0x44dd23.lineWidth = _0x4a25e9;
-        continue;
-      case "3":
-        _0x44dd23.beginPath();
-        continue;
-      case "4":
-        _0x44dd23.arc(_0x2ba84a, _0x3f3196, Math.max(0, _0x18d4be), 0, Math.PI * 2);
-        continue;
-    }
-    break;
-  }
+  _0x44dd23.strokeStyle = _0x42204f;
+  _0x44dd23.lineWidth = _0x4a25e9;
+  _0x44dd23.beginPath();
+  _0x44dd23.arc(_0x2ba84a, _0x3f3196, Math.max(0, _0x18d4be), 0, Math.PI * 2);
+  _0x44dd23.stroke();
 }
 a0_0x1f8844.wave = 1;
 a0_0x1f8844.halfWave = 2;
@@ -2902,71 +2800,31 @@ console.log("Chrome version " + a0_0x2223c8());
 var a0_0x125ca0 = a0_0x24e5a9(document.location.search);
 var a0_0x398afe = a0_0x125ca0.y8BannerModify > 0;
 if (a0_0x280111 || a0_0x398afe) {
-  var a0_0x40951f = "6|5|0|3|1|4|2".split("|");
-  var a0_0x305ed7 = 0;
-  while (true) {
-    switch (a0_0x40951f[a0_0x305ed7++]) {
-      case "0":
-        if (a0_0x4797fe) {
-          a0_0x4797fe.parentNode.removeChild(a0_0x4797fe);
-        }
-        continue;
-      case "1":
-        if (a0_0x4797fe) {
-          a0_0x4797fe.parentNode.removeChild(a0_0x4797fe);
-        }
-        continue;
-      case "2":
-        if (a0_0x4797fe) {
-          a0_0x4797fe.parentNode.removeChild(a0_0x4797fe);
-        }
-        continue;
-      case "3":
-        var a0_0x4797fe = document.getElementById("moneyRectBottomWrap");
-        continue;
-      case "4":
-        var a0_0x4797fe = document.getElementById("moneyRectWrap");
-        continue;
-      case "5":
-        var a0_0x4797fe = document.getElementById("appsDiv");
-        continue;
-      case "6":
-        var a0_0x4797fe;
-        continue;
-    }
-    break;
+  var a0_0x4797fe;
+  var a0_0x4797fe = document.getElementById("appsDiv");
+  if (a0_0x4797fe) {
+    a0_0x4797fe.parentNode.removeChild(a0_0x4797fe);
+  }
+  var a0_0x4797fe = document.getElementById("moneyRectBottomWrap");
+  if (a0_0x4797fe) {
+    a0_0x4797fe.parentNode.removeChild(a0_0x4797fe);
+  }
+  var a0_0x4797fe = document.getElementById("moneyRectWrap");
+  if (a0_0x4797fe) {
+    a0_0x4797fe.parentNode.removeChild(a0_0x4797fe);
   }
 }
 (function (_0x19d222, _0x2c15a5, _0x14ac2b, _0x19d466, _0x3d2dba, _0xdc1028, _0x274ca8) {
-  var _0x68320c = "4|5|0|2|3|1".split("|");
-  var _0x58245c = 0;
-  while (true) {
-    switch (_0x68320c[_0x58245c++]) {
-      case "0":
-        _0xdc1028 = _0x2c15a5.createElement(_0x14ac2b);
-        _0x274ca8 = _0x2c15a5.getElementsByTagName(_0x14ac2b)[0];
-        continue;
-      case "1":
-        _0x274ca8.parentNode.insertBefore(_0xdc1028, _0x274ca8);
-        continue;
-      case "2":
-        _0xdc1028.async = 1;
-        continue;
-      case "3":
-        _0xdc1028.src = _0x19d466;
-        continue;
-      case "4":
-        _0x19d222["GoogleAnalyticsObject"] = _0x3d2dba;
-        continue;
-      case "5":
-        _0x19d222[_0x3d2dba] = _0x19d222[_0x3d2dba] || function () {
-          (_0x19d222[_0x3d2dba].q = _0x19d222[_0x3d2dba].q || []).push(arguments);
-        };
-        _0x19d222[_0x3d2dba].l = new Date() * 1;
-        continue;
-    }
-    break;
-  }
+  _0x19d222["GoogleAnalyticsObject"] = _0x3d2dba;
+  _0x19d222[_0x3d2dba] = _0x19d222[_0x3d2dba] || function () {
+    (_0x19d222[_0x3d2dba].q = _0x19d222[_0x3d2dba].q || []).push(arguments);
+  };
+  _0x19d222[_0x3d2dba].l = new Date() * 1;
+  _0xdc1028 = _0x2c15a5.createElement(_0x14ac2b);
+  _0x274ca8 = _0x2c15a5.getElementsByTagName(_0x14ac2b)[0];
+  _0xdc1028.async = 1;
+  _0xdc1028.src = _0x19d466;
+  _0x274ca8.parentNode.insertBefore(_0xdc1028, _0x274ca8);
 })(window, document, "script", "https://www.google-analytics.com/analytics.js", "ga");
 ga("create", "UA-36494583-11", "auto");
 ga("send", "pageview");
@@ -3599,40 +3457,15 @@ function a0_0x2a6b7f(_0x4719ce) {
 }
 function a0_0x3635d5() {
   if (a0_0x269060()) {
-    var _0x4f7d75 = "3|5|1|7|2|8|4|6|0".split("|");
-    var _0x207f78 = 0;
-    while (true) {
-      switch (_0x4f7d75[_0x207f78++]) {
-        case "0":
-          oldWS.close();
-          continue;
-        case "1":
-          a0_0x4ba5e4 = null;
-          continue;
-        case "2":
-          _0x5ce46e.writeUInt8(a0_0x131de9);
-          continue;
-        case "3":
-          console.log("---Cleanly closing WS connection (instantly deletes player in-game)");
-          continue;
-        case "4":
-          oldWS = a0_0x2fcfa5;
-          continue;
-        case "5":
-          a0_0x2bc4ab = false;
-          continue;
-        case "6":
-          a0_0x2fcfa5 = null;
-          continue;
-        case "7":
-          var _0x5ce46e = new a0_0x6af19e(1);
-          continue;
-        case "8":
-          a0_0x45360f(_0x5ce46e);
-          continue;
-      }
-      break;
-    }
+    console.log("---Cleanly closing WS connection (instantly deletes player in-game)");
+    a0_0x2bc4ab = false;
+    a0_0x4ba5e4 = null;
+    var _0x5ce46e = new a0_0x6af19e(1);
+    _0x5ce46e.writeUInt8(a0_0x131de9);
+    a0_0x45360f(_0x5ce46e);
+    oldWS = a0_0x2fcfa5;
+    a0_0x2fcfa5 = null;
+    oldWS.close();
   } else {
     console.log("---not closing ws: no existing gameserver connection, .");
   }
@@ -3766,33 +3599,16 @@ function a0_0x432f71() {
   }
   a0_0xe69b6a = false;
   if (!a0_0x2bc4ab) {
-    var _0x4511f3 = "0|4|3|2|1".split("|");
-    var _0x147c7d = 0;
-    while (true) {
-      switch (_0x4511f3[_0x147c7d++]) {
-        case "0":
-          a0_0x2fadee = false;
-          continue;
-        case "1":
-          a0_0x21a308(true);
-          continue;
-        case "2":
-          if (a0_0x271647) {
-            a0_0x271647 = false;
-            return;
-          } else {
-            document.getElementById("connecting").style.display = "block";
-          }
-          continue;
-        case "3":
-          console.log("Connection to server closed/failed!");
-          continue;
-        case "4":
-          a0_0x4157cf = false;
-          continue;
-      }
-      break;
+    a0_0x2fadee = false;
+    a0_0x4157cf = false;
+    console.log("Connection to server closed/failed!");
+    if (a0_0x271647) {
+      a0_0x271647 = false;
+      return;
+    } else {
+      document.getElementById("connecting").style.display = "block";
     }
+    a0_0x21a308(true);
   }
   if (!a0_0x2bc4ab) {
     if (a0_0x1644ee.indexOf(a0_0x3ba462) == -1) {
@@ -3870,49 +3686,22 @@ function a0_0x1fa5c5() {
 }
 function a0_0x3b7ab1() {}
 function a0_0x4d7800() {
-  var _0x396e6d = "7|5|9|0|2|1|3|4|6|8".split("|");
-  var _0x4ed953 = 0;
-  while (true) {
-    switch (_0x396e6d[_0x4ed953++]) {
-      case "0":
-        if (!a0_0x559fcf) {
-          document.getElementById("onconnectDiv").style.visibility = "visible";
-        }
-        continue;
-      case "1":
-        a0_0x559fcf = true;
-        continue;
-      case "2":
-        if (!a0_0x4157cf) {
-          a0_0x4855ed.focus();
-        }
-        continue;
-      case "3":
-        a0_0x21a308(true);
-        continue;
-      case "4":
-        if (a0_0x1748ce) {
-          a0_0x5134dc();
-        }
-        continue;
-      case "5":
-        a0_0xe69b6a = true;
-        continue;
-      case "6":
-        a0_0x1644ee = [];
-        continue;
-      case "7":
-        a0_0x5ef03e();
-        continue;
-      case "8":
-        a0_0x4912ec = 0;
-        continue;
-      case "9":
-        a0_0x154aa4 = +new Date();
-        continue;
-    }
-    break;
+  a0_0x5ef03e();
+  a0_0xe69b6a = true;
+  a0_0x154aa4 = +new Date();
+  if (!a0_0x559fcf) {
+    document.getElementById("onconnectDiv").style.visibility = "visible";
   }
+  if (!a0_0x4157cf) {
+    a0_0x4855ed.focus();
+  }
+  a0_0x559fcf = true;
+  a0_0x21a308(true);
+  if (a0_0x1748ce) {
+    a0_0x5134dc();
+  }
+  a0_0x1644ee = [];
+  a0_0x4912ec = 0;
 }
 function a0_0x48dbc8() {
   document.getElementById("onPlayReadyWrap").style.display = "block";
@@ -3926,73 +3715,34 @@ function a0_0x597c22(_0x3c61ee = false) {
 }
 var a0_0x2110ba = 0;
 function a0_0x1c70ed(_0x5c225e) {
-  var _0x444db0 = "15|6|0|2|3|9|7|1|10|14|13|12|5|8|11|4".split("|");
-  var _0x190787 = 0;
-  while (true) {
-    switch (_0x444db0[_0x190787++]) {
-      case "0":
-        var _0x1759aa = a0_0x24e5a9(document.location.search);
-        continue;
-      case "1":
-        _0x4d4d0f.writeUInt8(a0_0x2a779f);
-        continue;
-      case "2":
-        var _0x38b253 = _0x1759aa.nick;
-        continue;
-      case "3":
-        if (_0x38b253 && _0x38b253.length > 0) {
-          _0x38b253 = "#" + _0x38b253 + "$";
-          playerName = _0x38b253;
-        }
-        continue;
-      case "4":
-        if (!_0x5c225e) {
-          if (window.localStorage) {
-            try {
-              window.localStorage.setItem("nick", playerName + "");
-            } catch (_0x5abb1b) {}
-          }
-        }
-        continue;
-      case "5":
-        _0x4d4d0f.writeUInt8(a0_0x16ed09 ? 1 : 0);
-        continue;
-      case "6":
-        playerName = nickInput.value.replace(/(<([^>]+)>)/gi, "").substring(0, 20);
-        continue;
-      case "7":
-        var _0x4d4d0f = new a0_0x6af19e(_0x536521);
-        continue;
-      case "8":
-        a0_0x45360f(_0x4d4d0f);
-        continue;
-      case "9":
-        var _0x536521 = 9 + a0_0x5d6d90(playerName).length + 2;
-        continue;
-      case "10":
-        _0x4d4d0f.writeUInt8(_0x5c225e ? 1 : 0);
-        continue;
-      case "11":
-        if (_0x38b253 && _0x38b253.length > 0) {
-          playerName = "mope.io";
-        }
-        continue;
-      case "12":
-        _0x4d4d0f.writeUInt16(a0_0x358c12);
-        continue;
-      case "13":
-        _0x4d4d0f.writeUInt16(a0_0x185708);
-        continue;
-      case "14":
-        _0x4d4d0f.writeString(playerName);
-        continue;
-      case "15":
-        if (!a0_0x269060()) {
-          return;
-        }
-        continue;
+  if (!a0_0x269060()) {
+    return;
+  }
+  playerName = nickInput.value.replace(/(<([^>]+)>)/gi, "").substring(0, 20);
+  var _0x1759aa = a0_0x24e5a9(document.location.search);
+  var _0x38b253 = _0x1759aa.nick;
+  if (_0x38b253 && _0x38b253.length > 0) {
+    _0x38b253 = "#" + _0x38b253 + "$";
+    playerName = _0x38b253;
+  }
+  var _0x536521 = 9 + a0_0x5d6d90(playerName).length + 2;
+  var _0x4d4d0f = new a0_0x6af19e(_0x536521);
+  _0x4d4d0f.writeUInt8(a0_0x2a779f);
+  _0x4d4d0f.writeUInt8(_0x5c225e ? 1 : 0);
+  _0x4d4d0f.writeString(playerName);
+  _0x4d4d0f.writeUInt16(a0_0x185708);
+  _0x4d4d0f.writeUInt16(a0_0x358c12);
+  _0x4d4d0f.writeUInt8(a0_0x16ed09 ? 1 : 0);
+  a0_0x45360f(_0x4d4d0f);
+  if (_0x38b253 && _0x38b253.length > 0) {
+    playerName = "mope.io";
+  }
+  if (!_0x5c225e) {
+    if (window.localStorage) {
+      try {
+        window.localStorage.setItem("nick", playerName + "");
+      } catch (_0x5abb1b) {}
     }
-    break;
   }
 }
 var a0_0x4ba5e4 = null;
@@ -4820,49 +4570,18 @@ function a0_0x5b2825() {
   _0x3b6d53 = a0_0x358c12 - _0x214469 / 2 - 5;
   _0x5e2a89 = a0_0x185708 * 0.8999999999996362;
   if (a0_0x9e9e6c) {
-    var _0x4d9d56 = "9|4|3|0|7|2|8|5|1|6|11|10".split("|");
-    var _0x4b028f = 0;
-    while (true) {
-      switch (_0x4d9d56[_0x4b028f++]) {
-        case "0":
-          a0_0x25f5e3.globalAlpha = 1;
-          continue;
-        case "1":
-          a0_0x1daccb.setFontSize(a0_0x4f1ede * 22);
-          continue;
-        case "2":
-          a0_0x25f5e3.fillRect(_0x2dea21 - _0x5e2a89 / 2, _0x3b6d53 - _0x214469 / 2, _0x5e2a89 * (xpPer / 100), _0x214469);
-          continue;
-        case "3":
-          a0_0x25f5e3.fillRect(_0x2dea21 - _0x5e2a89 / 2, _0x3b6d53 - _0x214469 / 2, _0x5e2a89, _0x214469);
-          continue;
-        case "4":
-          a0_0x25f5e3.fillStyle = "#000000";
-          continue;
-        case "5":
-          a0_0x1daccb.setText("" + a0_0x306698(xp) + " xp  (" + a0_0x306698(a0_0x16a9de) + " xp Next Animal)");
-          continue;
-        case "6":
-          a0_0x1daccb.x = _0x2dea21;
-          continue;
-        case "7":
-          a0_0x25f5e3.fillStyle = "#F3C553";
-          continue;
-        case "8":
-          a0_0x25f5e3.globalAlpha = 1;
-          continue;
-        case "9":
-          a0_0x25f5e3.globalAlpha = 0.3500000000003638;
-          continue;
-        case "10":
-          a0_0x1daccb.draw();
-          continue;
-        case "11":
-          a0_0x1daccb.y = _0x3b6d53;
-          continue;
-      }
-      break;
-    }
+    a0_0x25f5e3.globalAlpha = 0.3500000000003638;
+    a0_0x25f5e3.fillStyle = "#000000";
+    a0_0x25f5e3.fillRect(_0x2dea21 - _0x5e2a89 / 2, _0x3b6d53 - _0x214469 / 2, _0x5e2a89, _0x214469);
+    a0_0x25f5e3.globalAlpha = 1;
+    a0_0x25f5e3.fillStyle = "#F3C553";
+    a0_0x25f5e3.fillRect(_0x2dea21 - _0x5e2a89 / 2, _0x3b6d53 - _0x214469 / 2, _0x5e2a89 * (xpPer / 100), _0x214469);
+    a0_0x25f5e3.globalAlpha = 1;
+    a0_0x1daccb.setText("" + a0_0x306698(xp) + " xp  (" + a0_0x306698(a0_0x16a9de) + " xp Next Animal)");
+    a0_0x1daccb.setFontSize(a0_0x4f1ede * 22);
+    a0_0x1daccb.x = _0x2dea21;
+    a0_0x1daccb.y = _0x3b6d53;
+    a0_0x1daccb.draw();
   }
   a0_0x25f5e3.globalAlpha = 1;
   if (a0_0x449c62) {
@@ -5250,31 +4969,12 @@ function a0_0x6dfe91(_0x3071dd) {
   _0x49d66b.fillStyle = "#907A33";
   _0x49d66b.globalAlpha = 0.7000000000007276;
   for (var _0x399c2e = 0; _0x399c2e < _0x44c8d8; _0x399c2e++) {
-    var _0x57db55 = "1|0|2|5|4|3".split("|");
-    var _0x242e66 = 0;
-    while (true) {
-      switch (_0x57db55[_0x242e66++]) {
-        case "0":
-          var _0x2a76ec = _0x3071dd.readUInt8() * _0x30062b;
-          continue;
-        case "1":
-          var _0x59bdfb = _0x3071dd.readUInt8() * _0x1d2cfd;
-          continue;
-        case "2":
-          var _0x4a77e9 = _0x3071dd.readUInt8() * 5;
-          continue;
-        case "3":
-          _0x49d66b.fill();
-          continue;
-        case "4":
-          _0x49d66b.arc(_0x59bdfb, _0x2a76ec, Math.max(1, _0x4a77e9 * (a0_0x563b97 / a0_0x34f0ec)), 0, 2 * Math.PI);
-          continue;
-        case "5":
-          _0x49d66b.beginPath();
-          continue;
-      }
-      break;
-    }
+    var _0x59bdfb = _0x3071dd.readUInt8() * _0x1d2cfd;
+    var _0x2a76ec = _0x3071dd.readUInt8() * _0x30062b;
+    var _0x4a77e9 = _0x3071dd.readUInt8() * 5;
+    _0x49d66b.beginPath();
+    _0x49d66b.arc(_0x59bdfb, _0x2a76ec, Math.max(1, _0x4a77e9 * (a0_0x563b97 / a0_0x34f0ec)), 0, 2 * Math.PI);
+    _0x49d66b.fill();
   }
   var _0x44c8d8 = _0x3071dd.readUInt16();
   _0x49d66b.fillStyle = "#7BB7BB";
@@ -5313,85 +5013,32 @@ function a0_0x6dfe91(_0x3071dd) {
   _0x49d66b.fillStyle = a0_0x5e3d63;
   _0x49d66b.globalAlpha = 1;
   for (var _0x399c2e = 0; _0x399c2e < _0x44c8d8; _0x399c2e++) {
-    var _0x52eb07 = "1|4|3|0|2".split("|");
-    var _0x32ef67 = 0;
-    while (true) {
-      switch (_0x52eb07[_0x32ef67++]) {
-        case "0":
-          _0x49d66b.arc(_0x59bdfb, _0x2a76ec, Math.max(2.5, 40 * (a0_0x563b97 / a0_0x34f0ec)), 0, 2 * Math.PI);
-          continue;
-        case "1":
-          var _0x59bdfb = _0x3071dd.readUInt8() * _0x1d2cfd;
-          continue;
-        case "2":
-          _0x49d66b.fill();
-          continue;
-        case "3":
-          _0x49d66b.beginPath();
-          continue;
-        case "4":
-          var _0x2a76ec = _0x3071dd.readUInt8() * _0x30062b;
-          continue;
-      }
-      break;
-    }
+    var _0x59bdfb = _0x3071dd.readUInt8() * _0x1d2cfd;
+    var _0x2a76ec = _0x3071dd.readUInt8() * _0x30062b;
+    _0x49d66b.beginPath();
+    _0x49d66b.arc(_0x59bdfb, _0x2a76ec, Math.max(2.5, 40 * (a0_0x563b97 / a0_0x34f0ec)), 0, 2 * Math.PI);
+    _0x49d66b.fill();
   }
   var _0x44c8d8 = _0x3071dd.readUInt16();
   _0x49d66b.fillStyle = a0_0x8d7480;
   _0x49d66b.globalAlpha = 1;
   for (var _0x399c2e = 0; _0x399c2e < _0x44c8d8; _0x399c2e++) {
-    var _0x479a8c = "0|1|4|2|3".split("|");
-    var _0x532d7d = 0;
-    while (true) {
-      switch (_0x479a8c[_0x532d7d++]) {
-        case "0":
-          var _0x59bdfb = _0x3071dd.readUInt8() * _0x1d2cfd;
-          continue;
-        case "1":
-          var _0x2a76ec = _0x3071dd.readUInt8() * _0x30062b;
-          continue;
-        case "2":
-          _0x49d66b.arc(_0x59bdfb, _0x2a76ec, Math.max(2.5, a0_0x563b97 / a0_0x34f0ec * 50), 0, 2 * Math.PI);
-          continue;
-        case "3":
-          _0x49d66b.fill();
-          continue;
-        case "4":
-          _0x49d66b.beginPath();
-          continue;
-      }
-      break;
-    }
+    var _0x59bdfb = _0x3071dd.readUInt8() * _0x1d2cfd;
+    var _0x2a76ec = _0x3071dd.readUInt8() * _0x30062b;
+    _0x49d66b.beginPath();
+    _0x49d66b.arc(_0x59bdfb, _0x2a76ec, Math.max(2.5, a0_0x563b97 / a0_0x34f0ec * 50), 0, 2 * Math.PI);
+    _0x49d66b.fill();
   }
   var _0x44c8d8 = _0x3071dd.readUInt16();
   _0x49d66b.fillStyle = a0_0xc1bcc2;
   _0x49d66b.globalAlpha = 0.5;
   for (var _0x399c2e = 0; _0x399c2e < _0x44c8d8; _0x399c2e++) {
-    var _0xcf63cd = "4|2|3|0|1|5".split("|");
-    var _0x1e4a78 = 0;
-    while (true) {
-      switch (_0xcf63cd[_0x1e4a78++]) {
-        case "0":
-          _0x49d66b.beginPath();
-          continue;
-        case "1":
-          _0x49d66b.arc(_0x59bdfb, _0x2a76ec, Math.max(1, _0x4a77e9 * (a0_0x563b97 / a0_0x34f0ec)), 0, Math.PI * 2);
-          continue;
-        case "2":
-          var _0x2a76ec = _0x3071dd.readUInt8() * _0x30062b;
-          continue;
-        case "3":
-          var _0x4a77e9 = _0x3071dd.readUInt8() * 5;
-          continue;
-        case "4":
-          var _0x59bdfb = _0x3071dd.readUInt8() * _0x1d2cfd;
-          continue;
-        case "5":
-          _0x49d66b.fill();
-          continue;
-      }
-      break;
-    }
+    var _0x59bdfb = _0x3071dd.readUInt8() * _0x1d2cfd;
+    var _0x2a76ec = _0x3071dd.readUInt8() * _0x30062b;
+    var _0x4a77e9 = _0x3071dd.readUInt8() * 5;
+    _0x49d66b.beginPath();
+    _0x49d66b.arc(_0x59bdfb, _0x2a76ec, Math.max(1, _0x4a77e9 * (a0_0x563b97 / a0_0x34f0ec)), 0, Math.PI * 2);
+    _0x49d66b.fill();
   }
   var _0x44c8d8 = _0x3071dd.readUInt16();
   _0x49d66b.fillStyle = a0_0xdbf570;
@@ -5483,28 +5130,11 @@ function a0_0x54972c(_0x43b29b, _0x482807, _0x1c24ff) {
 }
 function a0_0x33436e(_0x53f5cf, _0x13e4cf, _0x1d0979) {
   if (_0x53f5cf) {
-    var _0x148d4b = "2|3|1|0|4".split("|");
-    var _0x2015f2 = 0;
-    while (true) {
-      switch (_0x148d4b[_0x2015f2++]) {
-        case "0":
-          a0_0x25f5e3.arc(a0_0x185708 - (a0_0x20c5b0 * 10 + a0_0x204304.width * a0_0x4f1ede) + _0x53f5cf.x * (a0_0x204304.width * a0_0x4f1ede) / a0_0x34f0ec, a0_0x20c5b0 * 10 + _0x53f5cf.y * (a0_0x204304.height * a0_0x4f1ede) / a0_0x297125, _0x279f8c * _0x1d0979, 0, Math.PI * 2);
-          continue;
-        case "1":
-          var _0x279f8c = a0_0x20c5b0 * Math.max(2, _0x53f5cf.rad);
-          continue;
-        case "2":
-          a0_0x25f5e3.fillStyle = _0x13e4cf;
-          continue;
-        case "3":
-          a0_0x25f5e3.beginPath();
-          continue;
-        case "4":
-          a0_0x25f5e3.fill();
-          continue;
-      }
-      break;
-    }
+    a0_0x25f5e3.fillStyle = _0x13e4cf;
+    a0_0x25f5e3.beginPath();
+    var _0x279f8c = a0_0x20c5b0 * Math.max(2, _0x53f5cf.rad);
+    a0_0x25f5e3.arc(a0_0x185708 - (a0_0x20c5b0 * 10 + a0_0x204304.width * a0_0x4f1ede) + _0x53f5cf.x * (a0_0x204304.width * a0_0x4f1ede) / a0_0x34f0ec, a0_0x20c5b0 * 10 + _0x53f5cf.y * (a0_0x204304.height * a0_0x4f1ede) / a0_0x297125, _0x279f8c * _0x1d0979, 0, Math.PI * 2);
+    a0_0x25f5e3.fill();
   }
 }
 function a0_0x175719(_0x1e30d4, _0x1ce10c, _0x2bbe85) {
@@ -5861,33 +5491,14 @@ function a0_0x46b0d7() {
   _0x40c674 = "WINS";
   var _0x439895 = (a0_0x4748f4 ? " ALL TIME " : "") + _0x1e7826 + " Pro: " + _0x3b32aa + " (" + _0x40c674 + ": " + a0_0x311276 + ") " + "SINCE " + a0_0x4a2fe4;
   if (a0_0x37917e == null) {
-    var _0x2ccf33 = "5|0|3|2|1|4".split("|");
-    var _0xc8098e = 0;
-    while (true) {
-      switch (_0x2ccf33[_0xc8098e++]) {
-        case "0":
-          a0_0x37917e.strokeW = 2;
-          continue;
-        case "1":
-          a0_0x37917e.setText(_0x439895);
-          continue;
-        case "2":
-          a0_0x37917e.renderScale = 2;
-          continue;
-        case "3":
-          a0_0x37917e.multiLine = true;
-          continue;
-        case "4":
-          a0_0x37917e.setPos = function (_0x38a323, _0x5eee3c) {
-            this.x += _0x38a323 / 2;
-          };
-          continue;
-        case "5":
-          a0_0x37917e = new a0_0x605237(20, "#FFFFFF");
-          continue;
-      }
-      break;
-    }
+    a0_0x37917e = new a0_0x605237(20, "#FFFFFF");
+    a0_0x37917e.strokeW = 2;
+    a0_0x37917e.multiLine = true;
+    a0_0x37917e.renderScale = 2;
+    a0_0x37917e.setText(_0x439895);
+    a0_0x37917e.setPos = function (_0x38a323, _0x5eee3c) {
+      this.x += _0x38a323 / 2;
+    };
   } else {
     a0_0x37917e.setFontSize(20);
     a0_0x37917e.setText(_0x439895);
@@ -5947,37 +5558,14 @@ function a0_0x4eb211(_0x2cb80b) {
       this.data.anis.push(a0_0x3ae718);
       this.data.anis.push(a0_0x284180);
     } else {
-      var _0x16293b = "5|0|1|7|4|6|3|2".split("|");
-      var _0x560df6 = 0;
-      while (true) {
-        switch (_0x16293b[_0x560df6++]) {
-          case "0":
-            this.maxDur = _0x16171c.readUInt8();
-            continue;
-          case "1":
-            this.data.selected = _0x16171c.readUInt8();
-            continue;
-          case "2":
-            this.rows = 4;
-            continue;
-          case "3":
-            this.data[3] = 0;
-            continue;
-          case "4":
-            this.data[1] = _0x16171c.readUInt8();
-            continue;
-          case "5":
-            this.data = {};
-            continue;
-          case "6":
-            this.data[2] = _0x16171c.readUInt8();
-            continue;
-          case "7":
-            this.data[0] = _0x16171c.readUInt8();
-            continue;
-        }
-        break;
-      }
+      this.data = {};
+      this.maxDur = _0x16171c.readUInt8();
+      this.data.selected = _0x16171c.readUInt8();
+      this.data[0] = _0x16171c.readUInt8();
+      this.data[1] = _0x16171c.readUInt8();
+      this.data[2] = _0x16171c.readUInt8();
+      this.data[3] = 0;
+      this.rows = 4;
     }
     this.expiresT = a0_0x20cc6c + this.maxDur * 1000;
     if (this.interfaceCanvas == null) {
@@ -6056,39 +5644,16 @@ function a0_0x4eb211(_0x2cb80b) {
     return _0x4ab6f5;
   };
   this.drawTitle = function (_0xea1b52) {
-    var _0x535030 = "5|6|1|3|0|7|2|4".split("|");
-    var _0x46e9c9 = 0;
-    while (true) {
-      switch (_0x535030[_0x46e9c9++]) {
-        case "0":
-          var _0x13d5a9 = (_0xea1b52 + 80) * a0_0x4f1ede;
-          continue;
-        case "1":
-          this.ctx.font = "30px Arial";
-          continue;
-        case "2":
-          if (this.animalType != a0_0x4aa2ed) {
-            _0x13d5a9 -= a0_0x4f1ede * 20;
-          }
-          continue;
-        case "3":
-          var _0x5ef7a5 = this.getTitle();
-          continue;
-        case "4":
-          this.ctx.fillText(_0x5ef7a5, _0x2b9d28, _0x13d5a9);
-          continue;
-        case "5":
-          this.ctx.globalAlpha = 1;
-          continue;
-        case "6":
-          this.ctx.fillStyle = "#FFFFFF";
-          continue;
-        case "7":
-          var _0x2b9d28 = this.interfaceCanvas.width / 2 - this.ctx.measureText(_0x5ef7a5).width / 2;
-          continue;
-      }
-      break;
+    this.ctx.globalAlpha = 1;
+    this.ctx.fillStyle = "#FFFFFF";
+    this.ctx.font = "30px Arial";
+    var _0x5ef7a5 = this.getTitle();
+    var _0x13d5a9 = (_0xea1b52 + 80) * a0_0x4f1ede;
+    var _0x2b9d28 = this.interfaceCanvas.width / 2 - this.ctx.measureText(_0x5ef7a5).width / 2;
+    if (this.animalType != a0_0x4aa2ed) {
+      _0x13d5a9 -= a0_0x4f1ede * 20;
     }
+    this.ctx.fillText(_0x5ef7a5, _0x2b9d28, _0x13d5a9);
   };
   this.display = function () {
     if (this.interfaceCanvas == null) {
@@ -6206,47 +5771,24 @@ function a0_0x4eb211(_0x2cb80b) {
     }
   };
   this.drawAngularInterface = function (_0x37dd4b, _0x5926d8, _0x4a7629, _0x57b838, _0x22ac60, _0x5583fe) {
-    var _0x5bba87 = "6|4|5|7|1|3|2|0".split("|");
-    var _0x556b57 = 0;
-    while (true) {
-      switch (_0x5bba87[_0x556b57++]) {
-        case "0":
-          this.ctx.restore();
-          continue;
-        case "1":
-          var _0x39d573 = a0_0x1646c4(-90);
-          continue;
-        case "2":
-          for (r = 1; r <= this.rows; r++) {
-            this.ctx.beginPath();
-            if (this.interfaceType == 1) {
-              this.ctx.strokeStyle = "black";
-            } else {
-              this.ctx.strokeStyle = _0x23665f[r - 1];
-            }
-            this.ctx.arc(_0x37dd4b, _0x5926d8, _0x22ac60 - _0x57b838 * _0x5583fe, _0x39d573, _0x39d573 + _0x164cf4);
-            this.ctx.stroke();
-            _0x39d573 += _0x164cf4;
-          }
-          continue;
-        case "3":
-          var _0x23665f = ["red", "green", "blue", "purple"];
-          continue;
-        case "4":
-          this.ctx.globalAlpha = 0.1999999999998181;
-          continue;
-        case "5":
-          this.ctx.lineWidth = _0x4a7629;
-          continue;
-        case "6":
-          this.ctx.save();
-          continue;
-        case "7":
-          var _0x164cf4 = Math.PI * 2 / this.rows;
-          continue;
+    this.ctx.save();
+    this.ctx.globalAlpha = 0.1999999999998181;
+    this.ctx.lineWidth = _0x4a7629;
+    var _0x164cf4 = Math.PI * 2 / this.rows;
+    var _0x39d573 = a0_0x1646c4(-90);
+    var _0x23665f = ["red", "green", "blue", "purple"];
+    for (r = 1; r <= this.rows; r++) {
+      this.ctx.beginPath();
+      if (this.interfaceType == 1) {
+        this.ctx.strokeStyle = "black";
+      } else {
+        this.ctx.strokeStyle = _0x23665f[r - 1];
       }
-      break;
+      this.ctx.arc(_0x37dd4b, _0x5926d8, _0x22ac60 - _0x57b838 * _0x5583fe, _0x39d573, _0x39d573 + _0x164cf4);
+      this.ctx.stroke();
+      _0x39d573 += _0x164cf4;
     }
+    this.ctx.restore();
   };
   this.getSkinForAniKills = function (_0x2c01f6) {
     switch (_0x2c01f6) {
@@ -6298,38 +5840,17 @@ function a0_0x4eb211(_0x2cb80b) {
   };
   this.buttons = {};
   this.sendSelection = function (_0xccba4) {
-    var _0x258cef = "6|0|5|3|4|2|1".split("|");
-    var _0x4a48ff = 0;
-    while (true) {
-      switch (_0x258cef[_0x4a48ff++]) {
-        case "0":
-          _0xccba4.setSelection();
-          continue;
-        case "1":
-          a0_0x45360f(_0x17286b);
-          continue;
-        case "2":
-          _0x17286b.writeUInt8(_0xccba4.buttonID);
-          continue;
-        case "3":
-          _0x17286b.writeUInt8(a0_0x4cee5b);
-          continue;
-        case "4":
-          _0x17286b.writeUInt8(this.interfaceType);
-          continue;
-        case "5":
-          var _0x17286b = new a0_0x6af19e(3);
-          continue;
-        case "6":
-          if (this.customButtons != null && this.customButtons.length > 0) {
-            for (i = 0; i < this.customButtons.length; i++) {
-              this.customButtons[i].resetSelection();
-            }
-          }
-          continue;
+    if (this.customButtons != null && this.customButtons.length > 0) {
+      for (i = 0; i < this.customButtons.length; i++) {
+        this.customButtons[i].resetSelection();
       }
-      break;
     }
+    _0xccba4.setSelection();
+    var _0x17286b = new a0_0x6af19e(3);
+    _0x17286b.writeUInt8(a0_0x4cee5b);
+    _0x17286b.writeUInt8(this.interfaceType);
+    _0x17286b.writeUInt8(_0xccba4.buttonID);
+    a0_0x45360f(_0x17286b);
   };
   this.showInterfaceButton = function (_0x22e592, _0x5abef1, _0x542336, _0x39b5f8, _0x229650) {
     var _0x11a0f2 = this.buttons[_0x542336];
@@ -6354,36 +5875,17 @@ function a0_0x4eb211(_0x2cb80b) {
         _0x11a0f2.showLabeleOnHover = true;
       }
       _0x11a0f2.testPosHitsButton = function (_0x2626ed, _0x2f55d7) {
-        var _0x45a30c = "2|3|0|1|5|4".split("|");
-        var _0x17022a = 0;
-        while (true) {
-          switch (_0x45a30c[_0x17022a++]) {
-            case "0":
-              var _0x3cb850 = this.screenY + this.y;
-              continue;
-            case "1":
-              var _0x72e4d = _0x3cb850 + this.h;
-              continue;
-            case "2":
-              var _0x53f2f3 = this.screenX + this.x;
-              continue;
-            case "3":
-              var _0x10183d = _0x53f2f3 + this.w;
-              continue;
-            case "4":
-              if (_0x2f55d7 < _0x3cb850 || _0x2f55d7 > _0x72e4d) {
-                return false;
-              } else {
-                return true;
-              }
-              continue;
-            case "5":
-              if (_0x2626ed < _0x53f2f3 || _0x2626ed > _0x10183d) {
-                return false;
-              }
-              continue;
-          }
-          break;
+        var _0x53f2f3 = this.screenX + this.x;
+        var _0x10183d = _0x53f2f3 + this.w;
+        var _0x3cb850 = this.screenY + this.y;
+        var _0x72e4d = _0x3cb850 + this.h;
+        if (_0x2626ed < _0x53f2f3 || _0x2626ed > _0x10183d) {
+          return false;
+        }
+        if (_0x2f55d7 < _0x3cb850 || _0x2f55d7 > _0x72e4d) {
+          return false;
+        } else {
+          return true;
         }
       };
       _0x11a0f2.onClick = function () {
@@ -6968,29 +6470,12 @@ document.getElementById("xsollaStoreCloseButton").onclick = function () {
   a0_0x389032();
 };
 function a0_0x389032() {
-  var _0x218d23 = "4|3|2|1|0".split("|");
-  var _0x32c8b9 = 0;
-  while (true) {
-    switch (_0x218d23[_0x32c8b9++]) {
-      case "0":
-        while (_0x57752b.firstChild) {
-          _0x57752b.removeChild(_0x57752b.firstChild);
-        }
-        continue;
-      case "1":
-        var _0x57752b = document.getElementById("xsollaStoreInnerDiv");
-        continue;
-      case "2":
-        _0x2059a2.style.display = "none";
-        continue;
-      case "3":
-        var _0x2059a2 = document.getElementById("xsollaStoreFrameWrapper");
-        continue;
-      case "4":
-        a0_0x4946dc = false;
-        continue;
-    }
-    break;
+  a0_0x4946dc = false;
+  var _0x2059a2 = document.getElementById("xsollaStoreFrameWrapper");
+  _0x2059a2.style.display = "none";
+  var _0x57752b = document.getElementById("xsollaStoreInnerDiv");
+  while (_0x57752b.firstChild) {
+    _0x57752b.removeChild(_0x57752b.firstChild);
   }
 }
 var a0_0x4946dc = false;
@@ -7204,83 +6689,50 @@ function a0_0x40d885(_0x5b59aa, _0x2216e5, _0x5a80df) {
   };
 }
 function a0_0x11c051(_0xd8e4cc, _0x1d6115, _0x43b409, _0x17ef37) {
-  var _0x23b7a0 = "5|12|4|8|0|10|1|2|6|9|7|11|3".split("|");
-  var _0x41b2ab = 0;
-  while (true) {
-    switch (_0x23b7a0[_0x41b2ab++]) {
-      case "0":
-        this.xShift = a0_0x524105(-10, 10);
-        continue;
-      case "1":
-        this.anlgeShift = a0_0x524105(-10, 10);
-        continue;
-      case "2":
-        this.text = new a0_0x605237(_0x1d6115, _0x43b409);
-        continue;
-      case "3":
-        this.draw = function () {
-          if (a0_0xff006a) {
-            return;
-          }
-          var _0x1ac082 = _0x173229.OZKAM(a0_0x42950d, _0x173229.bCNbY(a0_0x20cc6c, this.animStartT) / this.animDur, 0, 1);
-          a0_0x25f5e3.save();
-          var _0x38c969 = _0x173229.XOvEu(a0_0x185708, 2);
-          var _0x85f0f2 = a0_0x358c12 - _0x173229.wxZkK(85, a0_0x4f1ede) + _0x1ac082 * (a0_0x4f1ede * -150);
-          a0_0x25f5e3.translate(_0x38c969, _0x85f0f2);
-          a0_0x25f5e3.globalAlpha = _0x173229.bCNbY(1, _0x1ac082);
-          this.text.setFontSize(this.textFontSz * a0_0x4f1ede);
-          this.text.x = 0;
-          this.text.y = 0;
-          this.text.draw();
-          a0_0x25f5e3.restore();
-          if (a0_0x20cc6c >= this.animStartT + this.animDur) {
-            this.timedOut = true;
-          }
-        };
-        continue;
-      case "4":
-        this.animStartT = a0_0x20cc6c;
-        continue;
-      case "5":
-        var _0x173229 = {
-          OZKAM: function (_0x1e78a5, _0x2c3000, _0x5cbd30, _0x981f9d) {
-            return _0x1e78a5(_0x2c3000, _0x5cbd30, _0x981f9d);
-          },
-          bCNbY: function (_0x24d0c7, _0x3500b9) {
-            return _0x24d0c7 - _0x3500b9;
-          },
-          XOvEu: function (_0x5c96c2, _0x2eb87f) {
-            return _0x5c96c2 / _0x2eb87f;
-          },
-          wxZkK: function (_0x4bfffd, _0x53f546) {
-            return _0x4bfffd * _0x53f546;
-          }
-        };
-        continue;
-      case "6":
-        this.text.setText(_0xd8e4cc);
-        continue;
-      case "7":
-        this.animDur = _0x17ef37;
-        continue;
-      case "8":
-        this.timedOut = false;
-        continue;
-      case "9":
-        this.textFontSz = _0x1d6115;
-        continue;
-      case "10":
-        this.yShift = a0_0x524105(-10, 10);
-        continue;
-      case "11":
-        this.text.setColor(_0x43b409);
-        continue;
-      case "12":
-        this.animStep = 1;
-        continue;
+  var _0x173229 = {
+    OZKAM: function (_0x1e78a5, _0x2c3000, _0x5cbd30, _0x981f9d) {
+      return _0x1e78a5(_0x2c3000, _0x5cbd30, _0x981f9d);
+    },
+    bCNbY: function (_0x24d0c7, _0x3500b9) {
+      return _0x24d0c7 - _0x3500b9;
+    },
+    XOvEu: function (_0x5c96c2, _0x2eb87f) {
+      return _0x5c96c2 / _0x2eb87f;
+    },
+    wxZkK: function (_0x4bfffd, _0x53f546) {
+      return _0x4bfffd * _0x53f546;
     }
-    break;
-  }
+  };
+  this.animStep = 1;
+  this.animStartT = a0_0x20cc6c;
+  this.timedOut = false;
+  this.xShift = a0_0x524105(-10, 10);
+  this.yShift = a0_0x524105(-10, 10);
+  this.anlgeShift = a0_0x524105(-10, 10);
+  this.text = new a0_0x605237(_0x1d6115, _0x43b409);
+  this.text.setText(_0xd8e4cc);
+  this.textFontSz = _0x1d6115;
+  this.animDur = _0x17ef37;
+  this.text.setColor(_0x43b409);
+  this.draw = function () {
+    if (a0_0xff006a) {
+      return;
+    }
+    var _0x1ac082 = _0x173229.OZKAM(a0_0x42950d, _0x173229.bCNbY(a0_0x20cc6c, this.animStartT) / this.animDur, 0, 1);
+    a0_0x25f5e3.save();
+    var _0x38c969 = _0x173229.XOvEu(a0_0x185708, 2);
+    var _0x85f0f2 = a0_0x358c12 - _0x173229.wxZkK(85, a0_0x4f1ede) + _0x1ac082 * (a0_0x4f1ede * -150);
+    a0_0x25f5e3.translate(_0x38c969, _0x85f0f2);
+    a0_0x25f5e3.globalAlpha = _0x173229.bCNbY(1, _0x1ac082);
+    this.text.setFontSize(this.textFontSz * a0_0x4f1ede);
+    this.text.x = 0;
+    this.text.y = 0;
+    this.text.draw();
+    a0_0x25f5e3.restore();
+    if (a0_0x20cc6c >= this.animStartT + this.animDur) {
+      this.timedOut = true;
+    }
+  };
 }
 function a0_0x2b3fe6() {
   var _0x1e6763 = a0_0x5f19b0 && a0_0x3455ac < 500 ? 1.400000000000091 : 1;
@@ -7351,36 +6803,14 @@ a0_0x4855ed.ontouchstart = function (_0x489f11) {
   }
   if (!a0_0x4438c1) {
     if (!a0_0x3149d5) {
-      var _0x4032f9 = "1|2|6|0|4|3|5|7".split("|");
-      var _0x230364 = 0;
-      while (true) {
-        switch (_0x4032f9[_0x230364++]) {
-          case "0":
-            a0_0x383262 = _0x4044f3.clientY * a0_0x20c5b0;
-            continue;
-          case "1":
-            var _0x4044f3 = _0x489f11.changedTouches[0];
-            continue;
-          case "2":
-            a0_0x3149d5 = true;
-            continue;
-          case "3":
-            a0_0x4cb01b = a0_0x383262;
-            continue;
-          case "4":
-            a0_0x52d1e7 = a0_0x3a7e25;
-            continue;
-          case "5":
-            a0_0x54a032 = _0x4044f3.identifier;
-            continue;
-          case "6":
-            a0_0x3a7e25 = _0x4044f3.clientX * a0_0x20c5b0;
-            continue;
-          case "7":
-            return;
-        }
-        break;
-      }
+      var _0x4044f3 = _0x489f11.changedTouches[0];
+      a0_0x3149d5 = true;
+      a0_0x3a7e25 = _0x4044f3.clientX * a0_0x20c5b0;
+      a0_0x383262 = _0x4044f3.clientY * a0_0x20c5b0;
+      a0_0x52d1e7 = a0_0x3a7e25;
+      a0_0x4cb01b = a0_0x383262;
+      a0_0x54a032 = _0x4044f3.identifier;
+      return;
     }
   }
   a0_0x1217c2 = _0x489f11.touches[0].clientX * a0_0x20c5b0;
@@ -7855,28 +7285,11 @@ a0_0x25c3e9.prototype.customDraw = function (_0x3c8682) {
         }
         var _0x58461c = this.getSkinImageObj("img/" + _0x1cf9ca + (this.isEdibleOutlined() ? "_e" : "") + ".png");
         if (_0x58461c) {
-          var _0x272a5f = "4|3|0|1|2".split("|");
-          var _0x267ad1 = 0;
-          while (true) {
-            switch (_0x272a5f[_0x267ad1++]) {
-              case "0":
-                a0_0x25f5e3.rotate(this.rPer * Math.PI * 2);
-                continue;
-              case "1":
-                a0_0x25f5e3.drawImage(_0x58461c, -_0x41fab3, -_0x41fab3, _0x41fab3 * 2, _0x41fab3 * 2);
-                continue;
-              case "2":
-                a0_0x25f5e3.restore();
-                continue;
-              case "3":
-                a0_0x25f5e3.save();
-                continue;
-              case "4":
-                var _0x41fab3 = this.rad;
-                continue;
-            }
-            break;
-          }
+          var _0x41fab3 = this.rad;
+          a0_0x25f5e3.save();
+          a0_0x25f5e3.rotate(this.rPer * Math.PI * 2);
+          a0_0x25f5e3.drawImage(_0x58461c, -_0x41fab3, -_0x41fab3, _0x41fab3 * 2, _0x41fab3 * 2);
+          a0_0x25f5e3.restore();
         }
       }
       break;
@@ -7909,28 +7322,11 @@ a0_0x25c3e9.prototype.customDraw = function (_0x3c8682) {
       {
         var _0x58461c = this.getSkinImageObj("img/honeycomb" + (this.isEdibleOutlined() ? "_e" : "") + ".png");
         if (_0x58461c) {
-          var _0x3faf05 = "0|3|2|1|4".split("|");
-          var _0x5bad8b = 0;
-          while (true) {
-            switch (_0x3faf05[_0x5bad8b++]) {
-              case "0":
-                var _0x41fab3 = this.rad;
-                continue;
-              case "1":
-                a0_0x25f5e3.drawImage(_0x58461c, -_0x41fab3, -_0x41fab3, _0x41fab3 * 2, 2 * _0x41fab3);
-                continue;
-              case "2":
-                a0_0x25f5e3.rotate(this.rPer * 0.5 * Math.PI * 2);
-                continue;
-              case "3":
-                a0_0x25f5e3.save();
-                continue;
-              case "4":
-                a0_0x25f5e3.restore();
-                continue;
-            }
-            break;
-          }
+          var _0x41fab3 = this.rad;
+          a0_0x25f5e3.save();
+          a0_0x25f5e3.rotate(this.rPer * 0.5 * Math.PI * 2);
+          a0_0x25f5e3.drawImage(_0x58461c, -_0x41fab3, -_0x41fab3, _0x41fab3 * 2, 2 * _0x41fab3);
+          a0_0x25f5e3.restore();
         }
       }
       break;
@@ -7978,34 +7374,13 @@ a0_0x25c3e9.prototype.customDraw = function (_0x3c8682) {
       break;
     case 42 /* a0_0x42bd3f */:
       {
-        var _0x55d3d4 = "5|6|2|0|4|3|1".split("|");
-        var _0x12c804 = 0;
-        while (true) {
-          switch (_0x55d3d4[_0x12c804++]) {
-            case "0":
-              a0_0x322fe4(0, 0, Math.max(0, this.rad * 0.4500000000007276), "#3f3124");
-              continue;
-            case "1":
-              a0_0x322fe4(0, 0, Math.max(0, this.rad * 0.1999999999998181), a0_0x47da15);
-              continue;
-            case "2":
-              a0_0x322fe4(0, 0, Math.max(0, this.rad * 0.5), "#543d28");
-              continue;
-            case "3":
-              a0_0x322fe4(0, 0, Math.max(0, this.rad * 0.25), "#120f0d");
-              continue;
-            case "4":
-              a0_0x322fe4(0, 0, Math.max(0, this.rad * 0.32999999999992724), "#241e19");
-              continue;
-            case "5":
-              a0_0x322fe4(0, 0, Math.max(0, this.rad * 1), "#815427");
-              continue;
-            case "6":
-              a0_0x322fe4(0, 0, Math.max(0, this.rad * 0.599999999999909), "#6e4b29");
-              continue;
-          }
-          break;
-        }
+        a0_0x322fe4(0, 0, Math.max(0, this.rad * 1), "#815427");
+        a0_0x322fe4(0, 0, Math.max(0, this.rad * 0.599999999999909), "#6e4b29");
+        a0_0x322fe4(0, 0, Math.max(0, this.rad * 0.5), "#543d28");
+        a0_0x322fe4(0, 0, Math.max(0, this.rad * 0.4500000000007276), "#3f3124");
+        a0_0x322fe4(0, 0, Math.max(0, this.rad * 0.32999999999992724), "#241e19");
+        a0_0x322fe4(0, 0, Math.max(0, this.rad * 0.25), "#120f0d");
+        a0_0x322fe4(0, 0, Math.max(0, this.rad * 0.1999999999998181), a0_0x47da15);
       }
       break;
     case 44 /* a0_0x53cad2 */:
@@ -8025,118 +7400,66 @@ a0_0x25c3e9.prototype.customDraw = function (_0x3c8682) {
           a0_0x25f5e3.arc(0, 0, this.rad, 0, Math.PI * 2);
           a0_0x25f5e3.fill();
         } else {
-          var _0x5f4901 = "1|3|5|2|4|0".split("|");
-          var _0x4e8635 = 0;
-          while (true) {
-            switch (_0x5f4901[_0x4e8635++]) {
-              case "0":
-                if (!a0_0x3df6f5) {
-                  var _0x1231d0 = "11|5|1|12|3|8|9|6|4|7|0|2|10".split("|");
-                  var _0x49a35f = 0;
-                  while (true) {
-                    switch (_0x1231d0[_0x49a35f++]) {
-                      case "0":
-                        var _0x39118d = 1;
-                        continue;
-                      case "1":
-                        var _0x16061a = (a0_0x20cc6c - this.spawnTime) / 1000;
-                        continue;
-                      case "2":
-                        for (i = 1; i <= _0x39118d; i++) {
-                          a0_0x25f5e3.save();
-                          a0_0x25f5e3.globalAlpha = 0.1999999999998181;
-                          a0_0x25f5e3.rotate(this.rPer * Math.PI * 2 * i);
-                          a0_0x25f5e3.beginPath();
-                          a0_0x25f5e3.arc(this.rad * -0.3500000000003638, this.rad * -0.32999999999992724, Math.max(0, _0x270f5b + _0x2dd2a3), 0, Math.PI * 2);
-                          a0_0x25f5e3.fill();
-                          a0_0x25f5e3.beginPath();
-                          a0_0x25f5e3.arc(this.rad * 0.34999999999990905, this.rad * -0.3200000000001637, Math.max(0, _0x270f5b - _0x2dd2a3), 0, Math.PI * 2);
-                          a0_0x25f5e3.fill();
-                          a0_0x25f5e3.beginPath();
-                          a0_0x25f5e3.arc(this.rad * 0.3500000000003638, this.rad * 0.3600000000005821, Math.max(0, _0x270f5b + _0x2dd2a3), 0, Math.PI * 2);
-                          a0_0x25f5e3.fill();
-                          a0_0x25f5e3.beginPath();
-                          a0_0x25f5e3.arc(this.rad * -0.3499999999985448, this.rad * 0.3500000000003638, Math.max(0, _0x270f5b - _0x2dd2a3), 0, Math.PI * 2);
-                          a0_0x25f5e3.fill();
-                          a0_0x25f5e3.restore();
-                        }
-                        continue;
-                      case "3":
-                        var _0x2edad0 = 8;
-                        continue;
-                      case "4":
-                        var _0x270f5b = this.rad * 0.1499999999996362;
-                        continue;
-                      case "5":
-                        a0_0x25f5e3.globalAlpha = 1 - this.underwaterA;
-                        continue;
-                      case "6":
-                        a0_0x25f5e3.fillStyle = "yellow";
-                        continue;
-                      case "7":
-                        a0_0x25f5e3.beginPath();
-                        continue;
-                      case "8":
-                        var _0x2dd2a3 = _0x2edad0 * Math.sin(2 * Math.PI / _0x24e7cd * _0x16061a);
-                        continue;
-                      case "9":
-                        if (this.flag_underWater) {
-                          a0_0x25f5e3.globalAlpha *= 0.5;
-                          if (this.animalType == a0_0x46b627) {
-                            a0_0x25f5e3.globalAlpha = 0.2999999999992724;
-                          }
-                        }
-                        continue;
-                      case "10":
-                        a0_0x25f5e3.restore();
-                        continue;
-                      case "11":
-                        a0_0x25f5e3.save();
-                        continue;
-                      case "12":
-                        var _0x24e7cd = 1.5;
-                        continue;
-                    }
-                    break;
-                  }
-                }
-                continue;
-              case "1":
-                a0_0x25f5e3.fillStyle = a0_0x47da15;
-                continue;
-              case "2":
-                a0_0x25f5e3.fill();
-                continue;
-              case "3":
-                a0_0x25f5e3.beginPath();
-                continue;
-              case "4":
-                if (a0_0x771387 != 2) {
-                  a0_0x25f5e3.beginPath();
-                  a0_0x25f5e3.arc(this.rad * 0.4499999999998181, -this.rad * 0.4500000000007276 + this.rPer * 15, Math.max(0, this.rad * 0.5 + _0xdbdcf7), 0, Math.PI * 2);
-                  a0_0x25f5e3.fill();
-                  a0_0x25f5e3.beginPath();
-                  a0_0x25f5e3.arc(this.rad * 0.5, this.rad * 0.5 + 15 * this.rPer, Math.max(0, this.rad * 0.3999999999996362 + _0xdbdcf7), 0, 2 * Math.PI);
-                  a0_0x25f5e3.fill();
-                  a0_0x25f5e3.beginPath();
-                  a0_0x25f5e3.arc(-this.rad * 0.5500000000001819 * 0.7070000000003347, +this.rad * 0.5499999999992724 * 0.7070000000003347 + 15 * this.rPer, Math.max(0, this.rad * 0.5 + _0xdbdcf7), 0, Math.PI * 2);
-                  a0_0x25f5e3.fill();
-                  a0_0x25f5e3.beginPath();
-                  a0_0x25f5e3.arc(-this.rad * 0.75, -this.rad * 0.35000000000002274 + this.rPer * 15, Math.max(0, this.rad * 0.2999999999999545 + _0xdbdcf7), 0, 2 * Math.PI);
-                  a0_0x25f5e3.fill();
-                  a0_0x25f5e3.beginPath();
-                  a0_0x25f5e3.arc(this.rad + this.rPer * 10, 50 * this.rPer, 8, 0, Math.PI * 2);
-                  a0_0x25f5e3.fill();
-                  a0_0x25f5e3.beginPath();
-                  a0_0x25f5e3.arc(this.rad - 20 * this.rPer, 50 * this.rPer, 10, 0, 2 * Math.PI);
-                  a0_0x25f5e3.fill();
-                }
-                continue;
-              case "5":
-                a0_0x25f5e3.arc(0, 0, Math.max(0, this.rad - _0x39d4bb + _0xdbdcf7), 0, Math.PI * 2);
-                continue;
+          a0_0x25f5e3.fillStyle = a0_0x47da15;
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.arc(0, 0, Math.max(0, this.rad - _0x39d4bb + _0xdbdcf7), 0, Math.PI * 2);
+          a0_0x25f5e3.fill();
+          if (a0_0x771387 != 2) {
+            a0_0x25f5e3.beginPath();
+            a0_0x25f5e3.arc(this.rad * 0.4499999999998181, -this.rad * 0.4500000000007276 + this.rPer * 15, Math.max(0, this.rad * 0.5 + _0xdbdcf7), 0, Math.PI * 2);
+            a0_0x25f5e3.fill();
+            a0_0x25f5e3.beginPath();
+            a0_0x25f5e3.arc(this.rad * 0.5, this.rad * 0.5 + 15 * this.rPer, Math.max(0, this.rad * 0.3999999999996362 + _0xdbdcf7), 0, 2 * Math.PI);
+            a0_0x25f5e3.fill();
+            a0_0x25f5e3.beginPath();
+            a0_0x25f5e3.arc(-this.rad * 0.5500000000001819 * 0.7070000000003347, +this.rad * 0.5499999999992724 * 0.7070000000003347 + 15 * this.rPer, Math.max(0, this.rad * 0.5 + _0xdbdcf7), 0, Math.PI * 2);
+            a0_0x25f5e3.fill();
+            a0_0x25f5e3.beginPath();
+            a0_0x25f5e3.arc(-this.rad * 0.75, -this.rad * 0.35000000000002274 + this.rPer * 15, Math.max(0, this.rad * 0.2999999999999545 + _0xdbdcf7), 0, 2 * Math.PI);
+            a0_0x25f5e3.fill();
+            a0_0x25f5e3.beginPath();
+            a0_0x25f5e3.arc(this.rad + this.rPer * 10, 50 * this.rPer, 8, 0, Math.PI * 2);
+            a0_0x25f5e3.fill();
+            a0_0x25f5e3.beginPath();
+            a0_0x25f5e3.arc(this.rad - 20 * this.rPer, 50 * this.rPer, 10, 0, 2 * Math.PI);
+            a0_0x25f5e3.fill();
+          }
+          if (!a0_0x3df6f5) {
+            a0_0x25f5e3.save();
+            a0_0x25f5e3.globalAlpha = 1 - this.underwaterA;
+            var _0x16061a = (a0_0x20cc6c - this.spawnTime) / 1000;
+            var _0x24e7cd = 1.5;
+            var _0x2edad0 = 8;
+            var _0x2dd2a3 = _0x2edad0 * Math.sin(2 * Math.PI / _0x24e7cd * _0x16061a);
+            if (this.flag_underWater) {
+              a0_0x25f5e3.globalAlpha *= 0.5;
+              if (this.animalType == a0_0x46b627) {
+                a0_0x25f5e3.globalAlpha = 0.2999999999992724;
+              }
             }
-            break;
+            a0_0x25f5e3.fillStyle = "yellow";
+            var _0x270f5b = this.rad * 0.1499999999996362;
+            a0_0x25f5e3.beginPath();
+            var _0x39118d = 1;
+            for (i = 1; i <= _0x39118d; i++) {
+              a0_0x25f5e3.save();
+              a0_0x25f5e3.globalAlpha = 0.1999999999998181;
+              a0_0x25f5e3.rotate(this.rPer * Math.PI * 2 * i);
+              a0_0x25f5e3.beginPath();
+              a0_0x25f5e3.arc(this.rad * -0.3500000000003638, this.rad * -0.32999999999992724, Math.max(0, _0x270f5b + _0x2dd2a3), 0, Math.PI * 2);
+              a0_0x25f5e3.fill();
+              a0_0x25f5e3.beginPath();
+              a0_0x25f5e3.arc(this.rad * 0.34999999999990905, this.rad * -0.3200000000001637, Math.max(0, _0x270f5b - _0x2dd2a3), 0, Math.PI * 2);
+              a0_0x25f5e3.fill();
+              a0_0x25f5e3.beginPath();
+              a0_0x25f5e3.arc(this.rad * 0.3500000000003638, this.rad * 0.3600000000005821, Math.max(0, _0x270f5b + _0x2dd2a3), 0, Math.PI * 2);
+              a0_0x25f5e3.fill();
+              a0_0x25f5e3.beginPath();
+              a0_0x25f5e3.arc(this.rad * -0.3499999999985448, this.rad * 0.3500000000003638, Math.max(0, _0x270f5b - _0x2dd2a3), 0, Math.PI * 2);
+              a0_0x25f5e3.fill();
+              a0_0x25f5e3.restore();
+            }
+            a0_0x25f5e3.restore();
           }
         }
         a0_0x25f5e3.restore();
@@ -8162,67 +7485,24 @@ a0_0x25c3e9.prototype.customDraw = function (_0x3c8682) {
           a0_0x25f5e3.arc(0, 0, Math.max(0, this.rad - _0x39d4bb + _0xdbdcf7), 0, Math.PI * 2);
           a0_0x25f5e3.fill();
           if (!(a0_0x771387 == 2)) {
-            var _0x7ab5aa = "14|6|12|7|1|5|4|2|3|0|17|10|16|8|9|11|13|15".split("|");
-            var _0x517ba6 = 0;
-            while (true) {
-              switch (_0x7ab5aa[_0x517ba6++]) {
-                case "0":
-                  a0_0x25f5e3.beginPath();
-                  continue;
-                case "1":
-                  a0_0x25f5e3.arc(this.rad * 0.5, this.rad * 0.5 + 15 * this.rPer, Math.max(0, this.rad * 0.40000000000009095 + _0xdbdcf7), 0, Math.PI * 2);
-                  continue;
-                case "2":
-                  a0_0x25f5e3.arc(-this.rad * 0.5500000000001819 * 0.7069999999999936, +this.rad * 0.5499999999999545 * 0.7070000000003347 + this.rPer * 15, Math.max(0, this.rad * 0.5 + _0xdbdcf7), 0, Math.PI * 2);
-                  continue;
-                case "3":
-                  a0_0x25f5e3.fill();
-                  continue;
-                case "4":
-                  a0_0x25f5e3.beginPath();
-                  continue;
-                case "5":
-                  a0_0x25f5e3.fill();
-                  continue;
-                case "6":
-                  a0_0x25f5e3.arc(this.rad * 0.4500000000007276, -this.rad * 0.4499999999998181 + this.rPer * 15, Math.max(0, this.rad * 0.5 + _0xdbdcf7), 0, 2 * Math.PI);
-                  continue;
-                case "7":
-                  a0_0x25f5e3.beginPath();
-                  continue;
-                case "8":
-                  a0_0x25f5e3.arc(this.rad + 10 * this.rPer, this.rPer * 50, 8, 0, 2 * Math.PI);
-                  continue;
-                case "9":
-                  a0_0x25f5e3.fill();
-                  continue;
-                case "10":
-                  a0_0x25f5e3.fill();
-                  continue;
-                case "11":
-                  a0_0x25f5e3.beginPath();
-                  continue;
-                case "12":
-                  a0_0x25f5e3.fill();
-                  continue;
-                case "13":
-                  a0_0x25f5e3.arc(this.rad - this.rPer * 20, 50 * this.rPer, 10, 0, Math.PI * 2);
-                  continue;
-                case "14":
-                  a0_0x25f5e3.beginPath();
-                  continue;
-                case "15":
-                  a0_0x25f5e3.fill();
-                  continue;
-                case "16":
-                  a0_0x25f5e3.beginPath();
-                  continue;
-                case "17":
-                  a0_0x25f5e3.arc(-this.rad * 0.75, -this.rad * 0.3500000000003638 + this.rPer * 15, Math.max(0, this.rad * 0.3000000000001819 + _0xdbdcf7), 0, 2 * Math.PI);
-                  continue;
-              }
-              break;
-            }
+            a0_0x25f5e3.beginPath();
+            a0_0x25f5e3.arc(this.rad * 0.4500000000007276, -this.rad * 0.4499999999998181 + this.rPer * 15, Math.max(0, this.rad * 0.5 + _0xdbdcf7), 0, 2 * Math.PI);
+            a0_0x25f5e3.fill();
+            a0_0x25f5e3.beginPath();
+            a0_0x25f5e3.arc(this.rad * 0.5, this.rad * 0.5 + 15 * this.rPer, Math.max(0, this.rad * 0.40000000000009095 + _0xdbdcf7), 0, Math.PI * 2);
+            a0_0x25f5e3.fill();
+            a0_0x25f5e3.beginPath();
+            a0_0x25f5e3.arc(-this.rad * 0.5500000000001819 * 0.7069999999999936, +this.rad * 0.5499999999999545 * 0.7070000000003347 + this.rPer * 15, Math.max(0, this.rad * 0.5 + _0xdbdcf7), 0, Math.PI * 2);
+            a0_0x25f5e3.fill();
+            a0_0x25f5e3.beginPath();
+            a0_0x25f5e3.arc(-this.rad * 0.75, -this.rad * 0.3500000000003638 + this.rPer * 15, Math.max(0, this.rad * 0.3000000000001819 + _0xdbdcf7), 0, 2 * Math.PI);
+            a0_0x25f5e3.fill();
+            a0_0x25f5e3.beginPath();
+            a0_0x25f5e3.arc(this.rad + 10 * this.rPer, this.rPer * 50, 8, 0, 2 * Math.PI);
+            a0_0x25f5e3.fill();
+            a0_0x25f5e3.beginPath();
+            a0_0x25f5e3.arc(this.rad - this.rPer * 20, 50 * this.rPer, 10, 0, Math.PI * 2);
+            a0_0x25f5e3.fill();
           }
           a0_0x25f5e3.save();
           a0_0x25f5e3.globalAlpha = 1 - this.underwaterA;
@@ -8354,28 +7634,11 @@ a0_0x25c3e9.prototype.customDraw = function (_0x3c8682) {
         var _0x58f0b5 = 0;
         var _0x58461c = this.getSkinImageObj("img/meat" + (this.isEdibleOutlined() ? "_e" : "") + ".png");
         if (_0x58461c) {
-          var _0x6ea6eb = "1|0|3|4|2".split("|");
-          var _0x44458f = 0;
-          while (true) {
-            switch (_0x6ea6eb[_0x44458f++]) {
-              case "0":
-                a0_0x25f5e3.save();
-                continue;
-              case "1":
-                var _0x41fab3 = this.rad;
-                continue;
-              case "2":
-                a0_0x25f5e3.restore();
-                continue;
-              case "3":
-                a0_0x25f5e3.rotate(this.rPer * Math.PI * 2);
-                continue;
-              case "4":
-                a0_0x25f5e3.drawImage(_0x58461c, -_0x41fab3, -_0x41fab3, _0x41fab3 * 2, 2 * _0x41fab3);
-                continue;
-            }
-            break;
-          }
+          var _0x41fab3 = this.rad;
+          a0_0x25f5e3.save();
+          a0_0x25f5e3.rotate(this.rPer * Math.PI * 2);
+          a0_0x25f5e3.drawImage(_0x58461c, -_0x41fab3, -_0x41fab3, _0x41fab3 * 2, 2 * _0x41fab3);
+          a0_0x25f5e3.restore();
         }
       }
       break;
@@ -8666,83 +7929,48 @@ a0_0x25c3e9.prototype.customDraw = function (_0x3c8682) {
       break;
     case 55 /* a0_0x3ad6b4 */:
       {
-        var _0x65b88 = "10|1|8|2|5|7|12|0|6|11|4|3|13|9".split("|");
-        var _0x30dfa7 = 0;
-        while (true) {
-          switch (_0x65b88[_0x30dfa7++]) {
-            case "0":
-              var _0x39d4bb = 4;
-              continue;
-            case "1":
-              if (a0_0x771387 != 2) {
-                a0_0x25f5e3.rotate(this.rPer * 2 * Math.PI);
-              }
-              continue;
-            case "2":
-              var _0x16061a = (a0_0x20cc6c - this.spawnTime) / 1000;
-              continue;
-            case "3":
-              a0_0x25f5e3.fill();
-              continue;
-            case "4":
-              a0_0x25f5e3.arc(0, 0, this.rad, 0, Math.PI * 2);
-              continue;
-            case "5":
-              var _0x24e7cd = 6;
-              continue;
-            case "6":
-              a0_0x25f5e3.fillStyle = "#605649";
-              continue;
-            case "7":
-              var _0x2edad0 = 1.5;
-              continue;
-            case "8":
-              var _0xdbdcf7 = 0;
-              continue;
-            case "9":
-              a0_0x25f5e3.restore();
-              continue;
-            case "10":
-              a0_0x25f5e3.save();
-              continue;
-            case "11":
-              a0_0x25f5e3.beginPath();
-              continue;
-            case "12":
-              _0xdbdcf7 = _0x2edad0 * Math.sin(2 * Math.PI / _0x24e7cd * _0x16061a);
-              continue;
-            case "13":
-              if (a0_0x771387 != 2) {
-                a0_0x25f5e3.fillStyle = "#5e4f36";
-                a0_0x25f5e3.beginPath();
-                a0_0x25f5e3.arc(0, 0, Math.max(0, this.rad - _0x39d4bb + _0xdbdcf7), 0, Math.PI * 2);
-                a0_0x25f5e3.fill();
-                a0_0x25f5e3.beginPath();
-                a0_0x25f5e3.arc(this.rad * 0.4500000000007276, -this.rad * 0.4499999999998181 + 15 * this.rPer, Math.max(0, this.rad * 0.5 + _0xdbdcf7), 0, Math.PI * 2);
-                a0_0x25f5e3.fill();
-                a0_0x25f5e3.beginPath();
-                a0_0x25f5e3.arc(this.rad * 0.5, this.rad * 0.5 + this.rPer * 15, Math.max(0, this.rad * 0.3999999999996362 + _0xdbdcf7), 0, 2 * Math.PI);
-                a0_0x25f5e3.fill();
-                a0_0x25f5e3.beginPath();
-                a0_0x25f5e3.arc(-this.rad * 0.5499999999992724 * 0.7070000000003347, +this.rad * 0.5500000000001819 * 0.70699999999988 + 15 * this.rPer, Math.max(0, this.rad * 0.5 + _0xdbdcf7), 0, Math.PI * 2);
-                a0_0x25f5e3.fill();
-                a0_0x25f5e3.beginPath();
-                a0_0x25f5e3.arc(-this.rad * 0.75, -this.rad * 0.3500000000003638 + 15 * this.rPer, Math.max(0, this.rad * 0.3000000000001819 + _0xdbdcf7), 0, Math.PI * 2);
-                a0_0x25f5e3.fill();
-                a0_0x25f5e3.beginPath();
-                a0_0x25f5e3.beginPath();
-                a0_0x25f5e3.arc(this.rad + this.rPer * 10, 50 * this.rPer, 8, 0, Math.PI * 2);
-                a0_0x25f5e3.fill();
-                a0_0x25f5e3.beginPath();
-                a0_0x25f5e3.beginPath();
-                a0_0x25f5e3.arc(this.rad - this.rPer * 20, this.rPer * 50, 10, 0, Math.PI * 2);
-                a0_0x25f5e3.fill();
-                a0_0x25f5e3.beginPath();
-              }
-              continue;
-          }
-          break;
+        a0_0x25f5e3.save();
+        if (a0_0x771387 != 2) {
+          a0_0x25f5e3.rotate(this.rPer * 2 * Math.PI);
         }
+        var _0xdbdcf7 = 0;
+        var _0x16061a = (a0_0x20cc6c - this.spawnTime) / 1000;
+        var _0x24e7cd = 6;
+        var _0x2edad0 = 1.5;
+        _0xdbdcf7 = _0x2edad0 * Math.sin(2 * Math.PI / _0x24e7cd * _0x16061a);
+        var _0x39d4bb = 4;
+        a0_0x25f5e3.fillStyle = "#605649";
+        a0_0x25f5e3.beginPath();
+        a0_0x25f5e3.arc(0, 0, this.rad, 0, Math.PI * 2);
+        a0_0x25f5e3.fill();
+        if (a0_0x771387 != 2) {
+          a0_0x25f5e3.fillStyle = "#5e4f36";
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.arc(0, 0, Math.max(0, this.rad - _0x39d4bb + _0xdbdcf7), 0, Math.PI * 2);
+          a0_0x25f5e3.fill();
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.arc(this.rad * 0.4500000000007276, -this.rad * 0.4499999999998181 + 15 * this.rPer, Math.max(0, this.rad * 0.5 + _0xdbdcf7), 0, Math.PI * 2);
+          a0_0x25f5e3.fill();
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.arc(this.rad * 0.5, this.rad * 0.5 + this.rPer * 15, Math.max(0, this.rad * 0.3999999999996362 + _0xdbdcf7), 0, 2 * Math.PI);
+          a0_0x25f5e3.fill();
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.arc(-this.rad * 0.5499999999992724 * 0.7070000000003347, +this.rad * 0.5500000000001819 * 0.70699999999988 + 15 * this.rPer, Math.max(0, this.rad * 0.5 + _0xdbdcf7), 0, Math.PI * 2);
+          a0_0x25f5e3.fill();
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.arc(-this.rad * 0.75, -this.rad * 0.3500000000003638 + 15 * this.rPer, Math.max(0, this.rad * 0.3000000000001819 + _0xdbdcf7), 0, Math.PI * 2);
+          a0_0x25f5e3.fill();
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.arc(this.rad + this.rPer * 10, 50 * this.rPer, 8, 0, Math.PI * 2);
+          a0_0x25f5e3.fill();
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.arc(this.rad - this.rPer * 20, this.rPer * 50, 10, 0, Math.PI * 2);
+          a0_0x25f5e3.fill();
+          a0_0x25f5e3.beginPath();
+        }
+        a0_0x25f5e3.restore();
       }
       break;
     case 122 /* a0_0x426d6a */:
@@ -8793,70 +8021,29 @@ a0_0x25c3e9.prototype.customDraw = function (_0x3c8682) {
         a0_0x25f5e3.arc(0, 0, this.rad, 0, Math.PI * 2);
         a0_0x25f5e3.fill();
         if (a0_0x771387 != 2) {
-          var _0x3b5d5b = "5|1|2|14|4|16|9|0|7|11|12|6|3|15|13|10|8".split("|");
-          var _0x170d9c = 0;
-          while (true) {
-            switch (_0x3b5d5b[_0x170d9c++]) {
-              case "0":
-                a0_0x25f5e3.beginPath();
-                continue;
-              case "1":
-                a0_0x25f5e3.beginPath();
-                continue;
-              case "2":
-                a0_0x25f5e3.arc(0, 0, Math.max(0, this.rad - _0x39d4bb + _0xdbdcf7), 0, Math.PI * 2);
-                continue;
-              case "3":
-                a0_0x25f5e3.fill();
-                continue;
-              case "4":
-                a0_0x25f5e3.beginPath();
-                continue;
-              case "5":
-                a0_0x25f5e3.fillStyle = "#98803A";
-                continue;
-              case "6":
-                a0_0x25f5e3.arc(-this.rad * 0.5500000000001819 * 0.7070000000003347, +this.rad * 0.5499999999999545 * 0.7070000000001073 + 15 * this.rPer, Math.max(0, this.rad * 0.5 + _0xdbdcf7), 0, 2 * Math.PI);
-                continue;
-              case "7":
-                a0_0x25f5e3.arc(this.rad * 0.5, this.rad * 0.5 + 15 * this.rPer, Math.max(0, this.rad * 0.39999999999997726 + _0xdbdcf7), 0, 2 * Math.PI);
-                continue;
-              case "8":
-                if (this.rad > 50) {
-                  a0_0x25f5e3.beginPath();
-                  a0_0x25f5e3.arc(this.rad + this.rPer * 10, this.rPer * 50, 8, 0, Math.PI * 2);
-                  a0_0x25f5e3.fill();
-                  a0_0x25f5e3.beginPath();
-                  a0_0x25f5e3.arc(this.rad - 20 * this.rPer, 50 * this.rPer, 10, 10, 0, Math.PI * 2);
-                  a0_0x25f5e3.fill();
-                }
-                continue;
-              case "9":
-                a0_0x25f5e3.fill();
-                continue;
-              case "10":
-                a0_0x25f5e3.fill();
-                continue;
-              case "11":
-                a0_0x25f5e3.fill();
-                continue;
-              case "12":
-                a0_0x25f5e3.beginPath();
-                continue;
-              case "13":
-                a0_0x25f5e3.arc(-this.rad * 0.75, -this.rad * 0.3500000000003638 + this.rPer * 15, Math.max(0, this.rad * 0.30000000000001137 + _0xdbdcf7), 0, Math.PI * 2);
-                continue;
-              case "14":
-                a0_0x25f5e3.fill();
-                continue;
-              case "15":
-                a0_0x25f5e3.beginPath();
-                continue;
-              case "16":
-                a0_0x25f5e3.arc(this.rad * 0.4499999999998181, -this.rad * 0.4499999999998181 + this.rPer * 15, Math.max(0, this.rad * 0.5 + _0xdbdcf7), 0, Math.PI * 2);
-                continue;
-            }
-            break;
+          a0_0x25f5e3.fillStyle = "#98803A";
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.arc(0, 0, Math.max(0, this.rad - _0x39d4bb + _0xdbdcf7), 0, Math.PI * 2);
+          a0_0x25f5e3.fill();
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.arc(this.rad * 0.4499999999998181, -this.rad * 0.4499999999998181 + this.rPer * 15, Math.max(0, this.rad * 0.5 + _0xdbdcf7), 0, Math.PI * 2);
+          a0_0x25f5e3.fill();
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.arc(this.rad * 0.5, this.rad * 0.5 + 15 * this.rPer, Math.max(0, this.rad * 0.39999999999997726 + _0xdbdcf7), 0, 2 * Math.PI);
+          a0_0x25f5e3.fill();
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.arc(-this.rad * 0.5500000000001819 * 0.7070000000003347, +this.rad * 0.5499999999999545 * 0.7070000000001073 + 15 * this.rPer, Math.max(0, this.rad * 0.5 + _0xdbdcf7), 0, 2 * Math.PI);
+          a0_0x25f5e3.fill();
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.arc(-this.rad * 0.75, -this.rad * 0.3500000000003638 + this.rPer * 15, Math.max(0, this.rad * 0.30000000000001137 + _0xdbdcf7), 0, Math.PI * 2);
+          a0_0x25f5e3.fill();
+          if (this.rad > 50) {
+            a0_0x25f5e3.beginPath();
+            a0_0x25f5e3.arc(this.rad + this.rPer * 10, this.rPer * 50, 8, 0, Math.PI * 2);
+            a0_0x25f5e3.fill();
+            a0_0x25f5e3.beginPath();
+            a0_0x25f5e3.arc(this.rad - 20 * this.rPer, 50 * this.rPer, 10, 10, 0, Math.PI * 2);
+            a0_0x25f5e3.fill();
           }
         }
         a0_0x25f5e3.restore();
@@ -8864,212 +8051,97 @@ a0_0x25c3e9.prototype.customDraw = function (_0x3c8682) {
       break;
     case 17 /* a0_0x48d381 */:
       {
-        var _0x45a82a = "1|2|3|5|7|9|8|10|12|6|11|4|0|13".split("|");
-        var _0x428db5 = 0;
-        while (true) {
-          switch (_0x45a82a[_0x428db5++]) {
-            case "0":
-              if (a0_0x771387 != 2) {
-                a0_0x25f5e3.fillStyle = "#9DDADE";
-                a0_0x25f5e3.beginPath();
-                a0_0x25f5e3.arc(0, 0, Math.max(0, this.rad - _0x39d4bb + _0xdbdcf7), 0, Math.PI * 2);
-                a0_0x25f5e3.fill();
-                a0_0x25f5e3.beginPath();
-                a0_0x25f5e3.arc(this.rad * 0.4499999999998181, -this.rad * 0.4500000000007276 + this.rPer * 15, Math.max(0, this.rad * 0.5 + _0xdbdcf7), 0, Math.PI * 2);
-                a0_0x25f5e3.fill();
-                a0_0x25f5e3.beginPath();
-                a0_0x25f5e3.arc(this.rad * 0.5, this.rad * 0.5 + 15 * this.rPer, Math.max(0, this.rad * 0.4000000000000057 + _0xdbdcf7), 0, Math.PI * 2);
-                a0_0x25f5e3.fill();
-                a0_0x25f5e3.beginPath();
-                a0_0x25f5e3.arc(-this.rad * 0.5499999999992724 * 0.7070000000003347, +this.rad * 0.5500000000001819 * 0.7069999999999936 + this.rPer * 15, Math.max(0, this.rad * 0.5 + _0xdbdcf7), 0, Math.PI * 2);
-                a0_0x25f5e3.fill();
-                a0_0x25f5e3.beginPath();
-                a0_0x25f5e3.arc(-this.rad * 0.75, -this.rad * 0.3500000000003638 + this.rPer * 15, Math.max(0, this.rad * 0.3000000000001819 + _0xdbdcf7), 0, Math.PI * 2);
-                a0_0x25f5e3.fill();
-                a0_0x25f5e3.beginPath();
-                a0_0x25f5e3.beginPath();
-                a0_0x25f5e3.arc(this.rad + this.rPer * 10, this.rPer * 50, this.specType == 0 ? 8 : 4, 0, Math.PI * 2);
-                a0_0x25f5e3.fill();
-                a0_0x25f5e3.beginPath();
-                a0_0x25f5e3.beginPath();
-                a0_0x25f5e3.arc(this.rad - 20 * this.rPer, this.rPer * 50, 10, 0, Math.PI * 2);
-                a0_0x25f5e3.fill();
-                a0_0x25f5e3.beginPath();
-              }
-              continue;
-            case "1":
-              a0_0x25f5e3.save();
-              continue;
-            case "2":
-              if (!(a0_0x771387 == 2)) {
-                a0_0x25f5e3.rotate(this.rPer * 2 * Math.PI);
-              }
-              continue;
-            case "3":
-              var _0xdbdcf7 = 0;
-              continue;
-            case "4":
-              a0_0x25f5e3.fill();
-              continue;
-            case "5":
-              var _0x16061a = (a0_0x20cc6c - this.spawnTime) / 1000;
-              continue;
-            case "6":
-              a0_0x25f5e3.beginPath();
-              continue;
-            case "7":
-              var _0x24e7cd = 6;
-              continue;
-            case "8":
-              _0xdbdcf7 = _0x2edad0 * Math.sin(2 * Math.PI / _0x24e7cd * _0x16061a);
-              continue;
-            case "9":
-              var _0x2edad0 = 1.5;
-              continue;
-            case "10":
-              var _0x39d4bb = 4;
-              continue;
-            case "11":
-              a0_0x25f5e3.arc(0, 0, this.rad, 0, Math.PI * 2);
-              continue;
-            case "12":
-              a0_0x25f5e3.fillStyle = "#8CC3C7";
-              continue;
-            case "13":
-              a0_0x25f5e3.restore();
-              continue;
-          }
-          break;
+        a0_0x25f5e3.save();
+        if (!(a0_0x771387 == 2)) {
+          a0_0x25f5e3.rotate(this.rPer * 2 * Math.PI);
         }
+        var _0xdbdcf7 = 0;
+        var _0x16061a = (a0_0x20cc6c - this.spawnTime) / 1000;
+        var _0x24e7cd = 6;
+        var _0x2edad0 = 1.5;
+        _0xdbdcf7 = _0x2edad0 * Math.sin(2 * Math.PI / _0x24e7cd * _0x16061a);
+        var _0x39d4bb = 4;
+        a0_0x25f5e3.fillStyle = "#8CC3C7";
+        a0_0x25f5e3.beginPath();
+        a0_0x25f5e3.arc(0, 0, this.rad, 0, Math.PI * 2);
+        a0_0x25f5e3.fill();
+        if (a0_0x771387 != 2) {
+          a0_0x25f5e3.fillStyle = "#9DDADE";
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.arc(0, 0, Math.max(0, this.rad - _0x39d4bb + _0xdbdcf7), 0, Math.PI * 2);
+          a0_0x25f5e3.fill();
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.arc(this.rad * 0.4499999999998181, -this.rad * 0.4500000000007276 + this.rPer * 15, Math.max(0, this.rad * 0.5 + _0xdbdcf7), 0, Math.PI * 2);
+          a0_0x25f5e3.fill();
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.arc(this.rad * 0.5, this.rad * 0.5 + 15 * this.rPer, Math.max(0, this.rad * 0.4000000000000057 + _0xdbdcf7), 0, Math.PI * 2);
+          a0_0x25f5e3.fill();
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.arc(-this.rad * 0.5499999999992724 * 0.7070000000003347, +this.rad * 0.5500000000001819 * 0.7069999999999936 + this.rPer * 15, Math.max(0, this.rad * 0.5 + _0xdbdcf7), 0, Math.PI * 2);
+          a0_0x25f5e3.fill();
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.arc(-this.rad * 0.75, -this.rad * 0.3500000000003638 + this.rPer * 15, Math.max(0, this.rad * 0.3000000000001819 + _0xdbdcf7), 0, Math.PI * 2);
+          a0_0x25f5e3.fill();
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.arc(this.rad + this.rPer * 10, this.rPer * 50, this.specType == 0 ? 8 : 4, 0, Math.PI * 2);
+          a0_0x25f5e3.fill();
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.arc(this.rad - 20 * this.rPer, this.rPer * 50, 10, 0, Math.PI * 2);
+          a0_0x25f5e3.fill();
+          a0_0x25f5e3.beginPath();
+        }
+        a0_0x25f5e3.restore();
       }
       break;
     case 10 /* a0_0x4a194c */:
       {
-        var _0x36c4ca = "12|14|6|11|7|8|5|10|0|13|9|1|4|2|3".split("|");
-        var _0x4e7b72 = 0;
-        while (true) {
-          switch (_0x36c4ca[_0x4e7b72++]) {
-            case "0":
-              a0_0x25f5e3.fill();
-              continue;
-            case "1":
-              a0_0x25f5e3.arc(0, 0, Math.max(0, this.rad - _0x39d4bb + _0xdbdcf7), 0, Math.PI * 2);
-              continue;
-            case "2":
-              if (!(a0_0x771387 == 2)) {
-                var _0x2e704c = "2|15|14|17|11|4|12|16|13|9|6|7|1|0|3|5|8|10".split("|");
-                var _0x3d5c66 = 0;
-                while (true) {
-                  switch (_0x2e704c[_0x3d5c66++]) {
-                    case "0":
-                      a0_0x25f5e3.arc(this.rad + this.rPer * 10, this.rPer * 50, this.specType == 0 ? 8 : 4, 0, Math.PI * 2);
-                      continue;
-                    case "1":
-                      a0_0x25f5e3.beginPath();
-                      continue;
-                    case "2":
-                      a0_0x25f5e3.beginPath();
-                      continue;
-                    case "3":
-                      a0_0x25f5e3.fill();
-                      continue;
-                    case "4":
-                      a0_0x25f5e3.fill();
-                      continue;
-                    case "5":
-                      a0_0x25f5e3.beginPath();
-                      continue;
-                    case "6":
-                      a0_0x25f5e3.arc(-this.rad * 0.75, -this.rad * 0.3499999999985448 + 15 * this.rPer, Math.max(0, this.rad * 0.2999999999992724 + _0xdbdcf7), 0, Math.PI * 2);
-                      continue;
-                    case "7":
-                      a0_0x25f5e3.fill();
-                      continue;
-                    case "8":
-                      a0_0x25f5e3.arc(this.rad - this.rPer * 20, this.rPer * 50, 10, 0, Math.PI * 2);
-                      continue;
-                    case "9":
-                      a0_0x25f5e3.beginPath();
-                      continue;
-                    case "10":
-                      a0_0x25f5e3.fill();
-                      continue;
-                    case "11":
-                      a0_0x25f5e3.arc(this.rad * 0.5, this.rad * 0.5 + this.rPer * 15, Math.max(0, this.rad * 0.40000000000009095 + _0xdbdcf7), 0, Math.PI * 2);
-                      continue;
-                    case "12":
-                      a0_0x25f5e3.beginPath();
-                      continue;
-                    case "13":
-                      a0_0x25f5e3.fill();
-                      continue;
-                    case "14":
-                      a0_0x25f5e3.fill();
-                      continue;
-                    case "15":
-                      a0_0x25f5e3.arc(this.rad * 0.4499999999998181, -this.rad * 0.4499999999998181 + this.rPer * 15, Math.max(0, this.rad * 0.5 + _0xdbdcf7), 0, Math.PI * 2);
-                      continue;
-                    case "16":
-                      a0_0x25f5e3.arc(-this.rad * 0.5499999999992724 * 0.70699999999988, +this.rad * 0.5500000000001819 * 0.7070000000003347 + this.rPer * 15, Math.max(0, this.rad * 0.5 + _0xdbdcf7), 0, Math.PI * 2);
-                      continue;
-                    case "17":
-                      a0_0x25f5e3.beginPath();
-                      continue;
-                  }
-                  break;
-                }
-              }
-              continue;
-            case "3":
-              a0_0x25f5e3.restore();
-              continue;
-            case "4":
-              a0_0x25f5e3.fill();
-              continue;
-            case "5":
-              a0_0x25f5e3.beginPath();
-              continue;
-            case "6":
-              var _0xdbdcf7 = 0;
-              continue;
-            case "7":
-              var _0x39d4bb = 4;
-              continue;
-            case "8":
-              a0_0x25f5e3.fillStyle = a0_0x452173;
-              continue;
-            case "9":
-              a0_0x25f5e3.beginPath();
-              continue;
-            case "10":
-              a0_0x25f5e3.arc(0, 0, this.rad, 0, Math.PI * 2);
-              continue;
-            case "11":
-              if (!a0_0x3df6f5) {
-                var _0x16061a = (a0_0x20cc6c - this.spawnTime) / 1000;
-                var _0x24e7cd = 4;
-                var _0x2edad0 = 5.5;
-                _0xdbdcf7 = _0x2edad0 * Math.sin(2 * Math.PI / _0x24e7cd * _0x16061a);
-              }
-              continue;
-            case "12":
-              a0_0x25f5e3.save();
-              continue;
-            case "13":
-              if (this.curBiome == a0_0x1f2e04) {
-                a0_0x25f5e3.fillStyle = "#8da0d6";
-              } else {
-                a0_0x25f5e3.fillStyle = a0_0x188b2e;
-              }
-              continue;
-            case "14":
-              if (a0_0x771387 != 2) {
-                a0_0x25f5e3.rotate(this.rPer * 2 * Math.PI);
-              }
-              continue;
-          }
-          break;
+        a0_0x25f5e3.save();
+        if (a0_0x771387 != 2) {
+          a0_0x25f5e3.rotate(this.rPer * 2 * Math.PI);
         }
+        var _0xdbdcf7 = 0;
+        if (!a0_0x3df6f5) {
+          var _0x16061a = (a0_0x20cc6c - this.spawnTime) / 1000;
+          var _0x24e7cd = 4;
+          var _0x2edad0 = 5.5;
+          _0xdbdcf7 = _0x2edad0 * Math.sin(2 * Math.PI / _0x24e7cd * _0x16061a);
+        }
+        var _0x39d4bb = 4;
+        a0_0x25f5e3.fillStyle = a0_0x452173;
+        a0_0x25f5e3.beginPath();
+        a0_0x25f5e3.arc(0, 0, this.rad, 0, Math.PI * 2);
+        a0_0x25f5e3.fill();
+        if (this.curBiome == a0_0x1f2e04) {
+          a0_0x25f5e3.fillStyle = "#8da0d6";
+        } else {
+          a0_0x25f5e3.fillStyle = a0_0x188b2e;
+        }
+        a0_0x25f5e3.beginPath();
+        a0_0x25f5e3.arc(0, 0, Math.max(0, this.rad - _0x39d4bb + _0xdbdcf7), 0, Math.PI * 2);
+        a0_0x25f5e3.fill();
+        if (!(a0_0x771387 == 2)) {
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.arc(this.rad * 0.4499999999998181, -this.rad * 0.4499999999998181 + this.rPer * 15, Math.max(0, this.rad * 0.5 + _0xdbdcf7), 0, Math.PI * 2);
+          a0_0x25f5e3.fill();
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.arc(this.rad * 0.5, this.rad * 0.5 + this.rPer * 15, Math.max(0, this.rad * 0.40000000000009095 + _0xdbdcf7), 0, Math.PI * 2);
+          a0_0x25f5e3.fill();
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.arc(-this.rad * 0.5499999999992724 * 0.70699999999988, +this.rad * 0.5500000000001819 * 0.7070000000003347 + this.rPer * 15, Math.max(0, this.rad * 0.5 + _0xdbdcf7), 0, Math.PI * 2);
+          a0_0x25f5e3.fill();
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.arc(-this.rad * 0.75, -this.rad * 0.3499999999985448 + 15 * this.rPer, Math.max(0, this.rad * 0.2999999999992724 + _0xdbdcf7), 0, Math.PI * 2);
+          a0_0x25f5e3.fill();
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.arc(this.rad + this.rPer * 10, this.rPer * 50, this.specType == 0 ? 8 : 4, 0, Math.PI * 2);
+          a0_0x25f5e3.fill();
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.arc(this.rad - this.rPer * 20, this.rPer * 50, 10, 0, Math.PI * 2);
+          a0_0x25f5e3.fill();
+        }
+        a0_0x25f5e3.restore();
       }
       break;
     case 34 /* a0_0x9d5389 */:
@@ -9111,34 +8183,13 @@ a0_0x25c3e9.prototype.customDraw = function (_0x3c8682) {
         var _0x2bf9b1 = 10;
         var _0x12c79e = this.x > a0_0x34f0ec / 2 ? 1 : 0;
         if (_0x12c79e == 1) {
-          var _0xc591b4 = "3|6|2|5|1|4|0".split("|");
-          var _0x403916 = 0;
-          while (true) {
-            switch (_0xc591b4[_0x403916++]) {
-              case "0":
-                a0_0x4e5614(-this.rectW / 2 + _0x4bcb22, -this.rectH / 2 + _0x4bcb22, this.rectW / 2 - _0x4bcb22, this.rectH / 2 - _0x4bcb22, this.x, this.y);
-                continue;
-              case "1":
-                a0_0x25f5e3.fill();
-                continue;
-              case "2":
-                a0_0x25f5e3.beginPath();
-                continue;
-              case "3":
-                a0_0x25f5e3.fillStyle = a0_0x55b41b;
-                continue;
-              case "4":
-                var _0x4bcb22 = 35;
-                continue;
-              case "5":
-                a0_0x25f5e3.arc(-this.rectW / 2 + 50, -this.rectH / 2 + 50, 70 - _0x596536, 0, Math.PI * 2);
-                continue;
-              case "6":
-                a0_0x25f5e3.fillRect(-this.rectW / 2 + _0x596536, -this.rectH / 2 + _0x596536 + _0x2bf9b1, this.rectW - _0x596536, this.rectH - _0x596536 - _0x2bf9b1);
-                continue;
-            }
-            break;
-          }
+          a0_0x25f5e3.fillStyle = a0_0x55b41b;
+          a0_0x25f5e3.fillRect(-this.rectW / 2 + _0x596536, -this.rectH / 2 + _0x596536 + _0x2bf9b1, this.rectW - _0x596536, this.rectH - _0x596536 - _0x2bf9b1);
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.arc(-this.rectW / 2 + 50, -this.rectH / 2 + 50, 70 - _0x596536, 0, Math.PI * 2);
+          a0_0x25f5e3.fill();
+          var _0x4bcb22 = 35;
+          a0_0x4e5614(-this.rectW / 2 + _0x4bcb22, -this.rectH / 2 + _0x4bcb22, this.rectW / 2 - _0x4bcb22, this.rectH / 2 - _0x4bcb22, this.x, this.y);
         } else {
           a0_0x25f5e3.fillStyle = a0_0x55b41b;
           _0x596536 *= -1;
@@ -9202,88 +8253,33 @@ a0_0x25c3e9.prototype.customDraw = function (_0x3c8682) {
         a0_0x4e5614(-this.rectW / 2 + _0x4bcb22, -this.rectH / 2 + _0x4bcb22, this.rectW / 2 - _0x4bcb22, this.rectH / 2 - _0x4bcb22, this.x, this.y);
         var _0x2adbb2 = 15;
         {
-          var _0x27f8b1 = "5|8|11|7|2|20|16|0|14|19|4|15|13|1|22|12|21|10|6|23|9|3|17|18".split("|");
-          var _0x2c5223 = 0;
-          while (true) {
-            switch (_0x27f8b1[_0x2c5223++]) {
-              case "0":
-                var _0x15c726 = 0;
-                continue;
-              case "1":
-                var _0x5ab322 = a0_0x297125 - this.y;
-                continue;
-              case "2":
-                var _0x1c239d = -this.rectH / 2 - _0x2adbb2;
-                continue;
-              case "3":
-                a0_0x25f5e3.lineTo(_0x2936a5, _0x4b4aa5);
-                continue;
-              case "4":
-                var _0x171dee = 0;
-                continue;
-              case "5":
-                a0_0x25f5e3.fillStyle = a0_0x19e23d;
-                continue;
-              case "6":
-                _0x42732c = _0x1c239d + _0x15c726;
-                continue;
-              case "7":
-                var _0x4b4aa5 = -this.rectH / 2 + 3;
-                continue;
-              case "8":
-                var _0x2a989e = -this.rectW / 2;
-                continue;
-              case "9":
-                a0_0x25f5e3.lineTo(_0x2936a5, _0x1c239d);
-                continue;
-              case "10":
-                a0_0x25f5e3.lineTo(_0x2a989e, _0x1c239d);
-                continue;
-              case "11":
-                var _0x2936a5 = this.rectW / 2;
-                continue;
-              case "12":
-                var _0x42732c;
-                continue;
-              case "13":
-                var _0x460226 = 0 - this.x;
-                continue;
-              case "14":
-                var _0x244695 = [-15, 5, 10, 0, -10, 3, 12, 4, 0, 3, 5, -10, 5, -12, 5, 10, 0, -6];
-                continue;
-              case "15":
-                var _0x4558ab = a0_0x34f0ec - this.x;
-                continue;
-              case "16":
-                a0_0x25f5e3.moveTo(_0x2a989e, _0x4b4aa5);
-                continue;
-              case "17":
-                a0_0x25f5e3.closePath();
-                continue;
-              case "18":
-                a0_0x25f5e3.fill();
-                continue;
-              case "19":
-                var _0x361cf6 = 60;
-                continue;
-              case "20":
-                a0_0x25f5e3.beginPath();
-                continue;
-              case "21":
-                var _0x3720e8 = _0x2a989e - _0x15c726;
-                continue;
-              case "22":
-                var _0x151d4f = 0 - this.y;
-                continue;
-              case "23":
-                for (_0x3720e8 = _0x2a989e; _0x3720e8 < _0x2936a5; _0x3720e8 += _0x361cf6) {
-                  a0_0x25f5e3.lineTo(_0x3720e8, Math.min(_0x5ab322, Math.max(_0x151d4f, _0x42732c + _0x244695[_0x171dee])));
-                  _0x171dee = (_0x171dee + 1) % _0x244695.length;
-                }
-                continue;
-            }
-            break;
+          a0_0x25f5e3.fillStyle = a0_0x19e23d;
+          var _0x2a989e = -this.rectW / 2;
+          var _0x2936a5 = this.rectW / 2;
+          var _0x4b4aa5 = -this.rectH / 2 + 3;
+          var _0x1c239d = -this.rectH / 2 - _0x2adbb2;
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.moveTo(_0x2a989e, _0x4b4aa5);
+          var _0x15c726 = 0;
+          var _0x244695 = [-15, 5, 10, 0, -10, 3, 12, 4, 0, 3, 5, -10, 5, -12, 5, 10, 0, -6];
+          var _0x361cf6 = 60;
+          var _0x171dee = 0;
+          var _0x4558ab = a0_0x34f0ec - this.x;
+          var _0x460226 = 0 - this.x;
+          var _0x5ab322 = a0_0x297125 - this.y;
+          var _0x151d4f = 0 - this.y;
+          var _0x42732c;
+          var _0x3720e8 = _0x2a989e - _0x15c726;
+          a0_0x25f5e3.lineTo(_0x2a989e, _0x1c239d);
+          _0x42732c = _0x1c239d + _0x15c726;
+          for (_0x3720e8 = _0x2a989e; _0x3720e8 < _0x2936a5; _0x3720e8 += _0x361cf6) {
+            a0_0x25f5e3.lineTo(_0x3720e8, Math.min(_0x5ab322, Math.max(_0x151d4f, _0x42732c + _0x244695[_0x171dee])));
+            _0x171dee = (_0x171dee + 1) % _0x244695.length;
           }
+          a0_0x25f5e3.lineTo(_0x2936a5, _0x1c239d);
+          a0_0x25f5e3.lineTo(_0x2936a5, _0x4b4aa5);
+          a0_0x25f5e3.closePath();
+          a0_0x25f5e3.fill();
         }
       }
       break;
@@ -9331,88 +8327,33 @@ a0_0x25c3e9.prototype.customDraw = function (_0x3c8682) {
         a0_0x25f5e3.fillRect(-this.rectW / 2, -this.rectH / 2, this.rectW, this.rectH);
         var _0x2adbb2 = 15;
         {
-          var _0x4425c8 = "11|21|2|6|14|7|5|22|23|18|15|3|13|17|19|8|9|20|16|10|0|4|12|1".split("|");
-          var _0x306ba4 = 0;
-          while (true) {
-            switch (_0x4425c8[_0x306ba4++]) {
-              case "0":
-                a0_0x25f5e3.lineTo(_0x2936a5, _0x1c239d);
-                continue;
-              case "1":
-                a0_0x25f5e3.fill();
-                continue;
-              case "2":
-                var _0x2936a5 = this.rectW / 2;
-                continue;
-              case "3":
-                var _0x4558ab = a0_0x34f0ec - this.x;
-                continue;
-              case "4":
-                a0_0x25f5e3.lineTo(_0x2936a5, _0x4b4aa5);
-                continue;
-              case "5":
-                a0_0x25f5e3.moveTo(_0x2a989e, _0x4b4aa5);
-                continue;
-              case "6":
-                var _0x4b4aa5 = -this.rectH / 2 + 3;
-                continue;
-              case "7":
-                a0_0x25f5e3.beginPath();
-                continue;
-              case "8":
-                var _0x42732c;
-                continue;
-              case "9":
-                var _0x3720e8 = _0x2a989e - _0x15c726;
-                continue;
-              case "10":
-                for (_0x3720e8 = _0x2a989e; _0x3720e8 < _0x2936a5; _0x3720e8 += _0x361cf6) {
-                  a0_0x25f5e3.lineTo(_0x3720e8, Math.min(_0x5ab322, Math.max(_0x151d4f, _0x42732c + _0x244695[_0x171dee])));
-                  _0x171dee = (_0x171dee + 1) % _0x244695.length;
-                }
-                continue;
-              case "11":
-                a0_0x25f5e3.fillStyle = a0_0x188b2e;
-                continue;
-              case "12":
-                a0_0x25f5e3.closePath();
-                continue;
-              case "13":
-                var _0x460226 = 0 - this.x;
-                continue;
-              case "14":
-                var _0x1c239d = -this.rectH / 2 - _0x2adbb2;
-                continue;
-              case "15":
-                var _0x171dee = 0;
-                continue;
-              case "16":
-                _0x42732c = _0x1c239d + _0x15c726;
-                continue;
-              case "17":
-                var _0x5ab322 = a0_0x297125 - this.y;
-                continue;
-              case "18":
-                var _0x361cf6 = 60;
-                continue;
-              case "19":
-                var _0x151d4f = 0 - this.y;
-                continue;
-              case "20":
-                a0_0x25f5e3.lineTo(_0x2a989e, _0x1c239d);
-                continue;
-              case "21":
-                var _0x2a989e = -this.rectW / 2;
-                continue;
-              case "22":
-                var _0x15c726 = 0;
-                continue;
-              case "23":
-                var _0x244695 = [-15, 5, 10, 0, -10, 3, 12, 4, 0, 3, 5, -10, 5, -12, 5, 10, 0, -6];
-                continue;
-            }
-            break;
+          a0_0x25f5e3.fillStyle = a0_0x188b2e;
+          var _0x2a989e = -this.rectW / 2;
+          var _0x2936a5 = this.rectW / 2;
+          var _0x4b4aa5 = -this.rectH / 2 + 3;
+          var _0x1c239d = -this.rectH / 2 - _0x2adbb2;
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.moveTo(_0x2a989e, _0x4b4aa5);
+          var _0x15c726 = 0;
+          var _0x244695 = [-15, 5, 10, 0, -10, 3, 12, 4, 0, 3, 5, -10, 5, -12, 5, 10, 0, -6];
+          var _0x361cf6 = 60;
+          var _0x171dee = 0;
+          var _0x4558ab = a0_0x34f0ec - this.x;
+          var _0x460226 = 0 - this.x;
+          var _0x5ab322 = a0_0x297125 - this.y;
+          var _0x151d4f = 0 - this.y;
+          var _0x42732c;
+          var _0x3720e8 = _0x2a989e - _0x15c726;
+          a0_0x25f5e3.lineTo(_0x2a989e, _0x1c239d);
+          _0x42732c = _0x1c239d + _0x15c726;
+          for (_0x3720e8 = _0x2a989e; _0x3720e8 < _0x2936a5; _0x3720e8 += _0x361cf6) {
+            a0_0x25f5e3.lineTo(_0x3720e8, Math.min(_0x5ab322, Math.max(_0x151d4f, _0x42732c + _0x244695[_0x171dee])));
+            _0x171dee = (_0x171dee + 1) % _0x244695.length;
           }
+          a0_0x25f5e3.lineTo(_0x2936a5, _0x1c239d);
+          a0_0x25f5e3.lineTo(_0x2936a5, _0x4b4aa5);
+          a0_0x25f5e3.closePath();
+          a0_0x25f5e3.fill();
         }
         {
           a0_0x25f5e3.fillStyle = a0_0x188b2e;
@@ -9450,31 +8391,12 @@ a0_0x25c3e9.prototype.customDraw = function (_0x3c8682) {
           var _0x45d5b7 = 100;
           var _0x2d0d29 = 120;
           for (i = 0; i < 40; i++) {
-            var _0x1f68fa = "2|4|1|5|0|3".split("|");
-            var _0x3ec844 = 0;
-            while (true) {
-              switch (_0x1f68fa[_0x3ec844++]) {
-                case "0":
-                  a0_0x25f5e3.drawImage(_0x58461c, _0x361ac8, -this.rectH / 2, _0x45d5b7, this.rectH);
-                  continue;
-                case "1":
-                  var _0x5be284 = _0x45d5b7;
-                  continue;
-                case "2":
-                  var _0x466bb6 = this.riverFlowSpeedX * (_0x45d5b7 / _0x2d0d29) * 1000;
-                  continue;
-                case "3":
-                  _0x2c6494 += _0x45d5b7;
-                  continue;
-                case "4":
-                  var _0x36f913 = (a0_0x20cc6c - this.spawnTime) % _0x466bb6 / _0x466bb6;
-                  continue;
-                case "5":
-                  var _0x361ac8 = _0x2c6494 + _0x5be284 * _0x36f913;
-                  continue;
-              }
-              break;
-            }
+            var _0x466bb6 = this.riverFlowSpeedX * (_0x45d5b7 / _0x2d0d29) * 1000;
+            var _0x36f913 = (a0_0x20cc6c - this.spawnTime) % _0x466bb6 / _0x466bb6;
+            var _0x5be284 = _0x45d5b7;
+            var _0x361ac8 = _0x2c6494 + _0x5be284 * _0x36f913;
+            a0_0x25f5e3.drawImage(_0x58461c, _0x361ac8, -this.rectH / 2, _0x45d5b7, this.rectH);
+            _0x2c6494 += _0x45d5b7;
           }
         }
       }
@@ -9499,37 +8421,14 @@ a0_0x25c3e9.prototype.customDraw = function (_0x3c8682) {
       break;
     case 11 /* a0_0x23e0d9 */:
       {
-        var _0x57a49f = "6|7|0|4|5|2|3|1".split("|");
-        var _0x2a2f7a = 0;
-        while (true) {
-          switch (_0x57a49f[_0x2a2f7a++]) {
-            case "0":
-              a0_0x25f5e3.arc(0, 0, Math.max(0, this.rad), 0, Math.PI * 2);
-              continue;
-            case "1":
-              a0_0x25f5e3.fill();
-              continue;
-            case "2":
-              a0_0x25f5e3.beginPath();
-              continue;
-            case "3":
-              a0_0x25f5e3.arc(-5 + this.rPer * 10, -5 + this.rPer * 10, this.rad * 0.8000000000001819, 0, Math.PI * 2);
-              continue;
-            case "4":
-              a0_0x25f5e3.fill();
-              continue;
-            case "5":
-              a0_0x25f5e3.fillStyle = "#E4D04C";
-              continue;
-            case "6":
-              a0_0x25f5e3.fillStyle = a0_0x452173;
-              continue;
-            case "7":
-              a0_0x25f5e3.beginPath();
-              continue;
-          }
-          break;
-        }
+        a0_0x25f5e3.fillStyle = a0_0x452173;
+        a0_0x25f5e3.beginPath();
+        a0_0x25f5e3.arc(0, 0, Math.max(0, this.rad), 0, Math.PI * 2);
+        a0_0x25f5e3.fill();
+        a0_0x25f5e3.fillStyle = "#E4D04C";
+        a0_0x25f5e3.beginPath();
+        a0_0x25f5e3.arc(-5 + this.rPer * 10, -5 + this.rPer * 10, this.rad * 0.8000000000001819, 0, Math.PI * 2);
+        a0_0x25f5e3.fill();
       }
       break;
     case 107 /* a0_0x476e19 */:
@@ -9992,34 +8891,13 @@ a0_0x25c3e9.prototype.worldUpd_readMsgNewlyVisible = function (_0x583163, _0x4d1
     _0x1a9f14 = a0_0x39ae24[_0x583163.readUInt32()];
   }
   if (_0x1a9f14) {
-    var _0x32c757 = "3|4|0|1|6|2|5".split("|");
-    var _0x5cda19 = 0;
-    while (true) {
-      switch (_0x32c757[_0x5cda19++]) {
-        case "0":
-          this.ny = this.y;
-          continue;
-        case "1":
-          this.ox = _0x1a9f14.x;
-          continue;
-        case "2":
-          this.x = _0x1a9f14.x;
-          continue;
-        case "3":
-          this.updateTime = a0_0x20cc6c;
-          continue;
-        case "4":
-          this.nx = this.x;
-          continue;
-        case "5":
-          this.y = _0x1a9f14.y;
-          continue;
-        case "6":
-          this.oy = _0x1a9f14.y;
-          continue;
-      }
-      break;
-    }
+    this.updateTime = a0_0x20cc6c;
+    this.nx = this.x;
+    this.ny = this.y;
+    this.ox = _0x1a9f14.x;
+    this.oy = _0x1a9f14.y;
+    this.x = _0x1a9f14.x;
+    this.y = _0x1a9f14.y;
   }
   if (_0x70c6ce) {
     this.isRectangle = true;
@@ -11123,37 +10001,16 @@ a0_0x278a13.prototype.customDraw = function (_0xfb3970) {
         var _0xfa4a7d = "img";
         var _0x503ed0 = this.getSkinImageObj("skins/volcano/kingdragon/" + this.speciesType + "/tail.png");
         if (_0x503ed0) {
-          var _0x13f287 = "5|4|1|2|6|3|0".split("|");
-          var _0x1aab69 = 0;
-          while (true) {
-            switch (_0x13f287[_0x1aab69++]) {
-              case "0":
-                a0_0x25f5e3.drawImage(_0x503ed0, _0x4be520 + _0x18bce0 * -_0x4bc18b, _0x4ad83a + _0x3e044c * -_0x390601, _0x18bce0, _0x3e044c);
-                continue;
-              case "1":
-                a0_0x25f5e3.rotate(this.angle);
-                continue;
-              case "2":
-                var _0x4be520 = 0;
-                var _0x4ad83a = this.rad;
-                continue;
-              case "3":
-                var _0x4bc18b = 0.5;
-                var _0x390601 = 1.25;
-                continue;
-              case "4":
-                var _0x576984 = this.rad * 0.650000000000091;
-                continue;
-              case "5":
-                var _0x3056e8 = Math.min(1, (a0_0x20cc6c - this.spawnTime) / 200);
-                continue;
-              case "6":
-                var _0x18bce0 = _0x576984 * 2;
-                var _0x3e044c = _0x576984 * 2 * _0x3056e8;
-                continue;
-            }
-            break;
-          }
+          var _0x3056e8 = Math.min(1, (a0_0x20cc6c - this.spawnTime) / 200);
+          var _0x576984 = this.rad * 0.650000000000091;
+          a0_0x25f5e3.rotate(this.angle);
+          var _0x4be520 = 0;
+          var _0x4ad83a = this.rad;
+          var _0x18bce0 = _0x576984 * 2;
+          var _0x3e044c = _0x576984 * 2 * _0x3056e8;
+          var _0x4bc18b = 0.5;
+          var _0x390601 = 1.25;
+          a0_0x25f5e3.drawImage(_0x503ed0, _0x4be520 + _0x18bce0 * -_0x4bc18b, _0x4ad83a + _0x3e044c * -_0x390601, _0x18bce0, _0x3e044c);
         }
         a0_0x25f5e3.restore();
       }
@@ -11184,88 +10041,43 @@ a0_0x278a13.prototype.customDraw = function (_0xfb3970) {
       break;
     case 62 /* a0_0x5a3400 */:
       {
-        var _0x138641 = "6|18|2|12|16|5|13|4|9|3|10|14|8|17|7|0|11|1|15".split("|");
-        var _0x503856 = 0;
-        while (true) {
-          switch (_0x138641[_0x503856++]) {
-            case "0":
-              console.log(_0x1fb6fa);
-              continue;
-            case "1":
-              if (_0x503ed0) {
-                var _0x3056e8 = Math.min(1, (a0_0x20cc6c - this.spawnTime) / 200);
-                var _0x68034d = a0_0x42950d((a0_0x20cc6c - this.spawnTime) / 300, 0, 1);
-                var _0x26c8f7 = -(-0.5 + _0x68034d) * a0_0x1646c4(90);
-                var _0x25af7a = this.angle;
-                a0_0x25f5e3.rotate(this.angle + _0x26c8f7 * (this.specType == 0 ? 1 : -1));
-                var _0x576984 = -this.rad * 1;
-                var _0x4be520 = 0;
-                var _0x4ad83a = this.rad;
-                var _0x18bce0 = _0x576984 * 2;
-                var _0x3e044c = _0x576984 * 2 * _0x3056e8;
-                var _0x4bc18b = 0.5;
-                var _0x390601 = 0.8000000000001819;
-                a0_0x25f5e3.drawImage(_0x503ed0, _0x4be520 + _0x18bce0 * -_0x4bc18b, _0x4ad83a + _0x3e044c * -_0x390601 + _0x576984, _0x18bce0, _0x3e044c);
-              }
-              continue;
-            case "2":
-              var _0x5a64c2 = (a0_0x20cc6c - this.spawnTime) / 1000;
-              continue;
-            case "3":
-              a0_0x25f5e3.globalAlpha = _0x2408f6 * 0.1499999999996362;
-              continue;
-            case "4":
-              a0_0x25f5e3.globalAlpha *= 0.6000000000003638 * _0x5bab85;
-              continue;
-            case "5":
-              var _0x5bab85 = _0xf54a64 * Math.sin(Math.PI * 2 / _0x4e5747 * _0x5a64c2);
-              continue;
-            case "6":
-              var _0x2408f6 = a0_0x25f5e3.globalAlpha;
-              continue;
-            case "7":
-              var _0x1fb6fa = "skins/" + _0x1e2e44 + "/bear/" + this.speciesType + "/ability.png";
-              continue;
-            case "8":
-              a0_0x25f5e3.save();
-              continue;
-            case "9":
-              a0_0x25f5e3.rotate(this.angle);
-              continue;
-            case "10":
-              if (this.specType2 == 0) {
-                a0_0x322fe4(0, 0, this.rad, "#96661C");
-              } else {
-                a0_0x322fe4(0, 0, this.rad, "#e0dfde");
-              }
-              continue;
-            case "11":
-              var _0x503ed0 = this.getSkinImageObj(_0x1fb6fa);
-              continue;
-            case "12":
-              var _0x4e5747 = 1.5;
-              continue;
-            case "13":
-              var _0x4512ab = a0_0x25f5e3.globalAlpha;
-              continue;
-            case "14":
-              a0_0x25f5e3.restore();
-              continue;
-            case "15":
-              a0_0x25f5e3.restore();
-              continue;
-            case "16":
-              var _0xf54a64 = 1;
-              continue;
-            case "17":
-              var _0x1e2e44 = this.specType2 == 1 ? "arctic" : "land";
-              continue;
-            case "18":
-              a0_0x25f5e3.save();
-              continue;
-          }
-          break;
+        var _0x2408f6 = a0_0x25f5e3.globalAlpha;
+        a0_0x25f5e3.save();
+        var _0x5a64c2 = (a0_0x20cc6c - this.spawnTime) / 1000;
+        var _0x4e5747 = 1.5;
+        var _0xf54a64 = 1;
+        var _0x5bab85 = _0xf54a64 * Math.sin(Math.PI * 2 / _0x4e5747 * _0x5a64c2);
+        var _0x4512ab = a0_0x25f5e3.globalAlpha;
+        a0_0x25f5e3.globalAlpha *= 0.6000000000003638 * _0x5bab85;
+        a0_0x25f5e3.rotate(this.angle);
+        a0_0x25f5e3.globalAlpha = _0x2408f6 * 0.1499999999996362;
+        if (this.specType2 == 0) {
+          a0_0x322fe4(0, 0, this.rad, "#96661C");
+        } else {
+          a0_0x322fe4(0, 0, this.rad, "#e0dfde");
         }
+        a0_0x25f5e3.restore();
+        a0_0x25f5e3.save();
+        var _0x1e2e44 = this.specType2 == 1 ? "arctic" : "land";
+        var _0x1fb6fa = "skins/" + _0x1e2e44 + "/bear/" + this.speciesType + "/ability.png";
+        console.log(_0x1fb6fa);
+        var _0x503ed0 = this.getSkinImageObj(_0x1fb6fa);
+        if (_0x503ed0) {
+          var _0x3056e8 = Math.min(1, (a0_0x20cc6c - this.spawnTime) / 200);
+          var _0x68034d = a0_0x42950d((a0_0x20cc6c - this.spawnTime) / 300, 0, 1);
+          var _0x26c8f7 = -(-0.5 + _0x68034d) * a0_0x1646c4(90);
+          var _0x25af7a = this.angle;
+          a0_0x25f5e3.rotate(this.angle + _0x26c8f7 * (this.specType == 0 ? 1 : -1));
+          var _0x576984 = -this.rad * 1;
+          var _0x4be520 = 0;
+          var _0x4ad83a = this.rad;
+          var _0x18bce0 = _0x576984 * 2;
+          var _0x3e044c = _0x576984 * 2 * _0x3056e8;
+          var _0x4bc18b = 0.5;
+          var _0x390601 = 0.8000000000001819;
+          a0_0x25f5e3.drawImage(_0x503ed0, _0x4be520 + _0x18bce0 * -_0x4bc18b, _0x4ad83a + _0x3e044c * -_0x390601 + _0x576984, _0x18bce0, _0x3e044c);
+        }
+        a0_0x25f5e3.restore();
       }
       break;
     case 82 /* a0_0x3e51c7 */:
@@ -11290,46 +10102,19 @@ a0_0x278a13.prototype.customDraw = function (_0xfb3970) {
         var _0xfa4a7d = "skins/desert/gobibear/claw";
         var _0x503ed0 = this.getSkinImageObj(_0xfa4a7d + this.specType2 + ".png");
         if (_0x503ed0) {
-          var _0x226359 = "2|5|1|8|6|0|4|7|9|3".split("|");
-          var _0xd5b866 = 0;
-          while (true) {
-            switch (_0x226359[_0xd5b866++]) {
-              case "0":
-                var _0x576984 = -this.rad * 1;
-                continue;
-              case "1":
-                var _0x26c8f7 = -(-0.5 + _0x68034d) * a0_0x1646c4(90);
-                continue;
-              case "2":
-                var _0x3056e8 = Math.min(1, (a0_0x20cc6c - this.spawnTime) / 200);
-                continue;
-              case "3":
-                a0_0x25f5e3.drawImage(_0x503ed0, _0x4be520 + _0x18bce0 * -_0x4bc18b, _0x4ad83a + _0x3e044c * -_0x390601 + _0x576984, _0x18bce0, _0x3e044c);
-                continue;
-              case "4":
-                var _0x4be520 = 0;
-                var _0x4ad83a = this.rad;
-                continue;
-              case "5":
-                var _0x68034d = a0_0x42950d((a0_0x20cc6c - this.spawnTime) / 300, 0, 1);
-                continue;
-              case "6":
-                a0_0x25f5e3.rotate(this.angle + _0x26c8f7 * (this.specType == 0 ? 1 : -1));
-                continue;
-              case "7":
-                var _0x18bce0 = _0x576984 * 2;
-                var _0x3e044c = _0x576984 * 2 * _0x3056e8;
-                continue;
-              case "8":
-                var _0x25af7a = this.angle;
-                continue;
-              case "9":
-                var _0x4bc18b = 0.5;
-                var _0x390601 = 0.7999999999999545;
-                continue;
-            }
-            break;
-          }
+          var _0x3056e8 = Math.min(1, (a0_0x20cc6c - this.spawnTime) / 200);
+          var _0x68034d = a0_0x42950d((a0_0x20cc6c - this.spawnTime) / 300, 0, 1);
+          var _0x26c8f7 = -(-0.5 + _0x68034d) * a0_0x1646c4(90);
+          var _0x25af7a = this.angle;
+          a0_0x25f5e3.rotate(this.angle + _0x26c8f7 * (this.specType == 0 ? 1 : -1));
+          var _0x576984 = -this.rad * 1;
+          var _0x4be520 = 0;
+          var _0x4ad83a = this.rad;
+          var _0x18bce0 = _0x576984 * 2;
+          var _0x3e044c = _0x576984 * 2 * _0x3056e8;
+          var _0x4bc18b = 0.5;
+          var _0x390601 = 0.7999999999999545;
+          a0_0x25f5e3.drawImage(_0x503ed0, _0x4be520 + _0x18bce0 * -_0x4bc18b, _0x4ad83a + _0x3e044c * -_0x390601 + _0x576984, _0x18bce0, _0x3e044c);
         }
         a0_0x25f5e3.restore();
       }
@@ -11410,31 +10195,12 @@ a0_0x278a13.prototype.customDraw = function (_0xfb3970) {
         var _0x51ead7 = "flytrap";
         var _0x503ed0 = this.getSkinImageObj("img/desert/" + _0x51ead7 + "/mouth/" + _0x4bfd58 + ".png");
         if (_0x503ed0) {
-          var _0x106e4f = "5|3|0|4|1|2".split("|");
-          var _0x584829 = 0;
-          while (true) {
-            switch (_0x106e4f[_0x584829++]) {
-              case "0":
-                a0_0x25f5e3.globalAlpha = 0.8999999999999773;
-                continue;
-              case "1":
-                a0_0x25f5e3.drawImage(_0x503ed0, -_0x576984, -_0x576984, _0x576984 * 2, _0x576984 * 2);
-                continue;
-              case "2":
-                a0_0x25f5e3.restore();
-                continue;
-              case "3":
-                a0_0x25f5e3.save();
-                continue;
-              case "4":
-                a0_0x25f5e3.rotate(this.angle - a0_0x1646c4(-90));
-                continue;
-              case "5":
-                var _0x576984 = this.rad;
-                continue;
-            }
-            break;
-          }
+          var _0x576984 = this.rad;
+          a0_0x25f5e3.save();
+          a0_0x25f5e3.globalAlpha = 0.8999999999999773;
+          a0_0x25f5e3.rotate(this.angle - a0_0x1646c4(-90));
+          a0_0x25f5e3.drawImage(_0x503ed0, -_0x576984, -_0x576984, _0x576984 * 2, _0x576984 * 2);
+          a0_0x25f5e3.restore();
         }
       } else {}
       break;
@@ -11447,28 +10213,11 @@ a0_0x278a13.prototype.customDraw = function (_0xfb3970) {
         var _0x50c203 = this.specType == 3 ? "_e" : "";
         var _0x503ed0 = this.getSkinImageObj("img/target" + _0x50c203 + ".png");
         if (_0x503ed0) {
-          var _0x1d910d = "3|4|1|0|2".split("|");
-          var _0x314d47 = 0;
-          while (true) {
-            switch (_0x1d910d[_0x314d47++]) {
-              case "0":
-                a0_0x25f5e3.drawImage(_0x503ed0, -_0x576984, -_0x576984, _0x576984 * 2, 2 * _0x576984);
-                continue;
-              case "1":
-                a0_0x25f5e3.globalAlpha = 0.5;
-                continue;
-              case "2":
-                a0_0x25f5e3.restore();
-                continue;
-              case "3":
-                var _0x576984 = this.rad;
-                continue;
-              case "4":
-                a0_0x25f5e3.save();
-                continue;
-            }
-            break;
-          }
+          var _0x576984 = this.rad;
+          a0_0x25f5e3.save();
+          a0_0x25f5e3.globalAlpha = 0.5;
+          a0_0x25f5e3.drawImage(_0x503ed0, -_0x576984, -_0x576984, _0x576984 * 2, 2 * _0x576984);
+          a0_0x25f5e3.restore();
         }
         a0_0x25f5e3.save();
         if (this.is1v1Target && this.timerTxt != null) {
@@ -11586,106 +10335,50 @@ a0_0x278a13.prototype.customDraw = function (_0xfb3970) {
         a0_0x25f5e3.globalAlpha = _0x2408f6 * 1;
         var _0x503ed0 = this.getSkinImageObj(_0xfa4a7d + "/ability_boaBite.png");
         if (_0x503ed0) {
-          var _0x55b539 = "1|4|7|2|11|8|0|6|3|9|5|10".split("|");
-          var _0x44e90f = 0;
-          while (true) {
-            switch (_0x55b539[_0x44e90f++]) {
-              case "0":
-                a0_0x25f5e3.drawImage(_0x503ed0, _0x4be520 + _0x18bce0 * -_0x4bc18b, _0x4ad83a + _0x3e044c * -_0x390601, _0x18bce0, _0x3e044c);
-                continue;
-              case "1":
-                var _0x3056e8 = Math.min(1, (a0_0x20cc6c - this.spawnTime) / 200);
-                continue;
-              case "2":
-                var _0x4be520 = 0;
-                var _0x4ad83a = this.rad;
-                continue;
-              case "3":
-                var _0x4be520 = 0;
-                var _0x4ad83a = this.rad * 0.5;
-                continue;
-              case "4":
-                var _0x576984 = this.rad * 0.599999999999909;
-                continue;
-              case "5":
-                var _0x4bc18b = 0.5;
-                var _0x390601 = 0.9500000000007276;
-                continue;
-              case "6":
-                a0_0x25f5e3.rotate(Math.PI);
-                continue;
-              case "7":
-                a0_0x25f5e3.rotate(this.angle);
-                continue;
-              case "8":
-                var _0x4bc18b = 0.5;
-                var _0x390601 = 0.9500000000000455;
-                continue;
-              case "9":
-                var _0x18bce0 = _0x576984 * 2.5;
-                var _0x3e044c = _0x576984 * 2.5 * _0x3056e8;
-                continue;
-              case "10":
-                a0_0x25f5e3.drawImage(_0x503ed0, _0x4be520 + _0x18bce0 * -_0x4bc18b, _0x4ad83a + _0x3e044c * -_0x390601, _0x18bce0, _0x3e044c);
-                continue;
-              case "11":
-                var _0x18bce0 = _0x576984 * 2.5;
-                var _0x3e044c = _0x576984 * 2.5 * _0x3056e8;
-                continue;
-            }
-            break;
-          }
+          var _0x3056e8 = Math.min(1, (a0_0x20cc6c - this.spawnTime) / 200);
+          var _0x576984 = this.rad * 0.599999999999909;
+          a0_0x25f5e3.rotate(this.angle);
+          var _0x4be520 = 0;
+          var _0x4ad83a = this.rad;
+          var _0x18bce0 = _0x576984 * 2.5;
+          var _0x3e044c = _0x576984 * 2.5 * _0x3056e8;
+          var _0x4bc18b = 0.5;
+          var _0x390601 = 0.9500000000000455;
+          a0_0x25f5e3.drawImage(_0x503ed0, _0x4be520 + _0x18bce0 * -_0x4bc18b, _0x4ad83a + _0x3e044c * -_0x390601, _0x18bce0, _0x3e044c);
+          a0_0x25f5e3.rotate(Math.PI);
+          var _0x4be520 = 0;
+          var _0x4ad83a = this.rad * 0.5;
+          var _0x18bce0 = _0x576984 * 2.5;
+          var _0x3e044c = _0x576984 * 2.5 * _0x3056e8;
+          var _0x4bc18b = 0.5;
+          var _0x390601 = 0.9500000000007276;
+          a0_0x25f5e3.drawImage(_0x503ed0, _0x4be520 + _0x18bce0 * -_0x4bc18b, _0x4ad83a + _0x3e044c * -_0x390601, _0x18bce0, _0x3e044c);
         }
         a0_0x25f5e3.restore();
       }
       break;
     case 40 /* a0_0x1cff72 */:
       {
-        var _0x9a072e = "0|8|4|5|3|2|6|7|1".split("|");
-        var _0x1d7873 = 0;
-        while (true) {
-          switch (_0x9a072e[_0x1d7873++]) {
-            case "0":
-              a0_0x25f5e3.save();
-              continue;
-            case "1":
-              a0_0x25f5e3.restore();
-              continue;
-            case "2":
-              var _0xfa4a7d = "skins/land/";
-              continue;
-            case "3":
-              a0_0x25f5e3.globalAlpha = _0x2408f6 * 1;
-              continue;
-            case "4":
-              a0_0x25f5e3.globalAlpha = _0x2408f6 * 0.09999999999990905;
-              continue;
-            case "5":
-              a0_0x322fe4(0, 0, this.rad, "#755A2A");
-              continue;
-            case "6":
-              var _0x503ed0 = this.getSkinImageObj(_0xfa4a7d + "/tiger/" + this.speciesType + "/ability_tigerJump.png");
-              continue;
-            case "7":
-              if (_0x503ed0) {
-                var _0x3056e8 = Math.min(1, (a0_0x20cc6c - this.spawnTime) / 100);
-                var _0x576984 = this.rad * 1.1000000000003638;
-                a0_0x25f5e3.rotate(this.angle);
-                var _0x4be520 = 0;
-                var _0x4ad83a = this.rad;
-                var _0x18bce0 = _0x576984 * 2;
-                var _0x3e044c = _0x576984 * 2 * _0x3056e8;
-                var _0x4bc18b = 0.5;
-                var _0x390601 = 1;
-                a0_0x25f5e3.drawImage(_0x503ed0, _0x4be520 + _0x18bce0 * -_0x4bc18b, _0x4ad83a + _0x3e044c * -_0x390601, _0x18bce0, _0x3e044c);
-              }
-              continue;
-            case "8":
-              var _0x2408f6 = a0_0x25f5e3.globalAlpha;
-              continue;
-          }
-          break;
+        a0_0x25f5e3.save();
+        var _0x2408f6 = a0_0x25f5e3.globalAlpha;
+        a0_0x25f5e3.globalAlpha = _0x2408f6 * 0.09999999999990905;
+        a0_0x322fe4(0, 0, this.rad, "#755A2A");
+        a0_0x25f5e3.globalAlpha = _0x2408f6 * 1;
+        var _0xfa4a7d = "skins/land/";
+        var _0x503ed0 = this.getSkinImageObj(_0xfa4a7d + "/tiger/" + this.speciesType + "/ability_tigerJump.png");
+        if (_0x503ed0) {
+          var _0x3056e8 = Math.min(1, (a0_0x20cc6c - this.spawnTime) / 100);
+          var _0x576984 = this.rad * 1.1000000000003638;
+          a0_0x25f5e3.rotate(this.angle);
+          var _0x4be520 = 0;
+          var _0x4ad83a = this.rad;
+          var _0x18bce0 = _0x576984 * 2;
+          var _0x3e044c = _0x576984 * 2 * _0x3056e8;
+          var _0x4bc18b = 0.5;
+          var _0x390601 = 1;
+          a0_0x25f5e3.drawImage(_0x503ed0, _0x4be520 + _0x18bce0 * -_0x4bc18b, _0x4ad83a + _0x3e044c * -_0x390601, _0x18bce0, _0x3e044c);
         }
+        a0_0x25f5e3.restore();
       }
       break;
     case 41 /* a0_0x423f22 */:
@@ -11722,134 +10415,57 @@ a0_0x278a13.prototype.customDraw = function (_0xfb3970) {
       break;
     case 39 /* a0_0x49348a */:
       {
-        var _0x3ce750 = "3|6|0|1|4|5|8|2|7".split("|");
-        var _0x18e17e = 0;
-        while (true) {
-          switch (_0x3ce750[_0x18e17e++]) {
-            case "0":
-              a0_0x25f5e3.globalAlpha = 0.049999999999272404 * _0x2408f6;
-              continue;
-            case "1":
-              a0_0x322fe4(0, 0, this.rad, "#E4E7C8");
-              continue;
-            case "2":
-              if (_0x503ed0) {
-                var _0x50ec89 = "4|0|6|1|7|3|2|5".split("|");
-                var _0x538289 = 0;
-                while (true) {
-                  switch (_0x50ec89[_0x538289++]) {
-                    case "0":
-                      var _0x26c8f7 = (this.specType == 1 ? 1 : -1) * (-0.6000000000003638 + _0x68034d) * a0_0x1646c4(90);
-                      continue;
-                    case "1":
-                      a0_0x25f5e3.rotate(this.angle + _0x26c8f7);
-                      continue;
-                    case "2":
-                      var _0x4bc18b = 0.1999999999998181;
-                      var _0x390601 = 0.5;
-                      continue;
-                    case "3":
-                      var _0x18bce0 = _0x576984 * 2 * 0.7000000000000455;
-                      var _0x3e044c = _0x576984 * 2;
-                      continue;
-                    case "4":
-                      var _0x68034d = a0_0x42950d((a0_0x20cc6c - this.spawnTime) / 300, 0, 1);
-                      continue;
-                    case "5":
-                      a0_0x25f5e3.drawImage(_0x503ed0, _0x4be520 + _0x18bce0 * -_0x4bc18b, _0x4ad83a + _0x3e044c * -_0x390601, _0x18bce0, _0x3e044c);
-                      continue;
-                    case "6":
-                      var _0x576984 = this.rad * 1.2000000000007276;
-                      continue;
-                    case "7":
-                      var _0x4be520 = 0;
-                      var _0x4ad83a = this.rad;
-                      continue;
-                  }
-                  break;
-                }
-              }
-              continue;
-            case "3":
-              a0_0x25f5e3.save();
-              continue;
-            case "4":
-              a0_0x25f5e3.globalAlpha = _0x2408f6 * 1;
-              continue;
-            case "5":
-              var _0x43e572 = "skins/land/tiger/" + this.speciesType + "/ability_tigerSlash" + this.specType + ".png";
-              continue;
-            case "6":
-              var _0x2408f6 = a0_0x25f5e3.globalAlpha;
-              continue;
-            case "7":
-              a0_0x25f5e3.restore();
-              continue;
-            case "8":
-              var _0x503ed0 = this.getSkinImageObj(_0x43e572);
-              continue;
-          }
-          break;
+        a0_0x25f5e3.save();
+        var _0x2408f6 = a0_0x25f5e3.globalAlpha;
+        a0_0x25f5e3.globalAlpha = 0.049999999999272404 * _0x2408f6;
+        a0_0x322fe4(0, 0, this.rad, "#E4E7C8");
+        a0_0x25f5e3.globalAlpha = _0x2408f6 * 1;
+        var _0x43e572 = "skins/land/tiger/" + this.speciesType + "/ability_tigerSlash" + this.specType + ".png";
+        var _0x503ed0 = this.getSkinImageObj(_0x43e572);
+        if (_0x503ed0) {
+          var _0x68034d = a0_0x42950d((a0_0x20cc6c - this.spawnTime) / 300, 0, 1);
+          var _0x26c8f7 = (this.specType == 1 ? 1 : -1) * (-0.6000000000003638 + _0x68034d) * a0_0x1646c4(90);
+          var _0x576984 = this.rad * 1.2000000000007276;
+          a0_0x25f5e3.rotate(this.angle + _0x26c8f7);
+          var _0x4be520 = 0;
+          var _0x4ad83a = this.rad;
+          var _0x18bce0 = _0x576984 * 2 * 0.7000000000000455;
+          var _0x3e044c = _0x576984 * 2;
+          var _0x4bc18b = 0.1999999999998181;
+          var _0x390601 = 0.5;
+          a0_0x25f5e3.drawImage(_0x503ed0, _0x4be520 + _0x18bce0 * -_0x4bc18b, _0x4ad83a + _0x3e044c * -_0x390601, _0x18bce0, _0x3e044c);
         }
+        a0_0x25f5e3.restore();
       }
       break;
     case 43 /* a0_0x37839b */:
       {
-        var _0x3151c9 = "7|6|10|4|2|0|1|8|5|3|9".split("|");
-        var _0xa8ab0 = 0;
-        while (true) {
-          switch (_0x3151c9[_0xa8ab0++]) {
-            case "0":
-              var _0x1ec14c = "skins/land/zebra/kick.png";
-              continue;
-            case "1":
-              if (this.speciesType == 100) {
-                _0x1ec14c = "skins/land/zebra/100/kick.png";
-              } else if (this.speciesType == 1) {
-                _0x1ec14c = "skins/land/okapi/kick.png";
-              }
-              continue;
-            case "2":
-              a0_0x25f5e3.globalAlpha = 1 * _0x2408f6;
-              continue;
-            case "3":
-              if (_0x503ed0) {
-                var _0x3056e8 = Math.min(1, (a0_0x20cc6c - this.spawnTime) / 200);
-                var _0x576984 = this.rad * 0.6000000000003638;
-                a0_0x25f5e3.rotate(this.angle);
-                var _0x4be520 = 0;
-                var _0x4ad83a = this.rad;
-                var _0x18bce0 = _0x576984 * 2;
-                var _0x3e044c = _0x576984 * 3 * _0x3056e8;
-                var _0x4bc18b = 0.5;
-                var _0x390601 = 1;
-                a0_0x25f5e3.drawImage(_0x503ed0, _0x4be520 + _0x18bce0 * -_0x4bc18b, _0x4ad83a + _0x3e044c * -_0x390601, _0x18bce0, _0x3e044c);
-              }
-              continue;
-            case "4":
-              a0_0x322fe4(0, 0, this.rad, "#755A2A");
-              continue;
-            case "5":
-              var _0x503ed0 = this.getSkinImageObj(_0x1ec14c);
-              continue;
-            case "6":
-              var _0x2408f6 = a0_0x25f5e3.globalAlpha;
-              continue;
-            case "7":
-              a0_0x25f5e3.save();
-              continue;
-            case "8":
-              console.log(_0x1ec14c);
-              continue;
-            case "9":
-              a0_0x25f5e3.restore();
-              continue;
-            case "10":
-              a0_0x25f5e3.globalAlpha = 0.10000000000002274 * _0x2408f6;
-              continue;
-          }
-          break;
+        a0_0x25f5e3.save();
+        var _0x2408f6 = a0_0x25f5e3.globalAlpha;
+        a0_0x25f5e3.globalAlpha = 0.10000000000002274 * _0x2408f6;
+        a0_0x322fe4(0, 0, this.rad, "#755A2A");
+        a0_0x25f5e3.globalAlpha = 1 * _0x2408f6;
+        var _0x1ec14c = "skins/land/zebra/kick.png";
+        if (this.speciesType == 100) {
+          _0x1ec14c = "skins/land/zebra/100/kick.png";
+        } else if (this.speciesType == 1) {
+          _0x1ec14c = "skins/land/okapi/kick.png";
         }
+        console.log(_0x1ec14c);
+        var _0x503ed0 = this.getSkinImageObj(_0x1ec14c);
+        if (_0x503ed0) {
+          var _0x3056e8 = Math.min(1, (a0_0x20cc6c - this.spawnTime) / 200);
+          var _0x576984 = this.rad * 0.6000000000003638;
+          a0_0x25f5e3.rotate(this.angle);
+          var _0x4be520 = 0;
+          var _0x4ad83a = this.rad;
+          var _0x18bce0 = _0x576984 * 2;
+          var _0x3e044c = _0x576984 * 3 * _0x3056e8;
+          var _0x4bc18b = 0.5;
+          var _0x390601 = 1;
+          a0_0x25f5e3.drawImage(_0x503ed0, _0x4be520 + _0x18bce0 * -_0x4bc18b, _0x4ad83a + _0x3e044c * -_0x390601, _0x18bce0, _0x3e044c);
+        }
+        a0_0x25f5e3.restore();
       }
       break;
     case 42 /* a0_0x5535db */:
@@ -12017,28 +10633,11 @@ a0_0x278a13.prototype.customDraw = function (_0xfb3970) {
       break;
     case 81 /* a0_0x37b14f */:
       {
-        var _0x84c4c6 = "1|3|0|2|4".split("|");
-        var _0x294a34 = 0;
-        while (true) {
-          switch (_0x84c4c6[_0x294a34++]) {
-            case "0":
-              a0_0x25f5e3.globalAlpha = _0x2408f6 * 0.14999999999997726;
-              continue;
-            case "1":
-              a0_0x25f5e3.save();
-              continue;
-            case "2":
-              a0_0x322fe4(0, 0, this.rad, "#6D7471");
-              continue;
-            case "3":
-              var _0x2408f6 = a0_0x25f5e3.globalAlpha;
-              continue;
-            case "4":
-              a0_0x25f5e3.restore();
-              continue;
-          }
-          break;
-        }
+        a0_0x25f5e3.save();
+        var _0x2408f6 = a0_0x25f5e3.globalAlpha;
+        a0_0x25f5e3.globalAlpha = _0x2408f6 * 0.14999999999997726;
+        a0_0x322fe4(0, 0, this.rad, "#6D7471");
+        a0_0x25f5e3.restore();
       }
       break;
     case 12 /* a0_0x27f393 */:
@@ -12061,28 +10660,11 @@ a0_0x278a13.prototype.customDraw = function (_0xfb3970) {
       break;
     case 35 /* a0_0x2f6ad6 */:
       {
-        var _0x24a4b5 = "1|3|4|0|2".split("|");
-        var _0x1d4927 = 0;
-        while (true) {
-          switch (_0x24a4b5[_0x1d4927++]) {
-            case "0":
-              a0_0x322fe4(0, 0, this.rad, "#f2f2f2");
-              continue;
-            case "1":
-              a0_0x25f5e3.save();
-              continue;
-            case "2":
-              a0_0x25f5e3.restore();
-              continue;
-            case "3":
-              var _0x2408f6 = a0_0x25f5e3.globalAlpha;
-              continue;
-            case "4":
-              a0_0x25f5e3.globalAlpha = _0x2408f6 * 0.1499999999996362;
-              continue;
-          }
-          break;
-        }
+        a0_0x25f5e3.save();
+        var _0x2408f6 = a0_0x25f5e3.globalAlpha;
+        a0_0x25f5e3.globalAlpha = _0x2408f6 * 0.1499999999996362;
+        a0_0x322fe4(0, 0, this.rad, "#f2f2f2");
+        a0_0x25f5e3.restore();
       }
       break;
     case 28 /* a0_0x371fbb */:
@@ -12110,62 +10692,23 @@ a0_0x278a13.prototype.customDraw = function (_0xfb3970) {
       break;
     case 3 /* a0_0x5f233d */:
       {
-        var _0x42e1ea = "1|11|3|14|12|9|5|4|13|10|15|8|0|7|6|2".split("|");
-        var _0x1af840 = 0;
-        while (true) {
-          switch (_0x42e1ea[_0x1af840++]) {
-            case "0":
-              a0_0x25f5e3.lineTo(_0x430906 + _0x3ed431 * 0.3999999999996362 * 0.5, _0x179208 + _0x3ed431 * 2);
-              continue;
-            case "1":
-              a0_0x25f5e3.save();
-              continue;
-            case "2":
-              a0_0x25f5e3.restore();
-              continue;
-            case "3":
-              a0_0x25f5e3.globalAlpha = _0x2408f6 * 0.5;
-              continue;
-            case "4":
-              var _0x430906 = this.rad * -0.6999999999998181;
-              var _0x179208 = -5;
-              continue;
-            case "5":
-              a0_0x25f5e3.beginPath();
-              continue;
-            case "6":
-              a0_0x25f5e3.stroke();
-              continue;
-            case "7":
-              a0_0x25f5e3.lineWidth = 3;
-              continue;
-            case "8":
-              a0_0x25f5e3.lineTo(_0x430906 + _0x3ed431 * 0.40000000000009095, _0x179208 + _0x3ed431 * 0.7000000000007276);
-              continue;
-            case "9":
-              a0_0x25f5e3.strokeStyle = "#62C5FF";
-              continue;
-            case "10":
-              a0_0x25f5e3.moveTo(_0x430906, _0x179208);
-              continue;
-            case "11":
-              var _0x2408f6 = a0_0x25f5e3.globalAlpha;
-              continue;
-            case "12":
-              a0_0x25f5e3.globalAlpha = _0x2408f6 * 1;
-              continue;
-            case "13":
-              var _0x3ed431 = 10;
-              continue;
-            case "14":
-              a0_0x322fe4(0, 0, this.rad, "#62C5FF");
-              continue;
-            case "15":
-              a0_0x25f5e3.lineTo(_0x430906 - _0x3ed431 * 0.3999999999996362, _0x179208 + _0x3ed431);
-              continue;
-          }
-          break;
-        }
+        a0_0x25f5e3.save();
+        var _0x2408f6 = a0_0x25f5e3.globalAlpha;
+        a0_0x25f5e3.globalAlpha = _0x2408f6 * 0.5;
+        a0_0x322fe4(0, 0, this.rad, "#62C5FF");
+        a0_0x25f5e3.globalAlpha = _0x2408f6 * 1;
+        a0_0x25f5e3.strokeStyle = "#62C5FF";
+        a0_0x25f5e3.beginPath();
+        var _0x430906 = this.rad * -0.6999999999998181;
+        var _0x179208 = -5;
+        var _0x3ed431 = 10;
+        a0_0x25f5e3.moveTo(_0x430906, _0x179208);
+        a0_0x25f5e3.lineTo(_0x430906 - _0x3ed431 * 0.3999999999996362, _0x179208 + _0x3ed431);
+        a0_0x25f5e3.lineTo(_0x430906 + _0x3ed431 * 0.40000000000009095, _0x179208 + _0x3ed431 * 0.7000000000007276);
+        a0_0x25f5e3.lineTo(_0x430906 + _0x3ed431 * 0.3999999999996362 * 0.5, _0x179208 + _0x3ed431 * 2);
+        a0_0x25f5e3.lineWidth = 3;
+        a0_0x25f5e3.stroke();
+        a0_0x25f5e3.restore();
       }
       break;
     case 63 /* a0_0x4319db */:
@@ -12173,28 +10716,11 @@ a0_0x278a13.prototype.customDraw = function (_0xfb3970) {
         if (a0_0x3df6f5 || a0_0x771387 != 3) {
           var _0x1d9139 = this.getSkinImageObj("img/whirlpool2.png");
           if (_0x1d9139) {
-            var _0x2053f5 = "2|4|3|0|1".split("|");
-            var _0xe77674 = 0;
-            while (true) {
-              switch (_0x2053f5[_0xe77674++]) {
-                case "0":
-                  a0_0x25f5e3.drawImage(_0x1d9139, -_0x576984, -_0x576984, 2 * _0x576984, _0x576984 * 2);
-                  continue;
-                case "1":
-                  a0_0x25f5e3.restore();
-                  continue;
-                case "2":
-                  var _0x576984 = this.rad;
-                  continue;
-                case "3":
-                  a0_0x25f5e3.globalAlpha = 0.5;
-                  continue;
-                case "4":
-                  a0_0x25f5e3.save();
-                  continue;
-              }
-              break;
-            }
+            var _0x576984 = this.rad;
+            a0_0x25f5e3.save();
+            a0_0x25f5e3.globalAlpha = 0.5;
+            a0_0x25f5e3.drawImage(_0x1d9139, -_0x576984, -_0x576984, 2 * _0x576984, _0x576984 * 2);
+            a0_0x25f5e3.restore();
           } else {
             a0_0x322fe4(0, 0, this.rad, "#2D93B0");
           }
@@ -12319,119 +10845,43 @@ a0_0x278a13.prototype.customDraw = function (_0xfb3970) {
         a0_0x25f5e3.arc(0, 0, this.rad, 0, Math.PI * 2);
         a0_0x25f5e3.fill();
         if (!(a0_0x771387 == 2)) {
-          var _0x39860f = "24|18|8|0|16|15|12|13|23|4|7|11|14|9|3|1|5|10|17|20|22|6|19|25|2|21".split("|");
-          var _0x4afa37 = 0;
-          while (true) {
-            switch (_0x39860f[_0x4afa37++]) {
-              case "0":
-                a0_0x25f5e3.arc(0, 0, Math.max(0, this.rad - _0x2b8107 + _0x578eef), 0, Math.PI * 2);
-                continue;
-              case "1":
-                a0_0x25f5e3.arc(-this.rad * 0.75, -this.rad * 0.3500000000003638 + this.rPer * 15, Math.max(0, this.rad * 0.2999999999992724 + _0x578eef), 0, Math.PI * 2);
-                continue;
-              case "2":
-                a0_0x25f5e3.fill();
-                continue;
-              case "3":
-                a0_0x25f5e3.beginPath();
-                continue;
-              case "4":
-                a0_0x25f5e3.arc(this.rad * 0.5, this.rad * 0.5 + this.rPer * 15, Math.max(0, this.rad * 0.3999999999996362 + _0x578eef), 0, Math.PI * 2);
-                continue;
-              case "5":
-                a0_0x25f5e3.fill();
-                continue;
-              case "6":
-                a0_0x25f5e3.beginPath();
-                continue;
-              case "7":
-                a0_0x25f5e3.fill();
-                continue;
-              case "8":
-                a0_0x25f5e3.beginPath();
-                continue;
-              case "9":
-                a0_0x25f5e3.fill();
-                continue;
-              case "10":
-                a0_0x25f5e3.beginPath();
-                continue;
-              case "11":
-                a0_0x25f5e3.beginPath();
-                continue;
-              case "12":
-                a0_0x25f5e3.arc(this.rad * 0.4500000000007276, -this.rad * 0.4499999999999993 + this.rPer * 15, Math.max(0, this.rad * 0.5 + _0x578eef), 0, 2 * Math.PI);
-                continue;
-              case "13":
-                a0_0x25f5e3.fill();
-                continue;
-              case "14":
-                a0_0x25f5e3.arc(-this.rad * 0.5499999999992724 * 0.7069999999999936, +this.rad * 0.5500000000001819 * 0.7070000000001073 + 15 * this.rPer, Math.max(0, this.rad * 0.5 + _0x578eef), 0, Math.PI * 2);
-                continue;
-              case "15":
-                a0_0x25f5e3.beginPath();
-                continue;
-              case "16":
-                a0_0x25f5e3.fill();
-                continue;
-              case "17":
-                a0_0x25f5e3.beginPath();
-                continue;
-              case "18":
-                a0_0x25f5e3.globalAlpha = _0x2408f6 * 0.5;
-                continue;
-              case "19":
-                a0_0x25f5e3.beginPath();
-                continue;
-              case "20":
-                a0_0x25f5e3.arc(this.rad + this.rPer * 10, this.rPer * 50, 8, 0, 2 * Math.PI);
-                continue;
-              case "21":
-                a0_0x25f5e3.beginPath();
-                continue;
-              case "22":
-                a0_0x25f5e3.fill();
-                continue;
-              case "23":
-                a0_0x25f5e3.beginPath();
-                continue;
-              case "24":
-                a0_0x25f5e3.fillStyle = "black";
-                continue;
-              case "25":
-                a0_0x25f5e3.arc(this.rad - 20 * this.rPer, this.rPer * 50, 10, 0, 2 * Math.PI);
-                continue;
-            }
-            break;
-          }
+          a0_0x25f5e3.fillStyle = "black";
+          a0_0x25f5e3.globalAlpha = _0x2408f6 * 0.5;
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.arc(0, 0, Math.max(0, this.rad - _0x2b8107 + _0x578eef), 0, Math.PI * 2);
+          a0_0x25f5e3.fill();
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.arc(this.rad * 0.4500000000007276, -this.rad * 0.4499999999999993 + this.rPer * 15, Math.max(0, this.rad * 0.5 + _0x578eef), 0, 2 * Math.PI);
+          a0_0x25f5e3.fill();
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.arc(this.rad * 0.5, this.rad * 0.5 + this.rPer * 15, Math.max(0, this.rad * 0.3999999999996362 + _0x578eef), 0, Math.PI * 2);
+          a0_0x25f5e3.fill();
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.arc(-this.rad * 0.5499999999992724 * 0.7069999999999936, +this.rad * 0.5500000000001819 * 0.7070000000001073 + 15 * this.rPer, Math.max(0, this.rad * 0.5 + _0x578eef), 0, Math.PI * 2);
+          a0_0x25f5e3.fill();
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.arc(-this.rad * 0.75, -this.rad * 0.3500000000003638 + this.rPer * 15, Math.max(0, this.rad * 0.2999999999992724 + _0x578eef), 0, Math.PI * 2);
+          a0_0x25f5e3.fill();
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.arc(this.rad + this.rPer * 10, this.rPer * 50, 8, 0, 2 * Math.PI);
+          a0_0x25f5e3.fill();
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.beginPath();
+          a0_0x25f5e3.arc(this.rad - 20 * this.rPer, this.rPer * 50, 10, 0, 2 * Math.PI);
+          a0_0x25f5e3.fill();
+          a0_0x25f5e3.beginPath();
         }
         a0_0x25f5e3.restore();
       }
       break;
     case 22 /* a0_0xa7d13 */:
       {
-        var _0xb12c65 = "2|0|3|4|1".split("|");
-        var _0xf587f0 = 0;
-        while (true) {
-          switch (_0xb12c65[_0xf587f0++]) {
-            case "0":
-              var _0x2408f6 = a0_0x25f5e3.globalAlpha;
-              continue;
-            case "1":
-              a0_0x25f5e3.restore();
-              continue;
-            case "2":
-              a0_0x25f5e3.save();
-              continue;
-            case "3":
-              a0_0x25f5e3.globalAlpha = _0x2408f6 * 0.25;
-              continue;
-            case "4":
-              a0_0x322fe4(0, 0, this.rad, "#9F8641");
-              continue;
-          }
-          break;
-        }
+        a0_0x25f5e3.save();
+        var _0x2408f6 = a0_0x25f5e3.globalAlpha;
+        a0_0x25f5e3.globalAlpha = _0x2408f6 * 0.25;
+        a0_0x322fe4(0, 0, this.rad, "#9F8641");
+        a0_0x25f5e3.restore();
       }
       break;
     case 23 /* a0_0x2e5ef4 */:
@@ -12491,28 +10941,11 @@ a0_0x278a13.prototype.timerTxt = null;
 a0_0x278a13.prototype.setTimer = function (_0x1785da) {
   var _0xb9b078 = "" + _0x1785da;
   if (this.timerTxt == null) {
-    var _0x3df8ce = "2|4|0|3|1".split("|");
-    var _0x918a41 = 0;
-    while (true) {
-      switch (_0x3df8ce[_0x918a41++]) {
-        case "0":
-          this.timerTxt.multiLine = true;
-          continue;
-        case "1":
-          this.timerTxt.setText(_0xb9b078);
-          continue;
-        case "2":
-          this.timerTxt = new a0_0x605237(20, "#FFFFFF");
-          continue;
-        case "3":
-          this.timerTxt.renderScale = 5;
-          continue;
-        case "4":
-          this.timerTxt.strokeW = 2;
-          continue;
-      }
-      break;
-    }
+    this.timerTxt = new a0_0x605237(20, "#FFFFFF");
+    this.timerTxt.strokeW = 2;
+    this.timerTxt.multiLine = true;
+    this.timerTxt.renderScale = 5;
+    this.timerTxt.setText(_0xb9b078);
   } else {
     this.timerTxt.setFontSize(20);
     this.timerTxt.setText(_0xb9b078);
@@ -12539,46 +10972,19 @@ a0_0x3080c8.prototype.customDraw = function (_0x35dc93) {
   var _0x1572e4 = "skins/land/elephant/" + this.speciesType;
   var _0x3f8b57 = this.getSkinImageObj(_0x1572e4 + "/ability_elephantTrunkSmack.png");
   if (_0x3f8b57) {
-    var _0x38f7d7 = "5|6|0|7|2|9|1|8|4|3".split("|");
-    var _0xbbdf88 = 0;
-    while (true) {
-      switch (_0x38f7d7[_0xbbdf88++]) {
-        case "0":
-          var _0x3d4bb8 = this.rad * 0.599999999999909;
-          continue;
-        case "1":
-          var _0x3b14ef = _0x3d4bb8 * 2 * 0.7000000000007276;
-          var _0x19aff4 = _0x3d4bb8 * 2;
-          continue;
-        case "2":
-          a0_0x25f5e3.rotate(_0x1bbf47);
-          continue;
-        case "3":
-          a0_0x25f5e3.restore();
-          continue;
-        case "4":
-          a0_0x25f5e3.drawImage(_0x3f8b57, _0x48f81f + _0x3b14ef * -_0x49060b, _0x3442d3 + _0x19aff4 * -_0x4fcf55, _0x3b14ef, _0x19aff4);
-          continue;
-        case "5":
-          var _0x5c949a = a0_0x42950d((a0_0x20cc6c - this.spawnTime) / 300, 0, 1);
-          continue;
-        case "6":
-          var _0x1bbf47 = -(-0.5 + _0x5c949a) * a0_0x1646c4(90);
-          continue;
-        case "7":
-          a0_0x25f5e3.save();
-          continue;
-        case "8":
-          var _0x49060b = 0.75;
-          var _0x4fcf55 = 0.9499999999999886;
-          continue;
-        case "9":
-          var _0x48f81f = 0;
-          var _0x3442d3 = this.rad;
-          continue;
-      }
-      break;
-    }
+    var _0x5c949a = a0_0x42950d((a0_0x20cc6c - this.spawnTime) / 300, 0, 1);
+    var _0x1bbf47 = -(-0.5 + _0x5c949a) * a0_0x1646c4(90);
+    var _0x3d4bb8 = this.rad * 0.599999999999909;
+    a0_0x25f5e3.save();
+    a0_0x25f5e3.rotate(_0x1bbf47);
+    var _0x48f81f = 0;
+    var _0x3442d3 = this.rad;
+    var _0x3b14ef = _0x3d4bb8 * 2 * 0.7000000000007276;
+    var _0x19aff4 = _0x3d4bb8 * 2;
+    var _0x49060b = 0.75;
+    var _0x4fcf55 = 0.9499999999999886;
+    a0_0x25f5e3.drawImage(_0x3f8b57, _0x48f81f + _0x3b14ef * -_0x49060b, _0x3442d3 + _0x19aff4 * -_0x4fcf55, _0x3b14ef, _0x19aff4);
+    a0_0x25f5e3.restore();
   }
   a0_0x25f5e3.restore();
 };
@@ -12624,46 +11030,19 @@ a0_0x424f4c.prototype.customDraw = function (_0x16fd10) {
   }
   var _0x500955 = this.getSkinImageObj(_0x203d9b);
   if (_0x500955) {
-    var _0x87bd00 = "6|3|0|4|1|8|7|9|2|5".split("|");
-    var _0x489f21 = 0;
-    while (true) {
-      switch (_0x87bd00[_0x489f21++]) {
-        case "0":
-          var _0x45f0c9 = -(-0.5 + _0x2020d4) * a0_0x1646c4(90);
-          continue;
-        case "1":
-          a0_0x25f5e3.rotate(this.angle + _0x45f0c9 * (this.specType == 0 ? 1 : -1));
-          continue;
-        case "2":
-          var _0x3ed921 = 0.5;
-          var _0x32c014 = 0.8000000000000114;
-          continue;
-        case "3":
-          var _0x2020d4 = a0_0x42950d((a0_0x20cc6c - this.spawnTime) / 300, 0, 1);
-          continue;
-        case "4":
-          var _0xee1455 = this.angle;
-          continue;
-        case "5":
-          a0_0x25f5e3.drawImage(_0x500955, _0x107f97 + _0x3fc18c * -_0x3ed921, _0x4ed9fc + _0x32e305 * -_0x32c014 + _0x1ab990, _0x3fc18c, _0x32e305);
-          continue;
-        case "6":
-          var _0x186398 = Math.min(1, (a0_0x20cc6c - this.spawnTime) / 200);
-          continue;
-        case "7":
-          var _0x107f97 = 0;
-          var _0x4ed9fc = this.rad;
-          continue;
-        case "8":
-          var _0x1ab990 = -this.rad * 1;
-          continue;
-        case "9":
-          var _0x3fc18c = _0x1ab990 * 2;
-          var _0x32e305 = _0x1ab990 * 2 * _0x186398;
-          continue;
-      }
-      break;
-    }
+    var _0x186398 = Math.min(1, (a0_0x20cc6c - this.spawnTime) / 200);
+    var _0x2020d4 = a0_0x42950d((a0_0x20cc6c - this.spawnTime) / 300, 0, 1);
+    var _0x45f0c9 = -(-0.5 + _0x2020d4) * a0_0x1646c4(90);
+    var _0xee1455 = this.angle;
+    a0_0x25f5e3.rotate(this.angle + _0x45f0c9 * (this.specType == 0 ? 1 : -1));
+    var _0x1ab990 = -this.rad * 1;
+    var _0x107f97 = 0;
+    var _0x4ed9fc = this.rad;
+    var _0x3fc18c = _0x1ab990 * 2;
+    var _0x32e305 = _0x1ab990 * 2 * _0x186398;
+    var _0x3ed921 = 0.5;
+    var _0x32c014 = 0.8000000000000114;
+    a0_0x25f5e3.drawImage(_0x500955, _0x107f97 + _0x3fc18c * -_0x3ed921, _0x4ed9fc + _0x32e305 * -_0x32c014 + _0x1ab990, _0x3fc18c, _0x32e305);
   }
   a0_0x25f5e3.restore();
 };
@@ -12759,46 +11138,17 @@ a0_0x3a1fc8.prototype.getOutlineColor = function () {
   return a0_0xf83f51(_0x629403);
 };
 a0_0x3a1fc8.prototype.drawEyeAtPos = function (_0xbe24b1, _0x2585f7) {
-  var _0x25ad5c = "1|9|4|8|3|0|6|2|7|10|5".split("|");
-  var _0x3e9242 = 0;
-  while (true) {
-    switch (_0x25ad5c[_0x3e9242++]) {
-      case "0":
-        a0_0x25f5e3.beginPath();
-        continue;
-      case "1":
-        var _0x1ba316 = 4.5;
-        continue;
-      case "2":
-        var _0x46a804 = _0xbe24b1 - 2;
-        continue;
-      case "3":
-        a0_0x25f5e3.fill();
-        continue;
-      case "4":
-        a0_0x25f5e3.arc(_0xbe24b1, _0x2585f7, _0x1ba316, 0, Math.PI * 2);
-        continue;
-      case "5":
-        a0_0x25f5e3.fill();
-        continue;
-      case "6":
-        a0_0x25f5e3.fillStyle = "white";
-        continue;
-      case "7":
-        var _0x53d39f = _0x2585f7 - 1;
-        continue;
-      case "8":
-        a0_0x25f5e3.fillStyle = "black";
-        continue;
-      case "9":
-        a0_0x25f5e3.beginPath();
-        continue;
-      case "10":
-        a0_0x25f5e3.arc(_0x46a804, _0x53d39f, _0x1ba316 * 0.22000000000116415, 0, Math.PI * 2);
-        continue;
-    }
-    break;
-  }
+  var _0x1ba316 = 4.5;
+  a0_0x25f5e3.beginPath();
+  a0_0x25f5e3.arc(_0xbe24b1, _0x2585f7, _0x1ba316, 0, Math.PI * 2);
+  a0_0x25f5e3.fillStyle = "black";
+  a0_0x25f5e3.fill();
+  a0_0x25f5e3.beginPath();
+  a0_0x25f5e3.fillStyle = "white";
+  var _0x46a804 = _0xbe24b1 - 2;
+  var _0x53d39f = _0x2585f7 - 1;
+  a0_0x25f5e3.arc(_0x46a804, _0x53d39f, _0x1ba316 * 0.22000000000116415, 0, Math.PI * 2);
+  a0_0x25f5e3.fill();
 };
 a0_0x3a1fc8.prototype.animalInfo = function () {
   var _0x32cde8 = {};
@@ -13481,72 +11831,35 @@ a0_0x3a1fc8.prototype.setSparkleXY = function () {
   this.sparkleY = _0x5e7a53;
 };
 a0_0x3a1fc8.prototype.showSparkling = function () {
-  var _0x4b9eca = "11|7|13|0|4|12|2|9|14|3|10|5|8|6|1".split("|");
-  var _0x36250e = 0;
-  while (true) {
-    switch (_0x4b9eca[_0x36250e++]) {
-      case "0":
-        var _0xd71282 = 0.3000000000001819;
-        var _0x4a1913 = 1;
-        continue;
-      case "1":
-        a0_0x25f5e3.restore();
-        continue;
-      case "2":
-        this.sparkleAng += 0.5;
-        continue;
-      case "3":
-        a0_0x25f5e3.fillStyle = "#faffb6";
-        continue;
-      case "4":
-        var _0x4290b4 = 0.5 * (_0x4a1913 - _0xd71282);
-        continue;
-      case "5":
-        a0_0x25f5e3.beginPath();
-        continue;
-      case "6":
-        a0_0x25f5e3.fill();
-        continue;
-      case "7":
-        a0_0x25f5e3.save();
-        continue;
-      case "8":
-        a0_0x25f5e3.arc(this.sparkleX, this.sparkleY, _0x2b415a, 0, Math.PI * 2);
-        continue;
-      case "9":
-        var _0x2b415a = 1;
-        continue;
-      case "10":
-        for (i = 0; i < 3; i++) {
-          a0_0x25f5e3.save();
-          a0_0x25f5e3.translate(this.sparkleX, this.sparkleY);
-          a0_0x25f5e3.rotate(a0_0x1646c4(this.sparkleAng));
-          a0_0x25f5e3.save();
-          a0_0x25f5e3.rotate(a0_0x1646c4(_0x48b825));
-          a0_0x25f5e3.scale(_0x2b415a * 0.5, _0x2c3e0f);
-          a0_0x25f5e3.beginPath();
-          a0_0x25f5e3.arc(0, 0, _0x2b415a, 0, Math.PI * 2);
-          a0_0x25f5e3.fill();
-          a0_0x25f5e3.restore();
-          _0x48b825 += 60;
-          a0_0x25f5e3.restore();
-        }
-        continue;
-      case "11":
-        var _0x2c3e0f = 5;
-        continue;
-      case "12":
-        a0_0x25f5e3.globalAlpha *= _0xd71282 + _0x4290b4 + _0x4290b4 * Math.sin(2 * Math.PI / _0x41fbb8 * ((a0_0x20cc6c - this.spawnTime) / 1000));
-        continue;
-      case "13":
-        var _0x41fbb8 = 1.5;
-        continue;
-      case "14":
-        var _0x48b825 = 0;
-        continue;
-    }
-    break;
+  var _0x2c3e0f = 5;
+  a0_0x25f5e3.save();
+  var _0x41fbb8 = 1.5;
+  var _0xd71282 = 0.3000000000001819;
+  var _0x4a1913 = 1;
+  var _0x4290b4 = 0.5 * (_0x4a1913 - _0xd71282);
+  a0_0x25f5e3.globalAlpha *= _0xd71282 + _0x4290b4 + _0x4290b4 * Math.sin(2 * Math.PI / _0x41fbb8 * ((a0_0x20cc6c - this.spawnTime) / 1000));
+  this.sparkleAng += 0.5;
+  var _0x2b415a = 1;
+  var _0x48b825 = 0;
+  a0_0x25f5e3.fillStyle = "#faffb6";
+  for (i = 0; i < 3; i++) {
+    a0_0x25f5e3.save();
+    a0_0x25f5e3.translate(this.sparkleX, this.sparkleY);
+    a0_0x25f5e3.rotate(a0_0x1646c4(this.sparkleAng));
+    a0_0x25f5e3.save();
+    a0_0x25f5e3.rotate(a0_0x1646c4(_0x48b825));
+    a0_0x25f5e3.scale(_0x2b415a * 0.5, _0x2c3e0f);
+    a0_0x25f5e3.beginPath();
+    a0_0x25f5e3.arc(0, 0, _0x2b415a, 0, Math.PI * 2);
+    a0_0x25f5e3.fill();
+    a0_0x25f5e3.restore();
+    _0x48b825 += 60;
+    a0_0x25f5e3.restore();
   }
+  a0_0x25f5e3.beginPath();
+  a0_0x25f5e3.arc(this.sparkleX, this.sparkleY, _0x2b415a, 0, Math.PI * 2);
+  a0_0x25f5e3.fill();
+  a0_0x25f5e3.restore();
 };
 a0_0x3a1fc8.prototype.shakeOffsetX = 0;
 a0_0x3a1fc8.prototype.shakeOffsetY = 0;
@@ -13589,31 +11902,12 @@ a0_0x3a1fc8.prototype.drawStatueEffect = function () {
     if (_0x238e0b) {
       var _0x58bfa0 = this.getSkinImageObj("img/" + _0x238e0b + ".png");
       if (_0x58bfa0) {
-        var _0x1823b2 = "2|5|3|4|0|1".split("|");
-        var _0x464a8f = 0;
-        while (true) {
-          switch (_0x1823b2[_0x464a8f++]) {
-            case "0":
-              a0_0x25f5e3.drawImage(_0x58bfa0, -_0x1db139, -_0x1db139, _0x1db139 * 2, _0x1db139 * 2);
-              continue;
-            case "1":
-              a0_0x25f5e3.restore();
-              continue;
-            case "2":
-              a0_0x25f5e3.save();
-              continue;
-            case "3":
-              var _0x1db139 = this.rad * 1.2000000000007276;
-              continue;
-            case "4":
-              a0_0x25f5e3.rotate(this.rPer * Math.PI * 2);
-              continue;
-            case "5":
-              a0_0x25f5e3.globalAlpha = a0_0x1eed3c == this.id ? 0.7000000000007276 : 1;
-              continue;
-          }
-          break;
-        }
+        a0_0x25f5e3.save();
+        a0_0x25f5e3.globalAlpha = a0_0x1eed3c == this.id ? 0.7000000000007276 : 1;
+        var _0x1db139 = this.rad * 1.2000000000007276;
+        a0_0x25f5e3.rotate(this.rPer * Math.PI * 2);
+        a0_0x25f5e3.drawImage(_0x58bfa0, -_0x1db139, -_0x1db139, _0x1db139 * 2, _0x1db139 * 2);
+        a0_0x25f5e3.restore();
       }
     }
   }
@@ -13668,31 +11962,12 @@ a0_0x3a1fc8.prototype.drawUnderSkinTail = function (_0xe13453) {
       }
     }
     if (!(a0_0x771387 == 2) || a0_0x25f5e3.fillStyle == a0_0x29d1b1) {
-      var _0x4b8832 = "0|5|2|3|1|4".split("|");
-      var _0x34ef4d = 0;
-      while (true) {
-        switch (_0x4b8832[_0x34ef4d++]) {
-          case "0":
-            a0_0x25f5e3.beginPath();
-            continue;
-          case "1":
-            a0_0x25f5e3.lineTo((this.rad - this.outlineW + 1) * Math.cos((270 + _0x3aa327 / 2 + _0x562c2c) * _0xe8dd58), (this.rad - this.outlineW + 1) * Math.sin((270 + _0x3aa327 / 2) * _0xe8dd58));
-            continue;
-          case "2":
-            a0_0x25f5e3.lineTo((this.rad - this.outlineW + 1) * Math.cos((270 - _0x3aa327 / 2 - _0x562c2c) * _0xe8dd58), (this.rad - this.outlineW + 1) * Math.sin((270 - _0x3aa327 / 2) * _0xe8dd58));
-            continue;
-          case "3":
-            a0_0x25f5e3.lineTo((this.rad + _0x5170df + this.outlineW) * Math.cos((270 + _0xeb6376) * _0xe8dd58), (this.rad + _0x5170df + this.outlineW) * Math.sin((270 + _0xeb6376) * _0xe8dd58));
-            continue;
-          case "4":
-            a0_0x25f5e3.fill();
-            continue;
-          case "5":
-            a0_0x25f5e3.moveTo((this.rad - this.outlineW + 1) * Math.cos((270 + _0x3aa327 / 2 + _0x562c2c) * _0xe8dd58), (this.rad - this.outlineW + 1) * Math.sin((270 + _0x3aa327 / 2) * _0xe8dd58));
-            continue;
-        }
-        break;
-      }
+      a0_0x25f5e3.beginPath();
+      a0_0x25f5e3.moveTo((this.rad - this.outlineW + 1) * Math.cos((270 + _0x3aa327 / 2 + _0x562c2c) * _0xe8dd58), (this.rad - this.outlineW + 1) * Math.sin((270 + _0x3aa327 / 2) * _0xe8dd58));
+      a0_0x25f5e3.lineTo((this.rad - this.outlineW + 1) * Math.cos((270 - _0x3aa327 / 2 - _0x562c2c) * _0xe8dd58), (this.rad - this.outlineW + 1) * Math.sin((270 - _0x3aa327 / 2) * _0xe8dd58));
+      a0_0x25f5e3.lineTo((this.rad + _0x5170df + this.outlineW) * Math.cos((270 + _0xeb6376) * _0xe8dd58), (this.rad + _0x5170df + this.outlineW) * Math.sin((270 + _0xeb6376) * _0xe8dd58));
+      a0_0x25f5e3.lineTo((this.rad - this.outlineW + 1) * Math.cos((270 + _0x3aa327 / 2 + _0x562c2c) * _0xe8dd58), (this.rad - this.outlineW + 1) * Math.sin((270 + _0x3aa327 / 2) * _0xe8dd58));
+      a0_0x25f5e3.fill();
     }
     if (!(a0_0x771387 == 2)) {
       if (!this.loadedSkinImg || this.flag_tailBitten) {
@@ -13816,40 +12091,15 @@ a0_0x3a1fc8.prototype.drawUnderSkinImgOutline = function () {
     a0_0x25f5e3.restore();
   }
   if (this.flag_iceSliding) {
-    var _0x32035b = "4|6|5|8|7|0|3|2|1".split("|");
-    var _0x2004c = 0;
-    while (true) {
-      switch (_0x32035b[_0x2004c++]) {
-        case "0":
-          a0_0x25f5e3.globalAlpha *= 0.7999999999999545 - _0x4045d9 * 0.20000000000004547;
-          continue;
-        case "1":
-          a0_0x25f5e3.globalAlpha = _0x30a8a2;
-          continue;
-        case "2":
-          a0_0x322fe4(0, -this.rad * 0.3000000000001819, this.rad * (1.050000000000182 + _0x4045d9 * 0.09999999999990905), "#7BB7BB");
-          continue;
-        case "3":
-          a0_0x322fe4(0, this.rad * 0.2999999999992724, this.rad * (0.8999999999996362 + _0x4045d9 * 0.14999999999997726), "#7BB7BB");
-          continue;
-        case "4":
-          var _0x1e05f2 = (a0_0x20cc6c - this.spawnTime) / 1000;
-          continue;
-        case "5":
-          var _0x34299a = 1;
-          continue;
-        case "6":
-          var _0x532bd0 = 0.75;
-          continue;
-        case "7":
-          var _0x30a8a2 = a0_0x25f5e3.globalAlpha;
-          continue;
-        case "8":
-          var _0x4045d9 = _0x34299a * Math.sin(Math.PI * 2 / _0x532bd0 * _0x1e05f2);
-          continue;
-      }
-      break;
-    }
+    var _0x1e05f2 = (a0_0x20cc6c - this.spawnTime) / 1000;
+    var _0x532bd0 = 0.75;
+    var _0x34299a = 1;
+    var _0x4045d9 = _0x34299a * Math.sin(Math.PI * 2 / _0x532bd0 * _0x1e05f2);
+    var _0x30a8a2 = a0_0x25f5e3.globalAlpha;
+    a0_0x25f5e3.globalAlpha *= 0.7999999999999545 - _0x4045d9 * 0.20000000000004547;
+    a0_0x322fe4(0, this.rad * 0.2999999999992724, this.rad * (0.8999999999996362 + _0x4045d9 * 0.14999999999997726), "#7BB7BB");
+    a0_0x322fe4(0, -this.rad * 0.3000000000001819, this.rad * (1.050000000000182 + _0x4045d9 * 0.09999999999990905), "#7BB7BB");
+    a0_0x25f5e3.globalAlpha = _0x30a8a2;
   }
   if (this.flag_usingAbility && (this.animalType == a0_0x350ff1 || this.animalType == a0_0x1ed2ba)) {
     var _0x1e05f2 = (a0_0x20cc6c - this.spawnTime) / 1000;
@@ -13874,66 +12124,26 @@ a0_0x3a1fc8.prototype.drawUnderSkinImgOutline = function () {
   var _0x253fe0 = this.flag_eff_healing ? 1 : 0;
   this.effA_healing += (_0x253fe0 - this.effA_healing) * 0.09999999999990905;
   if (this.effA_healing > 0.010000000000218279) {
-    var _0x157984 = "1|4|3|0|2".split("|");
-    var _0x11d87f = 0;
-    while (true) {
-      switch (_0x157984[_0x11d87f++]) {
-        case "0":
-          a0_0x322fe4(0, 0, this.rad + _0x11262f * this.effA_healing, "purple");
-          continue;
-        case "1":
-          a0_0x25f5e3.save();
-          continue;
-        case "2":
-          a0_0x25f5e3.restore();
-          continue;
-        case "3":
-          var _0x11262f = 2.600000000000364;
-          continue;
-        case "4":
-          a0_0x25f5e3.globalAlpha *= this.effA_healing;
-          continue;
-      }
-      break;
-    }
+    a0_0x25f5e3.save();
+    a0_0x25f5e3.globalAlpha *= this.effA_healing;
+    var _0x11262f = 2.600000000000364;
+    a0_0x322fe4(0, 0, this.rad + _0x11262f * this.effA_healing, "purple");
+    a0_0x25f5e3.restore();
   }
   this.effect_aloeveraHeal(true);
   this.effect_sanitized(true);
   var _0x253fe0 = this.flag_eff_hot ? 1 : 0;
   this.effA_hot += (_0x253fe0 - this.effA_hot) * 0.1000000000003638;
   if (this.effA_hot > 0.00999999999839929) {
-    var _0x838a18 = "2|4|3|6|0|1|7|5".split("|");
-    var _0x299397 = 0;
-    while (true) {
-      switch (_0x838a18[_0x299397++]) {
-        case "0":
-          a0_0x25f5e3.globalAlpha *= _0xd72aa + _0x5512d6 + _0x5512d6 * Math.sin(Math.PI * 2 / _0x532bd0 * ((a0_0x20cc6c - this.spawnTime) / 1000));
-          continue;
-        case "1":
-          var _0x11262f = 2.600000000000364;
-          continue;
-        case "2":
-          a0_0x25f5e3.save();
-          continue;
-        case "3":
-          var _0xd72aa = 0.2999999999999545;
-          var _0x47fc63 = 1;
-          continue;
-        case "4":
-          var _0x532bd0 = 1.199999999999818;
-          continue;
-        case "5":
-          a0_0x25f5e3.restore();
-          continue;
-        case "6":
-          var _0x5512d6 = (_0x47fc63 - _0xd72aa) * 0.5;
-          continue;
-        case "7":
-          a0_0x322fe4(0, 0, this.rad + _0x11262f * this.effA_hot, "rgba(249, 212, 77, 0.5)");
-          continue;
-      }
-      break;
-    }
+    a0_0x25f5e3.save();
+    var _0x532bd0 = 1.199999999999818;
+    var _0xd72aa = 0.2999999999999545;
+    var _0x47fc63 = 1;
+    var _0x5512d6 = (_0x47fc63 - _0xd72aa) * 0.5;
+    a0_0x25f5e3.globalAlpha *= _0xd72aa + _0x5512d6 + _0x5512d6 * Math.sin(Math.PI * 2 / _0x532bd0 * ((a0_0x20cc6c - this.spawnTime) / 1000));
+    var _0x11262f = 2.600000000000364;
+    a0_0x322fe4(0, 0, this.rad + _0x11262f * this.effA_hot, "rgba(249, 212, 77, 0.5)");
+    a0_0x25f5e3.restore();
   }
   var _0x253fe0 = this.flag_eff_poison ? 1 : 0;
   this.effA_poison += (_0x253fe0 - this.effA_poison) * 0.1000000000003638;
@@ -14028,67 +12238,24 @@ a0_0x3a1fc8.prototype.drawUnderwaterCustomization = function () {
   } else if (this.animalType == a0_0x2ba1c9) {
     a0_0x322fe4(0, this.rad * 0.4499999999998181, this.rad * 0.07999999999992724, "#202A65");
   } else if (this.animalType == a0_0x4c033f) {
-    var _0x11dc8d = "6|16|14|4|9|3|17|2|12|11|15|5|8|7|1|13|0|10".split("|");
-    var _0x30ffb7 = 0;
-    while (true) {
-      switch (_0x11dc8d[_0x30ffb7++]) {
-        case "0":
-          a0_0x322fe4(this.rad * -1, this.rad * 0.2000000000007276, this.rad * 0.15000000000009095, "#B32E10");
-          continue;
-        case "1":
-          a0_0x322fe4(this.rad * -1, this.rad * 0.2000000000007276, this.rad * 0.1000000000003638 + this.rad * 0.1000000000003638 * -_0x544bf7, "#B32E10");
-          continue;
-        case "2":
-          a0_0x322fe4(this.rad * 1, this.rad * 0.2000000000007276, this.rad * 0.1499999999996362, "#B32E10");
-          continue;
-        case "3":
-          a0_0x322fe4(this.rad * 1, this.rad * 0.2000000000007276, this.rad * 0.09999999999990905 + this.rad * 0.1000000000003638 * _0x544bf7, "#B32E10");
-          continue;
-        case "4":
-          a0_0x25f5e3.scale(1, 2);
-          continue;
-        case "5":
-          a0_0x25f5e3.rotate(a0_0x1646c4(-40));
-          continue;
-        case "6":
-          var _0x544bf7 = a0_0x3869a5(_0xec259e, 1, 1, 1);
-          continue;
-        case "7":
-          a0_0x25f5e3.globalAlpha = 0.07999999999992724;
-          continue;
-        case "8":
-          a0_0x25f5e3.scale(1, 2);
-          continue;
-        case "9":
-          a0_0x25f5e3.globalAlpha = 0.08000000000004093;
-          continue;
-        case "10":
-          a0_0x25f5e3.restore();
-          continue;
-        case "11":
-          a0_0x25f5e3.save();
-          continue;
-        case "12":
-          a0_0x25f5e3.restore();
-          continue;
-        case "13":
-          a0_0x25f5e3.globalAlpha = 0.1999999999998181;
-          continue;
-        case "14":
-          a0_0x25f5e3.rotate(a0_0x1646c4(40));
-          continue;
-        case "15":
-          a0_0x25f5e3.globalAlpha = 1;
-          continue;
-        case "16":
-          a0_0x25f5e3.save();
-          continue;
-        case "17":
-          a0_0x25f5e3.globalAlpha = 0.20000000000004547;
-          continue;
-      }
-      break;
-    }
+    var _0x544bf7 = a0_0x3869a5(_0xec259e, 1, 1, 1);
+    a0_0x25f5e3.save();
+    a0_0x25f5e3.rotate(a0_0x1646c4(40));
+    a0_0x25f5e3.scale(1, 2);
+    a0_0x25f5e3.globalAlpha = 0.08000000000004093;
+    a0_0x322fe4(this.rad * 1, this.rad * 0.2000000000007276, this.rad * 0.09999999999990905 + this.rad * 0.1000000000003638 * _0x544bf7, "#B32E10");
+    a0_0x25f5e3.globalAlpha = 0.20000000000004547;
+    a0_0x322fe4(this.rad * 1, this.rad * 0.2000000000007276, this.rad * 0.1499999999996362, "#B32E10");
+    a0_0x25f5e3.restore();
+    a0_0x25f5e3.save();
+    a0_0x25f5e3.globalAlpha = 1;
+    a0_0x25f5e3.rotate(a0_0x1646c4(-40));
+    a0_0x25f5e3.scale(1, 2);
+    a0_0x25f5e3.globalAlpha = 0.07999999999992724;
+    a0_0x322fe4(this.rad * -1, this.rad * 0.2000000000007276, this.rad * 0.1000000000003638 + this.rad * 0.1000000000003638 * -_0x544bf7, "#B32E10");
+    a0_0x25f5e3.globalAlpha = 0.1999999999998181;
+    a0_0x322fe4(this.rad * -1, this.rad * 0.2000000000007276, this.rad * 0.15000000000009095, "#B32E10");
+    a0_0x25f5e3.restore();
   } else if (this.animalType == a0_0x284180) {
     a0_0x25f5e3.globalAlpha = 1 - this.underwaterA;
     a0_0x322fe4(this.rad * 0.3999999999996362, this.rad * 0.75, this.rad * 0.11999999999989086, "#598b30");
@@ -14272,35 +12439,16 @@ a0_0x3a1fc8.prototype.drawOnTopOfSkinImg = function () {
 a0_0x3a1fc8.prototype.drawUnderEffects = function () {
   if (this.flag_eff_dirty) {
     if (this.effA_dirtStuck > 0.010000000000218279) {
-      var _0xad2e0 = "0|1|5|3|4|2".split("|");
-      var _0x322031 = 0;
-      while (true) {
-        switch (_0xad2e0[_0x322031++]) {
-          case "0":
-            a0_0x25f5e3.save();
-            continue;
-          case "1":
-            var _0x414069 = 0.8999999999996362;
-            continue;
-          case "2":
-            a0_0x25f5e3.restore();
-            continue;
-          case "3":
-            var _0x4e18a9 = this.getImageObjForPath("img/dirt/dirt_below.png");
-            continue;
-          case "4":
-            if (_0x4e18a9) {
-              var _0x3ab692 = this.skinScale;
-              var _0x4eadcd = this.skinRad - 2;
-              a0_0x25f5e3.drawImage(_0x4e18a9, -_0x4eadcd * _0x3ab692, -_0x4eadcd * _0x3ab692, _0x4eadcd * 2 * _0x3ab692, _0x4eadcd * 2 * _0x3ab692);
-            }
-            continue;
-          case "5":
-            a0_0x25f5e3.globalAlpha *= _0x414069 * this.effA_dirtStuck;
-            continue;
-        }
-        break;
+      a0_0x25f5e3.save();
+      var _0x414069 = 0.8999999999996362;
+      a0_0x25f5e3.globalAlpha *= _0x414069 * this.effA_dirtStuck;
+      var _0x4e18a9 = this.getImageObjForPath("img/dirt/dirt_below.png");
+      if (_0x4e18a9) {
+        var _0x3ab692 = this.skinScale;
+        var _0x4eadcd = this.skinRad - 2;
+        a0_0x25f5e3.drawImage(_0x4e18a9, -_0x4eadcd * _0x3ab692, -_0x4eadcd * _0x3ab692, _0x4eadcd * 2 * _0x3ab692, _0x4eadcd * 2 * _0x3ab692);
       }
+      a0_0x25f5e3.restore();
     }
   }
 };
@@ -14496,44 +12644,25 @@ a0_0x3a1fc8.prototype.drawTopEffects = function () {
         a0_0x25f5e3.restore();
       }
     } else {
-      var _0x1b0179 = "2|4|0|3|5|1".split("|");
-      var _0xadf645 = 0;
-      while (true) {
-        switch (_0x1b0179[_0xadf645++]) {
-          case "0":
-            var _0x99ff98 = 0.5 * (_0x1933ed - _0x263259);
-            continue;
-          case "1":
-            if (_0x32f590) {
-              var _0x3cb85d = 0 - this.rad * 0.3000000000001819;
-              var _0x4c0641 = this.rad * 0.20000000000004547 - this.rad * 0.3000000000001819;
-              var _0xc424f0 = this.rad * 1 * (2 + _0x10c9f3 * 2) / 3;
-              var _0x173ec1 = this.rad * 1 * _0x10c9f3;
-              var _0x117325 = 0.5;
-              var _0xcd8ae0 = 0.9500000000007276;
-              a0_0x25f5e3.save();
-              a0_0x25f5e3.globalAlpha *= this.onFireEffA * _0x10c9f3;
-              a0_0x25f5e3.drawImage(_0x32f590, _0x3cb85d + _0xc424f0 * -_0x117325, _0x4c0641 + _0x173ec1 * -_0xcd8ae0, _0xc424f0, _0x173ec1);
-              a0_0x25f5e3.globalAlpha *= this.onFireEffA * _0x10c9f3;
-              a0_0x25f5e3.drawImage(_0x32f590, _0x3cb85d + this.rad * 0.5 + _0xc424f0 * -_0x117325, _0x4c0641 + this.rad * 0.5 + _0x173ec1 * -_0xcd8ae0, _0xc424f0, _0x173ec1);
-              a0_0x25f5e3.restore();
-            }
-            continue;
-          case "2":
-            var _0x3da8a2 = 1;
-            continue;
-          case "3":
-            var _0x10c9f3 = _0x263259 + _0x99ff98 + _0x99ff98 * Math.sin(Math.PI * 2 / _0x3da8a2 * (a0_0x20cc6c / 1000));
-            continue;
-          case "4":
-            var _0x263259 = 0.5;
-            var _0x1933ed = 1;
-            continue;
-          case "5":
-            var _0x32f590 = this.getImageObjForPath("img/fire/0.png");
-            continue;
-        }
-        break;
+      var _0x3da8a2 = 1;
+      var _0x263259 = 0.5;
+      var _0x1933ed = 1;
+      var _0x99ff98 = 0.5 * (_0x1933ed - _0x263259);
+      var _0x10c9f3 = _0x263259 + _0x99ff98 + _0x99ff98 * Math.sin(Math.PI * 2 / _0x3da8a2 * (a0_0x20cc6c / 1000));
+      var _0x32f590 = this.getImageObjForPath("img/fire/0.png");
+      if (_0x32f590) {
+        var _0x3cb85d = 0 - this.rad * 0.3000000000001819;
+        var _0x4c0641 = this.rad * 0.20000000000004547 - this.rad * 0.3000000000001819;
+        var _0xc424f0 = this.rad * 1 * (2 + _0x10c9f3 * 2) / 3;
+        var _0x173ec1 = this.rad * 1 * _0x10c9f3;
+        var _0x117325 = 0.5;
+        var _0xcd8ae0 = 0.9500000000007276;
+        a0_0x25f5e3.save();
+        a0_0x25f5e3.globalAlpha *= this.onFireEffA * _0x10c9f3;
+        a0_0x25f5e3.drawImage(_0x32f590, _0x3cb85d + _0xc424f0 * -_0x117325, _0x4c0641 + _0x173ec1 * -_0xcd8ae0, _0xc424f0, _0x173ec1);
+        a0_0x25f5e3.globalAlpha *= this.onFireEffA * _0x10c9f3;
+        a0_0x25f5e3.drawImage(_0x32f590, _0x3cb85d + this.rad * 0.5 + _0xc424f0 * -_0x117325, _0x4c0641 + this.rad * 0.5 + _0x173ec1 * -_0xcd8ae0, _0xc424f0, _0x173ec1);
+        a0_0x25f5e3.restore();
       }
     }
   }
@@ -14565,28 +12694,11 @@ a0_0x3a1fc8.prototype.drawTopEffects = function () {
     a0_0x25f5e3.restore();
   }
   if (this.frozenEffA > 0.009999999999990905) {
-    var _0x366118 = "3|4|1|0|2".split("|");
-    var _0xf227fe = 0;
-    while (true) {
-      switch (_0x366118[_0xf227fe++]) {
-        case "0":
-          a0_0x322fe4(0, 0, Math.max(0, this.rad - this.outlineW), "white");
-          continue;
-        case "1":
-          a0_0x25f5e3.globalAlpha *= _0x2117f3 * this.frozenEffA;
-          continue;
-        case "2":
-          a0_0x25f5e3.restore();
-          continue;
-        case "3":
-          a0_0x25f5e3.save();
-          continue;
-        case "4":
-          var _0x2117f3 = 0.3000000000001819;
-          continue;
-      }
-      break;
-    }
+    a0_0x25f5e3.save();
+    var _0x2117f3 = 0.3000000000001819;
+    a0_0x25f5e3.globalAlpha *= _0x2117f3 * this.frozenEffA;
+    a0_0x322fe4(0, 0, Math.max(0, this.rad - this.outlineW), "white");
+    a0_0x25f5e3.restore();
   }
   if (this.effA_healing > 0.010000000000218279) {
     a0_0x25f5e3.save();
@@ -14622,41 +12734,16 @@ a0_0x3a1fc8.prototype.drawTopEffects = function () {
   var _0x21610b = this.flag_eff_bleeding ? 0.8000000000001819 : 0;
   this.effA_bleeding += (_0x21610b - this.effA_bleeding) * 0.1000000000003638;
   if (this.effA_bleeding > 0.010000000000218279) {
-    var _0x50fe80 = "7|5|4|6|2|0|8|1|3".split("|");
-    var _0x4ec4f5 = 0;
-    while (true) {
-      switch (_0x50fe80[_0x4ec4f5++]) {
-        case "0":
-          a0_0x25f5e3.globalAlpha *= this.effA_bleeding;
-          continue;
-        case "1":
-          a0_0x322fe4(0, 0, this.rad + _0x5d047d * this.effA_bleeding, "red");
-          continue;
-        case "2":
-          a0_0x25f5e3.globalAlpha *= _0x263259 + _0x99ff98 + _0x99ff98 * Math.sin(Math.PI * 2 / _0x3da8a2 * ((a0_0x20cc6c - this.spawnTime) / 1000));
-          continue;
-        case "3":
-          a0_0x25f5e3.restore();
-          continue;
-        case "4":
-          var _0x263259 = 0.2999999999992724;
-          var _0x1933ed = 1;
-          continue;
-        case "5":
-          var _0x3da8a2 = 1.199999999999818;
-          continue;
-        case "6":
-          var _0x99ff98 = (_0x1933ed - _0x263259) * 0.2999999999992724;
-          continue;
-        case "7":
-          a0_0x25f5e3.save();
-          continue;
-        case "8":
-          var _0x5d047d = -2.599999999999909;
-          continue;
-      }
-      break;
-    }
+    a0_0x25f5e3.save();
+    var _0x3da8a2 = 1.199999999999818;
+    var _0x263259 = 0.2999999999992724;
+    var _0x1933ed = 1;
+    var _0x99ff98 = (_0x1933ed - _0x263259) * 0.2999999999992724;
+    a0_0x25f5e3.globalAlpha *= _0x263259 + _0x99ff98 + _0x99ff98 * Math.sin(Math.PI * 2 / _0x3da8a2 * ((a0_0x20cc6c - this.spawnTime) / 1000));
+    a0_0x25f5e3.globalAlpha *= this.effA_bleeding;
+    var _0x5d047d = -2.599999999999909;
+    a0_0x322fe4(0, 0, this.rad + _0x5d047d * this.effA_bleeding, "red");
+    a0_0x25f5e3.restore();
   }
   var _0x21610b = this.flag_eff_slimed ? 0.8000000000001819 : 0;
   this.effA_slimed += (_0x21610b - this.effA_slimed) * 0.1000000000003638;
@@ -14713,87 +12800,39 @@ a0_0x3a1fc8.prototype.drawTopEffects = function () {
   var _0x21610b = this.flag_eff_dirty ? 1 : 0;
   this.effA_dirtStuck += (_0x21610b - this.effA_dirtStuck) * 0.020000000000436557;
   if (this.effA_dirtStuck > 0.009999999999990905) {
-    var _0x4f6ecf = "1|2|6|5|4|0|7|3|9|8".split("|");
-    var _0x322515 = 0;
-    while (true) {
-      switch (_0x4f6ecf[_0x322515++]) {
-        case "0":
-          if (_0x32f590) {
-            var _0x44c83b = this.skinScale;
-            var _0x24c4d9 = this.skinRad;
-            a0_0x25f5e3.drawImage(_0x32f590, -_0x24c4d9 * _0x44c83b, -_0x24c4d9 * _0x44c83b, _0x24c4d9 * 2 * _0x44c83b, 2 * _0x24c4d9 * _0x44c83b);
-          }
-          continue;
-        case "1":
-          a0_0x25f5e3.save();
-          continue;
-        case "2":
-          a0_0x25f5e3.rotate(this.angle);
-          continue;
-        case "3":
-          var _0x32f590 = this.getImageObjForPath("img/dirt/" + _0x9ea412 + ".png");
-          continue;
-        case "4":
-          var _0x32f590 = this.getImageObjForPath("img/dirt/dirt_sides.png");
-          continue;
-        case "5":
-          a0_0x25f5e3.globalAlpha *= _0x2117f3 * this.effA_dirtStuck;
-          continue;
-        case "6":
-          var _0x2117f3 = 0.900000000000091;
-          continue;
-        case "7":
-          var _0x9ea412 = this.eff_dirtType == 1 ? "dive_dirt" : "dirt_top";
-          continue;
-        case "8":
-          a0_0x25f5e3.restore();
-          continue;
-        case "9":
-          if (_0x32f590) {
-            var _0x44c83b = this.skinScale;
-            var _0x24c4d9 = this.skinRad;
-            a0_0x25f5e3.drawImage(_0x32f590, -_0x24c4d9 * _0x44c83b, -_0x24c4d9 * _0x44c83b, _0x24c4d9 * 2 * _0x44c83b, _0x24c4d9 * 2 * _0x44c83b);
-          }
-          continue;
-      }
-      break;
+    a0_0x25f5e3.save();
+    a0_0x25f5e3.rotate(this.angle);
+    var _0x2117f3 = 0.900000000000091;
+    a0_0x25f5e3.globalAlpha *= _0x2117f3 * this.effA_dirtStuck;
+    var _0x32f590 = this.getImageObjForPath("img/dirt/dirt_sides.png");
+    if (_0x32f590) {
+      var _0x44c83b = this.skinScale;
+      var _0x24c4d9 = this.skinRad;
+      a0_0x25f5e3.drawImage(_0x32f590, -_0x24c4d9 * _0x44c83b, -_0x24c4d9 * _0x44c83b, _0x24c4d9 * 2 * _0x44c83b, 2 * _0x24c4d9 * _0x44c83b);
     }
+    var _0x9ea412 = this.eff_dirtType == 1 ? "dive_dirt" : "dirt_top";
+    var _0x32f590 = this.getImageObjForPath("img/dirt/" + _0x9ea412 + ".png");
+    if (_0x32f590) {
+      var _0x44c83b = this.skinScale;
+      var _0x24c4d9 = this.skinRad;
+      a0_0x25f5e3.drawImage(_0x32f590, -_0x24c4d9 * _0x44c83b, -_0x24c4d9 * _0x44c83b, _0x24c4d9 * 2 * _0x44c83b, _0x24c4d9 * 2 * _0x44c83b);
+    }
+    a0_0x25f5e3.restore();
   }
   var _0x21610b = this.flag_constricted ? 1 : 0;
   this.effA_constricted += (_0x21610b - this.effA_constricted) * 0.040000000000873115;
   if (this.effA_constricted > 0.010000000000218279) {
-    var _0x13d14a = "2|3|4|5|6|1|0".split("|");
-    var _0x2c1cff = 0;
-    while (true) {
-      switch (_0x13d14a[_0x2c1cff++]) {
-        case "0":
-          a0_0x25f5e3.restore();
-          continue;
-        case "1":
-          if (_0x32f590) {
-            var _0x24c4d9 = this.rad * 1.2999999999999545;
-            a0_0x25f5e3.rotate(this.angle);
-            a0_0x25f5e3.drawImage(_0x32f590, -_0x24c4d9, -_0x24c4d9, _0x24c4d9 * 2, _0x24c4d9 * 2);
-          }
-          continue;
-        case "2":
-          a0_0x25f5e3.save();
-          continue;
-        case "3":
-          var _0x2117f3 = 0.8999999999999773;
-          continue;
-        case "4":
-          a0_0x25f5e3.globalAlpha *= _0x2117f3 * this.effA_constricted;
-          continue;
-        case "5":
-          var _0x10732c = "skins/land/boaconstrictor/" + this.eff_constrictedSpecies;
-          continue;
-        case "6":
-          var _0x32f590 = this.getSkinImageObj(_0x10732c + "/constrict.png");
-          continue;
-      }
-      break;
+    a0_0x25f5e3.save();
+    var _0x2117f3 = 0.8999999999999773;
+    a0_0x25f5e3.globalAlpha *= _0x2117f3 * this.effA_constricted;
+    var _0x10732c = "skins/land/boaconstrictor/" + this.eff_constrictedSpecies;
+    var _0x32f590 = this.getSkinImageObj(_0x10732c + "/constrict.png");
+    if (_0x32f590) {
+      var _0x24c4d9 = this.rad * 1.2999999999999545;
+      a0_0x25f5e3.rotate(this.angle);
+      a0_0x25f5e3.drawImage(_0x32f590, -_0x24c4d9, -_0x24c4d9, _0x24c4d9 * 2, _0x24c4d9 * 2);
     }
+    a0_0x25f5e3.restore();
   }
   this.drawProtectiveMask();
 };
@@ -15107,64 +13146,23 @@ a0_0x3a1fc8.prototype.drawDark = function () {
     return;
   }
   if (a0_0x4432a0 == null) {
-    var _0x49d48b = "16|2|9|7|11|8|1|14|4|13|10|3|6|12|5|15|0".split("|");
-    var _0x54a324 = 0;
-    while (true) {
-      switch (_0x49d48b[_0x54a324++]) {
-        case "0":
-          _0x39bf92.restore();
-          continue;
-        case "1":
-          _0x39bf92.save();
-          continue;
-        case "2":
-          var _0x348495 = this.rad * 10;
-          continue;
-        case "3":
-          _0x39bf92.globalCompositeOperation = "xor";
-          continue;
-        case "4":
-          _0x39bf92.globalAlpha = 1;
-          continue;
-        case "5":
-          _0x39bf92.fillStyle = "blue";
-          continue;
-        case "6":
-          _0x39bf92.beginPath();
-          continue;
-        case "7":
-          a0_0x4432a0.width = _0x348495;
-          continue;
-        case "8":
-          var _0x39bf92 = a0_0x4432a0.getContext("2d");
-          continue;
-        case "9":
-          var _0x24bd8e = this.rad * 10;
-          continue;
-        case "10":
-          _0x39bf92.fillRect(0, 0, a0_0x4432a0.width, a0_0x4432a0.height);
-          continue;
-        case "11":
-          a0_0x4432a0.height = _0x24bd8e;
-          continue;
-        case "12":
-          _0x39bf92.arc(_0x348495 / 2, _0x348495 / 2, this.rad - 3, 0, Math.PI * 2);
-          continue;
-        case "13":
-          _0x39bf92.fillStyle = "black";
-          continue;
-        case "14":
-          _0x39bf92.filter = "blur(2px)";
-          continue;
-        case "15":
-          _0x39bf92.fill();
-          continue;
-        case "16":
-          a0_0x4432a0 = document.createElement("canvas");
-          continue;
-      }
-      break;
-    }
+    a0_0x4432a0 = document.createElement("canvas");
+    var _0x348495 = this.rad * 10;
+    var _0x24bd8e = this.rad * 10;
+    a0_0x4432a0.width = _0x348495;
+    a0_0x4432a0.height = _0x24bd8e;
+    var _0x39bf92 = a0_0x4432a0.getContext("2d");
+    _0x39bf92.save();
+    _0x39bf92.filter = "blur(2px)";
+    _0x39bf92.globalAlpha = 1;
+    _0x39bf92.fillStyle = "black";
+    _0x39bf92.fillRect(0, 0, a0_0x4432a0.width, a0_0x4432a0.height);
+    _0x39bf92.globalCompositeOperation = "xor";
+    _0x39bf92.beginPath();
+    _0x39bf92.arc(_0x348495 / 2, _0x348495 / 2, this.rad - 3, 0, Math.PI * 2);
+    _0x39bf92.fillStyle = "blue";
+    _0x39bf92.fill();
+    _0x39bf92.restore();
   }
   if (a0_0x4432a0 != null) {
     a0_0x25f5e3.save();
@@ -15235,31 +13233,12 @@ a0_0x4ab41a.prototype.customDraw = function (_0x2bf84c) {
   a0_0x25f5e3.restore();
 };
 a0_0x4ab41a.prototype.readCustomData_onNewlyVisible = function (_0x307268) {
-  var _0x5d9f4d = "5|0|3|4|1|2".split("|");
-  var _0x25bc6f = 0;
-  while (true) {
-    switch (_0x5d9f4d[_0x25bc6f++]) {
-      case "0":
-        this.segmentNum = _0x307268.readUInt8();
-        continue;
-      case "1":
-        this.animalPremiumSkin = _0x307268.readUInt8();
-        continue;
-      case "2":
-        console.log("segment num: " + this.segmentNum);
-        continue;
-      case "3":
-        this.animalSpecies = _0x307268.readUInt8();
-        continue;
-      case "4":
-        this.animalSubSpecies = _0x307268.readUInt8();
-        continue;
-      case "5":
-        a0_0x4ab41a.superClass.prototype.readCustomData_onNewlyVisible.call(this, _0x307268);
-        continue;
-    }
-    break;
-  }
+  a0_0x4ab41a.superClass.prototype.readCustomData_onNewlyVisible.call(this, _0x307268);
+  this.segmentNum = _0x307268.readUInt8();
+  this.animalSpecies = _0x307268.readUInt8();
+  this.animalSubSpecies = _0x307268.readUInt8();
+  this.animalPremiumSkin = _0x307268.readUInt8();
+  console.log("segment num: " + this.segmentNum);
 };
 setInterval(function () {
   a0_0x575174();
@@ -15319,30 +13298,12 @@ a0_0x394681.prototype.animalInfo = function () {
   return _0xfd429e;
 };
 a0_0x394681.prototype.getAbilityInfo = function (_0x51eba5) {
-  var _0x1e24e9 = "1|3|5|4|2|0".split("|");
-  var _0x39faf1 = 0;
-  while (true) {
-    switch (_0x1e24e9[_0x39faf1++]) {
-      case "0":
-        return _0x2380a1;
-      case "1":
-        var _0x2380a1 = {};
-        continue;
-      case "2":
-        _0x2380a1.mopeSeasonID = this.mopeSeasonID;
-        continue;
-      case "3":
-        _0x2380a1.abilName = "Disguise";
-        continue;
-      case "4":
-        _0x2380a1.skinThemeID = this.skinThemeID;
-        continue;
-      case "5":
-        _0x2380a1.abilImg = "skins/ocean/octopus/ability.png";
-        continue;
-    }
-    break;
-  }
+  var _0x2380a1 = {};
+  _0x2380a1.abilName = "Disguise";
+  _0x2380a1.abilImg = "skins/ocean/octopus/ability.png";
+  _0x2380a1.skinThemeID = this.skinThemeID;
+  _0x2380a1.mopeSeasonID = this.mopeSeasonID;
+  return _0x2380a1;
 };
 a0_0x394681.prototype.getSkinName = function () {
   var _0x2bcddf = "";
@@ -15419,28 +13380,11 @@ a0_0x394681.prototype.octoIsAnimal = false;
 a0_0x394681.prototype.drawHealthBar = function () {
   if (this.flag_usingAbility) {
     if (this.octoIsAnimal) {
-      var _0x168cc1 = "0|4|1|3|2".split("|");
-      var _0x37d4bf = 0;
-      while (true) {
-        switch (_0x168cc1[_0x37d4bf++]) {
-          case "0":
-            a0_0x394681.superClass.prototype.drawNickName.call(this, 1);
-            continue;
-          case "1":
-            this.hpPer_n = 2;
-            continue;
-          case "2":
-            this.hpBarA = 1;
-            continue;
-          case "3":
-            this.hpPer = 25;
-            continue;
-          case "4":
-            this.octoDrawObj.curBiome = this.curBiome;
-            continue;
-        }
-        break;
-      }
+      a0_0x394681.superClass.prototype.drawNickName.call(this, 1);
+      this.octoDrawObj.curBiome = this.curBiome;
+      this.hpPer_n = 2;
+      this.hpPer = 25;
+      this.hpBarA = 1;
     } else {
       return;
     }
@@ -15544,43 +13488,18 @@ a0_0x2982d1.prototype.drawSkinCustomization = function () {
       }
       var _0x4ca7ac = this.getSkinImageObj(this.getWing("eagle", 2, true));
       if (_0x4ca7ac) {
-        var _0x405a71 = "1|4|2|0|6|5|3|8|7".split("|");
-        var _0x18c7b6 = 0;
-        while (true) {
-          switch (_0x405a71[_0x18c7b6++]) {
-            case "0":
-              a0_0x25f5e3.rotate(a0_0x1646c4(-45) + _0x3c4a63);
-              continue;
-            case "1":
-              a0_0x25f5e3.save();
-              continue;
-            case "2":
-              var _0x15ca9f = this.rad * 0.8000000000001819;
-              continue;
-            case "3":
-              var _0x57a8f4 = 0.8000000000001819;
-              var _0x56055d = 1.7000000000007276;
-              continue;
-            case "4":
-              var _0x3c4a63 = -(-0.2000000000007276 + _0x7a403d) * a0_0x1646c4(-90);
-              continue;
-            case "5":
-              var _0x39c48e = _0x15ca9f * 2 * 0.6200000000008004;
-              var _0x3a0aa0 = _0x15ca9f * 2.5;
-              continue;
-            case "6":
-              var _0x90d258 = 0;
-              var _0xb8dc16 = this.rad;
-              continue;
-            case "7":
-              a0_0x25f5e3.restore();
-              continue;
-            case "8":
-              a0_0x25f5e3.drawImage(_0x4ca7ac, _0x90d258 + _0x39c48e * -_0x57a8f4, _0xb8dc16 + _0x3a0aa0 * -_0x56055d, _0x39c48e, _0x3a0aa0);
-              continue;
-          }
-          break;
-        }
+        a0_0x25f5e3.save();
+        var _0x3c4a63 = -(-0.2000000000007276 + _0x7a403d) * a0_0x1646c4(-90);
+        var _0x15ca9f = this.rad * 0.8000000000001819;
+        a0_0x25f5e3.rotate(a0_0x1646c4(-45) + _0x3c4a63);
+        var _0x90d258 = 0;
+        var _0xb8dc16 = this.rad;
+        var _0x39c48e = _0x15ca9f * 2 * 0.6200000000008004;
+        var _0x3a0aa0 = _0x15ca9f * 2.5;
+        var _0x57a8f4 = 0.8000000000001819;
+        var _0x56055d = 1.7000000000007276;
+        a0_0x25f5e3.drawImage(_0x4ca7ac, _0x90d258 + _0x39c48e * -_0x57a8f4, _0xb8dc16 + _0x3a0aa0 * -_0x56055d, _0x39c48e, _0x3a0aa0);
+        a0_0x25f5e3.restore();
       }
       a0_0x25f5e3.restore();
     } else if (this.specType == 1) {
@@ -15766,63 +13685,40 @@ a0_0x7469a8.prototype.drawSkinCustomization = function () {
   var _0x3e5b02 = "skins";
   var _0xf3f2a5 = 500 / 340;
   if (this.flag_flying && !this.flag_isGrabbed && this.specType == 1) {
-    var _0x4208d2 = "1|3|0|7|5|2|6|4".split("|");
-    var _0xe1d3a = 0;
-    while (true) {
-      switch (_0x4208d2[_0xe1d3a++]) {
-        case "0":
-          var _0x531fa2 = a0_0x771387 != 2 && !a0_0x3df6f5 ? a0_0x3869a5(_0x202b37, 0.7000000000007276, 0.3999999999996362, 2) : this.birdNoAnimationFlyWingAngle;
-          continue;
-        case "1":
-          a0_0x25f5e3.save();
-          continue;
-        case "2":
-          var _0x1a1366 = this.getSkinImageObj(this.getWing("falcon", 2, false));
-          continue;
-        case "3":
-          var _0x202b37 = (a0_0x20cc6c - this.spawnTime) / 1000;
-          continue;
-        case "4":
-          a0_0x25f5e3.restore();
-          continue;
-        case "5":
-          if (_0x1a1366) {
-            a0_0x25f5e3.save();
-            var _0x4e969c = -(-0.2000000000007276 + _0x531fa2) * a0_0x1646c4(80);
-            var _0x34e297 = this.rad * 0.8000000000001819;
-            a0_0x25f5e3.rotate(a0_0x1646c4(25) + _0x4e969c);
-            var _0xe3f79d = 0;
-            var _0x3b194b = this.rad;
-            var _0x3725b3 = _0x34e297 * 2 * 0.650000000000091;
-            var _0x1eda84 = _0x34e297 * 2.5;
-            var _0x35a648 = 0;
-            var _0x1240e0 = 1.5;
-            a0_0x25f5e3.drawImage(_0x1a1366, _0xe3f79d + _0x3725b3 * -_0x35a648, _0x3b194b + _0x1eda84 * -_0x1240e0, _0x3725b3, _0x1eda84);
-            a0_0x25f5e3.restore();
-          }
-          continue;
-        case "6":
-          if (_0x1a1366) {
-            a0_0x25f5e3.save();
-            var _0x4e969c = -(-0.19999999999998863 + _0x531fa2) * a0_0x1646c4(-80);
-            var _0x34e297 = this.rad * 0.7999999999992724;
-            a0_0x25f5e3.rotate(a0_0x1646c4(-25) + _0x4e969c);
-            var _0xe3f79d = 0;
-            var _0x3b194b = this.rad;
-            var _0x3725b3 = _0x34e297 * 2 * 0.6500000000014552;
-            var _0x1eda84 = _0x34e297 * 2.5;
-            var _0x35a648 = 1;
-            var _0x1240e0 = 1.5;
-            a0_0x25f5e3.drawImage(_0x1a1366, _0xe3f79d + _0x3725b3 * -_0x35a648, _0x3b194b + _0x1eda84 * -_0x1240e0, _0x3725b3, _0x1eda84);
-            a0_0x25f5e3.restore();
-          }
-          continue;
-        case "7":
-          var _0x1a1366 = this.getSkinImageObj(this.getWing("falcon", 1, false));
-          continue;
-      }
-      break;
+    a0_0x25f5e3.save();
+    var _0x202b37 = (a0_0x20cc6c - this.spawnTime) / 1000;
+    var _0x531fa2 = a0_0x771387 != 2 && !a0_0x3df6f5 ? a0_0x3869a5(_0x202b37, 0.7000000000007276, 0.3999999999996362, 2) : this.birdNoAnimationFlyWingAngle;
+    var _0x1a1366 = this.getSkinImageObj(this.getWing("falcon", 1, false));
+    if (_0x1a1366) {
+      a0_0x25f5e3.save();
+      var _0x4e969c = -(-0.2000000000007276 + _0x531fa2) * a0_0x1646c4(80);
+      var _0x34e297 = this.rad * 0.8000000000001819;
+      a0_0x25f5e3.rotate(a0_0x1646c4(25) + _0x4e969c);
+      var _0xe3f79d = 0;
+      var _0x3b194b = this.rad;
+      var _0x3725b3 = _0x34e297 * 2 * 0.650000000000091;
+      var _0x1eda84 = _0x34e297 * 2.5;
+      var _0x35a648 = 0;
+      var _0x1240e0 = 1.5;
+      a0_0x25f5e3.drawImage(_0x1a1366, _0xe3f79d + _0x3725b3 * -_0x35a648, _0x3b194b + _0x1eda84 * -_0x1240e0, _0x3725b3, _0x1eda84);
+      a0_0x25f5e3.restore();
     }
+    var _0x1a1366 = this.getSkinImageObj(this.getWing("falcon", 2, false));
+    if (_0x1a1366) {
+      a0_0x25f5e3.save();
+      var _0x4e969c = -(-0.19999999999998863 + _0x531fa2) * a0_0x1646c4(-80);
+      var _0x34e297 = this.rad * 0.7999999999992724;
+      a0_0x25f5e3.rotate(a0_0x1646c4(-25) + _0x4e969c);
+      var _0xe3f79d = 0;
+      var _0x3b194b = this.rad;
+      var _0x3725b3 = _0x34e297 * 2 * 0.6500000000014552;
+      var _0x1eda84 = _0x34e297 * 2.5;
+      var _0x35a648 = 1;
+      var _0x1240e0 = 1.5;
+      a0_0x25f5e3.drawImage(_0x1a1366, _0xe3f79d + _0x3725b3 * -_0x35a648, _0x3b194b + _0x1eda84 * -_0x1240e0, _0x3725b3, _0x1eda84);
+      a0_0x25f5e3.restore();
+    }
+    a0_0x25f5e3.restore();
   } else if (this.flag_flying && this.specType == 2) {
     a0_0x25f5e3.save();
     var _0x202b37 = (a0_0x20cc6c - this.spawnTime) / 1000;
@@ -15879,76 +13775,32 @@ a0_0x7469a8.prototype.drawSkinCustomization = function () {
     }
     var _0x1a1366 = this.getSkinImageObj(this.getWing("falcon", 2, true));
     if (_0x1a1366) {
-      var _0x43620b = "3|4|0|1|5|8|7|2|6".split("|");
-      var _0x587272 = 0;
-      while (true) {
-        switch (_0x43620b[_0x587272++]) {
-          case "0":
-            var _0x34e297 = this.rad * 0.8000000000001819;
-            continue;
-          case "1":
-            a0_0x25f5e3.rotate(a0_0x1646c4(-15) + _0x4e969c);
-            continue;
-          case "2":
-            a0_0x25f5e3.drawImage(_0x1a1366, _0xe3f79d + _0x3725b3 * -_0x35a648, _0x3b194b + _0x1eda84 * -_0x1240e0, _0x3725b3, _0x1eda84);
-            continue;
-          case "3":
-            a0_0x25f5e3.save();
-            continue;
-          case "4":
-            var _0x4e969c = -(-0.1999999999998181 + _0x531fa2) * a0_0x1646c4(-45);
-            continue;
-          case "5":
-            var _0xe3f79d = 0;
-            var _0x3b194b = this.rad;
-            continue;
-          case "6":
-            a0_0x25f5e3.restore();
-            continue;
-          case "7":
-            var _0x35a648 = 1;
-            var _0x1240e0 = 1.5;
-            continue;
-          case "8":
-            var _0x3725b3 = _0x34e297 * 2 * 1;
-            var _0x1eda84 = _0x34e297 * 2.2000000000007276;
-            continue;
-        }
-        break;
-      }
+      a0_0x25f5e3.save();
+      var _0x4e969c = -(-0.1999999999998181 + _0x531fa2) * a0_0x1646c4(-45);
+      var _0x34e297 = this.rad * 0.8000000000001819;
+      a0_0x25f5e3.rotate(a0_0x1646c4(-15) + _0x4e969c);
+      var _0xe3f79d = 0;
+      var _0x3b194b = this.rad;
+      var _0x3725b3 = _0x34e297 * 2 * 1;
+      var _0x1eda84 = _0x34e297 * 2.2000000000007276;
+      var _0x35a648 = 1;
+      var _0x1240e0 = 1.5;
+      a0_0x25f5e3.drawImage(_0x1a1366, _0xe3f79d + _0x3725b3 * -_0x35a648, _0x3b194b + _0x1eda84 * -_0x1240e0, _0x3725b3, _0x1eda84);
+      a0_0x25f5e3.restore();
     }
     a0_0x25f5e3.restore();
   }
   if (this.specType != 0 && this.specType != undefined) {
     var _0x3b6e2f = this.getSkinImageObj(this.getHead("/falcon", true));
     if (_0x3b6e2f) {
-      var _0x36c6a6 = "4|0|2|3|5|1".split("|");
-      var _0x364a8c = 0;
-      while (true) {
-        switch (_0x36c6a6[_0x364a8c++]) {
-          case "0":
-            var _0x34e297 = this.rad * (this.specType == 3 ? 1.199999999999818 : 1);
-            continue;
-          case "1":
-            a0_0x25f5e3.restore();
-            continue;
-          case "2":
-            var _0x19833e = _0x34e297 * 0.2000000000007276;
-            continue;
-          case "3":
-            if (this.specType == 3) {
-              _0x19833e = _0x34e297 * -0.14999999999997726;
-            }
-            continue;
-          case "4":
-            a0_0x25f5e3.save();
-            continue;
-          case "5":
-            a0_0x25f5e3.drawImage(_0x3b6e2f, -_0x34e297 * _0xf3f2a5, (-_0x34e297 + _0x19833e) * _0xf3f2a5, _0x34e297 * 2 * _0xf3f2a5, _0x34e297 * 2 * _0xf3f2a5);
-            continue;
-        }
-        break;
+      a0_0x25f5e3.save();
+      var _0x34e297 = this.rad * (this.specType == 3 ? 1.199999999999818 : 1);
+      var _0x19833e = _0x34e297 * 0.2000000000007276;
+      if (this.specType == 3) {
+        _0x19833e = _0x34e297 * -0.14999999999997726;
       }
+      a0_0x25f5e3.drawImage(_0x3b6e2f, -_0x34e297 * _0xf3f2a5, (-_0x34e297 + _0x19833e) * _0xf3f2a5, _0x34e297 * 2 * _0xf3f2a5, _0x34e297 * 2 * _0xf3f2a5);
+      a0_0x25f5e3.restore();
     }
   }
 };
@@ -15991,43 +13843,18 @@ a0_0x2d54e7.prototype.drawSkinCustomization = function () {
     }
     var _0x21b67e = this.getSkinImageObj(this.getWing("snowyowl", 2, false));
     if (_0x21b67e) {
-      var _0x41c6d8 = "2|1|5|6|8|7|0|4|3".split("|");
-      var _0x5a2d03 = 0;
-      while (true) {
-        switch (_0x41c6d8[_0x5a2d03++]) {
-          case "0":
-            var _0x3b1073 = 1;
-            var _0x58d2d8 = 1.5;
-            continue;
-          case "1":
-            var _0x1a0df7 = -(-0.2000000000007276 + _0x42d468) * a0_0x1646c4(-80);
-            continue;
-          case "2":
-            a0_0x25f5e3.save();
-            continue;
-          case "3":
-            a0_0x25f5e3.restore();
-            continue;
-          case "4":
-            a0_0x25f5e3.drawImage(_0x21b67e, _0x39870f + _0x265e40 * -_0x3b1073, _0x4367f9 + _0x3d6eff * -_0x58d2d8, _0x265e40, _0x3d6eff);
-            continue;
-          case "5":
-            var _0x269c23 = this.rad * 0.7999999999992724;
-            continue;
-          case "6":
-            a0_0x25f5e3.rotate(a0_0x1646c4(-25) + _0x1a0df7);
-            continue;
-          case "7":
-            var _0x265e40 = _0x269c23 * 2 * 0.6499999999996362;
-            var _0x3d6eff = _0x269c23 * 2.5;
-            continue;
-          case "8":
-            var _0x39870f = 0;
-            var _0x4367f9 = this.rad;
-            continue;
-        }
-        break;
-      }
+      a0_0x25f5e3.save();
+      var _0x1a0df7 = -(-0.2000000000007276 + _0x42d468) * a0_0x1646c4(-80);
+      var _0x269c23 = this.rad * 0.7999999999992724;
+      a0_0x25f5e3.rotate(a0_0x1646c4(-25) + _0x1a0df7);
+      var _0x39870f = 0;
+      var _0x4367f9 = this.rad;
+      var _0x265e40 = _0x269c23 * 2 * 0.6499999999996362;
+      var _0x3d6eff = _0x269c23 * 2.5;
+      var _0x3b1073 = 1;
+      var _0x58d2d8 = 1.5;
+      a0_0x25f5e3.drawImage(_0x21b67e, _0x39870f + _0x265e40 * -_0x3b1073, _0x4367f9 + _0x3d6eff * -_0x58d2d8, _0x265e40, _0x3d6eff);
+      a0_0x25f5e3.restore();
     }
     a0_0x25f5e3.restore();
   } else if (this.flag_flying && this.specType == 2) {
@@ -16086,43 +13913,18 @@ a0_0x2d54e7.prototype.drawSkinCustomization = function () {
     }
     var _0x21b67e = this.getSkinImageObj(this.getWing("snowyowl", 2, false));
     if (_0x21b67e) {
-      var _0x1a4170 = "6|3|1|4|7|5|0|2|8".split("|");
-      var _0x2fe7bd = 0;
-      while (true) {
-        switch (_0x1a4170[_0x2fe7bd++]) {
-          case "0":
-            var _0x3b1073 = 1;
-            var _0x58d2d8 = 1.5;
-            continue;
-          case "1":
-            var _0x269c23 = this.rad * 0.7999999999992724;
-            continue;
-          case "2":
-            a0_0x25f5e3.drawImage(_0x21b67e, _0x39870f + _0x265e40 * -_0x3b1073, _0x4367f9 + _0x3d6eff * -_0x58d2d8, _0x265e40, _0x3d6eff);
-            continue;
-          case "3":
-            var _0x1a0df7 = -(-0.20000000000004547 + _0x42d468) * a0_0x1646c4(-45);
-            continue;
-          case "4":
-            a0_0x25f5e3.rotate(a0_0x1646c4(-25) + _0x1a0df7);
-            continue;
-          case "5":
-            var _0x265e40 = _0x269c23 * 2 * 0.7000000000000002;
-            var _0x3d6eff = _0x269c23 * 2.2000000000007276;
-            continue;
-          case "6":
-            a0_0x25f5e3.save();
-            continue;
-          case "7":
-            var _0x39870f = 0;
-            var _0x4367f9 = this.rad;
-            continue;
-          case "8":
-            a0_0x25f5e3.restore();
-            continue;
-        }
-        break;
-      }
+      a0_0x25f5e3.save();
+      var _0x1a0df7 = -(-0.20000000000004547 + _0x42d468) * a0_0x1646c4(-45);
+      var _0x269c23 = this.rad * 0.7999999999992724;
+      a0_0x25f5e3.rotate(a0_0x1646c4(-25) + _0x1a0df7);
+      var _0x39870f = 0;
+      var _0x4367f9 = this.rad;
+      var _0x265e40 = _0x269c23 * 2 * 0.7000000000000002;
+      var _0x3d6eff = _0x269c23 * 2.2000000000007276;
+      var _0x3b1073 = 1;
+      var _0x58d2d8 = 1.5;
+      a0_0x25f5e3.drawImage(_0x21b67e, _0x39870f + _0x265e40 * -_0x3b1073, _0x4367f9 + _0x3d6eff * -_0x58d2d8, _0x265e40, _0x3d6eff);
+      a0_0x25f5e3.restore();
     }
     a0_0x25f5e3.restore();
   }
@@ -16179,43 +13981,18 @@ a0_0x2be6f1.prototype.drawSkinCustomization = function () {
     }
     var _0x5b4715 = this.getSkinImageObj(this.getWing("pelican", 2, false));
     if (_0x5b4715) {
-      var _0x5bfec4 = "0|1|4|7|8|2|3|5|6".split("|");
-      var _0x37f09e = 0;
-      while (true) {
-        switch (_0x5bfec4[_0x37f09e++]) {
-          case "0":
-            a0_0x25f5e3.save();
-            continue;
-          case "1":
-            var _0x4288fa = -(-0.2000000000007276 + _0xf7e25e) * a0_0x1646c4(-90);
-            continue;
-          case "2":
-            var _0x5a1495 = _0x33b08d * 2 * 0.599999999999909;
-            var _0x35b677 = _0x33b08d * 2.300000000000182;
-            continue;
-          case "3":
-            var _0x1f9677 = 1;
-            var _0x4319e5 = 1.7000000000000455;
-            continue;
-          case "4":
-            var _0x33b08d = this.rad * 0.8000000000001819;
-            continue;
-          case "5":
-            a0_0x25f5e3.drawImage(_0x5b4715, _0x13d2cf + _0x5a1495 * -_0x1f9677, _0x48d61a + _0x35b677 * -_0x4319e5, _0x5a1495, _0x35b677);
-            continue;
-          case "6":
-            a0_0x25f5e3.restore();
-            continue;
-          case "7":
-            a0_0x25f5e3.rotate(a0_0x1646c4(-45) + _0x4288fa);
-            continue;
-          case "8":
-            var _0x13d2cf = 0;
-            var _0x48d61a = this.rad;
-            continue;
-        }
-        break;
-      }
+      a0_0x25f5e3.save();
+      var _0x4288fa = -(-0.2000000000007276 + _0xf7e25e) * a0_0x1646c4(-90);
+      var _0x33b08d = this.rad * 0.8000000000001819;
+      a0_0x25f5e3.rotate(a0_0x1646c4(-45) + _0x4288fa);
+      var _0x13d2cf = 0;
+      var _0x48d61a = this.rad;
+      var _0x5a1495 = _0x33b08d * 2 * 0.599999999999909;
+      var _0x35b677 = _0x33b08d * 2.300000000000182;
+      var _0x1f9677 = 1;
+      var _0x4319e5 = 1.7000000000000455;
+      a0_0x25f5e3.drawImage(_0x5b4715, _0x13d2cf + _0x5a1495 * -_0x1f9677, _0x48d61a + _0x35b677 * -_0x4319e5, _0x5a1495, _0x35b677);
+      a0_0x25f5e3.restore();
     }
     a0_0x25f5e3.restore();
   } else if (this.specType == 1) {
@@ -16309,31 +14086,12 @@ a0_0x284f3a.prototype.drawUnderSkinImg = function () {
   }
 };
 a0_0x284f3a.prototype.drawWhenUnderwater = function () {
-  var _0xd82c6d = "0|4|5|3|1|2".split("|");
-  var _0xa48ab5 = 0;
-  while (true) {
-    switch (_0xd82c6d[_0xa48ab5++]) {
-      case "0":
-        a0_0x25f5e3.save();
-        continue;
-      case "1":
-        a0_0x322fe4(0, this.rad * -0.599999999999909, this.rad * 0.2999999999999545, "#64a034");
-        continue;
-      case "2":
-        a0_0x25f5e3.restore();
-        continue;
-      case "3":
-        a0_0x322fe4(0, 0, this.rad * 0.5, "#598b30");
-        continue;
-      case "4":
-        a0_0x25f5e3.globalAlpha = 0.1999999999998181;
-        continue;
-      case "5":
-        a0_0x25f5e3.scale(1, 1.5);
-        continue;
-    }
-    break;
-  }
+  a0_0x25f5e3.save();
+  a0_0x25f5e3.globalAlpha = 0.1999999999998181;
+  a0_0x25f5e3.scale(1, 1.5);
+  a0_0x322fe4(0, 0, this.rad * 0.5, "#598b30");
+  a0_0x322fe4(0, this.rad * -0.599999999999909, this.rad * 0.2999999999999545, "#64a034");
+  a0_0x25f5e3.restore();
 };
 function a0_0x284f3a() {
   a0_0x284f3a.superClass.call(this, a0_0x2ec1c6);
@@ -16536,43 +14294,18 @@ a0_0x1df699.prototype.drawSkinCustomization = function () {
   var _0x11f207 = 20;
   var _0x4fdceb = this.getSkinImageObj("skins/honeybee/honeybee_wing2.png");
   if (_0x4fdceb) {
-    var _0x307103 = "5|2|0|8|6|1|4|3|7".split("|");
-    var _0x46bce1 = 0;
-    while (true) {
-      switch (_0x307103[_0x46bce1++]) {
-        case "0":
-          a0_0x25f5e3.globalAlpha = 0.6000000000000227;
-          continue;
-        case "1":
-          var _0x2b65fc = _0x3180ad * 2 * 0.7000000000007276;
-          var _0x5a0a72 = _0x3180ad * 2.300000000000182;
-          continue;
-        case "2":
-          var _0x5d05ed = -(-_0x264f50 + _0x42c48c) * a0_0x1646c4(-(_0x175904 - 5));
-          continue;
-        case "3":
-          a0_0x25f5e3.drawImage(_0x4fdceb, _0x42053f + _0x2b65fc * -_0x2afaeb, _0x24a438 + _0x5a0a72 * -_0x56535e, _0x2b65fc, _0x5a0a72);
-          continue;
-        case "4":
-          var _0x2afaeb = 0.5;
-          var _0x56535e = 1.6000000000003638;
-          continue;
-        case "5":
-          a0_0x25f5e3.save();
-          continue;
-        case "6":
-          var _0x42053f = 0;
-          var _0x24a438 = this.rad;
-          continue;
-        case "7":
-          a0_0x25f5e3.restore();
-          continue;
-        case "8":
-          a0_0x25f5e3.rotate(a0_0x1646c4(-_0x11f207 + 10) + _0x5d05ed);
-          continue;
-      }
-      break;
-    }
+    a0_0x25f5e3.save();
+    var _0x5d05ed = -(-_0x264f50 + _0x42c48c) * a0_0x1646c4(-(_0x175904 - 5));
+    a0_0x25f5e3.globalAlpha = 0.6000000000000227;
+    a0_0x25f5e3.rotate(a0_0x1646c4(-_0x11f207 + 10) + _0x5d05ed);
+    var _0x42053f = 0;
+    var _0x24a438 = this.rad;
+    var _0x2b65fc = _0x3180ad * 2 * 0.7000000000007276;
+    var _0x5a0a72 = _0x3180ad * 2.300000000000182;
+    var _0x2afaeb = 0.5;
+    var _0x56535e = 1.6000000000003638;
+    a0_0x25f5e3.drawImage(_0x4fdceb, _0x42053f + _0x2b65fc * -_0x2afaeb, _0x24a438 + _0x5a0a72 * -_0x56535e, _0x2b65fc, _0x5a0a72);
+    a0_0x25f5e3.restore();
   }
   var _0x4fdceb = this.getSkinImageObj("skins/honeybee/honeybee_wing1.png");
   if (_0x4fdceb) {
@@ -16714,73 +14447,26 @@ a0_0x53e944.prototype.drawSkinImg = function () {
   }
 };
 a0_0x53e944.prototype.drawWhenUnderwater = function () {
-  var _0x1c15cd = "16|5|11|1|3|13|17|12|10|8|0|7|18|4|9|2|15|6|14|19".split("|");
-  var _0x14e054 = 0;
-  while (true) {
-    switch (_0x1c15cd[_0x14e054++]) {
-      case "0":
-        a0_0x25f5e3.fill();
-        continue;
-      case "1":
-        var _0x344cdf = _0x223474 * Math.sin(Math.PI * 2 / _0x2813ac * _0x2465f4);
-        continue;
-      case "2":
-        a0_0x25f5e3.arc(this.rad * 0.34999999999990905, this.rad * 0.3599999999996726, Math.max(0, _0x79bf5a + _0x344cdf), 0, Math.PI * 2);
-        continue;
-      case "3":
-        var _0x108134 = "#f9d43b";
-        continue;
-      case "4":
-        a0_0x25f5e3.fill();
-        continue;
-      case "5":
-        var _0x2813ac = 1.5;
-        continue;
-      case "6":
-        a0_0x25f5e3.beginPath();
-        continue;
-      case "7":
-        a0_0x25f5e3.beginPath();
-        continue;
-      case "8":
-        a0_0x25f5e3.arc(this.rad * -0.34999999999990905, this.rad * -0.32999999999992724, Math.max(0, _0x79bf5a + _0x344cdf), 0, Math.PI * 2);
-        continue;
-      case "9":
-        a0_0x25f5e3.beginPath();
-        continue;
-      case "10":
-        a0_0x25f5e3.beginPath();
-        continue;
-      case "11":
-        var _0x223474 = 1;
-        continue;
-      case "12":
-        var _0x79bf5a = this.flag_underWater ? this.rad * 0.1500000000014552 : this.rad * 0.09999999999990905;
-        continue;
-      case "13":
-        a0_0x25f5e3.globalAlpha = 0.3000000000001819;
-        continue;
-      case "14":
-        a0_0x25f5e3.arc(this.rad * -0.3500000000003638, this.rad * 0.3500000000003638, Math.max(0, _0x79bf5a - _0x344cdf), 0, Math.PI * 2);
-        continue;
-      case "15":
-        a0_0x25f5e3.fill();
-        continue;
-      case "16":
-        var _0x2465f4 = (a0_0x20cc6c - this.spawnTime) / 1000;
-        continue;
-      case "17":
-        a0_0x25f5e3.fillStyle = _0x108134;
-        continue;
-      case "18":
-        a0_0x25f5e3.arc(this.rad * 0.3500000000003638, this.rad * -0.3200000000001637, Math.max(0, _0x79bf5a - _0x344cdf), 0, Math.PI * 2);
-        continue;
-      case "19":
-        a0_0x25f5e3.fill();
-        continue;
-    }
-    break;
-  }
+  var _0x2465f4 = (a0_0x20cc6c - this.spawnTime) / 1000;
+  var _0x2813ac = 1.5;
+  var _0x223474 = 1;
+  var _0x344cdf = _0x223474 * Math.sin(Math.PI * 2 / _0x2813ac * _0x2465f4);
+  var _0x108134 = "#f9d43b";
+  a0_0x25f5e3.globalAlpha = 0.3000000000001819;
+  a0_0x25f5e3.fillStyle = _0x108134;
+  var _0x79bf5a = this.flag_underWater ? this.rad * 0.1500000000014552 : this.rad * 0.09999999999990905;
+  a0_0x25f5e3.beginPath();
+  a0_0x25f5e3.arc(this.rad * -0.34999999999990905, this.rad * -0.32999999999992724, Math.max(0, _0x79bf5a + _0x344cdf), 0, Math.PI * 2);
+  a0_0x25f5e3.fill();
+  a0_0x25f5e3.beginPath();
+  a0_0x25f5e3.arc(this.rad * 0.3500000000003638, this.rad * -0.3200000000001637, Math.max(0, _0x79bf5a - _0x344cdf), 0, Math.PI * 2);
+  a0_0x25f5e3.fill();
+  a0_0x25f5e3.beginPath();
+  a0_0x25f5e3.arc(this.rad * 0.34999999999990905, this.rad * 0.3599999999996726, Math.max(0, _0x79bf5a + _0x344cdf), 0, Math.PI * 2);
+  a0_0x25f5e3.fill();
+  a0_0x25f5e3.beginPath();
+  a0_0x25f5e3.arc(this.rad * -0.3500000000003638, this.rad * 0.3500000000003638, Math.max(0, _0x79bf5a - _0x344cdf), 0, Math.PI * 2);
+  a0_0x25f5e3.fill();
 };
 function a0_0x53e944() {
   a0_0x53e944.superClass.call(this, a0_0x2ec1c6);
@@ -17185,73 +14871,35 @@ a0_0x3ba76e.prototype.customDraw = function (_0x15655f) {
     var _0x430785 = Math.trunc(a0_0x20cc6c / 120) % 5;
     var _0x14662b = this.getSkinImageObj("img/fireball/" + this.speciesType + "/" + _0x430785 + ".png");
     if (_0x14662b) {
-      var _0x49fa8f = "2|3|4|1|5|0".split("|");
-      var _0x4f926c = 0;
-      while (true) {
-        switch (_0x49fa8f[_0x4f926c++]) {
-          case "0":
-            a0_0x25f5e3.restore();
-            continue;
-          case "1":
-            a0_0x25f5e3.save();
-            continue;
-          case "2":
-            var _0x2ff863 = 0;
-            var _0x34fa8d = this.rad * 0.3999999999996362;
-            continue;
-          case "3":
-            var _0x7872b = this.rad * 2 * (2 + _0x5613c1 * 2) / 3;
-            var _0x1f0636 = this.rad * 3.5 * _0x5613c1;
-            continue;
-          case "4":
-            var _0x5895a7 = 0.5;
-            var _0x5652a3 = 0.9500000000007276;
-            continue;
-          case "5":
-            {
-              a0_0x25f5e3.globalAlpha *= this.onFireEffA * _0x5613c1;
-              a0_0x25f5e3.rotate(this.angle);
-              a0_0x25f5e3.drawImage(_0x14662b, _0x2ff863 + _0x7872b * -_0x5895a7, _0x34fa8d + _0x1f0636 * -_0x5652a3, _0x7872b, _0x1f0636);
-            }
-            continue;
-        }
-        break;
+      var _0x2ff863 = 0;
+      var _0x34fa8d = this.rad * 0.3999999999996362;
+      var _0x7872b = this.rad * 2 * (2 + _0x5613c1 * 2) / 3;
+      var _0x1f0636 = this.rad * 3.5 * _0x5613c1;
+      var _0x5895a7 = 0.5;
+      var _0x5652a3 = 0.9500000000007276;
+      a0_0x25f5e3.save();
+      {
+        a0_0x25f5e3.globalAlpha *= this.onFireEffA * _0x5613c1;
+        a0_0x25f5e3.rotate(this.angle);
+        a0_0x25f5e3.drawImage(_0x14662b, _0x2ff863 + _0x7872b * -_0x5895a7, _0x34fa8d + _0x1f0636 * -_0x5652a3, _0x7872b, _0x1f0636);
       }
+      a0_0x25f5e3.restore();
     } else {}
   } else {
     var _0x14662b = this.getSkinImageObj("img/fireball/" + this.speciesType + "/0.png");
     if (_0x14662b) {
-      var _0x1b80cd = "4|0|1|5|2|3".split("|");
-      var _0x4bb440 = 0;
-      while (true) {
-        switch (_0x1b80cd[_0x4bb440++]) {
-          case "0":
-            var _0x7872b = this.rad * 2 * 4 / 3;
-            var _0x1f0636 = this.rad * 3.5;
-            continue;
-          case "1":
-            var _0x5895a7 = 0.5;
-            var _0x5652a3 = 0.9499999999998181;
-            continue;
-          case "2":
-            {
-              a0_0x25f5e3.rotate(this.angle);
-              a0_0x25f5e3.drawImage(_0x14662b, _0x2ff863 + _0x7872b * -_0x5895a7, _0x34fa8d + _0x1f0636 * -_0x5652a3, _0x7872b, _0x1f0636);
-            }
-            continue;
-          case "3":
-            a0_0x25f5e3.restore();
-            continue;
-          case "4":
-            var _0x2ff863 = 0;
-            var _0x34fa8d = this.rad * 0.40000000000009095;
-            continue;
-          case "5":
-            a0_0x25f5e3.save();
-            continue;
-        }
-        break;
+      var _0x2ff863 = 0;
+      var _0x34fa8d = this.rad * 0.40000000000009095;
+      var _0x7872b = this.rad * 2 * 4 / 3;
+      var _0x1f0636 = this.rad * 3.5;
+      var _0x5895a7 = 0.5;
+      var _0x5652a3 = 0.9499999999998181;
+      a0_0x25f5e3.save();
+      {
+        a0_0x25f5e3.rotate(this.angle);
+        a0_0x25f5e3.drawImage(_0x14662b, _0x2ff863 + _0x7872b * -_0x5895a7, _0x34fa8d + _0x1f0636 * -_0x5652a3, _0x7872b, _0x1f0636);
       }
+      a0_0x25f5e3.restore();
     }
   }
 };
@@ -17328,34 +14976,15 @@ a0_0x254955.prototype.drawNickName = function (_0x507ed3) {
 };
 a0_0x254955.prototype.spawnedFromDeadAni = false;
 a0_0x254955.prototype.readCustomData_onNewlyVisible = function (_0x9eae3) {
-  var _0x124d0a = "1|5|4|0|3|2".split("|");
-  var _0x45bf69 = 0;
-  while (true) {
-    switch (_0x124d0a[_0x45bf69++]) {
-      case "0":
-        this.fadeAway = _0x9eae3.readUInt8() == 1;
-        continue;
-      case "1":
-        this.spawnedFromDeadAni = _0x9eae3.readUInt8() == 1;
-        continue;
-      case "2":
-        if (this.spawnedFromDeadAni) {
-          this.setNick(_0x1dc992 ? _0x1dc992 : "mope.io");
-        }
-        continue;
-      case "3":
-        if (this.fadeAway) {
-          this.webTransparency = _0x9eae3.readUInt16();
-        }
-        continue;
-      case "4":
-        this.carcassType = _0x9eae3.readUInt8();
-        continue;
-      case "5":
-        var _0x1dc992 = _0x9eae3.readString();
-        continue;
-    }
-    break;
+  this.spawnedFromDeadAni = _0x9eae3.readUInt8() == 1;
+  var _0x1dc992 = _0x9eae3.readString();
+  this.carcassType = _0x9eae3.readUInt8();
+  this.fadeAway = _0x9eae3.readUInt8() == 1;
+  if (this.fadeAway) {
+    this.webTransparency = _0x9eae3.readUInt16();
+  }
+  if (this.spawnedFromDeadAni) {
+    this.setNick(_0x1dc992 ? _0x1dc992 : "mope.io");
   }
 };
 a0_0x254955.prototype.readCustomData_onUpdate = function (_0x3db474) {
@@ -17536,37 +15165,14 @@ function a0_0x481f28(_0x302081, _0x3faf0f, _0xd61f59, _0x296d77, _0x25af80, _0x2
   };
   this.beforeDrawText = function () {};
   this.drawText = function (_0x4a8e21, _0x5e19a3) {
-    var _0x2bd2b8 = "6|4|5|0|3|7|1|2".split("|");
-    var _0x44a1d4 = 0;
-    while (true) {
-      switch (_0x2bd2b8[_0x44a1d4++]) {
-        case "0":
-          this.buttonTXT.setColor(this.labelColor);
-          continue;
-        case "1":
-          this.beforeDrawText();
-          continue;
-        case "2":
-          this.buttonTXT.draw();
-          continue;
-        case "3":
-          this.buttonTXT.x = _0x4a8e21;
-          continue;
-        case "4":
-          this.buttonTXT.strokeW = this.isHighLighted && !this.textShadow ? 0 : 1;
-          continue;
-        case "5":
-          this.buttonTXT.setFontSize(this.font);
-          continue;
-        case "6":
-          this.buttonTXT.setText(this.label);
-          continue;
-        case "7":
-          this.buttonTXT.y = _0x5e19a3;
-          continue;
-      }
-      break;
-    }
+    this.buttonTXT.setText(this.label);
+    this.buttonTXT.strokeW = this.isHighLighted && !this.textShadow ? 0 : 1;
+    this.buttonTXT.setFontSize(this.font);
+    this.buttonTXT.setColor(this.labelColor);
+    this.buttonTXT.x = _0x4a8e21;
+    this.buttonTXT.y = _0x5e19a3;
+    this.beforeDrawText();
+    this.buttonTXT.draw();
   };
   this.roundRect = function (_0x56d1d1, _0x492617, _0x403494, _0x5e98d3, _0xdab37f, _0x5c1d6f, _0x5d8864) {
     if (typeof _0x5d8864 == "undefined") {
@@ -17699,42 +15305,19 @@ a0_0x295705.prototype.interface = function () {
   this.drawInterfaceButtons();
 };
 a0_0x295705.prototype.interfaceReset = function () {
-  var _0x4db8da = "1|2|6|4|0|3|7|5".split("|");
-  var _0x3c077d = 0;
-  while (true) {
-    switch (_0x4db8da[_0x3c077d++]) {
-      case "0":
-        this.playercount = 0;
-        continue;
-      case "1":
-        this.endScreenCanvas = null;
-        continue;
-      case "2":
-        this.dangerCircleMiniMapCanvas = null;
-        continue;
-      case "3":
-        this.safeArea = null;
-        continue;
-      case "4":
-        this.lastWastedPopupT = 0;
-        continue;
-      case "5":
-        this.interfaceButtons = [];
-        continue;
-      case "6":
-        this.wastedPopups = [];
-        continue;
-      case "7":
-        if (this.interfaceButtons) {
-          for (var _0x1c4d30 = 0; _0x1c4d30 < this.interfaceButtons.length; _0x1c4d30++) {
-            var _0x3522b1 = this.interfaceButtons[_0x1c4d30];
-            _0x3522b1.onInterfaceReset();
-          }
-        }
-        continue;
+  this.endScreenCanvas = null;
+  this.dangerCircleMiniMapCanvas = null;
+  this.wastedPopups = [];
+  this.lastWastedPopupT = 0;
+  this.playercount = 0;
+  this.safeArea = null;
+  if (this.interfaceButtons) {
+    for (var _0x1c4d30 = 0; _0x1c4d30 < this.interfaceButtons.length; _0x1c4d30++) {
+      var _0x3522b1 = this.interfaceButtons[_0x1c4d30];
+      _0x3522b1.onInterfaceReset();
     }
-    break;
   }
+  this.interfaceButtons = [];
 };
 a0_0x295705.prototype.onInit = function () {};
 a0_0x295705.prototype.playercount = 0;
@@ -17913,143 +15496,52 @@ a0_0x295705.prototype.buildEndScreenHTML = function (_0x1f1f06) {
 };
 a0_0x295705.prototype.endScreenCanvas = null;
 a0_0x295705.prototype.buildEndScreen = function (_0x5c3793, _0x22c078) {
-  var _0x4a3115 = "41|24|25|30|8|6|37|16|22|10|23|13|3|35|0|7|39|38|21|19|33|26|29|1|18|28|15|4|20|32|5|34|17|9|2|40|11|14|12|27|36|31".split("|");
-  var _0x1cd087 = 0;
-  while (true) {
-    switch (_0x4a3115[_0x1cd087++]) {
-      case "0":
-        _0x991ac9.fillStyle = "#000000";
-        continue;
-      case "1":
-        _0x991ac9.fillText(_0x5d4e79, this.endScreenCanvas.width / 2 - _0x991ac9.measureText(_0x5d4e79).width / 2, _0x4338c2);
-        continue;
-      case "2":
-        _0x1223da += 210;
-        continue;
-      case "3":
-        _0x991ac9.fillStyle = "#000000";
-        continue;
-      case "4":
-        _0x991ac9.fillText(_0x5d4e79, this.endScreenCanvas.width / 2 - _0x991ac9.measureText(_0x5d4e79).width / 2, _0x4338c2);
-        continue;
-      case "5":
-        var _0x1223da = _0xf2df0e + 15;
-        continue;
-      case "6":
-        var _0xf2df0e = 5;
-        continue;
-      case "7":
-        _0x991ac9.fillRect(_0xf2df0e, _0xf2df0e, this.endScreenCanvas.width - _0xf2df0e * 2, this.endScreenCanvas.height - _0xf2df0e * 2);
-        continue;
-      case "8":
-        var _0x2ae691 = 40;
-        continue;
-      case "9":
-        a0_0x242f28(_0x991ac9, "Time Alive", a0_0x46f072(_0x22c078.timeAlive), _0x1223da, _0x4338c2);
-        continue;
-      case "10":
-        this.endScreenCanvas.width = _0x10e1a5 + _0xf2df0e * 2;
-        continue;
-      case "11":
-        _0x4338c2 += 40;
-        continue;
-      case "12":
-        a0_0x242f28(_0x991ac9, "Top rank", _0x22c078.topRank, _0x1223da, _0x4338c2);
-        continue;
-      case "13":
-        _0x991ac9.globalAlpha = 0.1999999999998181;
-        continue;
-      case "14":
-        _0x1223da = _0xf2df0e + 15;
-        continue;
-      case "15":
-        _0x5d4e79 = "You were #" + _0x22c078.rank;
-        continue;
-      case "16":
-        var _0x10e1a5 = 420;
-        continue;
-      case "17":
-        _0x4338c2 += 40;
-        continue;
-      case "18":
-        _0x991ac9.font = "20px Arial";
-        continue;
-      case "19":
-        _0x991ac9.font = "30px Arial";
-        continue;
-      case "20":
-        _0x4338c2 += 40;
-        continue;
-      case "21":
-        _0x991ac9.fillStyle = "#FFFFFF";
-        continue;
-      case "22":
-        _0x4c70e2 = _0x4d60d1 + _0xf2df0e * 2;
-        continue;
-      case "23":
-        this.endScreenCanvas.height = _0x4c70e2;
-        continue;
-      case "24":
-        if (this.endScreenCanvas == null) {
-          return;
-        }
-        continue;
-      case "25":
-        var _0x991ac9 = this.endScreenCanvas.getContext("2d");
-        continue;
-      case "26":
-        var _0x5d4e79 = "Final Stats";
-        continue;
-      case "27":
-        _0x1223da += 210;
-        continue;
-      case "28":
-        _0x4338c2 += 45;
-        continue;
-      case "29":
-        _0x991ac9.font = "30px Arial";
-        continue;
-      case "30":
-        var _0x4c70e2 = 55;
-        continue;
-      case "31":
-        _0x4338c2 += 50;
-        continue;
-      case "32":
-        var _0x47845 = a0_0x46f072(_0x22c078.timeAlive);
-        continue;
-      case "33":
-        _0x4338c2 += 55;
-        continue;
-      case "34":
-        a0_0x242f28(_0x991ac9, "Killed by", _0x22c078.killedBy, _0x1223da, _0x4338c2);
-        continue;
-      case "35":
-        _0x991ac9.fillRect(0, 0, this.endScreenCanvas.width, this.endScreenCanvas.height);
-        continue;
-      case "36":
-        a0_0x242f28(_0x991ac9, "Max XP", a0_0x306698(_0x22c078.maxXP), _0x1223da, _0x4338c2);
-        continue;
-      case "37":
-        var _0x4d60d1 = 240;
-        continue;
-      case "38":
-        _0x991ac9.globalAlpha = 1;
-        continue;
-      case "39":
-        var _0x4338c2 = _0xf2df0e;
-        continue;
-      case "40":
-        a0_0x242f28(_0x991ac9, "Total Kills", _0x22c078.totalKills, _0x1223da, _0x4338c2);
-        continue;
-      case "41":
-        if (this.endScreenCanvas == null) {
-          this.endScreenCanvas = document.createElement("canvas");
-        }
-        continue;
-    }
-    break;
+  if (this.endScreenCanvas == null) {
+    this.endScreenCanvas = document.createElement("canvas");
   }
+  if (this.endScreenCanvas == null) {
+    return;
+  }
+  var _0x991ac9 = this.endScreenCanvas.getContext("2d");
+  var _0x4c70e2 = 55;
+  var _0x2ae691 = 40;
+  var _0xf2df0e = 5;
+  var _0x4d60d1 = 240;
+  var _0x10e1a5 = 420;
+  _0x4c70e2 = _0x4d60d1 + _0xf2df0e * 2;
+  this.endScreenCanvas.width = _0x10e1a5 + _0xf2df0e * 2;
+  this.endScreenCanvas.height = _0x4c70e2;
+  _0x991ac9.globalAlpha = 0.1999999999998181;
+  _0x991ac9.fillStyle = "#000000";
+  _0x991ac9.fillRect(0, 0, this.endScreenCanvas.width, this.endScreenCanvas.height);
+  _0x991ac9.fillStyle = "#000000";
+  _0x991ac9.fillRect(_0xf2df0e, _0xf2df0e, this.endScreenCanvas.width - _0xf2df0e * 2, this.endScreenCanvas.height - _0xf2df0e * 2);
+  var _0x4338c2 = _0xf2df0e;
+  _0x991ac9.globalAlpha = 1;
+  _0x991ac9.fillStyle = "#FFFFFF";
+  _0x991ac9.font = "30px Arial";
+  _0x4338c2 += 55;
+  var _0x5d4e79 = "Final Stats";
+  _0x991ac9.font = "30px Arial";
+  _0x991ac9.fillText(_0x5d4e79, this.endScreenCanvas.width / 2 - _0x991ac9.measureText(_0x5d4e79).width / 2, _0x4338c2);
+  _0x991ac9.font = "20px Arial";
+  _0x4338c2 += 45;
+  _0x5d4e79 = "You were #" + _0x22c078.rank;
+  _0x991ac9.fillText(_0x5d4e79, this.endScreenCanvas.width / 2 - _0x991ac9.measureText(_0x5d4e79).width / 2, _0x4338c2);
+  _0x4338c2 += 40;
+  var _0x47845 = a0_0x46f072(_0x22c078.timeAlive);
+  var _0x1223da = _0xf2df0e + 15;
+  a0_0x242f28(_0x991ac9, "Killed by", _0x22c078.killedBy, _0x1223da, _0x4338c2);
+  _0x4338c2 += 40;
+  a0_0x242f28(_0x991ac9, "Time Alive", a0_0x46f072(_0x22c078.timeAlive), _0x1223da, _0x4338c2);
+  _0x1223da += 210;
+  a0_0x242f28(_0x991ac9, "Total Kills", _0x22c078.totalKills, _0x1223da, _0x4338c2);
+  _0x4338c2 += 40;
+  _0x1223da = _0xf2df0e + 15;
+  a0_0x242f28(_0x991ac9, "Top rank", _0x22c078.topRank, _0x1223da, _0x4338c2);
+  _0x1223da += 210;
+  a0_0x242f28(_0x991ac9, "Max XP", a0_0x306698(_0x22c078.maxXP), _0x1223da, _0x4338c2);
+  _0x4338c2 += 50;
 };
 a0_0x295705.prototype.lastWastedPopupT = 0;
 a0_0x295705.prototype.onPlayerWasted = function (_0x3e88c4) {
@@ -18132,88 +15624,35 @@ a0_0x30eacf.prototype.setPlayerCount = function (_0x351f82) {
   this.playercount = _0x351f82;
 };
 a0_0x30eacf.prototype.showPlayerCount = function () {
-  var _0x2d7fb3 = "15|2|19|1|14|6|18|21|13|16|17|11|22|20|12|0|8|9|7|4|10|5|3".split("|");
-  var _0x22d17b = 0;
-  while (true) {
-    switch (_0x2d7fb3[_0x22d17b++]) {
-      case "0":
-        a0_0x25f5e3.shadowOffsetY = 1;
-        continue;
-      case "1":
-        var _0x3ede74 = a0_0x4f1ede * 300;
-        continue;
-      case "2":
-        var _0x340b78 = a0_0x185708 / 2;
-        continue;
-      case "3":
-        a0_0x25f5e3.restore();
-        continue;
-      case "4":
-        if (this.playercount > 1) {
-          _0x40dc08 += "s";
-        }
-        continue;
-      case "5":
-        a0_0x25f5e3.fillText(this.playercount + _0x40dc08, _0x340b78, _0x42673f);
-        continue;
-      case "6":
-        a0_0x25f5e3.fillStyle = "black";
-        continue;
-      case "7":
-        var _0x40dc08 = " player";
-        continue;
-      case "8":
-        a0_0x25f5e3.shadowColor = "black";
-        continue;
-      case "9":
-        _0x42673f += a0_0x4f1ede * 25;
-        continue;
-      case "10":
-        if (this.state == battleRoyal_inProgress) {
-          _0x40dc08 += " alive!";
-        } else if (this.state == battleRoyal_waitingForPlayers || this.state == battleRoyal_ready) {
-          _0x40dc08 += " joined";
-        }
-        continue;
-      case "11":
-        a0_0x25f5e3.lineWidth = 1;
-        continue;
-      case "12":
-        a0_0x25f5e3.shadowOffsetX = 1;
-        continue;
-      case "13":
-        a0_0x25f5e3.globalAlpha = 1;
-        continue;
-      case "14":
-        a0_0x25f5e3.globalAlpha = 0.3500000000003638;
-        continue;
-      case "15":
-        a0_0x25f5e3.save();
-        continue;
-      case "16":
-        a0_0x25f5e3.fillStyle = "white";
-        continue;
-      case "17":
-        a0_0x25f5e3.font = a0_0x4f1ede * 30 + "px Arial";
-        continue;
-      case "18":
-        var _0x42673f = a0_0x4f1ede * 30;
-        continue;
-      case "19":
-        var _0x4345d8 = 50 * a0_0x4f1ede;
-        continue;
-      case "20":
-        a0_0x25f5e3.textBaseline = "middle";
-        continue;
-      case "21":
-        a0_0x25f5e3.fillRect(_0x340b78 - _0x3ede74 / 2, _0x42673f, _0x3ede74, _0x4345d8);
-        continue;
-      case "22":
-        a0_0x25f5e3.textAlign = "center";
-        continue;
-    }
-    break;
+  a0_0x25f5e3.save();
+  var _0x340b78 = a0_0x185708 / 2;
+  var _0x4345d8 = 50 * a0_0x4f1ede;
+  var _0x3ede74 = a0_0x4f1ede * 300;
+  a0_0x25f5e3.globalAlpha = 0.3500000000003638;
+  a0_0x25f5e3.fillStyle = "black";
+  var _0x42673f = a0_0x4f1ede * 30;
+  a0_0x25f5e3.fillRect(_0x340b78 - _0x3ede74 / 2, _0x42673f, _0x3ede74, _0x4345d8);
+  a0_0x25f5e3.globalAlpha = 1;
+  a0_0x25f5e3.fillStyle = "white";
+  a0_0x25f5e3.font = a0_0x4f1ede * 30 + "px Arial";
+  a0_0x25f5e3.lineWidth = 1;
+  a0_0x25f5e3.textAlign = "center";
+  a0_0x25f5e3.textBaseline = "middle";
+  a0_0x25f5e3.shadowOffsetX = 1;
+  a0_0x25f5e3.shadowOffsetY = 1;
+  a0_0x25f5e3.shadowColor = "black";
+  _0x42673f += a0_0x4f1ede * 25;
+  var _0x40dc08 = " player";
+  if (this.playercount > 1) {
+    _0x40dc08 += "s";
   }
+  if (this.state == battleRoyal_inProgress) {
+    _0x40dc08 += " alive!";
+  } else if (this.state == battleRoyal_waitingForPlayers || this.state == battleRoyal_ready) {
+    _0x40dc08 += " joined";
+  }
+  a0_0x25f5e3.fillText(this.playercount + _0x40dc08, _0x340b78, _0x42673f);
+  a0_0x25f5e3.restore();
 };
 a0_0x30eacf.prototype.lbCanvas = null;
 a0_0x30eacf.prototype.leaderboard = function (_0x2d5f61) {
@@ -18282,36 +15721,14 @@ a0_0x30eacf.prototype.onResize = function () {
   this.drawInterfaceButtons();
 };
 a0_0x30eacf.prototype.readPlayerStats = function (_0x5f1f03) {
-  var _0x207fa2 = "3|7|5|1|4|0|6|2".split("|");
-  var _0x307c65 = 0;
-  while (true) {
-    switch (_0x207fa2[_0x307c65++]) {
-      case "0":
-        _0xe7f8c6.maxXP = _0x5f1f03.readUInt32();
-        continue;
-      case "1":
-        _0xe7f8c6.totalKills = _0x5f1f03.readUInt16();
-        continue;
-      case "2":
-        return _0xe7f8c6;
-      case "3":
-        var _0xe7f8c6 = [];
-        continue;
-      case "4":
-        _0xe7f8c6.topRank = _0x5f1f03.readUInt16();
-        continue;
-      case "5":
-        _0xe7f8c6.timeAlive = _0x5f1f03.readUInt16();
-        continue;
-      case "6":
-        _0xe7f8c6.killedBy = _0x5f1f03.readString();
-        continue;
-      case "7":
-        _0xe7f8c6.rank = _0x5f1f03.readUInt16();
-        continue;
-    }
-    break;
-  }
+  var _0xe7f8c6 = [];
+  _0xe7f8c6.rank = _0x5f1f03.readUInt16();
+  _0xe7f8c6.timeAlive = _0x5f1f03.readUInt16();
+  _0xe7f8c6.totalKills = _0x5f1f03.readUInt16();
+  _0xe7f8c6.topRank = _0x5f1f03.readUInt16();
+  _0xe7f8c6.maxXP = _0x5f1f03.readUInt32();
+  _0xe7f8c6.killedBy = _0x5f1f03.readString();
+  return _0xe7f8c6;
 };
 a0_0x30eacf.prototype.playerInfo = function (_0x4d540d) {
   if (isGhost && !a0_0x4157cf) {
@@ -18533,73 +15950,26 @@ a0_0x30eacf.prototype.buildEndScreen = function (_0xacc24e, _0x4b5145) {
   _0x425f7f += 50;
 };
 function a0_0x2ee22c(_0x2a4459, _0x4c40fe, _0x1d19cb, _0x1af429, _0xd0edac, _0x516588, _0x46f3d5) {
-  var _0x964cf1 = "15|12|8|6|17|7|3|14|9|13|2|4|0|18|16|1|11|10|19|5".split("|");
-  var _0x24f0fa = 0;
-  while (true) {
-    switch (_0x964cf1[_0x24f0fa++]) {
-      case "0":
-        _0x2a4459.arc(0, 0, _0x4c40fe, 0, Math.PI * 0.5, false);
-        continue;
-      case "1":
-        _0x2a4459.lineTo(_0x46f3d5, 0);
-        continue;
-      case "2":
-        _0x2a4459.save();
-        continue;
-      case "3":
-        _0x2a4459.beginPath();
-        continue;
-      case "4":
-        _0x2a4459.beginPath();
-        continue;
-      case "5":
-        _0x2a4459.restore();
-        continue;
-      case "6":
-        _0x2a4459.rotate(_0x1d19cb);
-        continue;
-      case "7":
-        _0x2a4459.strokeStyle = "white";
-        continue;
-      case "8":
-        _0x2a4459.fillStyle = _0x1af429;
-        continue;
-      case "9":
-        _0x2a4459.stroke();
-        continue;
-      case "10":
-        _0x2a4459.fill();
-        continue;
-      case "11":
-        _0x2a4459.closePath();
-        continue;
-      case "12":
-        _0x2a4459.globalAlpha = _0xd0edac;
-        continue;
-      case "13":
-        _0x2a4459.restore();
-        continue;
-      case "14":
-        _0x2a4459.arc(0, 0, _0x4c40fe, 0, Math.PI * 0.5, false);
-        continue;
-      case "15":
-        _0x2a4459.save();
-        continue;
-      case "16":
-        _0x2a4459.lineTo(_0x46f3d5, _0x516588);
-        continue;
-      case "17":
-        _0x2a4459.save();
-        continue;
-      case "18":
-        _0x2a4459.lineTo(0, _0x516588);
-        continue;
-      case "19":
-        _0x2a4459.restore();
-        continue;
-    }
-    break;
-  }
+  _0x2a4459.save();
+  _0x2a4459.globalAlpha = _0xd0edac;
+  _0x2a4459.fillStyle = _0x1af429;
+  _0x2a4459.rotate(_0x1d19cb);
+  _0x2a4459.save();
+  _0x2a4459.strokeStyle = "white";
+  _0x2a4459.beginPath();
+  _0x2a4459.arc(0, 0, _0x4c40fe, 0, Math.PI * 0.5, false);
+  _0x2a4459.stroke();
+  _0x2a4459.restore();
+  _0x2a4459.save();
+  _0x2a4459.beginPath();
+  _0x2a4459.arc(0, 0, _0x4c40fe, 0, Math.PI * 0.5, false);
+  _0x2a4459.lineTo(0, _0x516588);
+  _0x2a4459.lineTo(_0x46f3d5, _0x516588);
+  _0x2a4459.lineTo(_0x46f3d5, 0);
+  _0x2a4459.closePath();
+  _0x2a4459.fill();
+  _0x2a4459.restore();
+  _0x2a4459.restore();
 }
 a0_0x30eacf.prototype.lastWastedPopupT = 0;
 a0_0x30eacf.prototype.onPlayerWasted = function (_0xcd97cd) {
@@ -18649,35 +16019,14 @@ function a0_0x5dce36(_0x105c24) {
     }
   };
   this.drawPieSlice = function (_0x403a7c, _0x536f58, _0x338a54, _0x3c6516, _0x4744b7, _0x40852d, _0xa67d4f) {
-    var _0x48e0ea = "0|1|6|5|3|2|4".split("|");
-    var _0x18c001 = 0;
-    while (true) {
-      switch (_0x48e0ea[_0x18c001++]) {
-        case "0":
-          this._ctx.fillStyle = _0x40852d;
-          continue;
-        case "1":
-          this._ctx.beginPath();
-          continue;
-        case "2":
-          this._ctx.fill();
-          continue;
-        case "3":
-          this._ctx.closePath();
-          continue;
-        case "4":
-          if (_0xa67d4f > 0) {
-            this._ctx.stroke();
-          }
-          continue;
-        case "5":
-          this._ctx.arc(_0x403a7c, _0x536f58, _0x338a54 + _0xa67d4f, _0x3c6516, _0x4744b7);
-          continue;
-        case "6":
-          this._ctx.moveTo(_0x403a7c, _0x536f58);
-          continue;
-      }
-      break;
+    this._ctx.fillStyle = _0x40852d;
+    this._ctx.beginPath();
+    this._ctx.moveTo(_0x403a7c, _0x536f58);
+    this._ctx.arc(_0x403a7c, _0x536f58, _0x338a54 + _0xa67d4f, _0x3c6516, _0x4744b7);
+    this._ctx.closePath();
+    this._ctx.fill();
+    if (_0xa67d4f > 0) {
+      this._ctx.stroke();
     }
   };
   this.drawCircle = function (_0x21efc9, _0x50626c, _0x16354d, _0x5706fe) {
@@ -18832,35 +16181,15 @@ var a0_0x3baa8b = {
     }
   },
   newlyVis_createGameObjFromMsg: function (_0x4a7879, _0x1c2b6d) {
-    var _0x36712e = "0|3|5|1|4|6|2".split("|");
-    var _0x2457bb = 0;
-    while (true) {
-      switch (_0x36712e[_0x2457bb++]) {
-        case "0":
-          var _0x1d950e = _0x1c2b6d.oType;
-          continue;
-        case "1":
-          var _0x1f8125 = a0_0x3baa8b.createGameObjOfOType(_0x1d950e, _0x430702);
-          continue;
-        case "2":
-          return _0x1f8125;
-        case "3":
-          var _0x430702 = null;
-          continue;
-        case "4":
-          _0x1f8125.itemType = _0x4a7879;
-          continue;
-        case "5":
-          if (_0x1d950e == a0_0x2ec1c6) {
-            _0x430702 = _0x1c2b6d.animalType;
-          }
-          continue;
-        case "6":
-          _0x1f8125.worldUpd_readMsgNewlyVisible(_0x1c2b6d, _0x1d950e, _0x430702);
-          continue;
-      }
-      break;
+    var _0x1d950e = _0x1c2b6d.oType;
+    var _0x430702 = null;
+    if (_0x1d950e == a0_0x2ec1c6) {
+      _0x430702 = _0x1c2b6d.animalType;
     }
+    var _0x1f8125 = a0_0x3baa8b.createGameObjOfOType(_0x1d950e, _0x430702);
+    _0x1f8125.itemType = _0x4a7879;
+    _0x1f8125.worldUpd_readMsgNewlyVisible(_0x1c2b6d, _0x1d950e, _0x430702);
+    return _0x1f8125;
   },
   createGameObjOfOType: function (_0x42f6b0, _0x255799) {
     var _0x5376ba = this.getClassForGameObjType(_0x42f6b0, _0x255799);
@@ -19618,34 +16947,13 @@ a0_0x308e2d.prototype.load = function (_0x3c3028) {
           {
             var _0x29a7b3 = a0_0x308e2d.prototype.getAnimalInfo(_0x4fb002.itemName);
             if (_0x29a7b3) {
-              var _0x143e01 = "5|2|6|0|4|3|1".split("|");
-              var _0x49b7ac = 0;
-              while (true) {
-                switch (_0x143e01[_0x49b7ac++]) {
-                  case "0":
-                    _0x4fb002.animalSpecies = _0x29a7b3[1];
-                    continue;
-                  case "1":
-                    _0x32c5c9.shopItems.push(_0x4fb002);
-                    continue;
-                  case "2":
-                    _0x4fb002.oType = a0_0x2ec1c6;
-                    continue;
-                  case "3":
-                    _0x4fb002.skinImage = _0x29a7b3[3];
-                    continue;
-                  case "4":
-                    _0x4fb002.skinName = _0x29a7b3[2];
-                    continue;
-                  case "5":
-                    _0x4fb002.id = _0x4fb002.itemName;
-                    continue;
-                  case "6":
-                    _0x4fb002.animalType = _0x29a7b3[0];
-                    continue;
-                }
-                break;
-              }
+              _0x4fb002.id = _0x4fb002.itemName;
+              _0x4fb002.oType = a0_0x2ec1c6;
+              _0x4fb002.animalType = _0x29a7b3[0];
+              _0x4fb002.animalSpecies = _0x29a7b3[1];
+              _0x4fb002.skinName = _0x29a7b3[2];
+              _0x4fb002.skinImage = _0x29a7b3[3];
+              _0x32c5c9.shopItems.push(_0x4fb002);
             } else {}
           }
           break;
@@ -20124,37 +17432,14 @@ a0_0x308e2d.prototype.updateCoinsBalance = function () {
   var _0xe2a9f0 = Math.round(_0x4022bb.xp);
   var _0x4b3e9f = document.getElementById("coins");
   if (_0x4b3e9f) {
-    var _0x4adbf1 = "0|2|5|1|6|3|7|4".split("|");
-    var _0x906a43 = 0;
-    while (true) {
-      switch (_0x4adbf1[_0x906a43++]) {
-        case "0":
-          _0x4b3e9f.innerHTML = this.coinsFormat(a0_0x3c26ef());
-          continue;
-        case "1":
-          var _0xf220e1 = document.getElementById("userxp-star");
-          continue;
-        case "2":
-          var _0x4b84c6 = document.getElementById("userxp-barbar");
-          continue;
-        case "3":
-          _0xe2a9f0 = _0xe2a9f0 / _0x4022bb.xpNextLvl * 100;
-          continue;
-        case "4":
-          _0xf220e1.innerHTML = _0x4022bb.level;
-          continue;
-        case "5":
-          var _0x4eff0f = document.getElementById("userxp-val");
-          continue;
-        case "6":
-          _0x4eff0f.innerHTML = _0xe2a9f0 + " / " + _0x4022bb.xpNextLvl;
-          continue;
-        case "7":
-          _0x4b84c6.style.width = _0xe2a9f0 + "px";
-          continue;
-      }
-      break;
-    }
+    _0x4b3e9f.innerHTML = this.coinsFormat(a0_0x3c26ef());
+    var _0x4b84c6 = document.getElementById("userxp-barbar");
+    var _0x4eff0f = document.getElementById("userxp-val");
+    var _0xf220e1 = document.getElementById("userxp-star");
+    _0x4eff0f.innerHTML = _0xe2a9f0 + " / " + _0x4022bb.xpNextLvl;
+    _0xe2a9f0 = _0xe2a9f0 / _0x4022bb.xpNextLvl * 100;
+    _0x4b84c6.style.width = _0xe2a9f0 + "px";
+    _0xf220e1.innerHTML = _0x4022bb.level;
   }
   var _0x34807f = document.getElementById("coins2");
   if (_0x34807f) {
@@ -20295,38 +17580,21 @@ a0_0x308e2d.prototype.showShopButtons = function () {
   a0_0x2e6594();
 };
 a0_0x308e2d.prototype.createLogoutBtn = function (_0x438244) {
-  var _0x4cbf5a = "1|4|2|3|0".split("|");
-  var _0x2045f2 = 0;
-  while (true) {
-    switch (_0x4cbf5a[_0x2045f2++]) {
-      case "0":
-        _0x438244.append(_0x4cc35a);
-        continue;
-      case "1":
-        var _0x3084a0 = {
-          DFnXH: function (_0x55fea8) {
-            return _0x55fea8();
-          }
-        };
-        continue;
-      case "2":
-        _0x4cc35a.innerHTML = a0_0x3af9f5() ? "LOGOUT" : "LOGIN";
-        continue;
-      case "3":
-        _0x4cc35a.onclick = function () {
-          if (_0x3084a0.DFnXH(a0_0x3af9f5)) {
-            a0_0xfb3c77();
-          } else {
-            a0_0x48bdc4.showLoginScreen();
-          }
-        };
-        continue;
-      case "4":
-        var _0x4cc35a = a0_0x3a8d54("div", "divLogoutBtn", a0_0x3af9f5() ? "logout" : "login");
-        continue;
+  var _0x3084a0 = {
+    DFnXH: function (_0x55fea8) {
+      return _0x55fea8();
     }
-    break;
-  }
+  };
+  var _0x4cc35a = a0_0x3a8d54("div", "divLogoutBtn", a0_0x3af9f5() ? "logout" : "login");
+  _0x4cc35a.innerHTML = a0_0x3af9f5() ? "LOGOUT" : "LOGIN";
+  _0x4cc35a.onclick = function () {
+    if (_0x3084a0.DFnXH(a0_0x3af9f5)) {
+      a0_0xfb3c77();
+    } else {
+      a0_0x48bdc4.showLoginScreen();
+    }
+  };
+  _0x438244.append(_0x4cc35a);
 };
 a0_0x308e2d.prototype.createMyPurchasesTab = function (_0x36f60a, _0x5b3cd1, _0x30ab3e) {
   var _0x326301 = a0_0x3a8d54("li", "myPurchases", "title");
@@ -20494,37 +17762,20 @@ a0_0x308e2d.prototype.createMySettingsTab = function (_0x3a9950, _0x198ec4, _0x3
         _0x1838cc.setAttribute("width", "300px");
         _0x11765f.title = _0x11765f.innerHTML = "CLICK HERE TO BUY THIS ITEM";
       } else if (_0x266252.type == "clicktoview") {
-        var _0x1a94e1 = "3|1|2|0|4".split("|");
-        var _0x9d73ff = 0;
-        while (true) {
-          switch (_0x1a94e1[_0x9d73ff++]) {
-            case "0":
-              _0x11765f.setAttribute("data-visible", _0x266252.visible == true);
-              continue;
-            case "1":
-              _0x11765f.title = !_0x266252.visible ? "CLICK TO VIEW" : "CLICK TO HIDE";
-              continue;
-            case "2":
-              _0x11765f.setAttribute("data-value", _0x266252.value);
-              continue;
-            case "3":
-              _0x11765f.innerHTML = !_0x266252.visible ? "*******" : _0x266252.value;
-              continue;
-            case "4":
-              _0x11765f.onclick = function () {
-                var _0x55e8e4 = $(this).data("visible");
-                if (!_0x55e8e4) {
-                  $(this).html($(this).data("value"));
-                  $(this).data("visible", true);
-                } else {
-                  $(this).html("*******");
-                  $(this).data("visible", false);
-                }
-              };
-              continue;
+        _0x11765f.innerHTML = !_0x266252.visible ? "*******" : _0x266252.value;
+        _0x11765f.title = !_0x266252.visible ? "CLICK TO VIEW" : "CLICK TO HIDE";
+        _0x11765f.setAttribute("data-value", _0x266252.value);
+        _0x11765f.setAttribute("data-visible", _0x266252.visible == true);
+        _0x11765f.onclick = function () {
+          var _0x55e8e4 = $(this).data("visible");
+          if (!_0x55e8e4) {
+            $(this).html($(this).data("value"));
+            $(this).data("visible", true);
+          } else {
+            $(this).html("*******");
+            $(this).data("visible", false);
           }
-          break;
-        }
+        };
       } else if (_0x266252.type == "action") {
         _0x11765f.onclick = function () {
           a0_0x48bdc4.playerSettings_update($(this).data("handle"));
@@ -20631,37 +17882,18 @@ a0_0x308e2d.prototype.skinsInterface = function () {
     }
     var _0x3c42e3 = Math.ceil(_0x2e10af.length / _0x322635);
     for (i = 0; i < _0x2a5efb.length; i++) {
-      var _0x4047a8 = "3|4|5|1|0|2".split("|");
-      var _0x490a3b = 0;
-      while (true) {
-        switch (_0x4047a8[_0x490a3b++]) {
-          case "0":
-            _0xed348d.onclick = function () {
-              a0_0x48bdc4.item_filter = $(this).data("filter");
-              a0_0x48bdc4.selectedTab = $(this).data("tab");
-              a0_0x48bdc4.skinsInterface();
-              a0_0x48bdc4.setVisiblePage(a0_0x48bdc4.selectedTab, 0);
-              a0_0x48bdc4.showTab(a0_0x48bdc4.selectedTab);
-            };
-            continue;
-          case "1":
-            _0xed348d.innerHTML = _0x2a5efb[i];
-            continue;
-          case "2":
-            _0x397405.appendChild(_0xed348d);
-            continue;
-          case "3":
-            var _0xed348d = a0_0x3a8d54("span", undefined, "filter " + (this.item_filter == _0x2a5efb[i] ? "selected" : "") + " filter-" + _0x2a5efb[i]);
-            continue;
-          case "4":
-            _0xed348d.setAttribute("data-filter", _0x2a5efb[i]);
-            continue;
-          case "5":
-            _0xed348d.setAttribute("data-tab", _0x3bb8bd.name);
-            continue;
-        }
-        break;
-      }
+      var _0xed348d = a0_0x3a8d54("span", undefined, "filter " + (this.item_filter == _0x2a5efb[i] ? "selected" : "") + " filter-" + _0x2a5efb[i]);
+      _0xed348d.setAttribute("data-filter", _0x2a5efb[i]);
+      _0xed348d.setAttribute("data-tab", _0x3bb8bd.name);
+      _0xed348d.innerHTML = _0x2a5efb[i];
+      _0xed348d.onclick = function () {
+        a0_0x48bdc4.item_filter = $(this).data("filter");
+        a0_0x48bdc4.selectedTab = $(this).data("tab");
+        a0_0x48bdc4.skinsInterface();
+        a0_0x48bdc4.setVisiblePage(a0_0x48bdc4.selectedTab, 0);
+        a0_0x48bdc4.showTab(a0_0x48bdc4.selectedTab);
+      };
+      _0x397405.appendChild(_0xed348d);
     }
     _0x4f377c.onclick = function () {
       a0_0x48bdc4.scrollItems(this, true);
@@ -20680,33 +17912,16 @@ a0_0x308e2d.prototype.skinsInterface = function () {
     if (_0x3bb8bd.items.length > 0) {
       _0x19363b.append(_0x397405);
       if (_0x2e10af.length > 0) {
-        var _0x3bbc0e = "4|3|0|2|1".split("|");
-        var _0x5f55e9 = 0;
-        while (true) {
-          switch (_0x3bbc0e[_0x5f55e9++]) {
-            case "0":
-              _0x19363b.append(_0x56b277);
-              continue;
-            case "1":
-              _0x19363b.append(_0x8cfa57);
-              continue;
-            case "2":
-              _0x19363b.append(_0x4f377c);
-              continue;
-            case "3":
-              _0x19363b.append(_0x140b2a);
-              continue;
-            case "4":
-              for (i = 0; i < _0x2e10af.length; i++) {
-                var _0x532b67 = _0x2e10af[i];
-                if (_0x532b67.coinsPrice > 0) {
-                  _0x447f6d.appendChild(_0x532b67.generateHtml());
-                }
-              }
-              continue;
+        for (i = 0; i < _0x2e10af.length; i++) {
+          var _0x532b67 = _0x2e10af[i];
+          if (_0x532b67.coinsPrice > 0) {
+            _0x447f6d.appendChild(_0x532b67.generateHtml());
           }
-          break;
         }
+        _0x19363b.append(_0x140b2a);
+        _0x19363b.append(_0x56b277);
+        _0x19363b.append(_0x4f377c);
+        _0x19363b.append(_0x8cfa57);
       } else {
         var _0x42373a = a0_0x477982("div", "nopurchases");
         _0x42373a.innerHTML = "No items to show with this filter!";
@@ -20903,103 +18118,36 @@ a0_0x308e2d.prototype.showProp = function (_0x2afe75) {
 };
 a0_0x308e2d.prototype.propAnimal = null;
 a0_0x308e2d.prototype.updatePropsForAnimal = function () {
-  var _0x3afe3c = "11|14|20|21|25|23|22|10|26|17|2|27|4|13|29|5|0|19|15|3|16|1|7|28|9|18|12|6|24|8".split("|");
-  var _0x5535cb = 0;
-  while (true) {
-    switch (_0x3afe3c[_0x5535cb++]) {
-      case "0":
-        var _0xefe40d = "/props/" + _0x1555ef + "/hats/" + this.props.hatsColor + ".png";
-        continue;
-      case "1":
-        _0x246f93.style.backgroundImage = "url(" + _0x169332 + ")";
-        continue;
-      case "2":
-        var _0x564e79 = a0_0x477982("", "propimg");
-        continue;
-      case "3":
-        console.log(_0x5c3856);
-        continue;
-      case "4":
-        var _0x2f0128 = document.getElementById("propAnimal");
-        continue;
-      case "5":
-        var _0x5c3856 = "/props/" + _0x1555ef + "/beards/" + this.props["beardsColor"] + ".png";
-        continue;
-      case "6":
-        _0x2f0128.appendChild(_0x564e79);
-        continue;
-      case "7":
-        _0x1c41b3.style.backgroundImage = "url(" + _0xefe40d + ")";
-        continue;
-      case "8":
-        _0x2f0128.appendChild(_0x1c41b3);
-        continue;
-      case "9":
-        _0xe52457.style.backgroundImage = "url(" + _0x489be7 + ")";
-        continue;
-      case "10":
-        var _0x246f93 = a0_0x477982("", "propimg");
-        continue;
-      case "11":
-        console.log(this.props);
-        continue;
-      case "12":
-        _0x2f0128.appendChild(_0x246f93);
-        continue;
-      case "13":
-        _0x2f0128.innerHTML = "";
-        continue;
-      case "14":
-        var _0x1555ef = a0_0x4c857e;
-        continue;
-      case "15":
-        var _0x489be7 = "/props/" + _0x1555ef + "/glasses/" + this.props.glassesColor + ".png";
-        continue;
-      case "16":
-        _0x52e661.style.backgroundImage = "url(" + _0x5c3856 + ")";
-        continue;
-      case "17":
-        var _0x1c41b3 = a0_0x477982("", "propimg");
-        continue;
-      case "18":
-        _0x2f0128.appendChild(_0x52e661);
-        continue;
-      case "19":
-        var _0x309601 = "/props/" + _0x1555ef + "/scarfs/" + this.props.scarfsColor + ".png";
-        continue;
-      case "20":
-        var _0x134394 = a0_0x48bdb7.createGameObjOfOType(a0_0x2ec1c6, _0x1555ef);
-        continue;
-      case "21":
-        _0x134394.animalType = _0x1555ef;
-        continue;
-      case "22":
-        _0x134394.animalPremiumSkin = 0;
-        continue;
-      case "23":
-        _0x134394.animalSubSpecies = 0;
-        continue;
-      case "24":
-        _0x2f0128.appendChild(_0xe52457);
-        continue;
-      case "25":
-        _0x134394.animalSpecies = 0;
-        continue;
-      case "26":
-        var _0x52e661 = a0_0x477982("", "propimg");
-        continue;
-      case "27":
-        var _0xe52457 = a0_0x477982("", "propimg");
-        continue;
-      case "28":
-        _0x564e79.style.backgroundImage = "url(" + _0x309601 + ")";
-        continue;
-      case "29":
-        var _0x169332 = "skins/" + _0x134394.animalInfo().skinName + ".png";
-        continue;
-    }
-    break;
-  }
+  console.log(this.props);
+  var _0x1555ef = a0_0x4c857e;
+  var _0x134394 = a0_0x48bdb7.createGameObjOfOType(a0_0x2ec1c6, _0x1555ef);
+  _0x134394.animalType = _0x1555ef;
+  _0x134394.animalSpecies = 0;
+  _0x134394.animalSubSpecies = 0;
+  _0x134394.animalPremiumSkin = 0;
+  var _0x246f93 = a0_0x477982("", "propimg");
+  var _0x52e661 = a0_0x477982("", "propimg");
+  var _0x1c41b3 = a0_0x477982("", "propimg");
+  var _0x564e79 = a0_0x477982("", "propimg");
+  var _0xe52457 = a0_0x477982("", "propimg");
+  var _0x2f0128 = document.getElementById("propAnimal");
+  _0x2f0128.innerHTML = "";
+  var _0x169332 = "skins/" + _0x134394.animalInfo().skinName + ".png";
+  var _0x5c3856 = "/props/" + _0x1555ef + "/beards/" + this.props["beardsColor"] + ".png";
+  var _0xefe40d = "/props/" + _0x1555ef + "/hats/" + this.props.hatsColor + ".png";
+  var _0x309601 = "/props/" + _0x1555ef + "/scarfs/" + this.props.scarfsColor + ".png";
+  var _0x489be7 = "/props/" + _0x1555ef + "/glasses/" + this.props.glassesColor + ".png";
+  console.log(_0x5c3856);
+  _0x52e661.style.backgroundImage = "url(" + _0x5c3856 + ")";
+  _0x246f93.style.backgroundImage = "url(" + _0x169332 + ")";
+  _0x1c41b3.style.backgroundImage = "url(" + _0xefe40d + ")";
+  _0x564e79.style.backgroundImage = "url(" + _0x309601 + ")";
+  _0xe52457.style.backgroundImage = "url(" + _0x489be7 + ")";
+  _0x2f0128.appendChild(_0x52e661);
+  _0x2f0128.appendChild(_0x246f93);
+  _0x2f0128.appendChild(_0x564e79);
+  _0x2f0128.appendChild(_0xe52457);
+  _0x2f0128.appendChild(_0x1c41b3);
 };
 a0_0x308e2d.prototype.getPropColorNum = function (_0x5bfdc0) {
   switch (_0x5bfdc0) {
@@ -21199,37 +18347,20 @@ a0_0x308e2d.prototype.skinsInterface2 = function () {
 };
 a0_0x308e2d.prototype.curTabPage = 0;
 a0_0x308e2d.prototype.setVisiblePage = function (_0x220ccd, _0x1cef62) {
-  var _0x32e9f2 = "1|3|4|0|2".split("|");
-  var _0x2e7fdc = 0;
-  while (true) {
-    switch (_0x32e9f2[_0x2e7fdc++]) {
-      case "0":
-        var _0x49fcdc = document.getElementById(_0x508f4a);
-        continue;
-      case "1":
-        var _0x5f5503 = document.getElementById("pages-" + _0x220ccd);
-        continue;
-      case "2":
-        if (_0x49fcdc) {
-          var _0x51f2ec = _0x49fcdc.getAttribute("data-pages");
-          _0x49fcdc.setAttribute("data-curPage", _0x1cef62);
-          this.curTabPage = _0x1cef62;
-          _0x5f5503.innerHTML = "Page: " + (_0x1cef62 + 1) + " of " + _0x51f2ec;
-          var _0x32cc1c = _0x1cef62 * -528;
-          _0x49fcdc.style.left = _0x32cc1c + "px";
-          _0x49fcdc.style.webkitAnimation = "";
-        }
-        continue;
-      case "3":
-        if (!_0x5f5503) {
-          return;
-        }
-        continue;
-      case "4":
-        var _0x508f4a = "content-items-" + _0x220ccd;
-        continue;
-    }
-    break;
+  var _0x5f5503 = document.getElementById("pages-" + _0x220ccd);
+  if (!_0x5f5503) {
+    return;
+  }
+  var _0x508f4a = "content-items-" + _0x220ccd;
+  var _0x49fcdc = document.getElementById(_0x508f4a);
+  if (_0x49fcdc) {
+    var _0x51f2ec = _0x49fcdc.getAttribute("data-pages");
+    _0x49fcdc.setAttribute("data-curPage", _0x1cef62);
+    this.curTabPage = _0x1cef62;
+    _0x5f5503.innerHTML = "Page: " + (_0x1cef62 + 1) + " of " + _0x51f2ec;
+    var _0x32cc1c = _0x1cef62 * -528;
+    _0x49fcdc.style.left = _0x32cc1c + "px";
+    _0x49fcdc.style.webkitAnimation = "";
   }
 };
 a0_0x308e2d.prototype.scrollItems = function (_0x790fb1, _0x3badfd) {
@@ -21310,52 +18441,23 @@ a0_0x308e2d.prototype.playerSettings_update = function (_0x20b0d9) {
   a0_0x48bdc4.blockOverlay();
   a0_0x3124bf(_0x20b0d9, function (_0x38a4ae, _0x203315) {
     if (_0x38a4ae) {
-      var _0xf23da4 = "0|9|4|5|3|10|2|8|6|7|1".split("|");
-      var _0x4d6465 = 0;
-      while (true) {
-        switch (_0xf23da4[_0x4d6465++]) {
-          case "0":
-            a0_0x61a1dc("Settings updated successfully!", "success", 5);
-            continue;
-          case "1":
-            a0_0x3d5ac2();
-            continue;
-          case "2":
-            _0x17201f.writeUInt8(a0_0x4d3a5b ? 1 : 0);
-            continue;
-          case "3":
-            var _0x17201f = new a0_0x6af19e(_0x52db7f);
-            continue;
-          case "4":
-            _0x52db7f += 1;
-            continue;
-          case "5":
-            if (a0_0x4d3a5b) {
-              _0x52db7f += a0_0x5d6d90(a0_0x1a506c).length + 2;
-              _0x52db7f += a0_0x5d6d90(a0_0x262084).length + 2;
-            }
-            continue;
-          case "6":
-            a0_0x45360f(_0x17201f);
-            continue;
-          case "7":
-            a0_0x53f874(true);
-            continue;
-          case "8":
-            if (a0_0x4d3a5b) {
-              _0x17201f.writeString(a0_0x1a506c);
-              _0x17201f.writeString(a0_0x262084);
-            }
-            continue;
-          case "9":
-            var _0x52db7f = 1;
-            continue;
-          case "10":
-            _0x17201f.writeUInt8(71);
-            continue;
-        }
-        break;
+      a0_0x61a1dc("Settings updated successfully!", "success", 5);
+      var _0x52db7f = 1;
+      _0x52db7f += 1;
+      if (a0_0x4d3a5b) {
+        _0x52db7f += a0_0x5d6d90(a0_0x1a506c).length + 2;
+        _0x52db7f += a0_0x5d6d90(a0_0x262084).length + 2;
       }
+      var _0x17201f = new a0_0x6af19e(_0x52db7f);
+      _0x17201f.writeUInt8(71);
+      _0x17201f.writeUInt8(a0_0x4d3a5b ? 1 : 0);
+      if (a0_0x4d3a5b) {
+        _0x17201f.writeString(a0_0x1a506c);
+        _0x17201f.writeString(a0_0x262084);
+      }
+      a0_0x45360f(_0x17201f);
+      a0_0x53f874(true);
+      a0_0x3d5ac2();
     } else {
       switch (_0x203315) {
         case "alreadyowned":
@@ -21397,37 +18499,14 @@ function a0_0x2f845b(_0x16cfb3) {
   a0_0x5cb2e8();
 }
 function a0_0x337ecb(_0x55dd9c) {
-  var _0x51dd11 = "1|5|2|0|3|7|6|4".split("|");
-  var _0x19f780 = 0;
-  while (true) {
-    switch (_0x51dd11[_0x19f780++]) {
-      case "0":
-        console.log(_0x1fa488);
-        continue;
-      case "1":
-        var _0x1fa488 = a0_0x3a8d54("input", "txtCopy");
-        continue;
-      case "2":
-        _0x1fa488.setAttribute("value", _0x55dd9c);
-        continue;
-      case "3":
-        _0x1fa488.select();
-        continue;
-      case "4":
-        alert("Copied the text: " + _0x1fa488.value);
-        continue;
-      case "5":
-        _0x1fa488.setAttribute("type", "text");
-        continue;
-      case "6":
-        document.execCommand("copy");
-        continue;
-      case "7":
-        _0x1fa488.setSelectionRange(0, 99999);
-        continue;
-    }
-    break;
-  }
+  var _0x1fa488 = a0_0x3a8d54("input", "txtCopy");
+  _0x1fa488.setAttribute("type", "text");
+  _0x1fa488.setAttribute("value", _0x55dd9c);
+  console.log(_0x1fa488);
+  _0x1fa488.select();
+  _0x1fa488.setSelectionRange(0, 99999);
+  document.execCommand("copy");
+  alert("Copied the text: " + _0x1fa488.value);
 }
 var a0_0x3af73 = a0_0x14716f;
 var a0_0x36c9c8 = a0_0x557ab3;
@@ -21483,34 +18562,13 @@ a0_0x14716f.prototype.generateHtml = function (_0x3cf7b5) {
   _0x422089.appendChild(_0x4adf0e);
   _0x422089.appendChild(_0x38f184);
   if (this.saleType == 2) {
-    var _0x500576 = "1|6|4|2|0|3|5".split("|");
-    var _0x5f1939 = 0;
-    while (true) {
-      switch (_0x500576[_0x5f1939++]) {
-        case "0":
-          _0x5b24aa.innerHTML = this.coinsPrice;
-          continue;
-        case "1":
-          var _0x2d84a4 = new Image();
-          continue;
-        case "2":
-          var _0x5b24aa = a0_0x3a8d54("span", "", "buycoin-price");
-          continue;
-        case "3":
-          _0x4f1e4f.appendChild(_0x2d84a4);
-          continue;
-        case "4":
-          _0x2d84a4.src = "shop/mopecoin.png";
-          continue;
-        case "5":
-          _0x4f1e4f.appendChild(_0x5b24aa);
-          continue;
-        case "6":
-          _0x2d84a4.className = "buycoin-img";
-          continue;
-      }
-      break;
-    }
+    var _0x2d84a4 = new Image();
+    _0x2d84a4.className = "buycoin-img";
+    _0x2d84a4.src = "shop/mopecoin.png";
+    var _0x5b24aa = a0_0x3a8d54("span", "", "buycoin-price");
+    _0x5b24aa.innerHTML = this.coinsPrice;
+    _0x4f1e4f.appendChild(_0x2d84a4);
+    _0x4f1e4f.appendChild(_0x5b24aa);
   }
   if (this.coinsPrice > 0) {
     _0x422089.appendChild(_0x4f1e4f);
@@ -21636,28 +18694,11 @@ a0_0x3bf043.prototype.setTimer = function (_0x4d0ad4) {
     _0x46443b = Number(_0x4d0ad4) ? 30 : _0x46443b;
   }
   if (this.timerTxt == null) {
-    var _0x9f1556 = "0|1|4|2|3".split("|");
-    var _0x113c78 = 0;
-    while (true) {
-      switch (_0x9f1556[_0x113c78++]) {
-        case "0":
-          this.timerTxt = new a0_0x605237(_0x46443b, "#FFFFFF");
-          continue;
-        case "1":
-          this.timerTxt.strokeW = 2;
-          continue;
-        case "2":
-          this.timerTxt.renderScale = 5;
-          continue;
-        case "3":
-          this.timerTxt.setText(_0x16ad0c);
-          continue;
-        case "4":
-          this.timerTxt.multiLine = true;
-          continue;
-      }
-      break;
-    }
+    this.timerTxt = new a0_0x605237(_0x46443b, "#FFFFFF");
+    this.timerTxt.strokeW = 2;
+    this.timerTxt.multiLine = true;
+    this.timerTxt.renderScale = 5;
+    this.timerTxt.setText(_0x16ad0c);
   } else {
     this.timerTxt.setFontSize(_0x46443b);
     this.timerTxt.setText(_0x16ad0c);
@@ -21667,28 +18708,11 @@ a0_0x3bf043.prototype.playerFontSize = 10;
 a0_0x3bf043.prototype.setP1 = function (_0x54e4fb) {
   var _0x599c11 = "" + _0x54e4fb;
   if (null == this.p1Name) {
-    var _0x181e8c = "1|3|4|0|2".split("|");
-    var _0x50c44f = 0;
-    while (true) {
-      switch (_0x181e8c[_0x50c44f++]) {
-        case "0":
-          this.p1Name.renderScale = 2;
-          continue;
-        case "1":
-          this.p1Name = new a0_0x605237(this.playerFontSize, "cyan");
-          continue;
-        case "2":
-          this.p1Name.setText(_0x599c11);
-          continue;
-        case "3":
-          this.p1Name.strokeW = 2;
-          continue;
-        case "4":
-          this.p1Name.multiLine = true;
-          continue;
-      }
-      break;
-    }
+    this.p1Name = new a0_0x605237(this.playerFontSize, "cyan");
+    this.p1Name.strokeW = 2;
+    this.p1Name.multiLine = true;
+    this.p1Name.renderScale = 2;
+    this.p1Name.setText(_0x599c11);
   } else {
     this.p1Name.setFontSize(this.playerFontSize);
     this.p1Name.setText(_0x599c11);
@@ -21697,28 +18721,11 @@ a0_0x3bf043.prototype.setP1 = function (_0x54e4fb) {
 a0_0x3bf043.prototype.setP2 = function (_0x3ee76b) {
   var _0x2033c7 = "" + _0x3ee76b;
   if (null == this.p2Name) {
-    var _0x23a4f4 = "3|2|1|0|4".split("|");
-    var _0x3f424e = 0;
-    while (true) {
-      switch (_0x23a4f4[_0x3f424e++]) {
-        case "0":
-          this.p2Name.renderScale = 2;
-          continue;
-        case "1":
-          this.p2Name.multiLine = true;
-          continue;
-        case "2":
-          this.p2Name.strokeW = 2;
-          continue;
-        case "3":
-          this.p2Name = new a0_0x605237(this.playerFontSize, "yellow");
-          continue;
-        case "4":
-          this.p2Name.setText(_0x2033c7);
-          continue;
-      }
-      break;
-    }
+    this.p2Name = new a0_0x605237(this.playerFontSize, "yellow");
+    this.p2Name.strokeW = 2;
+    this.p2Name.multiLine = true;
+    this.p2Name.renderScale = 2;
+    this.p2Name.setText(_0x2033c7);
   } else {
     this.p2Name.setFontSize(this.playerFontSize);
     this.p2Name.setText(_0x2033c7);
@@ -21745,40 +18752,15 @@ a0_0x3bf043.prototype.customDraw = function (_0x27747c) {
   a0_0x25f5e3.save();
   a0_0x25f5e3.rotate(Math.PI * -0.5);
   if ((!this.player1DarkTheme || a0_0x1eed3c != this.p1ID) && (!this.player2DarkTheme || !(a0_0x1eed3c == this.p2ID))) {
-    var _0x2fa402 = "5|3|8|0|2|7|6|4|1".split("|");
-    var _0x1ada90 = 0;
-    while (true) {
-      switch (_0x2fa402[_0x1ada90++]) {
-        case "0":
-          a0_0x25f5e3.arc(0, 0, this.rad + 2, 0, Math.PI * 2, false);
-          continue;
-        case "1":
-          a0_0x25f5e3.restore();
-          continue;
-        case "2":
-          a0_0x25f5e3.arc(0, 0, this.rad, 0, Math.PI * 2, true);
-          continue;
-        case "3":
-          a0_0x25f5e3.globalAlpha = 0.3000000000001819;
-          continue;
-        case "4":
-          a0_0x25f5e3.fill();
-          continue;
-        case "5":
-          a0_0x25f5e3.save();
-          continue;
-        case "6":
-          a0_0x25f5e3.closePath();
-          continue;
-        case "7":
-          a0_0x25f5e3.fillStyle = "#32ff00";
-          continue;
-        case "8":
-          a0_0x25f5e3.beginPath();
-          continue;
-      }
-      break;
-    }
+    a0_0x25f5e3.save();
+    a0_0x25f5e3.globalAlpha = 0.3000000000001819;
+    a0_0x25f5e3.beginPath();
+    a0_0x25f5e3.arc(0, 0, this.rad + 2, 0, Math.PI * 2, false);
+    a0_0x25f5e3.arc(0, 0, this.rad, 0, Math.PI * 2, true);
+    a0_0x25f5e3.fillStyle = "#32ff00";
+    a0_0x25f5e3.closePath();
+    a0_0x25f5e3.fill();
+    a0_0x25f5e3.restore();
   }
   a0_0x25f5e3.save();
   a0_0x25f5e3.globalAlpha = 0.09499999999934516;
@@ -21944,64 +18926,23 @@ a0_0x3bf043.prototype.resetArena = false;
 a0_0x3bf043.prototype.player1DarkTheme = false;
 a0_0x3bf043.prototype.player2DarkTheme = false;
 a0_0x3bf043.prototype.readCustomData_onNewlyVisible = function (_0x2714cd) {
-  var _0x2b698c = "1|0|9|7|10|5|16|3|15|2|12|6|4|8|11|14|13".split("|");
-  var _0x250478 = 0;
-  while (true) {
-    switch (_0x2b698c[_0x250478++]) {
-      case "0":
-        this.p1ID = _0x2714cd.readUInt32();
-        continue;
-      case "1":
-        a0_0x3bf043.superClass.prototype.readCustomData_onNewlyVisible.call(this, _0x2714cd);
-        continue;
-      case "2":
-        this.fightNumber = _0x2714cd.readUInt16();
-        continue;
-      case "3":
-        this.p1Wins = _0x2714cd.readUInt8();
-        continue;
-      case "4":
-        this.oArenaRad = this.arenaRad;
-        continue;
-      case "5":
-        this.arenaModeType = _0x2714cd.readUInt8();
-        continue;
-      case "6":
-        var _0x3f71bb = _0x2714cd.readUInt16() / 100;
-        continue;
-      case "7":
-        this.p1 = _0x2714cd.readString();
-        continue;
-      case "8":
-        this.nArenaRad = _0x3f71bb;
-        continue;
-      case "9":
-        this.p2ID = _0x2714cd.readUInt32();
-        continue;
-      case "10":
-        this.p2 = _0x2714cd.readString();
-        continue;
-      case "11":
-        this.setNames();
-        continue;
-      case "12":
-        this.arenaState = _0x2714cd.readUInt8();
-        continue;
-      case "13":
-        this.canDash = _0x2714cd.readUInt8() == 1;
-        continue;
-      case "14":
-        this.canPush = _0x2714cd.readUInt8() == 1;
-        continue;
-      case "15":
-        this.p2Wins = _0x2714cd.readUInt8();
-        continue;
-      case "16":
-        this.isCpuVsPlayer = this.arenaModeType == 1;
-        continue;
-    }
-    break;
-  }
+  a0_0x3bf043.superClass.prototype.readCustomData_onNewlyVisible.call(this, _0x2714cd);
+  this.p1ID = _0x2714cd.readUInt32();
+  this.p2ID = _0x2714cd.readUInt32();
+  this.p1 = _0x2714cd.readString();
+  this.p2 = _0x2714cd.readString();
+  this.arenaModeType = _0x2714cd.readUInt8();
+  this.isCpuVsPlayer = this.arenaModeType == 1;
+  this.p1Wins = _0x2714cd.readUInt8();
+  this.p2Wins = _0x2714cd.readUInt8();
+  this.fightNumber = _0x2714cd.readUInt16();
+  this.arenaState = _0x2714cd.readUInt8();
+  var _0x3f71bb = _0x2714cd.readUInt16() / 100;
+  this.oArenaRad = this.arenaRad;
+  this.nArenaRad = _0x3f71bb;
+  this.setNames();
+  this.canPush = _0x2714cd.readUInt8() == 1;
+  this.canDash = _0x2714cd.readUInt8() == 1;
 };
 a0_0x3bf043.prototype.readCustomData_onUpdate = function (_0xa7e44e) {
   a0_0x3bf043.superClass.prototype.readCustomData_onUpdate.call(this, _0xa7e44e);
@@ -22103,61 +19044,34 @@ a0_0x3bf043.prototype.displayEndScreen = function () {
 a0_0x3bf043.prototype.challenger = null;
 a0_0x3bf043.prototype.opponent = null;
 a0_0x3bf043.prototype.setNames = function () {
-  var _0x4516c4 = "6|4|2|5|8|3|7|0|1|9".split("|");
-  var _0x5187ca = 0;
-  while (true) {
-    switch (_0x4516c4[_0x5187ca++]) {
-      case "0":
-        var _0x18396d = "\nbites: " + this.p1Bites;
-        continue;
-      case "1":
-        var _0xf0a3d7 = "\nbites: " + this.p2Bites;
-        continue;
-      case "2":
-        var _0x261efb = "" + this.p2;
-        continue;
-      case "3":
-        var _0x586247 = "\n(" + _0x48710f + ": " + this.p1Wins + ")";
-        continue;
-      case "4":
-        if (_0x4bb56d.length == 0) {
-          _0x4bb56d = "mope.io";
-        }
-        continue;
-      case "5":
-        if (_0x261efb.length == 0) {
-          _0x261efb = "mope.io";
-        }
-        continue;
-      case "6":
-        var _0x4bb56d = "" + this.p1;
-        continue;
-      case "7":
-        var _0x559e4f = "\n(" + _0x48710f + ": " + this.p2Wins + ")";
-        continue;
-      case "8":
-        var _0x48710f = this.isCpuVsPlayer ? "level" : "wins";
-        continue;
-      case "9":
-        if (this.arenaState < 3) {
-          this.challenger = _0x4bb56d + _0x586247;
-          this.opponent = _0x261efb + _0x559e4f;
-          this.setP1(_0x4bb56d + _0x586247 + _0x18396d);
-          this.setP2(_0x261efb + _0x559e4f + _0xf0a3d7);
-        } else if (this.arenaState == 3) {
-          if (this.winner == 1) {
-            this.winnerName = _0x4bb56d;
-            this.setP1(_0x4bb56d + _0x586247 + _0x18396d);
-            this.p2Name = null;
-          } else if (this.winner == 2) {
-            this.winnerName = _0x261efb;
-            this.setP2(_0x261efb + _0x559e4f + _0xf0a3d7);
-            this.p1Name = null;
-          }
-        }
-        continue;
+  var _0x4bb56d = "" + this.p1;
+  if (_0x4bb56d.length == 0) {
+    _0x4bb56d = "mope.io";
+  }
+  var _0x261efb = "" + this.p2;
+  if (_0x261efb.length == 0) {
+    _0x261efb = "mope.io";
+  }
+  var _0x48710f = this.isCpuVsPlayer ? "level" : "wins";
+  var _0x586247 = "\n(" + _0x48710f + ": " + this.p1Wins + ")";
+  var _0x559e4f = "\n(" + _0x48710f + ": " + this.p2Wins + ")";
+  var _0x18396d = "\nbites: " + this.p1Bites;
+  var _0xf0a3d7 = "\nbites: " + this.p2Bites;
+  if (this.arenaState < 3) {
+    this.challenger = _0x4bb56d + _0x586247;
+    this.opponent = _0x261efb + _0x559e4f;
+    this.setP1(_0x4bb56d + _0x586247 + _0x18396d);
+    this.setP2(_0x261efb + _0x559e4f + _0xf0a3d7);
+  } else if (this.arenaState == 3) {
+    if (this.winner == 1) {
+      this.winnerName = _0x4bb56d;
+      this.setP1(_0x4bb56d + _0x586247 + _0x18396d);
+      this.p2Name = null;
+    } else if (this.winner == 2) {
+      this.winnerName = _0x261efb;
+      this.setP2(_0x261efb + _0x559e4f + _0xf0a3d7);
+      this.p1Name = null;
     }
-    break;
   }
 };
 a0_0x3bf043.prototype.updateTimer = function () {
@@ -22289,31 +19203,12 @@ a0_0x5c6e7e.prototype.drawWhenUnderwater = function () {
   a0_0x25f5e3.fill();
   var _0x4e531d = this.getSkinImageObj("skins/" + this.getSkinName() + "-crown.png");
   if (_0x4e531d) {
-    var _0xf5503f = "0|1|4|5|2|3".split("|");
-    var _0x15dc89 = 0;
-    while (true) {
-      switch (_0xf5503f[_0x15dc89++]) {
-        case "0":
-          var _0x3fefd6 = 500 / 340;
-          continue;
-        case "1":
-          a0_0x25f5e3.save();
-          continue;
-        case "2":
-          a0_0x25f5e3.drawImage(_0x4e531d, -_0x3eda68 * _0x3fefd6, (-_0x3eda68 + _0x3eda68 * 0.3999999999996362) * _0x3fefd6, _0x3eda68 * 2 * _0x3fefd6, _0x3eda68 * 2 * _0x3fefd6);
-          continue;
-        case "3":
-          a0_0x25f5e3.restore();
-          continue;
-        case "4":
-          a0_0x25f5e3.globalAlpha = 0.3999999999996362;
-          continue;
-        case "5":
-          var _0x3eda68 = this.rad;
-          continue;
-      }
-      break;
-    }
+    var _0x3fefd6 = 500 / 340;
+    a0_0x25f5e3.save();
+    a0_0x25f5e3.globalAlpha = 0.3999999999996362;
+    var _0x3eda68 = this.rad;
+    a0_0x25f5e3.drawImage(_0x4e531d, -_0x3eda68 * _0x3fefd6, (-_0x3eda68 + _0x3eda68 * 0.3999999999996362) * _0x3fefd6, _0x3eda68 * 2 * _0x3fefd6, _0x3eda68 * 2 * _0x3fefd6);
+    a0_0x25f5e3.restore();
   }
 };
 function a0_0x5c6e7e() {
@@ -22552,30 +19447,12 @@ a0_0xf897c2.prototype.getSkinName = function () {
   return "land/dinomonster/" + this.animalSpecies + "/dinomonster1";
 };
 a0_0xf897c2.prototype.getAbilityInfo = function (_0x5732a6) {
-  var _0x3e4b78 = "1|3|5|4|0|2".split("|");
-  var _0x54ea5a = 0;
-  while (true) {
-    switch (_0x3e4b78[_0x54ea5a++]) {
-      case "0":
-        _0x271fc2.mopeSeasonID = this.mopeSeasonID;
-        continue;
-      case "1":
-        var _0x271fc2 = {};
-        continue;
-      case "2":
-        return _0x271fc2;
-      case "3":
-        _0x271fc2.abilName = "Knock in Air";
-        continue;
-      case "4":
-        _0x271fc2.skinThemeID = this.skinThemeID;
-        continue;
-      case "5":
-        _0x271fc2.abilImg = "skins/land/dinomonster/" + this.animalSpecies + "/dinomonster.png";
-        continue;
-    }
-    break;
-  }
+  var _0x271fc2 = {};
+  _0x271fc2.abilName = "Knock in Air";
+  _0x271fc2.abilImg = "skins/land/dinomonster/" + this.animalSpecies + "/dinomonster.png";
+  _0x271fc2.skinThemeID = this.skinThemeID;
+  _0x271fc2.mopeSeasonID = this.mopeSeasonID;
+  return _0x271fc2;
 };
 a0_0xf897c2.prototype.drawSkinCustomization = function () {
   var _0x3c2252 = "skins/land/dinomonster/" + this.animalSpecies + "/dinomonster";
@@ -22763,83 +19640,33 @@ a0_0x5da62b.prototype.drawSkinCustomization = function () {
       var _0x1ae8ae = !(a0_0x771387 == 2) && !a0_0x3df6f5 ? a0_0x3869a5(_0x1a2058, 0.5, 0.2999999999992724, 2) : this.birdNoAnimationFlyWingAngle;
       var _0x11189e = this.getSkinImageObj(this.getWing("macaw", 1, true));
       if (_0x11189e) {
-        var _0x53a02d = "3|8|1|6|2|4|0|7|5".split("|");
-        var _0x371656 = 0;
-        while (true) {
-          switch (_0x53a02d[_0x371656++]) {
-            case "0":
-              var _0x4dd098 = 0.1999999999998181;
-              var _0x5d8295 = 1.6999999999999886;
-              continue;
-            case "1":
-              var _0x24cfb7 = this.rad * 0.8000000000001819;
-              continue;
-            case "2":
-              var _0x146b74 = 0;
-              var _0x4bf5d3 = this.rad;
-              continue;
-            case "3":
-              a0_0x25f5e3.save();
-              continue;
-            case "4":
-              var _0x43b63e = _0x24cfb7 * 2 * 0.6200000000008004;
-              var _0x47ecdd = _0x24cfb7 * 2.5;
-              continue;
-            case "5":
-              a0_0x25f5e3.restore();
-              continue;
-            case "6":
-              a0_0x25f5e3.rotate(a0_0x1646c4(45) + _0x44f7da);
-              continue;
-            case "7":
-              a0_0x25f5e3.drawImage(_0x11189e, _0x146b74 + _0x43b63e * -_0x4dd098, _0x4bf5d3 + _0x47ecdd * -_0x5d8295, _0x43b63e, _0x47ecdd);
-              continue;
-            case "8":
-              var _0x44f7da = -(-0.2000000000007276 + _0x1ae8ae) * a0_0x1646c4(90);
-              continue;
-          }
-          break;
-        }
+        a0_0x25f5e3.save();
+        var _0x44f7da = -(-0.2000000000007276 + _0x1ae8ae) * a0_0x1646c4(90);
+        var _0x24cfb7 = this.rad * 0.8000000000001819;
+        a0_0x25f5e3.rotate(a0_0x1646c4(45) + _0x44f7da);
+        var _0x146b74 = 0;
+        var _0x4bf5d3 = this.rad;
+        var _0x43b63e = _0x24cfb7 * 2 * 0.6200000000008004;
+        var _0x47ecdd = _0x24cfb7 * 2.5;
+        var _0x4dd098 = 0.1999999999998181;
+        var _0x5d8295 = 1.6999999999999886;
+        a0_0x25f5e3.drawImage(_0x11189e, _0x146b74 + _0x43b63e * -_0x4dd098, _0x4bf5d3 + _0x47ecdd * -_0x5d8295, _0x43b63e, _0x47ecdd);
+        a0_0x25f5e3.restore();
       }
       var _0x11189e = this.getSkinImageObj(this.getWing("macaw", 2, true));
       if (_0x11189e) {
-        var _0x2bacf5 = "6|5|4|7|0|3|8|1|2".split("|");
-        var _0x279b43 = 0;
-        while (true) {
-          switch (_0x2bacf5[_0x279b43++]) {
-            case "0":
-              var _0x146b74 = 0;
-              var _0x4bf5d3 = this.rad;
-              continue;
-            case "1":
-              a0_0x25f5e3.drawImage(_0x11189e, _0x146b74 + _0x43b63e * -_0x4dd098, _0x4bf5d3 + _0x47ecdd * -_0x5d8295, _0x43b63e, _0x47ecdd);
-              continue;
-            case "2":
-              a0_0x25f5e3.restore();
-              continue;
-            case "3":
-              var _0x43b63e = _0x24cfb7 * 2 * 0.6199999999998909;
-              var _0x47ecdd = _0x24cfb7 * 2.5;
-              continue;
-            case "4":
-              var _0x24cfb7 = this.rad * 0.8000000000001819;
-              continue;
-            case "5":
-              var _0x44f7da = -(-0.20000000000004547 + _0x1ae8ae) * a0_0x1646c4(-90);
-              continue;
-            case "6":
-              a0_0x25f5e3.save();
-              continue;
-            case "7":
-              a0_0x25f5e3.rotate(a0_0x1646c4(-45) + _0x44f7da);
-              continue;
-            case "8":
-              var _0x4dd098 = 0.7999999999992724;
-              var _0x5d8295 = 1.7000000000007276;
-              continue;
-          }
-          break;
-        }
+        a0_0x25f5e3.save();
+        var _0x44f7da = -(-0.20000000000004547 + _0x1ae8ae) * a0_0x1646c4(-90);
+        var _0x24cfb7 = this.rad * 0.8000000000001819;
+        a0_0x25f5e3.rotate(a0_0x1646c4(-45) + _0x44f7da);
+        var _0x146b74 = 0;
+        var _0x4bf5d3 = this.rad;
+        var _0x43b63e = _0x24cfb7 * 2 * 0.6199999999998909;
+        var _0x47ecdd = _0x24cfb7 * 2.5;
+        var _0x4dd098 = 0.7999999999992724;
+        var _0x5d8295 = 1.7000000000007276;
+        a0_0x25f5e3.drawImage(_0x11189e, _0x146b74 + _0x43b63e * -_0x4dd098, _0x4bf5d3 + _0x47ecdd * -_0x5d8295, _0x43b63e, _0x47ecdd);
+        a0_0x25f5e3.restore();
       }
       a0_0x25f5e3.restore();
     }
@@ -23008,174 +19835,65 @@ a0_0x46904d.prototype.drawSkinCustomization = function () {
   var _0x1b8b02 = this.getSkinImageObj(this.getWing("flamingo", 2, false));
   var _0x54219f = this.getSkinImageObj(this.getWing("flamingo", 2, true));
   if (_0x1b8b02) {
-    var _0xb205d = "1|7|10|2|5|0|3|8|9|6|4".split("|");
-    var _0x460f25 = 0;
-    while (true) {
-      switch (_0xb205d[_0x460f25++]) {
-        case "0":
-          var _0x122fb2 = _0x11b330 * _0x1ed502 * 0.6199999999998909;
-          var _0x188f62 = _0x11b330 * _0x4adac3;
-          continue;
-        case "1":
-          a0_0x25f5e3.save();
-          continue;
-        case "2":
-          a0_0x25f5e3.rotate(a0_0x1646c4(-_0x4fa8dd) + _0x318f84);
-          continue;
-        case "3":
-          var _0x56f7b2 = 0.8000000000001819;
-          var _0x1d8ba4 = 1.6999999999999886;
-          continue;
-        case "4":
-          a0_0x25f5e3.restore();
-          continue;
-        case "5":
-          var _0x9e96b8 = 0;
-          var _0x26ba02 = this.rad;
-          continue;
-        case "6":
-          a0_0x25f5e3.drawImage(_0x54219f, _0x9e96b8 + _0x122fb2 * -_0x56f7b2, _0x26ba02 + _0x188f62 * -_0x1d8ba4, _0x122fb2, _0x188f62);
-          continue;
-        case "7":
-          var _0x318f84 = -(-_0x540175 + _0x223c0f) * a0_0x1646c4(-_0xa85b90);
-          continue;
-        case "8":
-          a0_0x25f5e3.drawImage(_0x1b8b02, _0x9e96b8 + _0x122fb2 * -_0x56f7b2, _0x26ba02 + _0x188f62 * -_0x1d8ba4, _0x122fb2, _0x188f62);
-          continue;
-        case "9":
-          a0_0x25f5e3.globalAlpha = this.colorPerc;
-          continue;
-        case "10":
-          var _0x11b330 = this.rad * 0.7999999999999545;
-          continue;
-      }
-      break;
-    }
+    a0_0x25f5e3.save();
+    var _0x318f84 = -(-_0x540175 + _0x223c0f) * a0_0x1646c4(-_0xa85b90);
+    var _0x11b330 = this.rad * 0.7999999999999545;
+    a0_0x25f5e3.rotate(a0_0x1646c4(-_0x4fa8dd) + _0x318f84);
+    var _0x9e96b8 = 0;
+    var _0x26ba02 = this.rad;
+    var _0x122fb2 = _0x11b330 * _0x1ed502 * 0.6199999999998909;
+    var _0x188f62 = _0x11b330 * _0x4adac3;
+    var _0x56f7b2 = 0.8000000000001819;
+    var _0x1d8ba4 = 1.6999999999999886;
+    a0_0x25f5e3.drawImage(_0x1b8b02, _0x9e96b8 + _0x122fb2 * -_0x56f7b2, _0x26ba02 + _0x188f62 * -_0x1d8ba4, _0x122fb2, _0x188f62);
+    a0_0x25f5e3.globalAlpha = this.colorPerc;
+    a0_0x25f5e3.drawImage(_0x54219f, _0x9e96b8 + _0x122fb2 * -_0x56f7b2, _0x26ba02 + _0x188f62 * -_0x1d8ba4, _0x122fb2, _0x188f62);
+    a0_0x25f5e3.restore();
   }
   a0_0x25f5e3.restore();
   if (this.specType == 1) {
     var _0x445884 = this.getSkinImageObj(this.getHead("flamingo", false));
     var _0x14817d = this.getSkinImageObj(this.getHead("flamingo", true));
     if (_0x445884) {
-      var _0x152801 = "1|3|4|0|2|5".split("|");
-      var _0x35a204 = 0;
-      while (true) {
-        switch (_0x152801[_0x35a204++]) {
-          case "0":
-            a0_0x25f5e3.globalAlpha = this.colorPerc;
-            continue;
-          case "1":
-            a0_0x25f5e3.save();
-            continue;
-          case "2":
-            a0_0x25f5e3.drawImage(_0x14817d, -_0x11b330 * _0x223f58, (-_0x11b330 + _0x11b330 * 0.09999999999990905) * _0x223f58, 2 * _0x11b330 * _0x223f58, 2 * _0x11b330 * _0x223f58);
-            continue;
-          case "3":
-            var _0x11b330 = this.rad;
-            continue;
-          case "4":
-            a0_0x25f5e3.drawImage(_0x445884, -_0x11b330 * _0x223f58, (-_0x11b330 + _0x11b330 * 0.1000000000003638) * _0x223f58, 2 * _0x11b330 * _0x223f58, _0x11b330 * 2 * _0x223f58);
-            continue;
-          case "5":
-            a0_0x25f5e3.restore();
-            continue;
-        }
-        break;
-      }
+      a0_0x25f5e3.save();
+      var _0x11b330 = this.rad;
+      a0_0x25f5e3.drawImage(_0x445884, -_0x11b330 * _0x223f58, (-_0x11b330 + _0x11b330 * 0.1000000000003638) * _0x223f58, 2 * _0x11b330 * _0x223f58, _0x11b330 * 2 * _0x223f58);
+      a0_0x25f5e3.globalAlpha = this.colorPerc;
+      a0_0x25f5e3.drawImage(_0x14817d, -_0x11b330 * _0x223f58, (-_0x11b330 + _0x11b330 * 0.09999999999990905) * _0x223f58, 2 * _0x11b330 * _0x223f58, 2 * _0x11b330 * _0x223f58);
+      a0_0x25f5e3.restore();
     }
   }
 };
 a0_0x46904d.prototype.drawUnderSkinImgOutline = function () {
   a0_0x46904d.superClass.prototype.drawUnderSkinImgOutline.call(this);
   if (this.flag_usingAbility && !this.flag_flying) {
-    var _0x403645 = "14|7|0|10|18|20|13|12|21|8|5|23|16|15|4|6|26|9|1|19|22|25|17|24|2|3|11".split("|");
-    var _0x2f541c = 0;
-    while (true) {
-      switch (_0x403645[_0x2f541c++]) {
-        case "0":
-          var _0xe0ba38 = 0.5;
-          continue;
-        case "1":
-          a0_0x25f5e3.arc(this.rad * 0.19999999999998863, this.rad * 1.5, Math.max(0, _0x5241f4 - _0x2e309f), 0, Math.PI * 2);
-          continue;
-        case "2":
-          a0_0x25f5e3.arc(this.rad * -0.1999999999998181, this.rad * 1.5, Math.max(0, _0x5241f4 - _0x2e309f), 0, Math.PI * 2);
-          continue;
-        case "3":
-          a0_0x25f5e3.fill();
-          continue;
-        case "4":
-          a0_0x25f5e3.beginPath();
-          continue;
-        case "5":
-          var _0x2483ed = "#4E71C3";
-          continue;
-        case "6":
-          a0_0x25f5e3.arc(this.rad * -0.2999999999992724, this.rad * 1.2000000000007276, Math.max(0, _0x5241f4 + _0x2e309f), 0, Math.PI * 2);
-          continue;
-        case "7":
-          var _0x502aae = 1.5;
-          continue;
-        case "8":
-          a0_0x25f5e3.save();
-          continue;
-        case "9":
-          a0_0x25f5e3.beginPath();
-          continue;
-        case "10":
-          var _0x2e309f = _0xe0ba38 * Math.sin(Math.PI * 2 / _0x502aae * _0x283789);
-          continue;
-        case "11":
-          a0_0x25f5e3.restore();
-          continue;
-        case "12":
-          a0_0x322fe4(0, -this.rad * 0.2999999999992724, this.rad * (1.0499999999992724 + 0.09000000000014552 * _0x2e309f), "#4668ff");
-          continue;
-        case "13":
-          a0_0x322fe4(0, this.rad * (0.900000000000091 + 0.12000000000080036 * _0x2e309f), this.rad * 0.3000000000001819, "#2c84ff");
-          continue;
-        case "14":
-          var _0x283789 = (a0_0x20cc6c - this.spawnTime) / 1000;
-          continue;
-        case "15":
-          var _0x5241f4 = this.rad * 0.1000000000003638;
-          continue;
-        case "16":
-          a0_0x25f5e3.fillStyle = _0x2483ed;
-          continue;
-        case "17":
-          a0_0x25f5e3.fill();
-          continue;
-        case "18":
-          a0_0x25f5e3.save();
-          continue;
-        case "19":
-          a0_0x25f5e3.fill();
-          continue;
-        case "20":
-          a0_0x25f5e3.globalAlpha *= 0.8000000000001819;
-          continue;
-        case "21":
-          a0_0x25f5e3.restore();
-          continue;
-        case "22":
-          a0_0x25f5e3.beginPath();
-          continue;
-        case "23":
-          a0_0x25f5e3.globalAlpha = 1;
-          continue;
-        case "24":
-          a0_0x25f5e3.beginPath();
-          continue;
-        case "25":
-          a0_0x25f5e3.arc(this.rad * 0.2999999999992724, this.rad * 1.199999999999818, Math.max(0, _0x5241f4 + _0x2e309f), 0, Math.PI * 2);
-          continue;
-        case "26":
-          a0_0x25f5e3.fill();
-          continue;
-      }
-      break;
-    }
+    var _0x283789 = (a0_0x20cc6c - this.spawnTime) / 1000;
+    var _0x502aae = 1.5;
+    var _0xe0ba38 = 0.5;
+    var _0x2e309f = _0xe0ba38 * Math.sin(Math.PI * 2 / _0x502aae * _0x283789);
+    a0_0x25f5e3.save();
+    a0_0x25f5e3.globalAlpha *= 0.8000000000001819;
+    a0_0x322fe4(0, this.rad * (0.900000000000091 + 0.12000000000080036 * _0x2e309f), this.rad * 0.3000000000001819, "#2c84ff");
+    a0_0x322fe4(0, -this.rad * 0.2999999999992724, this.rad * (1.0499999999992724 + 0.09000000000014552 * _0x2e309f), "#4668ff");
+    a0_0x25f5e3.restore();
+    a0_0x25f5e3.save();
+    var _0x2483ed = "#4E71C3";
+    a0_0x25f5e3.globalAlpha = 1;
+    a0_0x25f5e3.fillStyle = _0x2483ed;
+    var _0x5241f4 = this.rad * 0.1000000000003638;
+    a0_0x25f5e3.beginPath();
+    a0_0x25f5e3.arc(this.rad * -0.2999999999992724, this.rad * 1.2000000000007276, Math.max(0, _0x5241f4 + _0x2e309f), 0, Math.PI * 2);
+    a0_0x25f5e3.fill();
+    a0_0x25f5e3.beginPath();
+    a0_0x25f5e3.arc(this.rad * 0.19999999999998863, this.rad * 1.5, Math.max(0, _0x5241f4 - _0x2e309f), 0, Math.PI * 2);
+    a0_0x25f5e3.fill();
+    a0_0x25f5e3.beginPath();
+    a0_0x25f5e3.arc(this.rad * 0.2999999999992724, this.rad * 1.199999999999818, Math.max(0, _0x5241f4 + _0x2e309f), 0, Math.PI * 2);
+    a0_0x25f5e3.fill();
+    a0_0x25f5e3.beginPath();
+    a0_0x25f5e3.arc(this.rad * -0.1999999999998181, this.rad * 1.5, Math.max(0, _0x5241f4 - _0x2e309f), 0, Math.PI * 2);
+    a0_0x25f5e3.fill();
+    a0_0x25f5e3.restore();
   }
 };
 a0_0x46904d.prototype.readCustomData_onNewlyVisible = function (_0x206ed7) {
@@ -23203,30 +19921,12 @@ a0_0x307cee.prototype.getSkinName = function () {
   return _0x3dde64;
 };
 a0_0x307cee.prototype.getAbilityInfo = function (_0x317a50) {
-  var _0x426adb = "0|4|2|3|1|5".split("|");
-  var _0x40f527 = 0;
-  while (true) {
-    switch (_0x426adb[_0x40f527++]) {
-      case "0":
-        var _0x26cb0b = {};
-        continue;
-      case "1":
-        _0x26cb0b.mopeSeasonID = this.mopeSeasonID;
-        continue;
-      case "2":
-        _0x26cb0b.abilImg = "skins/land/cassowary/" + this.animalSpecies + "/cassowary2.png";
-        continue;
-      case "3":
-        _0x26cb0b.skinThemeID = this.skinThemeID;
-        continue;
-      case "4":
-        _0x26cb0b.abilName = "Front Kick\n(Hold to Charge)";
-        continue;
-      case "5":
-        return _0x26cb0b;
-    }
-    break;
-  }
+  var _0x26cb0b = {};
+  _0x26cb0b.abilName = "Front Kick\n(Hold to Charge)";
+  _0x26cb0b.abilImg = "skins/land/cassowary/" + this.animalSpecies + "/cassowary2.png";
+  _0x26cb0b.skinThemeID = this.skinThemeID;
+  _0x26cb0b.mopeSeasonID = this.mopeSeasonID;
+  return _0x26cb0b;
 };
 a0_0x307cee.prototype.animalInfo = function () {
   var _0x47a19c = {};
@@ -23261,30 +19961,12 @@ a0_0x828d81.prototype.getSkinName = function () {
   return _0x14b9a4;
 };
 a0_0x828d81.prototype.animalInfo = function () {
-  var _0x16e884 = "1|5|4|0|3|2".split("|");
-  var _0x10febf = 0;
-  while (true) {
-    switch (_0x16e884[_0x10febf++]) {
-      case "0":
-        _0x33ad5e.skinName = "land/chicken/chicken";
-        continue;
-      case "1":
-        var _0x33ad5e = {};
-        continue;
-      case "2":
-        return _0x33ad5e;
-      case "3":
-        _0x33ad5e.upgradeText = "UPGRADED to " + _0x33ad5e.aniName + "!";
-        continue;
-      case "4":
-        _0x33ad5e.aniCol = "#FF9000";
-        continue;
-      case "5":
-        _0x33ad5e.aniName = "Chicken";
-        continue;
-    }
-    break;
-  }
+  var _0x33ad5e = {};
+  _0x33ad5e.aniName = "Chicken";
+  _0x33ad5e.aniCol = "#FF9000";
+  _0x33ad5e.skinName = "land/chicken/chicken";
+  _0x33ad5e.upgradeText = "UPGRADED to " + _0x33ad5e.aniName + "!";
+  return _0x33ad5e;
 };
 a0_0x828d81.prototype.getWing = function (_0x41d3cd, _0x4c8def, _0x10c186) {
   var _0x1969fe = "skins/land/" + (_0x10c186 ? this.getSpeciesPath(_0x41d3cd) + "/" : _0x41d3cd + "/");
@@ -23328,43 +20010,18 @@ a0_0x828d81.prototype.drawSkinCustomization = function () {
     }
     var _0x43796f = this.getSkinImageObj(this.getWing("chicken", 2, false));
     if (_0x43796f) {
-      var _0x42436f = "1|3|4|5|0|6|8|2|7".split("|");
-      var _0x2cc0fd = 0;
-      while (true) {
-        switch (_0x42436f[_0x2cc0fd++]) {
-          case "0":
-            var _0x52c914 = 0;
-            var _0x385cf6 = this.rad;
-            continue;
-          case "1":
-            a0_0x25f5e3.save();
-            continue;
-          case "2":
-            a0_0x25f5e3.drawImage(_0x43796f, _0x52c914 + _0x2b53d2 * -_0x2b7521, _0x385cf6 + _0x8f5f87 * -_0x5b428c, _0x2b53d2, _0x8f5f87);
-            continue;
-          case "3":
-            var _0x45755d = -(-0.1999999999998181 + _0x4f5218) * a0_0x1646c4(-15);
-            continue;
-          case "4":
-            var _0x56e043 = this.rad * 0.7999999999992724;
-            continue;
-          case "5":
-            a0_0x25f5e3.rotate(a0_0x1646c4(-15) + _0x45755d);
-            continue;
-          case "6":
-            var _0x2b53d2 = _0x56e043 * 2 * 0.7000000000007276;
-            var _0x8f5f87 = _0x56e043 * 2.2000000000007276;
-            continue;
-          case "7":
-            a0_0x25f5e3.restore();
-            continue;
-          case "8":
-            var _0x2b7521 = 1;
-            var _0x5b428c = 1.5;
-            continue;
-        }
-        break;
-      }
+      a0_0x25f5e3.save();
+      var _0x45755d = -(-0.1999999999998181 + _0x4f5218) * a0_0x1646c4(-15);
+      var _0x56e043 = this.rad * 0.7999999999992724;
+      a0_0x25f5e3.rotate(a0_0x1646c4(-15) + _0x45755d);
+      var _0x52c914 = 0;
+      var _0x385cf6 = this.rad;
+      var _0x2b53d2 = _0x56e043 * 2 * 0.7000000000007276;
+      var _0x8f5f87 = _0x56e043 * 2.2000000000007276;
+      var _0x2b7521 = 1;
+      var _0x5b428c = 1.5;
+      a0_0x25f5e3.drawImage(_0x43796f, _0x52c914 + _0x2b53d2 * -_0x2b7521, _0x385cf6 + _0x8f5f87 * -_0x5b428c, _0x2b53d2, _0x8f5f87);
+      a0_0x25f5e3.restore();
     }
     var _0x5ee2ea = this.getSkinImageObj(this.getHead("chicken", false));
     if (_0x5ee2ea) {
@@ -23457,35 +20114,16 @@ a0_0x3e1537.prototype.drawSkinCustomization = function () {
     if (this.specType != 0 && this.specType != undefined) {
       var _0x3ccb83 = this.getSkinImageObj(this.getHead("woodpecker", false));
       if (_0x3ccb83) {
-        var _0x3244d0 = "5|1|3|4|0|2".split("|");
-        var _0x1f8264 = 0;
-        while (true) {
-          switch (_0x3244d0[_0x1f8264++]) {
-            case "0":
-              a0_0x25f5e3.drawImage(_0x3ccb83, -_0x454bd9 * _0x1e47a6, (-_0x454bd9 + _0x454bd9 * 0.1000000000003638) * _0x1e47a6 + _0x12816b, _0x454bd9 * 2 * _0x1e47a6, _0x454bd9 * 2 * _0x1e47a6);
-              continue;
-            case "1":
-              if (!this.flag_flying) {
-                _0x867a1c = 3;
-                _0x55f547 = 0.18000000000006366;
-                _0x12816b = a0_0x771387 != 2 ? a0_0x3869a5(_0x174c99, _0x55f547, _0x867a1c, 2) : this.birdNoAnimationFlyWingAngle;
-              }
-              continue;
-            case "2":
-              a0_0x25f5e3.restore();
-              continue;
-            case "3":
-              a0_0x25f5e3.save();
-              continue;
-            case "4":
-              var _0x454bd9 = this.rad;
-              continue;
-            case "5":
-              _0x12816b = 0;
-              continue;
-          }
-          break;
+        _0x12816b = 0;
+        if (!this.flag_flying) {
+          _0x867a1c = 3;
+          _0x55f547 = 0.18000000000006366;
+          _0x12816b = a0_0x771387 != 2 ? a0_0x3869a5(_0x174c99, _0x55f547, _0x867a1c, 2) : this.birdNoAnimationFlyWingAngle;
         }
+        a0_0x25f5e3.save();
+        var _0x454bd9 = this.rad;
+        a0_0x25f5e3.drawImage(_0x3ccb83, -_0x454bd9 * _0x1e47a6, (-_0x454bd9 + _0x454bd9 * 0.1000000000003638) * _0x1e47a6 + _0x12816b, _0x454bd9 * 2 * _0x1e47a6, _0x454bd9 * 2 * _0x1e47a6);
+        a0_0x25f5e3.restore();
       }
     }
   }
@@ -23553,30 +20191,13 @@ a0_0x12d7da.prototype.drawSkinCustomization = function () {
     return;
   }
   if (!this.flag_flying) {
-    var _0x20727d = "4|0|3|1|2".split("|");
-    var _0xe693ea = 0;
-    while (true) {
-      switch (_0x20727d[_0xe693ea++]) {
-        case "0":
-          var _0x38f1f2 = this.rad;
-          continue;
-        case "1":
-          if (_0xe1669c) {
-            a0_0x25f5e3.drawImage(_0xe1669c, -_0x38f1f2 * this.skinScale * 2, -_0x38f1f2 * this.skinScale * 3 + _0x38f1f2 * 0.3999999999996362, _0x38f1f2 * 2 * this.skinScale * 2, 3 * _0x38f1f2 * this.skinScale);
-          }
-          continue;
-        case "2":
-          a0_0x25f5e3.restore();
-          continue;
-        case "3":
-          var _0xe1669c = this.getSkinImageObj("skins/peacock/peacock_ability.png");
-          continue;
-        case "4":
-          a0_0x25f5e3.save();
-          continue;
-      }
-      break;
+    a0_0x25f5e3.save();
+    var _0x38f1f2 = this.rad;
+    var _0xe1669c = this.getSkinImageObj("skins/peacock/peacock_ability.png");
+    if (_0xe1669c) {
+      a0_0x25f5e3.drawImage(_0xe1669c, -_0x38f1f2 * this.skinScale * 2, -_0x38f1f2 * this.skinScale * 3 + _0x38f1f2 * 0.3999999999996362, _0x38f1f2 * 2 * this.skinScale * 2, 3 * _0x38f1f2 * this.skinScale);
     }
+    a0_0x25f5e3.restore();
   }
   var _0x558bb8 = 500 / 340;
   a0_0x25f5e3.save();
@@ -23875,33 +20496,17 @@ a0_0x1080c4.prototype.updateZ = function () {
   }
 };
 a0_0x1080c4.prototype.animalInfo = function () {
-  var _0xe3c092 = "3|4|0|2|1".split("|");
-  var _0x544ba8 = 0;
-  while (true) {
-    switch (_0xe3c092[_0x544ba8++]) {
-      case "0":
-        if (this.animalSpecies == 100) {
-          _0x186dd7.aniName = "Puumpkat";
-          _0x186dd7.skinName = "desert/meerkat/100/meerkat";
-        } else {
-          _0x186dd7.aniName = "Meerkat";
-          _0x186dd7.skinName = "desert/meerkat/meerkat";
-        }
-        continue;
-      case "1":
-        return _0x186dd7;
-      case "2":
-        _0x186dd7.upgradeText = "UPGRADED to " + _0x186dd7.aniName + "!\n HOLD to Dig Underground. \nYou can now eat pink cactus fruits!";
-        continue;
-      case "3":
-        var _0x186dd7 = {};
-        continue;
-      case "4":
-        _0x186dd7.aniCol = "#FF9000";
-        continue;
-    }
-    break;
+  var _0x186dd7 = {};
+  _0x186dd7.aniCol = "#FF9000";
+  if (this.animalSpecies == 100) {
+    _0x186dd7.aniName = "Puumpkat";
+    _0x186dd7.skinName = "desert/meerkat/100/meerkat";
+  } else {
+    _0x186dd7.aniName = "Meerkat";
+    _0x186dd7.skinName = "desert/meerkat/meerkat";
   }
+  _0x186dd7.upgradeText = "UPGRADED to " + _0x186dd7.aniName + "!\n HOLD to Dig Underground. \nYou can now eat pink cactus fruits!";
+  return _0x186dd7;
 };
 a0_0x1080c4.prototype.getSkinName = function () {
   var _0xed039 = "desert/meerkat/meerkat";
@@ -24219,34 +20824,16 @@ a0_0x3ebb1f.prototype.drawUnderSkinImg = function () {
   }
 };
 a0_0x3ebb1f.prototype.getAbilityInfo = function (_0x296e5a) {
-  var _0x529f9d = "2|4|1|3|5|0".split("|");
-  var _0x49a6cb = 0;
-  while (true) {
-    switch (_0x529f9d[_0x49a6cb++]) {
-      case "0":
-        return _0x1b25bd;
-      case "1":
-        if (this.animalSpecies == 100) {
-          _0x1b25bd.abilImg = "skins/desert/warthog/100/warthog.png";
-        } else {
-          _0x1b25bd.abilImg = "skins/desert/warthog/warthog.png";
-        }
-        continue;
-      case "2":
-        var _0x1b25bd = {};
-        continue;
-      case "3":
-        _0x1b25bd.skinThemeID = this.skinThemeID;
-        continue;
-      case "4":
-        _0x1b25bd.abilName = "Dig Food\nSudden Charge";
-        continue;
-      case "5":
-        _0x1b25bd.mopeSeasonID = this.mopeSeasonID;
-        continue;
-    }
-    break;
+  var _0x1b25bd = {};
+  _0x1b25bd.abilName = "Dig Food\nSudden Charge";
+  if (this.animalSpecies == 100) {
+    _0x1b25bd.abilImg = "skins/desert/warthog/100/warthog.png";
+  } else {
+    _0x1b25bd.abilImg = "skins/desert/warthog/warthog.png";
   }
+  _0x1b25bd.skinThemeID = this.skinThemeID;
+  _0x1b25bd.mopeSeasonID = this.mopeSeasonID;
+  return _0x1b25bd;
 };
 a0_0x3ebb1f.prototype.isCharging = false;
 a0_0x3ebb1f.prototype.readCustomData_onNewlyVisible = function (_0x236a6a) {
@@ -24270,96 +20857,35 @@ a0_0x57e3c0.prototype.updateZ = function () {
   this.z = 1000 + this.rad;
 };
 a0_0x57e3c0.prototype.customDraw = function (_0x3164c6) {
-  var _0x1bbb47 = "19|20|7|13|5|2|1|23|0|26|24|6|12|16|15|22|11|9|3|14|25|4|17|8|18|10|21".split("|");
-  var _0x47bb65 = 0;
-  while (true) {
-    switch (_0x1bbb47[_0x47bb65++]) {
-      case "0":
-        var _0x306e26 = a0_0x3869a5(_0x34c596, 10, 1, 0.5);
-        continue;
-      case "1":
-        _0x1c26ba = _0x4b595e * Math.sin(2 * Math.PI / _0x14df92 * _0x34c596);
-        continue;
-      case "2":
-        var _0x4b595e = 1.5;
-        continue;
-      case "3":
-        a0_0x25f5e3.arc(this.rad * 0.5, -this.rad * 0.5 - this.rPer * 10, Math.max(0, this.rad * 0.7300000000000182 - _0x1c26ba), 0, 2 * Math.PI);
-        continue;
-      case "4":
-        a0_0x25f5e3.arc(this.rad * 0.6000000000003638, this.rad * 0.3999999999996362, Math.max(0, this.rad * 0.7799999999999727 + _0x1c26ba), 0, Math.PI * 2);
-        continue;
-      case "5":
-        var _0x14df92 = 2;
-        continue;
-      case "6":
-        var _0x2ea0d5 = "#98803A";
-        continue;
-      case "7":
-        var _0x11f7eb = a0_0x20cc6c - this.spawnTime;
-        continue;
-      case "8":
-        a0_0x25f5e3.beginPath();
-        continue;
-      case "9":
-        a0_0x25f5e3.beginPath();
-        continue;
-      case "10":
-        a0_0x25f5e3.fill();
-        continue;
-      case "11":
-        a0_0x25f5e3.fill();
-        continue;
-      case "12":
-        a0_0x25f5e3.fillStyle = _0x2ea0d5;
-        continue;
-      case "13":
-        var _0x34c596 = _0x11f7eb / 1000;
-        continue;
-      case "14":
-        a0_0x25f5e3.fill();
-        continue;
-      case "15":
-        a0_0x25f5e3.beginPath();
-        continue;
-      case "16":
-        a0_0x25f5e3.globalAlpha = _0x3e6fdc;
-        continue;
-      case "17":
-        a0_0x25f5e3.fill();
-        continue;
-      case "18":
-        a0_0x25f5e3.arc(-this.rad * 0.5, this.rad * 0.5, Math.max(0, this.rad * 0.6000000000003638 + this.rPer - _0x1c26ba), 0, 2 * Math.PI);
-        continue;
-      case "19":
-        a0_0x25f5e3.save();
-        continue;
-      case "20":
-        var _0x1c26ba = 0;
-        continue;
-      case "21":
-        a0_0x25f5e3.restore();
-        continue;
-      case "22":
-        a0_0x25f5e3.arc(-this.rad * 0.5, -this.rad * 0.5 + this.rPer * 10, Math.max(0, this.rad * 0.650000000000091 + _0x1c26ba), 0, Math.PI * 2);
-        continue;
-      case "23":
-        var _0x3e6fdc = 0.6000000000003638;
-        continue;
-      case "24":
-        if (_0x306e26 >= _0x3e6fdc) {
-          _0x3e6fdc = _0x3e6fdc - (_0x306e26 - _0x3e6fdc);
-        }
-        continue;
-      case "25":
-        a0_0x25f5e3.beginPath();
-        continue;
-      case "26":
-        _0x306e26 = a0_0x42950d(_0x306e26, 0, 1);
-        continue;
-    }
-    break;
+  a0_0x25f5e3.save();
+  var _0x1c26ba = 0;
+  var _0x11f7eb = a0_0x20cc6c - this.spawnTime;
+  var _0x34c596 = _0x11f7eb / 1000;
+  var _0x14df92 = 2;
+  var _0x4b595e = 1.5;
+  _0x1c26ba = _0x4b595e * Math.sin(2 * Math.PI / _0x14df92 * _0x34c596);
+  var _0x3e6fdc = 0.6000000000003638;
+  var _0x306e26 = a0_0x3869a5(_0x34c596, 10, 1, 0.5);
+  _0x306e26 = a0_0x42950d(_0x306e26, 0, 1);
+  if (_0x306e26 >= _0x3e6fdc) {
+    _0x3e6fdc = _0x3e6fdc - (_0x306e26 - _0x3e6fdc);
   }
+  var _0x2ea0d5 = "#98803A";
+  a0_0x25f5e3.fillStyle = _0x2ea0d5;
+  a0_0x25f5e3.globalAlpha = _0x3e6fdc;
+  a0_0x25f5e3.beginPath();
+  a0_0x25f5e3.arc(-this.rad * 0.5, -this.rad * 0.5 + this.rPer * 10, Math.max(0, this.rad * 0.650000000000091 + _0x1c26ba), 0, Math.PI * 2);
+  a0_0x25f5e3.fill();
+  a0_0x25f5e3.beginPath();
+  a0_0x25f5e3.arc(this.rad * 0.5, -this.rad * 0.5 - this.rPer * 10, Math.max(0, this.rad * 0.7300000000000182 - _0x1c26ba), 0, 2 * Math.PI);
+  a0_0x25f5e3.fill();
+  a0_0x25f5e3.beginPath();
+  a0_0x25f5e3.arc(this.rad * 0.6000000000003638, this.rad * 0.3999999999996362, Math.max(0, this.rad * 0.7799999999999727 + _0x1c26ba), 0, Math.PI * 2);
+  a0_0x25f5e3.fill();
+  a0_0x25f5e3.beginPath();
+  a0_0x25f5e3.arc(-this.rad * 0.5, this.rad * 0.5, Math.max(0, this.rad * 0.6000000000003638 + this.rPer - _0x1c26ba), 0, 2 * Math.PI);
+  a0_0x25f5e3.fill();
+  a0_0x25f5e3.restore();
 };
 function a0_0x57e3c0() {
   a0_0x57e3c0.superClass.call(this, a0_0x2219e4);
@@ -24396,65 +20922,30 @@ a0_0x1ccbb7.prototype.drawSkinCustomization = function () {
       this.biteStart = a0_0x20cc6c;
     }
     if (this.specType != 0 && this.specType != undefined) {
-      var _0x28b7a9 = "2|4|3|1|0".split("|");
-      var _0x1ca0cd = 0;
-      while (true) {
-        switch (_0x28b7a9[_0x1ca0cd++]) {
-          case "0":
-            if (_0x4fdf25) {
-              frame = 0;
-              if (!this.flag_flying) {
-                frame = a0_0x771387 != 2 ? a0_0x3869a5(_0x2aa6bf, this.flapDur, this.flapAmount, 2) : this.flapAmount;
-              }
-              a0_0x25f5e3.save();
-              var _0x2815f6 = this.rad;
-              a0_0x25f5e3.drawImage(_0x4fdf25, -_0x2815f6 * _0x1ad7ca, (-_0x2815f6 + _0x2815f6 * 0.1000000000003638) * _0x1ad7ca + frame, _0x2815f6 * 2 * _0x1ad7ca, _0x2815f6 * 2 * _0x1ad7ca);
-              a0_0x25f5e3.restore();
-            }
-            continue;
-          case "1":
-            var _0x2815f6 = this.skinRad;
-            continue;
-          case "2":
-            var _0x4fdf25 = this.getSkinImageObj("skins/desert/hyena/hyena_head.png");
-            continue;
-          case "3":
-            var _0x1ad7ca = this.skinScale * 1.099999999999909;
-            continue;
-          case "4":
-            var _0x2aa6bf = (a0_0x20cc6c - this.biteStart) / 1000;
-            continue;
+      var _0x4fdf25 = this.getSkinImageObj("skins/desert/hyena/hyena_head.png");
+      var _0x2aa6bf = (a0_0x20cc6c - this.biteStart) / 1000;
+      var _0x1ad7ca = this.skinScale * 1.099999999999909;
+      var _0x2815f6 = this.skinRad;
+      if (_0x4fdf25) {
+        frame = 0;
+        if (!this.flag_flying) {
+          frame = a0_0x771387 != 2 ? a0_0x3869a5(_0x2aa6bf, this.flapDur, this.flapAmount, 2) : this.flapAmount;
         }
-        break;
+        a0_0x25f5e3.save();
+        var _0x2815f6 = this.rad;
+        a0_0x25f5e3.drawImage(_0x4fdf25, -_0x2815f6 * _0x1ad7ca, (-_0x2815f6 + _0x2815f6 * 0.1000000000003638) * _0x1ad7ca + frame, _0x2815f6 * 2 * _0x1ad7ca, _0x2815f6 * 2 * _0x1ad7ca);
+        a0_0x25f5e3.restore();
       }
     }
   }
 };
 a0_0x1ccbb7.prototype.getAbilityInfo = function (_0x26ffa0) {
-  var _0x4017e6 = "0|3|2|4|5|1".split("|");
-  var _0x3227f6 = 0;
-  while (true) {
-    switch (_0x4017e6[_0x3227f6++]) {
-      case "0":
-        var _0x3ac729 = {};
-        continue;
-      case "1":
-        return _0x3ac729;
-      case "2":
-        _0x3ac729.abilImg = "skins/desert/hyena/hyena2.png";
-        continue;
-      case "3":
-        _0x3ac729.abilName = "Laughs!";
-        continue;
-      case "4":
-        _0x3ac729.skinThemeID = this.skinThemeID;
-        continue;
-      case "5":
-        _0x3ac729.mopeSeasonID = this.mopeSeasonID;
-        continue;
-    }
-    break;
-  }
+  var _0x3ac729 = {};
+  _0x3ac729.abilName = "Laughs!";
+  _0x3ac729.abilImg = "skins/desert/hyena/hyena2.png";
+  _0x3ac729.skinThemeID = this.skinThemeID;
+  _0x3ac729.mopeSeasonID = this.mopeSeasonID;
+  return _0x3ac729;
 };
 function a0_0x1ccbb7() {
   a0_0x1ccbb7.superClass.call(this, a0_0x2ec1c6);
@@ -24651,46 +21142,17 @@ a0_0x56678a.prototype.customDraw = function (_0x179c7b) {
   a0_0x25f5e3.save();
   var _0x21ff80 = this.getSkinImageObj("skins/desert/rattlesnake/circle.png");
   if (_0x21ff80) {
-    var _0x24ac21 = "8|9|6|2|7|0|4|1|3|10|5".split("|");
-    var _0x37f9d4 = 0;
-    while (true) {
-      switch (_0x24ac21[_0x37f9d4++]) {
-        case "0":
-          var _0x1de7ac = a0_0x3869a5(_0x4442a8, 5.099999999999909, 1, 1);
-          continue;
-        case "1":
-          a0_0x25f5e3.globalAlpha = _0x1de7ac;
-          continue;
-        case "2":
-          var _0x224d04 = 1.5;
-          continue;
-        case "3":
-          var _0x40b7ec = 1;
-          continue;
-        case "4":
-          _0x1de7ac = a0_0x42950d(_0x1de7ac, 0, 1);
-          continue;
-        case "5":
-          a0_0x25f5e3.drawImage(_0x21ff80, -_0x32b94c * _0x40b7ec, -_0x32b94c * _0x40b7ec, _0x32b94c * 2 * _0x40b7ec, 2 * _0x32b94c * _0x40b7ec);
-          continue;
-        case "6":
-          var _0x3b685c = 2;
-          continue;
-        case "7":
-          rShift = _0x224d04 * Math.sin(Math.PI * 2 / _0x3b685c * _0x4442a8);
-          continue;
-        case "8":
-          var _0xef387e = a0_0x20cc6c - this.spawnTime;
-          continue;
-        case "9":
-          var _0x4442a8 = _0xef387e / 1000;
-          continue;
-        case "10":
-          var _0x32b94c = this.rad * 0.7999999999992724;
-          continue;
-      }
-      break;
-    }
+    var _0xef387e = a0_0x20cc6c - this.spawnTime;
+    var _0x4442a8 = _0xef387e / 1000;
+    var _0x3b685c = 2;
+    var _0x224d04 = 1.5;
+    rShift = _0x224d04 * Math.sin(Math.PI * 2 / _0x3b685c * _0x4442a8);
+    var _0x1de7ac = a0_0x3869a5(_0x4442a8, 5.099999999999909, 1, 1);
+    _0x1de7ac = a0_0x42950d(_0x1de7ac, 0, 1);
+    a0_0x25f5e3.globalAlpha = _0x1de7ac;
+    var _0x40b7ec = 1;
+    var _0x32b94c = this.rad * 0.7999999999992724;
+    a0_0x25f5e3.drawImage(_0x21ff80, -_0x32b94c * _0x40b7ec, -_0x32b94c * _0x40b7ec, _0x32b94c * 2 * _0x40b7ec, 2 * _0x32b94c * _0x40b7ec);
   }
   a0_0x25f5e3.restore();
 };
@@ -24838,35 +21300,16 @@ a0_0x34198f.prototype.drawSkinCustomization = function () {
     if (this.specType != 0 && this.specType != undefined) {
       var _0x478ce6 = this.getSkinImageObj(this.getHead("vulture", false));
       if (_0x478ce6) {
-        var _0x1d9f8e = "4|2|3|5|0|1".split("|");
-        var _0x7d6ca3 = 0;
-        while (true) {
-          switch (_0x1d9f8e[_0x7d6ca3++]) {
-            case "0":
-              a0_0x25f5e3.drawImage(_0x478ce6, -_0xfb944e * _0x8ad6e8, _0x227197, _0xfb944e * 2 * _0x8ad6e8, _0xfb944e * 2 * _0x8ad6e8);
-              continue;
-            case "1":
-              a0_0x25f5e3.restore();
-              continue;
-            case "2":
-              var _0x227197 = 0;
-              continue;
-            case "3":
-              if (this.flag_flying) {
-                _0x227197 = (-_0xfb944e + _0xfb944e * 0.3999999999996362) * _0x8ad6e8;
-              } else {
-                _0x227197 = (-_0xfb944e + _0xfb944e * 0.1000000000003638) * _0x8ad6e8;
-              }
-              continue;
-            case "4":
-              var _0xfb944e = this.rad;
-              continue;
-            case "5":
-              a0_0x25f5e3.save();
-              continue;
-          }
-          break;
+        var _0xfb944e = this.rad;
+        var _0x227197 = 0;
+        if (this.flag_flying) {
+          _0x227197 = (-_0xfb944e + _0xfb944e * 0.3999999999996362) * _0x8ad6e8;
+        } else {
+          _0x227197 = (-_0xfb944e + _0xfb944e * 0.1000000000003638) * _0x8ad6e8;
         }
+        a0_0x25f5e3.save();
+        a0_0x25f5e3.drawImage(_0x478ce6, -_0xfb944e * _0x8ad6e8, _0x227197, _0xfb944e * 2 * _0x8ad6e8, _0xfb944e * 2 * _0x8ad6e8);
+        a0_0x25f5e3.restore();
       }
     }
   }
@@ -24906,30 +21349,12 @@ a0_0x3175ac.prototype = Object.create(a0_0x36c9c8.prototype);
 a0_0x3175ac.prototype.constructor = a0_0x3175ac;
 a0_0x3175ac.superClass = a0_0x36c9c8;
 a0_0x3175ac.prototype.animalInfo = function () {
-  var _0x5792ad = "2|1|0|4|3|5".split("|");
-  var _0xe1d98b = 0;
-  while (true) {
-    switch (_0x5792ad[_0xe1d98b++]) {
-      case "0":
-        _0x185115.aniCol = "#FF9000";
-        continue;
-      case "1":
-        _0x185115.aniName = "Bison";
-        continue;
-      case "2":
-        var _0x185115 = {};
-        continue;
-      case "3":
-        _0x185115.upgradeText = "UPGRADED to " + _0x185115.aniName + "!\nHold W to charge and toss opponent in air.";
-        continue;
-      case "4":
-        _0x185115.skinName = "desert/bison/bison";
-        continue;
-      case "5":
-        return _0x185115;
-    }
-    break;
-  }
+  var _0x185115 = {};
+  _0x185115.aniName = "Bison";
+  _0x185115.aniCol = "#FF9000";
+  _0x185115.skinName = "desert/bison/bison";
+  _0x185115.upgradeText = "UPGRADED to " + _0x185115.aniName + "!\nHold W to charge and toss opponent in air.";
+  return _0x185115;
 };
 a0_0x3175ac.prototype.getAbilityInfo = function (_0x3674ed) {
   var _0x203c27 = {
@@ -24955,66 +21380,30 @@ a0_0x3175ac.prototype.isHitingAnimal = false;
 a0_0x3175ac.prototype.drawSkinCustomization = function () {
   if (this.flag_usingAbility) {
     if (this.specType != 0 && this.specType != undefined) {
-      var _0x3ae8c1 = "2|1|3|0|5|4".split("|");
-      var _0xea99e4 = 0;
-      while (true) {
-        switch (_0x3ae8c1[_0xea99e4++]) {
-          case "0":
-            var _0x44b06e = this.skinScale * 1.0100000000002183;
-            continue;
-          case "1":
-            {
-              var _0xb0e7c5 = this.getSkinImageObj("skins/desert/bison/body_front.png");
-              var _0x44b06e = this.skinScale * 1;
-              var _0x2f3a79 = this.skinRad;
-              if (_0xb0e7c5) {
-                frame = 0;
-                a0_0x25f5e3.save();
-                var _0x2f3a79 = this.rad;
-                a0_0x25f5e3.drawImage(_0xb0e7c5, -_0x2f3a79 * _0x44b06e, -_0x2f3a79 * _0x44b06e, _0x2f3a79 * 2 * _0x44b06e, _0x2f3a79 * 2 * _0x44b06e);
-                a0_0x25f5e3.restore();
-              }
-            }
-            continue;
-          case "2":
-            if (!this.isHitingAnimal && this.specType == 2) {
-              this.isHitingAnimal = true;
-            }
-            continue;
-          case "3":
-            var _0xb0e7c5 = this.getSkinImageObj("skins/desert/bison/bison_head" + this.specType + ".png");
-            continue;
-          case "4":
-            if (_0xb0e7c5) {
-              var _0x589b40 = "2|4|0|1|3".split("|");
-              var _0x4c110a = 0;
-              while (true) {
-                switch (_0x589b40[_0x4c110a++]) {
-                  case "0":
-                    var _0x2f3a79 = this.rad;
-                    continue;
-                  case "1":
-                    a0_0x25f5e3.drawImage(_0xb0e7c5, -_0x2f3a79 * _0x44b06e, (-_0x2f3a79 + _0x2f3a79 * 0.1999999999998181) * _0x44b06e + frame, _0x2f3a79 * 2 * _0x44b06e, _0x2f3a79 * 2 * _0x44b06e);
-                    continue;
-                  case "2":
-                    frame = 0;
-                    continue;
-                  case "3":
-                    a0_0x25f5e3.restore();
-                    continue;
-                  case "4":
-                    a0_0x25f5e3.save();
-                    continue;
-                }
-                break;
-              }
-            }
-            continue;
-          case "5":
-            var _0x2f3a79 = this.skinRad;
-            continue;
+      if (!this.isHitingAnimal && this.specType == 2) {
+        this.isHitingAnimal = true;
+      }
+      {
+        var _0xb0e7c5 = this.getSkinImageObj("skins/desert/bison/body_front.png");
+        var _0x44b06e = this.skinScale * 1;
+        var _0x2f3a79 = this.skinRad;
+        if (_0xb0e7c5) {
+          frame = 0;
+          a0_0x25f5e3.save();
+          var _0x2f3a79 = this.rad;
+          a0_0x25f5e3.drawImage(_0xb0e7c5, -_0x2f3a79 * _0x44b06e, -_0x2f3a79 * _0x44b06e, _0x2f3a79 * 2 * _0x44b06e, _0x2f3a79 * 2 * _0x44b06e);
+          a0_0x25f5e3.restore();
         }
-        break;
+      }
+      var _0xb0e7c5 = this.getSkinImageObj("skins/desert/bison/bison_head" + this.specType + ".png");
+      var _0x44b06e = this.skinScale * 1.0100000000002183;
+      var _0x2f3a79 = this.skinRad;
+      if (_0xb0e7c5) {
+        frame = 0;
+        a0_0x25f5e3.save();
+        var _0x2f3a79 = this.rad;
+        a0_0x25f5e3.drawImage(_0xb0e7c5, -_0x2f3a79 * _0x44b06e, (-_0x2f3a79 + _0x2f3a79 * 0.1999999999998181) * _0x44b06e + frame, _0x2f3a79 * 2 * _0x44b06e, _0x2f3a79 * 2 * _0x44b06e);
+        a0_0x25f5e3.restore();
       }
     }
   } else {
@@ -25028,86 +21417,36 @@ a0_0x3175ac.prototype.legStretchW = 1.300000000000182;
 a0_0x3175ac.prototype.legStretchH = 1;
 a0_0x3175ac.prototype.legHeightF = 20;
 a0_0x3175ac.prototype.showBackLeg = function () {
-  var _0x4535a2 = "9|4|1|6|8|11|7|3|0|10|2|5".split("|");
-  var _0x545516 = 0;
-  while (true) {
-    switch (_0x4535a2[_0x545516++]) {
-      case "0":
-        a0_0x25f5e3.globalAlpha = _0x3d0786 * 1;
-        continue;
-      case "1":
-        var _0x203db4 = "front";
-        continue;
-      case "2":
-        if (_0x1d1197) {
-          var _0x3f2540 = "4|5|2|1|3|0".split("|");
-          var _0x76601c = 0;
-          while (true) {
-            switch (_0x3f2540[_0x76601c++]) {
-              case "0":
-                a0_0x25f5e3.drawImage(_0x1d1197, _0x12818a + _0x4dcff5 * -_0x11742b, _0x2c1d98 + (_0xabfc60 + this.legHeightF) * (-_0x1233d7 * this.legYAnchorF), _0x4dcff5, _0xabfc60 * this.legStretchH);
-                continue;
-              case "1":
-                var _0x4dcff5 = _0x28fd4f * 2 * this.legStretchW;
-                var _0xabfc60 = _0x28fd4f * 2 * _0x16b5fc;
-                continue;
-              case "2":
-                var _0x12818a = 0;
-                var _0x2c1d98 = this.rad;
-                continue;
-              case "3":
-                var _0x11742b = 0.5;
-                var _0x1233d7 = 0.9499999999998181;
-                continue;
-              case "4":
-                var _0x16b5fc = _0x3174c0;
-                continue;
-              case "5":
-                var _0x28fd4f = this.rad * 0.599999999999909;
-                continue;
-            }
-            break;
-          }
-        }
-        continue;
-      case "3":
-        a0_0x322fe4(0, 0, this.rad, "#755A2A");
-        continue;
-      case "4":
-        var _0x3174c0 = a0_0x3869a5(_0xaba9dd, 0.3000000000001819, 1, 0.5);
-        continue;
-      case "5":
-        a0_0x25f5e3.restore();
-        continue;
-      case "6":
-        if (_0x3174c0 <= 0.5 && _0x3174c0 > 0.09999999999990905) {
-          _0x203db4 = "front";
-          this.legYAnchorF = 1;
-          this.legHeightF = 20;
-        } else if (_0x3174c0 > 0.5) {
-          _0x203db4 = "back";
-          this.legYAnchorF = 2.2999999999999545;
-          this.legHeightF = -5;
-        }
-        continue;
-      case "7":
-        a0_0x25f5e3.globalAlpha = _0x3d0786 * 0.1000000000003638;
-        continue;
-      case "8":
-        a0_0x25f5e3.save();
-        continue;
-      case "9":
-        var _0xaba9dd = (a0_0x20cc6c - this.spawnTime) / 1000;
-        continue;
-      case "10":
-        var _0x1d1197 = this.getSkinImageObj("skins/desert/bison/" + _0x203db4 + "_legs.png");
-        continue;
-      case "11":
-        var _0x3d0786 = a0_0x25f5e3.globalAlpha;
-        continue;
-    }
-    break;
+  var _0xaba9dd = (a0_0x20cc6c - this.spawnTime) / 1000;
+  var _0x3174c0 = a0_0x3869a5(_0xaba9dd, 0.3000000000001819, 1, 0.5);
+  var _0x203db4 = "front";
+  if (_0x3174c0 <= 0.5 && _0x3174c0 > 0.09999999999990905) {
+    _0x203db4 = "front";
+    this.legYAnchorF = 1;
+    this.legHeightF = 20;
+  } else if (_0x3174c0 > 0.5) {
+    _0x203db4 = "back";
+    this.legYAnchorF = 2.2999999999999545;
+    this.legHeightF = -5;
   }
+  a0_0x25f5e3.save();
+  var _0x3d0786 = a0_0x25f5e3.globalAlpha;
+  a0_0x25f5e3.globalAlpha = _0x3d0786 * 0.1000000000003638;
+  a0_0x322fe4(0, 0, this.rad, "#755A2A");
+  a0_0x25f5e3.globalAlpha = _0x3d0786 * 1;
+  var _0x1d1197 = this.getSkinImageObj("skins/desert/bison/" + _0x203db4 + "_legs.png");
+  if (_0x1d1197) {
+    var _0x16b5fc = _0x3174c0;
+    var _0x28fd4f = this.rad * 0.599999999999909;
+    var _0x12818a = 0;
+    var _0x2c1d98 = this.rad;
+    var _0x4dcff5 = _0x28fd4f * 2 * this.legStretchW;
+    var _0xabfc60 = _0x28fd4f * 2 * _0x16b5fc;
+    var _0x11742b = 0.5;
+    var _0x1233d7 = 0.9499999999998181;
+    a0_0x25f5e3.drawImage(_0x1d1197, _0x12818a + _0x4dcff5 * -_0x11742b, _0x2c1d98 + (_0xabfc60 + this.legHeightF) * (-_0x1233d7 * this.legYAnchorF), _0x4dcff5, _0xabfc60 * this.legStretchH);
+  }
+  a0_0x25f5e3.restore();
 };
 function a0_0x3175ac() {
   a0_0x3175ac.superClass.call(this, a0_0x2ec1c6);
@@ -25260,28 +21599,11 @@ a0_0xf0448b.prototype.drawSkinCustomization = function () {
       var _0x1fb5ee = "skins/desert/komododragon/" + this.animalSpecies + "/licked_face.png";
       var _0x269d48 = this.getSkinImageObj(_0x1fb5ee);
       if (_0x269d48) {
-        var _0x353efb = "1|4|2|0|3".split("|");
-        var _0xb39ec0 = 0;
-        while (true) {
-          switch (_0x353efb[_0xb39ec0++]) {
-            case "0":
-              var _0x238a18 = this.skinRad;
-              continue;
-            case "1":
-              var _0x4c1dc3 = this.lickedAmt / 100;
-              continue;
-            case "2":
-              var _0x27f391 = this.skinScale;
-              continue;
-            case "3":
-              a0_0x25f5e3.drawImage(_0x269d48, -_0x238a18 * _0x27f391, -_0x238a18 * _0x27f391, _0x238a18 * 2 * _0x27f391, _0x238a18 * 2 * _0x27f391);
-              continue;
-            case "4":
-              a0_0x25f5e3.globalAlpha = _0x4c1dc3;
-              continue;
-          }
-          break;
-        }
+        var _0x4c1dc3 = this.lickedAmt / 100;
+        a0_0x25f5e3.globalAlpha = _0x4c1dc3;
+        var _0x27f391 = this.skinScale;
+        var _0x238a18 = this.skinRad;
+        a0_0x25f5e3.drawImage(_0x269d48, -_0x238a18 * _0x27f391, -_0x238a18 * _0x27f391, _0x238a18 * 2 * _0x27f391, _0x238a18 * 2 * _0x27f391);
       }
       a0_0x25f5e3.restore();
     }
@@ -25314,33 +21636,14 @@ a0_0xf0448b.prototype.drawSkinCustomization = function () {
         var _0x1fb5ee = "skins/desert/komododragon/" + this.animalSpecies + "/tongue" + _0x20ba64 + ".png";
         var _0x269d48 = this.getSkinImageObj(_0x1fb5ee);
         if (_0x269d48) {
-          var _0x2e94b4 = "3|4|2|1|5|0".split("|");
-          var _0x5452e1 = 0;
-          while (true) {
-            switch (_0x2e94b4[_0x5452e1++]) {
-              case "0":
-                a0_0x25f5e3.restore();
-                continue;
-              case "1":
-                if (this.lastLickSide == 1) {
-                  a0_0x25f5e3.scale(-1, 1);
-                }
-                continue;
-              case "2":
-                a0_0x25f5e3.save();
-                continue;
-              case "3":
-                var _0x27f391 = this.skinScale * this.tongueScaleF;
-                continue;
-              case "4":
-                var _0x238a18 = this.skinRad;
-                continue;
-              case "5":
-                a0_0x25f5e3.drawImage(_0x269d48, -_0x238a18 * _0x27f391, (-_0x238a18 + _0x238a18 * this.tongueAncherY) * _0x27f391, _0x238a18 * 2 * _0x27f391, _0x238a18 * 2 * _0x27f391);
-                continue;
-            }
-            break;
+          var _0x27f391 = this.skinScale * this.tongueScaleF;
+          var _0x238a18 = this.skinRad;
+          a0_0x25f5e3.save();
+          if (this.lastLickSide == 1) {
+            a0_0x25f5e3.scale(-1, 1);
           }
+          a0_0x25f5e3.drawImage(_0x269d48, -_0x238a18 * _0x27f391, (-_0x238a18 + _0x238a18 * this.tongueAncherY) * _0x27f391, _0x238a18 * 2 * _0x27f391, _0x238a18 * 2 * _0x27f391);
+          a0_0x25f5e3.restore();
         }
       }
     }
@@ -25520,49 +21823,18 @@ a0_0x159b63.prototype.drawSkinCustomization = function () {
         v1: 5
       });
       this.stingAnimation.onFrameEntered = function (_0x477ff8) {
-        var _0xfaaf4f = "2|7|0|10|4|8|3|9|6|11|1|5".split("|");
-        var _0x109802 = 0;
-        while (true) {
-          switch (_0xfaaf4f[_0x109802++]) {
-            case "0":
-              var _0x59785e = this.forObj.rad;
-              continue;
-            case "1":
-              a0_0x25f5e3.drawImage(this.forObj.stingerAttackFull, -_0x59785e * _0x416c85, (-_0x59785e + _0x59785e * _0x477ff8) * _0x416c85, 2 * _0x59785e * _0x416c85, _0x59785e * 2 * _0x416c85);
-              continue;
-            case "2":
-              a0_0x25f5e3.save();
-              continue;
-            case "3":
-              var _0x5640bf = (a0_0x20cc6c - this.spawnTime) / 1000;
-              continue;
-            case "4":
-              a0_0x25f5e3.drawImage(this.forObj.stingerTail, -_0x59785e * _0x416c85, (-_0x59785e + _0x59785e * _0x477ff8) * _0x416c85, _0x59785e * 2 * _0x416c85, _0x59785e * 2 * _0x416c85);
-              continue;
-            case "5":
-              a0_0x25f5e3.restore();
-              continue;
-            case "6":
-              var _0x2d78d7 = Math.max(0, _0x22dae7);
-              continue;
-            case "7":
-              var _0x416c85 = this.forObj.skinScale * this.forObj.stingerScaleF;
-              continue;
-            case "8":
-              a0_0x25f5e3.drawImage(this.forObj.stingerAttack, -_0x59785e * _0x416c85, (-_0x59785e + _0x59785e * _0x477ff8) * _0x416c85, _0x59785e * 2 * _0x416c85, _0x59785e * 2 * _0x416c85);
-              continue;
-            case "9":
-              var _0x22dae7 = a0_0x3869a5(_0x5640bf, 5, 1, 1);
-              continue;
-            case "10":
-              a0_0x25f5e3.drawImage(this.forObj.stingerTailAttack, -_0x59785e * _0x416c85, (-_0x59785e + _0x59785e * this.forObj.stingerOffsetY) * _0x416c85, 2 * _0x59785e * _0x416c85, (_0x59785e + _0x59785e * _0x477ff8) * 2 * _0x416c85);
-              continue;
-            case "11":
-              a0_0x25f5e3.globalAlpha = _0x2d78d7 * Math.max(0, this.poison / 100);
-              continue;
-          }
-          break;
-        }
+        a0_0x25f5e3.save();
+        var _0x416c85 = this.forObj.skinScale * this.forObj.stingerScaleF;
+        var _0x59785e = this.forObj.rad;
+        a0_0x25f5e3.drawImage(this.forObj.stingerTailAttack, -_0x59785e * _0x416c85, (-_0x59785e + _0x59785e * this.forObj.stingerOffsetY) * _0x416c85, 2 * _0x59785e * _0x416c85, (_0x59785e + _0x59785e * _0x477ff8) * 2 * _0x416c85);
+        a0_0x25f5e3.drawImage(this.forObj.stingerTail, -_0x59785e * _0x416c85, (-_0x59785e + _0x59785e * _0x477ff8) * _0x416c85, _0x59785e * 2 * _0x416c85, _0x59785e * 2 * _0x416c85);
+        a0_0x25f5e3.drawImage(this.forObj.stingerAttack, -_0x59785e * _0x416c85, (-_0x59785e + _0x59785e * _0x477ff8) * _0x416c85, _0x59785e * 2 * _0x416c85, _0x59785e * 2 * _0x416c85);
+        var _0x5640bf = (a0_0x20cc6c - this.spawnTime) / 1000;
+        var _0x22dae7 = a0_0x3869a5(_0x5640bf, 5, 1, 1);
+        var _0x2d78d7 = Math.max(0, _0x22dae7);
+        a0_0x25f5e3.globalAlpha = _0x2d78d7 * Math.max(0, this.poison / 100);
+        a0_0x25f5e3.drawImage(this.forObj.stingerAttackFull, -_0x59785e * _0x416c85, (-_0x59785e + _0x59785e * _0x477ff8) * _0x416c85, 2 * _0x59785e * _0x416c85, _0x59785e * 2 * _0x416c85);
+        a0_0x25f5e3.restore();
       };
     }
     if (this.stingAnimation) {
@@ -25703,30 +21975,12 @@ a0_0x36f9fd.prototype.animalInfo = function () {
   return _0x20bcb7;
 };
 a0_0x36f9fd.prototype.getAbilityInfo = function (_0x3635d6) {
-  var _0x1885c8 = "4|1|5|3|0|2".split("|");
-  var _0x10ec11 = 0;
-  while (true) {
-    switch (_0x1885c8[_0x10ec11++]) {
-      case "0":
-        _0x24a154.mopeSeasonID = this.mopeSeasonID;
-        continue;
-      case "1":
-        _0x24a154.abilName = "Spin Web & Bite\n(Sweat Prey)";
-        continue;
-      case "2":
-        return _0x24a154;
-      case "3":
-        _0x24a154.skinThemeID = this.skinThemeID;
-        continue;
-      case "4":
-        var _0x24a154 = {};
-        continue;
-      case "5":
-        _0x24a154.abilImg = "skins/desert/blackwidow/" + this.animalSpecies + "/blackwidow.png";
-        continue;
-    }
-    break;
-  }
+  var _0x24a154 = {};
+  _0x24a154.abilName = "Spin Web & Bite\n(Sweat Prey)";
+  _0x24a154.abilImg = "skins/desert/blackwidow/" + this.animalSpecies + "/blackwidow.png";
+  _0x24a154.skinThemeID = this.skinThemeID;
+  _0x24a154.mopeSeasonID = this.mopeSeasonID;
+  return _0x24a154;
 };
 a0_0x36f9fd.prototype.readCustomData_onUpdate = function (_0x315d07) {
   a0_0x36f9fd.superClass.prototype.readCustomData_onUpdate.call(this, _0x315d07);
@@ -25773,37 +22027,14 @@ a0_0x36f9fd.prototype.onLerpUpdate = function (_0x1f1c32) {
 };
 a0_0x36f9fd.prototype.beforeCustomDraw = function (_0x40c093) {
   if (this.webState > 0 && a0_0x1eed3c == this.id) {
-    var _0x53ed24 = "0|6|4|1|2|5|3|7".split("|");
-    var _0x628ca2 = 0;
-    while (true) {
-      switch (_0x53ed24[_0x628ca2++]) {
-        case "0":
-          a0_0x25f5e3.save();
-          continue;
-        case "1":
-          a0_0x25f5e3.beginPath();
-          continue;
-        case "2":
-          a0_0x25f5e3.moveTo(this.webX, this.webY);
-          continue;
-        case "3":
-          a0_0x25f5e3.stroke();
-          continue;
-        case "4":
-          a0_0x25f5e3.globalAlpha = 0.2999999999992724;
-          continue;
-        case "5":
-          a0_0x25f5e3.lineTo(this.spiderX, this.spiderY);
-          continue;
-        case "6":
-          a0_0x25f5e3.strokeStyle = this.animalSpecies == 1 ? "gold" : "white";
-          continue;
-        case "7":
-          a0_0x25f5e3.restore();
-          continue;
-      }
-      break;
-    }
+    a0_0x25f5e3.save();
+    a0_0x25f5e3.strokeStyle = this.animalSpecies == 1 ? "gold" : "white";
+    a0_0x25f5e3.globalAlpha = 0.2999999999992724;
+    a0_0x25f5e3.beginPath();
+    a0_0x25f5e3.moveTo(this.webX, this.webY);
+    a0_0x25f5e3.lineTo(this.spiderX, this.spiderY);
+    a0_0x25f5e3.stroke();
+    a0_0x25f5e3.restore();
   }
 };
 a0_0x36f9fd.prototype.getSkinName = function () {
@@ -25983,28 +22214,11 @@ a0_0x48693d.prototype.drawLegs = function () {
   var _0x2eabfb = this.flag_eff_aniInClaws ? "legs2" : "legs";
   var _0x4de045 = this.getSkinImageObj("skins/" + this.skinFolder() + "/pterodactyl/" + this.animalSpecies + "/" + _0x2eabfb + ".png");
   if (_0x4de045) {
-    var _0x17d8d1 = "3|2|0|4|1".split("|");
-    var _0x9b317d = 0;
-    while (true) {
-      switch (_0x17d8d1[_0x9b317d++]) {
-        case "0":
-          _0x234d07 *= this.legScale;
-          continue;
-        case "1":
-          a0_0x25f5e3.restore();
-          continue;
-        case "2":
-          var _0x9bbe50 = this.rad;
-          continue;
-        case "3":
-          a0_0x25f5e3.save();
-          continue;
-        case "4":
-          a0_0x25f5e3.drawImage(_0x4de045, -_0x9bbe50 * _0x234d07, (-_0x9bbe50 + _0x9bbe50 * this.lx) * _0x234d07, _0x9bbe50 * 2 * _0x234d07, _0x9bbe50 * 2 * _0x234d07);
-          continue;
-      }
-      break;
-    }
+    a0_0x25f5e3.save();
+    var _0x9bbe50 = this.rad;
+    _0x234d07 *= this.legScale;
+    a0_0x25f5e3.drawImage(_0x4de045, -_0x9bbe50 * _0x234d07, (-_0x9bbe50 + _0x9bbe50 * this.lx) * _0x234d07, _0x9bbe50 * 2 * _0x234d07, _0x9bbe50 * 2 * _0x234d07);
+    a0_0x25f5e3.restore();
   }
 };
 a0_0x48693d.prototype.drawUnderSkinImg = function () {
@@ -26053,28 +22267,11 @@ a0_0x48693d.prototype.drawSkinCustomization = function () {
     var _0x798c3d = this.getHead("pterodactyl", false);
     var _0x5a21e2 = this.getSkinImageObj(_0x798c3d);
     if (_0x5a21e2) {
-      var _0x5e73a3 = "4|3|0|2|1".split("|");
-      var _0x228294 = 0;
-      while (true) {
-        switch (_0x5e73a3[_0x228294++]) {
-          case "0":
-            var _0x88956c = this.rad;
-            continue;
-          case "1":
-            a0_0x25f5e3.restore();
-            continue;
-          case "2":
-            a0_0x25f5e3.drawImage(_0x5a21e2, -_0x88956c * _0x2f8d9e, (-_0x88956c + _0x88956c * this.headX) * _0x2f8d9e, 2 * _0x88956c * _0x2f8d9e, _0x88956c * 2 * _0x2f8d9e);
-            continue;
-          case "3":
-            a0_0x25f5e3.save();
-            continue;
-          case "4":
-            var _0x2f8d9e = 500 / 340 * this.headScale;
-            continue;
-        }
-        break;
-      }
+      var _0x2f8d9e = 500 / 340 * this.headScale;
+      a0_0x25f5e3.save();
+      var _0x88956c = this.rad;
+      a0_0x25f5e3.drawImage(_0x5a21e2, -_0x88956c * _0x2f8d9e, (-_0x88956c + _0x88956c * this.headX) * _0x2f8d9e, 2 * _0x88956c * _0x2f8d9e, _0x88956c * 2 * _0x2f8d9e);
+      a0_0x25f5e3.restore();
     }
   }
 };
@@ -26105,52 +22302,21 @@ a0_0x48693d.prototype.drawBone = function (_0x342b7a, _0x3045ff) {
   var _0x59c420 = this.getSkinImageObj(this.getWingBone("pterodactyl", _0x3045ff));
   var _0x28f3d4 = _0x3045ff == 1 ? 1 : -1;
   if (_0x59c420) {
-    var _0x4c3b1e = "0|2|11|10|1|5|4|6|3|9|8|7".split("|");
-    var _0x393960 = 0;
-    while (true) {
-      switch (_0x4c3b1e[_0x393960++]) {
-        case "0":
-          var _0x39f2f5 = -(-0.2000000000007276 + _0x342b7a) * a0_0x1646c4(_0x28f3d4 * this.r);
-          continue;
-        case "1":
-          var _0x550289 = _0x3045ff == 1 ? this.ax : this.ax2;
-          var _0x399421 = this.ay + this.yf * _0x342b7a;
-          continue;
-        case "2":
-          var _0xbb2d77 = this.rad * 0.7999999999992724;
-          continue;
-        case "3":
-          a0_0x25f5e3.rotate(a0_0x1646c4(_0x28f3d4 * _0x13872e) + _0x39f2f5);
-          continue;
-        case "4":
-          _0x39f2f5 *= this.rf;
-          continue;
-        case "5":
-          a0_0x25f5e3.save();
-          continue;
-        case "6":
-          var _0x13872e = this.isGliding ? this.erf_gliding : this.erf;
-          continue;
-        case "7":
-          a0_0x25f5e3.restore();
-          continue;
-        case "8":
-          a0_0x25f5e3.drawImage(_0x59c420, _0x307ca5 + _0x20c7b3 * -_0x550289 + _0x79497c, _0x3da13a + _0x4a0a23 * -_0x399421, _0x20c7b3, _0x4a0a23);
-          continue;
-        case "9":
-          var _0x79497c = _0x342b7a * _0x20c7b3 * _0x28f3d4 * this.wOffset;
-          continue;
-        case "10":
-          var _0x20c7b3 = _0xbb2d77 * this.ww;
-          var _0x4a0a23 = _0xbb2d77 * this.wh;
-          continue;
-        case "11":
-          var _0x307ca5 = 0;
-          var _0x3da13a = this.rad;
-          continue;
-      }
-      break;
-    }
+    var _0x39f2f5 = -(-0.2000000000007276 + _0x342b7a) * a0_0x1646c4(_0x28f3d4 * this.r);
+    var _0xbb2d77 = this.rad * 0.7999999999992724;
+    var _0x307ca5 = 0;
+    var _0x3da13a = this.rad;
+    var _0x20c7b3 = _0xbb2d77 * this.ww;
+    var _0x4a0a23 = _0xbb2d77 * this.wh;
+    var _0x550289 = _0x3045ff == 1 ? this.ax : this.ax2;
+    var _0x399421 = this.ay + this.yf * _0x342b7a;
+    a0_0x25f5e3.save();
+    _0x39f2f5 *= this.rf;
+    var _0x13872e = this.isGliding ? this.erf_gliding : this.erf;
+    a0_0x25f5e3.rotate(a0_0x1646c4(_0x28f3d4 * _0x13872e) + _0x39f2f5);
+    var _0x79497c = _0x342b7a * _0x20c7b3 * _0x28f3d4 * this.wOffset;
+    a0_0x25f5e3.drawImage(_0x59c420, _0x307ca5 + _0x20c7b3 * -_0x550289 + _0x79497c, _0x3da13a + _0x4a0a23 * -_0x399421, _0x20c7b3, _0x4a0a23);
+    a0_0x25f5e3.restore();
   }
 };
 var a0_0x316819 = 0;
@@ -26321,31 +22487,14 @@ a0_0xc94636.prototype.getSkinFolder = function (_0x2d5ca2) {
   return "desert/flytrap";
 };
 a0_0xc94636.prototype.customDraw = function (_0x13a2b3) {
-  var _0x59fa3b = "2|0|1|3|4".split("|");
-  var _0x2b867c = 0;
-  while (true) {
-    switch (_0x59fa3b[_0x2b867c++]) {
-      case "0":
-        a0_0x25f5e3.globalAlpha = 1;
-        continue;
-      case "1":
-        var _0x2ddccc = this.getSkinImageObj("img/" + this.getSkinFolder() + "/base.png");
-        continue;
-      case "2":
-        a0_0x25f5e3.save();
-        continue;
-      case "3":
-        if (_0x2ddccc) {
-          var _0x1b88ff = this.rad * 1.25;
-          a0_0x25f5e3.drawImage(_0x2ddccc, -_0x1b88ff, -_0x1b88ff, _0x1b88ff * 2, _0x1b88ff * 2);
-        }
-        continue;
-      case "4":
-        a0_0x25f5e3.restore();
-        continue;
-    }
-    break;
+  a0_0x25f5e3.save();
+  a0_0x25f5e3.globalAlpha = 1;
+  var _0x2ddccc = this.getSkinImageObj("img/" + this.getSkinFolder() + "/base.png");
+  if (_0x2ddccc) {
+    var _0x1b88ff = this.rad * 1.25;
+    a0_0x25f5e3.drawImage(_0x2ddccc, -_0x1b88ff, -_0x1b88ff, _0x1b88ff * 2, _0x1b88ff * 2);
   }
+  a0_0x25f5e3.restore();
 };
 function a0_0xc94636() {
   a0_0xc94636.superClass.call(this, a0_0x102e31);
@@ -26390,40 +22539,19 @@ a0_0x574ce1.prototype.beforeCustomDraw = function (_0x179c82) {
   if (!this.dead) {
     var _0x124e21 = this.getSkinImageObj("img/" + this.getSkinFolder() + "/mouth/stem.png");
     if (_0x124e21) {
-      var _0x17baaa = "2|6|1|5|3|4|0".split("|");
-      var _0x46a8e9 = 0;
-      while (true) {
-        switch (_0x17baaa[_0x46a8e9++]) {
-          case "0":
-            a0_0x25f5e3.restore();
-            continue;
-          case "1":
-            a0_0x25f5e3.translate(this.anchor_x, this.anchor_y);
-            continue;
-          case "2":
-            var _0x15e7b3 = this.rad;
-            continue;
-          case "3":
-            var _0x1993cb = a0_0xebd1da({
-              x: this.x,
-              y: this.y
-            }, {
-              x: this.anchor_x,
-              y: this.anchor_y
-            });
-            continue;
-          case "4":
-            a0_0x25f5e3.drawImage(_0x124e21, -_0x15e7b3 * a0_0x395256, -_0x15e7b3, _0x15e7b3 * 2 * a0_0x14ea83, _0x15e7b3 * 2 + _0x1993cb);
-            continue;
-          case "5":
-            a0_0x25f5e3.rotate(this.angle - a0_0x1646c4(a0_0x5b0cf1));
-            continue;
-          case "6":
-            a0_0x25f5e3.save();
-            continue;
-        }
-        break;
-      }
+      var _0x15e7b3 = this.rad;
+      a0_0x25f5e3.save();
+      a0_0x25f5e3.translate(this.anchor_x, this.anchor_y);
+      a0_0x25f5e3.rotate(this.angle - a0_0x1646c4(a0_0x5b0cf1));
+      var _0x1993cb = a0_0xebd1da({
+        x: this.x,
+        y: this.y
+      }, {
+        x: this.anchor_x,
+        y: this.anchor_y
+      });
+      a0_0x25f5e3.drawImage(_0x124e21, -_0x15e7b3 * a0_0x395256, -_0x15e7b3, _0x15e7b3 * 2 * a0_0x14ea83, _0x15e7b3 * 2 + _0x1993cb);
+      a0_0x25f5e3.restore();
     }
   }
 };
@@ -26549,28 +22677,11 @@ a0_0x5c357f.prototype.customDraw = function (_0x431704) {
   var _0x59b3b5 = "aloevera" + _0x51f3f5;
   var _0x2bef03 = this.getSkinImageObj("img/desert/food/aloevera/" + _0x59b3b5 + ".png");
   if (_0x2bef03) {
-    var _0x4343fd = "0|2|3|1|4".split("|");
-    var _0x2f4a37 = 0;
-    while (true) {
-      switch (_0x4343fd[_0x2f4a37++]) {
-        case "0":
-          a0_0x25f5e3.save();
-          continue;
-        case "1":
-          a0_0x25f5e3.drawImage(_0x2bef03, -_0x125c2, -_0x125c2, _0x125c2 * 2, _0x125c2 * 2);
-          continue;
-        case "2":
-          var _0x125c2 = this.rad * 1.150000000000091;
-          continue;
-        case "3":
-          a0_0x25f5e3.rotate(this.rPer * Math.PI * 2);
-          continue;
-        case "4":
-          a0_0x25f5e3.restore();
-          continue;
-      }
-      break;
-    }
+    a0_0x25f5e3.save();
+    var _0x125c2 = this.rad * 1.150000000000091;
+    a0_0x25f5e3.rotate(this.rPer * Math.PI * 2);
+    a0_0x25f5e3.drawImage(_0x2bef03, -_0x125c2, -_0x125c2, _0x125c2 * 2, _0x125c2 * 2);
+    a0_0x25f5e3.restore();
   }
 };
 function a0_0x5c357f() {
@@ -26617,28 +22728,11 @@ a0_0x101720.prototype.customDraw = function (_0x555bd8) {
   _0x42633d = "img/desert/food/cactuspear/" + _0x42633d + ".png";
   var _0x1ca46e = this.getSkinImageObj(_0x42633d);
   if (_0x1ca46e) {
-    var _0xa3f603 = "0|1|3|2|4".split("|");
-    var _0x3fc6cf = 0;
-    while (true) {
-      switch (_0xa3f603[_0x3fc6cf++]) {
-        case "0":
-          a0_0x25f5e3.save();
-          continue;
-        case "1":
-          var _0x1c20ca = this.rad;
-          continue;
-        case "2":
-          a0_0x25f5e3.drawImage(_0x1ca46e, -_0x1c20ca, -_0x1c20ca, _0x1c20ca * 2, _0x1c20ca * 2);
-          continue;
-        case "3":
-          a0_0x25f5e3.rotate(this.rPer * Math.PI * 2);
-          continue;
-        case "4":
-          a0_0x25f5e3.restore();
-          continue;
-      }
-      break;
-    }
+    a0_0x25f5e3.save();
+    var _0x1c20ca = this.rad;
+    a0_0x25f5e3.rotate(this.rPer * Math.PI * 2);
+    a0_0x25f5e3.drawImage(_0x1ca46e, -_0x1c20ca, -_0x1c20ca, _0x1c20ca * 2, _0x1c20ca * 2);
+    a0_0x25f5e3.restore();
   }
 };
 function a0_0x101720() {
@@ -26730,50 +22824,16 @@ a0_0x16d015.prototype.updateZ = function () {
   this.z = this.rad;
 };
 a0_0x16d015.prototype.customDraw = function (_0x37f325) {
-  var _0x3cb6e2 = "3|1|4|2|0".split("|");
-  var _0x4da865 = 0;
-  while (true) {
-    switch (_0x3cb6e2[_0x4da865++]) {
-      case "0":
-        if (_0x51a6d2) {
-          var _0x2da740 = "2|4|3|1|0".split("|");
-          var _0x55633c = 0;
-          while (true) {
-            switch (_0x2da740[_0x55633c++]) {
-              case "0":
-                a0_0x25f5e3.restore();
-                continue;
-              case "1":
-                a0_0x25f5e3.drawImage(_0x51a6d2, -_0x41efea, -_0x41efea, _0x41efea * 2, _0x41efea * 2);
-                continue;
-              case "2":
-                a0_0x25f5e3.save();
-                continue;
-              case "3":
-                a0_0x25f5e3.rotate(this.rPer * Math.PI * 2);
-                continue;
-              case "4":
-                var _0x41efea = this.rad;
-                continue;
-            }
-            break;
-          }
-        }
-        continue;
-      case "1":
-        var _0x40ad27 = "melonslice" + _0x23af02;
-        continue;
-      case "2":
-        var _0x51a6d2 = this.getSkinImageObj(_0x40ad27);
-        continue;
-      case "3":
-        var _0x23af02 = this.isEdibleOutlined() ? "_e" : "";
-        continue;
-      case "4":
-        _0x40ad27 = "img/desert/food/melonslice/" + _0x40ad27 + ".png";
-        continue;
-    }
-    break;
+  var _0x23af02 = this.isEdibleOutlined() ? "_e" : "";
+  var _0x40ad27 = "melonslice" + _0x23af02;
+  _0x40ad27 = "img/desert/food/melonslice/" + _0x40ad27 + ".png";
+  var _0x51a6d2 = this.getSkinImageObj(_0x40ad27);
+  if (_0x51a6d2) {
+    a0_0x25f5e3.save();
+    var _0x41efea = this.rad;
+    a0_0x25f5e3.rotate(this.rPer * Math.PI * 2);
+    a0_0x25f5e3.drawImage(_0x51a6d2, -_0x41efea, -_0x41efea, _0x41efea * 2, _0x41efea * 2);
+    a0_0x25f5e3.restore();
   }
 };
 function a0_0x16d015() {
@@ -27095,30 +23155,12 @@ a0_0x195aeb.prototype.animalInfo = function () {
   return _0x56e33a;
 };
 a0_0x195aeb.prototype.getAbilityInfo = function (_0x536b6a) {
-  var _0x2d5282 = "0|5|4|2|3|1".split("|");
-  var _0x4a5dbc = 0;
-  while (true) {
-    switch (_0x2d5282[_0x4a5dbc++]) {
-      case "0":
-        var _0x2e9623 = {};
-        continue;
-      case "1":
-        return _0x2e9623;
-      case "2":
-        _0x2e9623.skinThemeID = this.skinThemeID;
-        continue;
-      case "3":
-        _0x2e9623.mopeSeasonID = this.mopeSeasonID;
-        continue;
-      case "4":
-        _0x2e9623.abilImg = "skins/land/rhino/" + this.animalSpecies + "/rhino_charge.png";
-        continue;
-      case "5":
-        _0x2e9623.abilName = "Charge!";
-        continue;
-    }
-    break;
-  }
+  var _0x2e9623 = {};
+  _0x2e9623.abilName = "Charge!";
+  _0x2e9623.abilImg = "skins/land/rhino/" + this.animalSpecies + "/rhino_charge.png";
+  _0x2e9623.skinThemeID = this.skinThemeID;
+  _0x2e9623.mopeSeasonID = this.mopeSeasonID;
+  return _0x2e9623;
 };
 a0_0x195aeb.prototype.getSkinName = function () {
   var _0x1cb44f = "land/rhino/" + this.animalSpecies + "/rhino";
@@ -27307,30 +23349,12 @@ a0_0x196336.prototype.animalInfo = function () {
   return _0xc804f2;
 };
 a0_0x196336.prototype.getAbilityInfo = function (_0x531197) {
-  var _0x2b39ea = "3|2|4|1|5|0".split("|");
-  var _0x35734f = 0;
-  while (true) {
-    switch (_0x2b39ea[_0x35734f++]) {
-      case "0":
-        return _0x454e22;
-      case "1":
-        _0x454e22.skinThemeID = this.skinThemeID;
-        continue;
-      case "2":
-        _0x454e22.abilName = "Back Kick!";
-        continue;
-      case "3":
-        var _0x454e22 = {};
-        continue;
-      case "4":
-        _0x454e22.abilImg = "skins/land/donkey/" + this.animalSpecies + "/" + this.animalInfo().fileName + ".png";
-        continue;
-      case "5":
-        _0x454e22.mopeSeasonID = this.mopeSeasonID;
-        continue;
-    }
-    break;
-  }
+  var _0x454e22 = {};
+  _0x454e22.abilName = "Back Kick!";
+  _0x454e22.abilImg = "skins/land/donkey/" + this.animalSpecies + "/" + this.animalInfo().fileName + ".png";
+  _0x454e22.skinThemeID = this.skinThemeID;
+  _0x454e22.mopeSeasonID = this.mopeSeasonID;
+  return _0x454e22;
 };
 a0_0x196336.prototype.getSkinName = function () {
   var _0x29af14 = "land/donkey/" + this.animalSpecies + "/" + this.animalInfo().fileName;
@@ -27351,34 +23375,15 @@ a0_0x196336.prototype.drawUnderSkinImg = function () {
     var _0x5b6119 = "skins/land/donkey/" + this.animalSpecies + "/legs.png";
     var _0x11c047 = this.getSkinImageObj(_0x5b6119);
     if (_0x11c047) {
-      var _0x18c6af = "4|5|1|2|3|0".split("|");
-      var _0x2a2f2b = 0;
-      while (true) {
-        switch (_0x18c6af[_0x2a2f2b++]) {
-          case "0":
-            a0_0x25f5e3.drawImage(_0x11c047, _0x14a99e + _0x381c08 * -_0x222433, _0x22b118 + _0x5998e8 * -_0x1adaf7, _0x381c08, _0x5998e8);
-            continue;
-          case "1":
-            var _0x14a99e = 0;
-            var _0x22b118 = this.rad * 1;
-            continue;
-          case "2":
-            var _0x381c08 = _0xe2f574 * 2;
-            var _0x5998e8 = _0xe2f574 * 2 * _0x2ab671;
-            continue;
-          case "3":
-            var _0x222433 = 0.5;
-            var _0x1adaf7 = 2.5;
-            continue;
-          case "4":
-            var _0x2ab671 = Math.min(1, (a0_0x20cc6c - this.biteStart) / 1350);
-            continue;
-          case "5":
-            var _0xe2f574 = this.rad;
-            continue;
-        }
-        break;
-      }
+      var _0x2ab671 = Math.min(1, (a0_0x20cc6c - this.biteStart) / 1350);
+      var _0xe2f574 = this.rad;
+      var _0x14a99e = 0;
+      var _0x22b118 = this.rad * 1;
+      var _0x381c08 = _0xe2f574 * 2;
+      var _0x5998e8 = _0xe2f574 * 2 * _0x2ab671;
+      var _0x222433 = 0.5;
+      var _0x1adaf7 = 2.5;
+      a0_0x25f5e3.drawImage(_0x11c047, _0x14a99e + _0x381c08 * -_0x222433, _0x22b118 + _0x5998e8 * -_0x1adaf7, _0x381c08, _0x5998e8);
     }
     a0_0x25f5e3.restore();
   }
@@ -27397,40 +23402,17 @@ a0_0x196336.prototype.drawSkinCustomization = function () {
     var _0x20fec6 = this.getSkinImageObj("skins/land/donkey/" + this.animalSpecies + "/donkey_head" + _0x4f096b + ".png");
     var _0x49b1a3 = this.skinRad;
     if (_0x20fec6) {
-      var _0x236061 = "1|6|7|4|0|3|2|5".split("|");
-      var _0x4977cc = 0;
-      while (true) {
-        switch (_0x236061[_0x4977cc++]) {
-          case "0":
-            var _0x4c0cf0 = _0x49b1a3 * 2 * _0x5b5b49;
-            var _0x21b7c4 = _0x49b1a3 * 2 * _0x5b5b49;
-            continue;
-          case "1":
-            a0_0x25f5e3.save();
-            continue;
-          case "2":
-            a0_0x25f5e3.drawImage(_0x20fec6, _0x38bddd + _0x4c0cf0 * -_0xda9a16, _0x202056 + _0x21b7c4 * -_0xdacc9, _0x4c0cf0, _0x21b7c4);
-            continue;
-          case "3":
-            var _0xda9a16 = 0.5;
-            var _0xdacc9 = 0.6999999999998181;
-            continue;
-          case "4":
-            var _0x5b5b49 = 1;
-            continue;
-          case "5":
-            a0_0x25f5e3.restore();
-            continue;
-          case "6":
-            var _0x49b1a3 = this.rad * 1.300000000000182;
-            continue;
-          case "7":
-            var _0x38bddd = 0;
-            var _0x202056 = this.rad;
-            continue;
-        }
-        break;
-      }
+      a0_0x25f5e3.save();
+      var _0x49b1a3 = this.rad * 1.300000000000182;
+      var _0x38bddd = 0;
+      var _0x202056 = this.rad;
+      var _0x5b5b49 = 1;
+      var _0x4c0cf0 = _0x49b1a3 * 2 * _0x5b5b49;
+      var _0x21b7c4 = _0x49b1a3 * 2 * _0x5b5b49;
+      var _0xda9a16 = 0.5;
+      var _0xdacc9 = 0.6999999999998181;
+      a0_0x25f5e3.drawImage(_0x20fec6, _0x38bddd + _0x4c0cf0 * -_0xda9a16, _0x202056 + _0x21b7c4 * -_0xdacc9, _0x4c0cf0, _0x21b7c4);
+      a0_0x25f5e3.restore();
     }
   } else {
     if (this.biteStart == 0) {
@@ -27655,30 +23637,12 @@ a0_0x23048d.prototype.animalInfo = function () {
   return _0x1c0aa6;
 };
 a0_0x23048d.prototype.getAbilityInfo = function (_0x279b38) {
-  var _0xb738f9 = "4|1|5|2|0|3".split("|");
-  var _0x2f7968 = 0;
-  while (true) {
-    switch (_0xb738f9[_0x2f7968++]) {
-      case "0":
-        _0xc61eee.mopeSeasonID = this.mopeSeasonID;
-        continue;
-      case "1":
-        _0xc61eee.abilName = "Bite Grab!";
-        continue;
-      case "2":
-        _0xc61eee.skinThemeID = this.skinThemeID;
-        continue;
-      case "3":
-        return _0xc61eee;
-      case "4":
-        var _0xc61eee = {};
-        continue;
-      case "5":
-        _0xc61eee.abilImg = "skins/land/croc/" + this.animalSpecies + "/croc.png";
-        continue;
-    }
-    break;
-  }
+  var _0xc61eee = {};
+  _0xc61eee.abilName = "Bite Grab!";
+  _0xc61eee.abilImg = "skins/land/croc/" + this.animalSpecies + "/croc.png";
+  _0xc61eee.skinThemeID = this.skinThemeID;
+  _0xc61eee.mopeSeasonID = this.mopeSeasonID;
+  return _0xc61eee;
 };
 function a0_0x23048d() {
   a0_0x23048d.superClass.call(this, a0_0x2ec1c6);
@@ -27759,37 +23723,14 @@ a0_0x255daf.prototype.drawWings = function () {
       var _0xb5e67a = this.getSkinImageObj("skins/volcano/kingdragon/" + this.animalSpecies + "/left_wing_tips.png");
       var _0x10004a = this.getSkinImageObj("skins/volcano/kingdragon/" + this.animalSpecies + "/right_wing_tips.png");
       if (_0xb5e67a && _0x10004a) {
-        var _0x3c5c1b = "1|5|3|7|0|4|2|6".split("|");
-        var _0x5be85a = 0;
-        while (true) {
-          switch (_0x3c5c1b[_0x5be85a++]) {
-            case "0":
-              a0_0x25f5e3.save();
-              continue;
-            case "1":
-              a0_0x25f5e3.save();
-              continue;
-            case "2":
-              a0_0x25f5e3.drawImage(_0x10004a, -_0x5cab6e * _0x344256, -_0x5cab6e * _0x344256 + _0x5879c9, _0x5cab6e * 2 * _0x344256, _0x5cab6e * 2 * _0x344256 + _0x5879c9 * 1.5);
-              continue;
-            case "3":
-              a0_0x25f5e3.drawImage(_0xb5e67a, -_0x5cab6e * _0x344256, -_0x5cab6e * _0x344256 + _0x5879c9, _0x5cab6e * 2 * _0x344256, 2 * _0x5cab6e * _0x344256 + _0x5879c9 * 1.5);
-              continue;
-            case "4":
-              a0_0x25f5e3.rotate(-(a0_0x1646c4(this.flapAngleDiff) + _0xfecac1));
-              continue;
-            case "5":
-              a0_0x25f5e3.rotate(a0_0x1646c4(this.flapAngleDiff) + _0xfecac1);
-              continue;
-            case "6":
-              a0_0x25f5e3.restore();
-              continue;
-            case "7":
-              a0_0x25f5e3.restore();
-              continue;
-          }
-          break;
-        }
+        a0_0x25f5e3.save();
+        a0_0x25f5e3.rotate(a0_0x1646c4(this.flapAngleDiff) + _0xfecac1);
+        a0_0x25f5e3.drawImage(_0xb5e67a, -_0x5cab6e * _0x344256, -_0x5cab6e * _0x344256 + _0x5879c9, _0x5cab6e * 2 * _0x344256, 2 * _0x5cab6e * _0x344256 + _0x5879c9 * 1.5);
+        a0_0x25f5e3.restore();
+        a0_0x25f5e3.save();
+        a0_0x25f5e3.rotate(-(a0_0x1646c4(this.flapAngleDiff) + _0xfecac1));
+        a0_0x25f5e3.drawImage(_0x10004a, -_0x5cab6e * _0x344256, -_0x5cab6e * _0x344256 + _0x5879c9, _0x5cab6e * 2 * _0x344256, _0x5cab6e * 2 * _0x344256 + _0x5879c9 * 1.5);
+        a0_0x25f5e3.restore();
       }
       a0_0x25f5e3.restore();
     }
@@ -27894,47 +23835,18 @@ a0_0x255daf.prototype.drawLowWaterDrop = function () {
     return;
   }
   if (this.flag_lowWat) {
-    var _0x11661a = "10|8|0|6|3|4|1|2|9|7|5".split("|");
-    var _0x157592 = 0;
-    while (true) {
-      switch (_0x11661a[_0x157592++]) {
-        case "0":
-          var _0x5ab3c0 = 0.5 * (_0x3f2f1e - _0x23042f);
-          continue;
-        case "1":
-          a0_0x25f5e3.fillStyle = a0_0x47da15;
-          continue;
-        case "2":
-          a0_0x25f5e3.beginPath();
-          continue;
-        case "3":
-          a0_0x25f5e3.save();
-          continue;
-        case "4":
-          a0_0x25f5e3.globalAlpha = _0x4fa9f8;
-          continue;
-        case "5":
-          a0_0x25f5e3.restore();
-          continue;
-        case "6":
-          var _0x4fa9f8 = _0x23042f + _0x5ab3c0 + _0x5ab3c0 * Math.sin(Math.PI * 2 / _0x4ddf08 * (a0_0x20cc6c / 1000));
-          continue;
-        case "7":
-          a0_0x25f5e3.fill();
-          continue;
-        case "8":
-          var _0x23042f = 0.2000000000007276;
-          var _0x3f2f1e = 0.7999999999999545;
-          continue;
-        case "9":
-          a0_0x25f5e3.arc(0, this.rad + 5, 5, 0, Math.PI * 2);
-          continue;
-        case "10":
-          var _0x4ddf08 = 1.199999999999818;
-          continue;
-      }
-      break;
-    }
+    var _0x4ddf08 = 1.199999999999818;
+    var _0x23042f = 0.2000000000007276;
+    var _0x3f2f1e = 0.7999999999999545;
+    var _0x5ab3c0 = 0.5 * (_0x3f2f1e - _0x23042f);
+    var _0x4fa9f8 = _0x23042f + _0x5ab3c0 + _0x5ab3c0 * Math.sin(Math.PI * 2 / _0x4ddf08 * (a0_0x20cc6c / 1000));
+    a0_0x25f5e3.save();
+    a0_0x25f5e3.globalAlpha = _0x4fa9f8;
+    a0_0x25f5e3.fillStyle = a0_0x47da15;
+    a0_0x25f5e3.beginPath();
+    a0_0x25f5e3.arc(0, this.rad + 5, 5, 0, Math.PI * 2);
+    a0_0x25f5e3.fill();
+    a0_0x25f5e3.restore();
   }
 };
 a0_0x255daf.prototype.animalInfo = function () {
@@ -28292,34 +24204,16 @@ a0_0x2bd572.prototype.animalInfo = function () {
   return _0x53c9f5;
 };
 a0_0x2bd572.prototype.getAbilityInfo = function (_0x185e33) {
-  var _0x407f51 = "0|3|2|1|5|4".split("|");
-  var _0x5d99a1 = 0;
-  while (true) {
-    switch (_0x407f51[_0x5d99a1++]) {
-      case "0":
-        var _0x442cf6 = {};
-        continue;
-      case "1":
-        _0x442cf6.skinThemeID = this.skinThemeID;
-        continue;
-      case "2":
-        if (this.animalSpecies == 100) {
-          _0x442cf6.abilImg = "skins/arctic/walrus/100/walrus1.png";
-        } else {
-          _0x442cf6.abilImg = "skins/arctic/walrus/walrus1.png";
-        }
-        continue;
-      case "3":
-        _0x442cf6.abilName = "Slide on ice";
-        continue;
-      case "4":
-        return _0x442cf6;
-      case "5":
-        _0x442cf6.mopeSeasonID = this.mopeSeasonID;
-        continue;
-    }
-    break;
+  var _0x442cf6 = {};
+  _0x442cf6.abilName = "Slide on ice";
+  if (this.animalSpecies == 100) {
+    _0x442cf6.abilImg = "skins/arctic/walrus/100/walrus1.png";
+  } else {
+    _0x442cf6.abilImg = "skins/arctic/walrus/walrus1.png";
   }
+  _0x442cf6.skinThemeID = this.skinThemeID;
+  _0x442cf6.mopeSeasonID = this.mopeSeasonID;
+  return _0x442cf6;
 };
 a0_0x2bd572.prototype.getSkinName = function () {
   var _0x950f09 = "";
@@ -28373,30 +24267,12 @@ a0_0xb2cdea.prototype = Object.create(a0_0x36c9c8.prototype);
 a0_0xb2cdea.prototype.constructor = a0_0xb2cdea;
 a0_0xb2cdea.superClass = a0_0x36c9c8;
 a0_0xb2cdea.prototype.animalInfo = function () {
-  var _0x22df9d = "1|4|0|2|5|3".split("|");
-  var _0x41b564 = 0;
-  while (true) {
-    switch (_0x22df9d[_0x41b564++]) {
-      case "0":
-        _0x58698a.skinName = "arctic/wolverine/wolverine";
-        continue;
-      case "1":
-        var _0x58698a = {};
-        continue;
-      case "2":
-        _0x58698a.upgradeText = "UPGRADED to " + _0x58698a.aniName + "!\n Press W to Let out a Powerful GROWL! (Knocks back prey!)";
-        continue;
-      case "3":
-        return _0x58698a;
-      case "4":
-        _0x58698a.aniName = "Wolverine!";
-        continue;
-      case "5":
-        _0x58698a.aniCol = "#843A0F";
-        continue;
-    }
-    break;
-  }
+  var _0x58698a = {};
+  _0x58698a.aniName = "Wolverine!";
+  _0x58698a.skinName = "arctic/wolverine/wolverine";
+  _0x58698a.upgradeText = "UPGRADED to " + _0x58698a.aniName + "!\n Press W to Let out a Powerful GROWL! (Knocks back prey!)";
+  _0x58698a.aniCol = "#843A0F";
+  return _0x58698a;
 };
 a0_0xb2cdea.prototype.getAbilityInfo = function (_0x3ada88) {
   var _0x2867d6 = {
@@ -28433,33 +24309,13 @@ a0_0x5e2afa.prototype.animalInfo = function () {
   return _0x2ada12;
 };
 a0_0x5e2afa.prototype.getAbilityInfo = function (_0x43fa4d) {
-  var _0x330110 = "0|6|3|1|4|2|5".split("|");
-  var _0x278659 = 0;
-  while (true) {
-    switch (_0x330110[_0x278659++]) {
-      case "0":
-        var _0x3d7d93 = {};
-        continue;
-      case "1":
-        _0x3d7d93.abilImg = "skins/arctic/muskox/muskox2.png";
-        continue;
-      case "2":
-        _0x3d7d93.mopeSeasonID = this.mopeSeasonID;
-        continue;
-      case "3":
-        ;
-        continue;
-      case "4":
-        _0x3d7d93.skinThemeID = this.skinThemeID;
-        continue;
-      case "5":
-        return _0x3d7d93;
-      case "6":
-        _0x3d7d93.abilName = "Charge!";
-        continue;
-    }
-    break;
-  }
+  var _0x3d7d93 = {};
+  _0x3d7d93.abilName = "Charge!";
+  ;
+  _0x3d7d93.abilImg = "skins/arctic/muskox/muskox2.png";
+  _0x3d7d93.skinThemeID = this.skinThemeID;
+  _0x3d7d93.mopeSeasonID = this.mopeSeasonID;
+  return _0x3d7d93;
 };
 a0_0x5e2afa.prototype.getSkinName = function () {
   var _0x365b39 = "";
@@ -28628,30 +24484,12 @@ a0_0xfa4c7d.prototype.moveF = 0.07999999999992724;
 a0_0xfa4c7d.prototype.jumpAnim = null;
 a0_0xfa4c7d.prototype.frame = 0;
 a0_0xfa4c7d.prototype.getAbilityInfo = function (_0x4de55c) {
-  var _0x2412ff = "4|2|3|1|5|0".split("|");
-  var _0xd66c24 = 0;
-  while (true) {
-    switch (_0x2412ff[_0xd66c24++]) {
-      case "0":
-        return _0x39eed5;
-      case "1":
-        _0x39eed5.skinThemeID = this.skinThemeID;
-        continue;
-      case "2":
-        _0x39eed5.abilName = "Jump High\n& Headbang!";
-        continue;
-      case "3":
-        _0x39eed5.abilImg = "skins/arctic/markhor/" + this.animalSpecies + "/ability.png";
-        continue;
-      case "4":
-        var _0x39eed5 = {};
-        continue;
-      case "5":
-        _0x39eed5.mopeSeasonID = this.mopeSeasonID;
-        continue;
-    }
-    break;
-  }
+  var _0x39eed5 = {};
+  _0x39eed5.abilName = "Jump High\n& Headbang!";
+  _0x39eed5.abilImg = "skins/arctic/markhor/" + this.animalSpecies + "/ability.png";
+  _0x39eed5.skinThemeID = this.skinThemeID;
+  _0x39eed5.mopeSeasonID = this.mopeSeasonID;
+  return _0x39eed5;
 };
 a0_0xfa4c7d.prototype.getSpeciesPath = function (_0x2d76a5) {
   return "/arctic/" + _0x2d76a5 + "/" + this.animalSpecies;
@@ -28663,30 +24501,13 @@ a0_0xfa4c7d.prototype.drawUnderSkinImg = function () {
   if (this.flag_usingAbility && this.specType > 2) {
     var _0x4d3d5d = 1;
     if (this.jumpAnim == null) {
-      var _0xa5375c = "2|4|1|0|3".split("|");
-      var _0x5c5053 = 0;
-      while (true) {
-        switch (_0xa5375c[_0x5c5053++]) {
-          case "0":
-            this.jumpAnim.onFrameEntered = function (_0x3d9936) {
-              this.forObj.frame = _0x3d9936;
-            };
-            continue;
-          case "1":
-            this.jumpAnim.loop = true;
-            continue;
-          case "2":
-            this.jumpAnim = new a0_0x1f8844(this, 0.5, a0_0x1f8844.halfWave);
-            continue;
-          case "3":
-            this.jumpAnim.onStop = function () {};
-            continue;
-          case "4":
-            this.jumpAnim.keepLastFrame = true;
-            continue;
-        }
-        break;
-      }
+      this.jumpAnim = new a0_0x1f8844(this, 0.5, a0_0x1f8844.halfWave);
+      this.jumpAnim.keepLastFrame = true;
+      this.jumpAnim.loop = true;
+      this.jumpAnim.onFrameEntered = function (_0x3d9936) {
+        this.forObj.frame = _0x3d9936;
+      };
+      this.jumpAnim.onStop = function () {};
     }
     if (this.jumpAnim != null) {
       this.jumpAnim.run();
@@ -28899,33 +24720,13 @@ a0_0x4b7e33.prototype.animalInfo = function () {
   return _0x15b617;
 };
 a0_0x4b7e33.prototype.getAbilityInfo = function (_0x396d8b) {
-  var _0x55010a = "6|4|1|0|5|3|2".split("|");
-  var _0x6537c1 = 0;
-  while (true) {
-    switch (_0x55010a[_0x6537c1++]) {
-      case "0":
-        _0x33f39c.speciesType = this.animalSpecies == 1 ? 2 : 0;
-        continue;
-      case "1":
-        _0x33f39c.abilImg = "skins/land/dragon/" + this.animalSpecies + "/dragon.png";
-        continue;
-      case "2":
-        return _0x33f39c;
-      case "3":
-        _0x33f39c.mopeSeasonID = this.mopeSeasonID;
-        continue;
-      case "4":
-        _0x33f39c.abilName = "Fire";
-        continue;
-      case "5":
-        _0x33f39c.skinThemeID = this.skinThemeID;
-        continue;
-      case "6":
-        var _0x33f39c = {};
-        continue;
-    }
-    break;
-  }
+  var _0x33f39c = {};
+  _0x33f39c.abilName = "Fire";
+  _0x33f39c.abilImg = "skins/land/dragon/" + this.animalSpecies + "/dragon.png";
+  _0x33f39c.speciesType = this.animalSpecies == 1 ? 2 : 0;
+  _0x33f39c.skinThemeID = this.skinThemeID;
+  _0x33f39c.mopeSeasonID = this.mopeSeasonID;
+  return _0x33f39c;
 };
 a0_0x4b7e33.prototype.diveColor1 = "#64a034";
 a0_0x4b7e33.prototype.diveColor2 = "#598b30";
@@ -29015,30 +24816,12 @@ a0_0x4d8497.prototype.animalInfo = function () {
   return _0x5b1ce7;
 };
 a0_0x4d8497.prototype.getAbilityInfo = function (_0x4e2c21) {
-  var _0x4c647a = "2|0|4|5|3|1".split("|");
-  var _0x5bf9a4 = 0;
-  while (true) {
-    switch (_0x4c647a[_0x5bf9a4++]) {
-      case "0":
-        _0x25ec2a.abilName = "Loud Grown!";
-        continue;
-      case "1":
-        return _0x25ec2a;
-      case "2":
-        var _0x25ec2a = {};
-        continue;
-      case "3":
-        _0x25ec2a.mopeSeasonID = this.mopeSeasonID;
-        continue;
-      case "4":
-        _0x25ec2a.abilImg = "skins/land/hippo/" + this.animalSpecies + "/hippo1.png";
-        continue;
-      case "5":
-        _0x25ec2a.skinThemeID = this.skinThemeID;
-        continue;
-    }
-    break;
-  }
+  var _0x25ec2a = {};
+  _0x25ec2a.abilName = "Loud Grown!";
+  _0x25ec2a.abilImg = "skins/land/hippo/" + this.animalSpecies + "/hippo1.png";
+  _0x25ec2a.skinThemeID = this.skinThemeID;
+  _0x25ec2a.mopeSeasonID = this.mopeSeasonID;
+  return _0x25ec2a;
 };
 a0_0x4d8497.prototype.getSkinName = function () {
   var _0x5791b6 = "";
@@ -29187,29 +24970,13 @@ a0_0x1d56d1.prototype.getAbilityInfo = function (_0xb8316f) {
   return _0x4fcbf4;
 };
 a0_0x1d56d1.prototype.getSkinName = function () {
-  var _0xfea13c = "2|0|4|1|3".split("|");
-  var _0x34cad1 = 0;
-  while (true) {
-    switch (_0xfea13c[_0x34cad1++]) {
-      case "0":
-        _0x29c4e1 = "land/gorilla/gorilla";
-        continue;
-      case "1":
-        _0x29c4e1 += this.specType == 0 ? "" : 1;
-        continue;
-      case "2":
-        var _0x29c4e1 = "";
-        continue;
-      case "3":
-        return _0x29c4e1;
-      case "4":
-        if (this.animalSpecies == 100) {
-          _0x29c4e1 = "land/gorilla/100/gorilla";
-        }
-        continue;
-    }
-    break;
+  var _0x29c4e1 = "";
+  _0x29c4e1 = "land/gorilla/gorilla";
+  if (this.animalSpecies == 100) {
+    _0x29c4e1 = "land/gorilla/100/gorilla";
   }
+  _0x29c4e1 += this.specType == 0 ? "" : 1;
+  return _0x29c4e1;
 };
 function a0_0x1d56d1() {
   a0_0x1d56d1.superClass.call(this, a0_0x2ec1c6);
@@ -29243,30 +25010,12 @@ a0_0x5ef84a.prototype.getSkinName = function () {
   return "ocean/kraken/" + this.animalSpecies + "/kraken";
 };
 a0_0x5ef84a.prototype.getAbilityInfo = function (_0x3eb2ef) {
-  var _0x482e83 = "2|4|3|1|5|0".split("|");
-  var _0x571b69 = 0;
-  while (true) {
-    switch (_0x482e83[_0x571b69++]) {
-      case "0":
-        return _0x18f1f5;
-      case "1":
-        _0x18f1f5.skinThemeID = this.skinThemeID;
-        continue;
-      case "2":
-        var _0x18f1f5 = {};
-        continue;
-      case "3":
-        _0x18f1f5.abilImg = "skins/ocean/kraken/" + this.animalSpecies + "/kraken.png";
-        continue;
-      case "4":
-        _0x18f1f5.abilName = "Whirlpool";
-        continue;
-      case "5":
-        _0x18f1f5.mopeSeasonID = this.mopeSeasonID;
-        continue;
-    }
-    break;
-  }
+  var _0x18f1f5 = {};
+  _0x18f1f5.abilName = "Whirlpool";
+  _0x18f1f5.abilImg = "skins/ocean/kraken/" + this.animalSpecies + "/kraken.png";
+  _0x18f1f5.skinThemeID = this.skinThemeID;
+  _0x18f1f5.mopeSeasonID = this.mopeSeasonID;
+  return _0x18f1f5;
 };
 a0_0x5ef84a.prototype.drawUnderwaterCustomization = function () {
   a0_0x25f5e3.globalAlpha = 1 - this.underwaterA;
@@ -29318,30 +25067,12 @@ a0_0x30a2e7.prototype.animalInfo = function () {
   return _0x371dbd;
 };
 a0_0x30a2e7.prototype.getAbilityInfo = function (_0x3e6cf1) {
-  var _0x43ea9e = "3|5|1|2|4|0".split("|");
-  var _0x2f8861 = 0;
-  while (true) {
-    switch (_0x43ea9e[_0x2f8861++]) {
-      case "0":
-        return _0x450d7e;
-      case "1":
-        _0x450d7e.abilImg = "skins/ocean/bluewhale/" + this.animalSpecies + "/ability_whaleTailHit.png";
-        continue;
-      case "2":
-        _0x450d7e.skinThemeID = this.skinThemeID;
-        continue;
-      case "3":
-        var _0x450d7e = {};
-        continue;
-      case "4":
-        _0x450d7e.mopeSeasonID = this.mopeSeasonID;
-        continue;
-      case "5":
-        _0x450d7e.abilName = "Tail Slap";
-        continue;
-    }
-    break;
-  }
+  var _0x450d7e = {};
+  _0x450d7e.abilName = "Tail Slap";
+  _0x450d7e.abilImg = "skins/ocean/bluewhale/" + this.animalSpecies + "/ability_whaleTailHit.png";
+  _0x450d7e.skinThemeID = this.skinThemeID;
+  _0x450d7e.mopeSeasonID = this.mopeSeasonID;
+  return _0x450d7e;
 };
 a0_0x30a2e7.prototype.getSkinName = function () {
   var _0xd76faa = "";
@@ -29453,30 +25184,12 @@ a0_0x55fb3.prototype.animalInfo = function () {
   return _0x7dbdfa;
 };
 a0_0x55fb3.prototype.getAbilityInfo = function (_0x4ad05d) {
-  var _0x4a9eff = "3|2|5|1|0|4".split("|");
-  var _0x409467 = 0;
-  while (true) {
-    switch (_0x4a9eff[_0x409467++]) {
-      case "0":
-        _0x204428.mopeSeasonID = this.mopeSeasonID;
-        continue;
-      case "1":
-        _0x204428.skinThemeID = this.skinThemeID;
-        continue;
-      case "2":
-        _0x204428.abilName = "Cause Wave";
-        continue;
-      case "3":
-        var _0x204428 = {};
-        continue;
-      case "4":
-        return _0x204428;
-      case "5":
-        _0x204428.abilImg = "skins/ocean/killerwhale/" + this.animalSpecies + "/killerwhale.png";
-        continue;
-    }
-    break;
-  }
+  var _0x204428 = {};
+  _0x204428.abilName = "Cause Wave";
+  _0x204428.abilImg = "skins/ocean/killerwhale/" + this.animalSpecies + "/killerwhale.png";
+  _0x204428.skinThemeID = this.skinThemeID;
+  _0x204428.mopeSeasonID = this.mopeSeasonID;
+  return _0x204428;
 };
 a0_0x55fb3.prototype.getSkinName = function () {
   var _0x252a9d = "";
@@ -29494,59 +25207,21 @@ a0_0x4e18c5.prototype = Object.create(a0_0x36c9c8.prototype);
 a0_0x4e18c5.prototype.constructor = a0_0x4e18c5;
 a0_0x4e18c5.superClass = a0_0x36c9c8;
 a0_0x4e18c5.prototype.animalInfo = function () {
-  var _0x5b1749 = "0|4|5|1|3|6|2".split("|");
-  var _0x1583b5 = 0;
-  while (true) {
-    switch (_0x5b1749[_0x1583b5++]) {
-      case "0":
-        var _0x59e78c = {};
-        continue;
-      case "1":
-        _0x59e78c.aniDesc = "";
-        continue;
-      case "2":
-        return _0x59e78c;
-      case "3":
-        _0x59e78c.upgradeText = "UPGRADED to JELLYFISH!\n A slowly-turning animal that can grow quite large!";
-        continue;
-      case "4":
-        _0x59e78c.aniName = "Jellyfish!";
-        continue;
-      case "5":
-        _0x59e78c.skinName = "ocean/jellyfish/jellyfish_body";
-        continue;
-      case "6":
-        _0x59e78c.aniCol = "#FDB9BA";
-        continue;
-    }
-    break;
-  }
+  var _0x59e78c = {};
+  _0x59e78c.aniName = "Jellyfish!";
+  _0x59e78c.skinName = "ocean/jellyfish/jellyfish_body";
+  _0x59e78c.aniDesc = "";
+  _0x59e78c.upgradeText = "UPGRADED to JELLYFISH!\n A slowly-turning animal that can grow quite large!";
+  _0x59e78c.aniCol = "#FDB9BA";
+  return _0x59e78c;
 };
 a0_0x4e18c5.prototype.getAbilityInfo = function (_0x3c23c0) {
-  var _0x461314 = "4|1|3|0|5|2".split("|");
-  var _0x50bbc8 = 0;
-  while (true) {
-    switch (_0x461314[_0x50bbc8++]) {
-      case "0":
-        _0x489207.skinThemeID = this.skinThemeID;
-        continue;
-      case "1":
-        _0x489207.abilName = "Sting!";
-        continue;
-      case "2":
-        return _0x489207;
-      case "3":
-        _0x489207.abilImg = "skins/ocean/jellyfish/ability.png";
-        continue;
-      case "4":
-        var _0x489207 = {};
-        continue;
-      case "5":
-        _0x489207.mopeSeasonID = this.mopeSeasonID;
-        continue;
-    }
-    break;
-  }
+  var _0x489207 = {};
+  _0x489207.abilName = "Sting!";
+  _0x489207.abilImg = "skins/ocean/jellyfish/ability.png";
+  _0x489207.skinThemeID = this.skinThemeID;
+  _0x489207.mopeSeasonID = this.mopeSeasonID;
+  return _0x489207;
 };
 a0_0x4e18c5.prototype.getSkinName = function () {
   var _0x2b4de2 = "";
@@ -29690,30 +25365,12 @@ a0_0x1588e4.prototype.animalInfo = function () {
   return _0x503d11;
 };
 a0_0x1588e4.prototype.getAbilityInfo = function (_0x46c4e6) {
-  var _0x26b24c = "3|1|4|2|0|5".split("|");
-  var _0x576d61 = 0;
-  while (true) {
-    switch (_0x26b24c[_0x576d61++]) {
-      case "0":
-        _0x127ca1.mopeSeasonID = this.mopeSeasonID;
-        continue;
-      case "1":
-        _0x127ca1.abilName = "Puff!";
-        continue;
-      case "2":
-        _0x127ca1.skinThemeID = this.skinThemeID;
-        continue;
-      case "3":
-        var _0x127ca1 = {};
-        continue;
-      case "4":
-        _0x127ca1.abilImg = "skins/ocean/pufferfish/" + this.animalSpecies + "/pufferfish2.png";
-        continue;
-      case "5":
-        return _0x127ca1;
-    }
-    break;
-  }
+  var _0x127ca1 = {};
+  _0x127ca1.abilName = "Puff!";
+  _0x127ca1.abilImg = "skins/ocean/pufferfish/" + this.animalSpecies + "/pufferfish2.png";
+  _0x127ca1.skinThemeID = this.skinThemeID;
+  _0x127ca1.mopeSeasonID = this.mopeSeasonID;
+  return _0x127ca1;
 };
 a0_0x1588e4.prototype.getSkinName = function () {
   var _0x38dff7 = "ocean/pufferfish/" + this.animalSpecies + "/pufferfish";
@@ -29840,28 +25497,11 @@ a0_0x44127e.prototype.drawUnderwaterCustomization = function () {
   var _0x4e9932 = 500 / 340;
   var _0x5b5d41 = this.getSkinImageObj("skins/ocean/shark/" + this.animalSpecies + "/diving.png");
   if (_0x5b5d41) {
-    var _0x1462ce = "1|3|4|0|2".split("|");
-    var _0x1c7001 = 0;
-    while (true) {
-      switch (_0x1462ce[_0x1c7001++]) {
-        case "0":
-          a0_0x25f5e3.drawImage(_0x5b5d41, -_0x52a6e5 * _0x4e9932, -_0x52a6e5 * _0x4e9932, _0x52a6e5 * 2 * _0x4e9932, _0x52a6e5 * 2 * _0x4e9932);
-          continue;
-        case "1":
-          a0_0x25f5e3.save();
-          continue;
-        case "2":
-          a0_0x25f5e3.restore();
-          continue;
-        case "3":
-          a0_0x25f5e3.globalAlpha = 0.6999999999998181;
-          continue;
-        case "4":
-          var _0x52a6e5 = this.rad - this.outlineW;
-          continue;
-      }
-      break;
-    }
+    a0_0x25f5e3.save();
+    a0_0x25f5e3.globalAlpha = 0.6999999999998181;
+    var _0x52a6e5 = this.rad - this.outlineW;
+    a0_0x25f5e3.drawImage(_0x5b5d41, -_0x52a6e5 * _0x4e9932, -_0x52a6e5 * _0x4e9932, _0x52a6e5 * 2 * _0x4e9932, _0x52a6e5 * 2 * _0x4e9932);
+    a0_0x25f5e3.restore();
   }
 };
 a0_0x44127e.prototype.drawUnderSkinImg = function () {
@@ -29889,59 +25529,21 @@ a0_0xabfa40.prototype = Object.create(a0_0x36c9c8.prototype);
 a0_0xabfa40.prototype.constructor = a0_0xabfa40;
 a0_0xabfa40.superClass = a0_0x36c9c8;
 a0_0xabfa40.prototype.animalInfo = function () {
-  var _0x4958bb = "0|4|1|2|6|5|3".split("|");
-  var _0x5579df = 0;
-  while (true) {
-    switch (_0x4958bb[_0x5579df++]) {
-      case "0":
-        var _0x21f3d8 = {};
-        continue;
-      case "1":
-        _0x21f3d8.skinName = "ocean/turtle/turtle";
-        continue;
-      case "2":
-        _0x21f3d8.aniDesc = "";
-        continue;
-      case "3":
-        return _0x21f3d8;
-      case "4":
-        _0x21f3d8.aniName = "Turtle!";
-        continue;
-      case "5":
-        _0x21f3d8.aniCol = "#502E1A";
-        continue;
-      case "6":
-        _0x21f3d8.upgradeText = "UPGRADED to TURTLE!\n Lives well on land & water! (On land, Press W to go into your shell!)";
-        continue;
-    }
-    break;
-  }
+  var _0x21f3d8 = {};
+  _0x21f3d8.aniName = "Turtle!";
+  _0x21f3d8.skinName = "ocean/turtle/turtle";
+  _0x21f3d8.aniDesc = "";
+  _0x21f3d8.upgradeText = "UPGRADED to TURTLE!\n Lives well on land & water! (On land, Press W to go into your shell!)";
+  _0x21f3d8.aniCol = "#502E1A";
+  return _0x21f3d8;
 };
 a0_0xabfa40.prototype.getAbilityInfo = function (_0x55ff46) {
-  var _0x5d1062 = "1|3|4|5|0|2".split("|");
-  var _0xa93548 = 0;
-  while (true) {
-    switch (_0x5d1062[_0xa93548++]) {
-      case "0":
-        _0x11ad7a.mopeSeasonID = this.mopeSeasonID;
-        continue;
-      case "1":
-        var _0x11ad7a = {};
-        continue;
-      case "2":
-        return _0x11ad7a;
-      case "3":
-        _0x11ad7a.abilName = "Hide in Shell!";
-        continue;
-      case "4":
-        _0x11ad7a.abilImg = "skins/ocean/turtle/turtle2.png";
-        continue;
-      case "5":
-        _0x11ad7a.skinThemeID = this.skinThemeID;
-        continue;
-    }
-    break;
-  }
+  var _0x11ad7a = {};
+  _0x11ad7a.abilName = "Hide in Shell!";
+  _0x11ad7a.abilImg = "skins/ocean/turtle/turtle2.png";
+  _0x11ad7a.skinThemeID = this.skinThemeID;
+  _0x11ad7a.mopeSeasonID = this.mopeSeasonID;
+  return _0x11ad7a;
 };
 a0_0xabfa40.prototype.getSkinName = function () {
   var _0x2b4e9a = "";
@@ -29978,56 +25580,20 @@ a0_0x325eea.prototype = Object.create(a0_0x36c9c8.prototype);
 a0_0x325eea.prototype.constructor = a0_0x325eea;
 a0_0x325eea.superClass = a0_0x36c9c8;
 a0_0x325eea.prototype.animalInfo = function () {
-  var _0x261819 = "5|4|1|0|2|3".split("|");
-  var _0x21201d = 0;
-  while (true) {
-    switch (_0x261819[_0x21201d++]) {
-      case "0":
-        _0x445b96.upgradeText = "UPGRADED to " + _0x445b96.aniName + "\n (Press W to rush with your sharp nose!)";
-        continue;
-      case "1":
-        _0x445b96.skinName = "ocean/swordfish/swordfish";
-        continue;
-      case "2":
-        _0x445b96.aniCol = "#689CD7";
-        continue;
-      case "3":
-        return _0x445b96;
-      case "4":
-        _0x445b96.aniName = "Swordfish!";
-        continue;
-      case "5":
-        var _0x445b96 = {};
-        continue;
-    }
-    break;
-  }
+  var _0x445b96 = {};
+  _0x445b96.aniName = "Swordfish!";
+  _0x445b96.skinName = "ocean/swordfish/swordfish";
+  _0x445b96.upgradeText = "UPGRADED to " + _0x445b96.aniName + "\n (Press W to rush with your sharp nose!)";
+  _0x445b96.aniCol = "#689CD7";
+  return _0x445b96;
 };
 a0_0x325eea.prototype.getAbilityInfo = function (_0x1739f2) {
-  var _0x23f03c = "0|4|3|2|1|5".split("|");
-  var _0x59c51a = 0;
-  while (true) {
-    switch (_0x23f03c[_0x59c51a++]) {
-      case "0":
-        var _0x4ba7b2 = {};
-        continue;
-      case "1":
-        _0x4ba7b2.mopeSeasonID = this.mopeSeasonID;
-        continue;
-      case "2":
-        _0x4ba7b2.skinThemeID = this.skinThemeID;
-        continue;
-      case "3":
-        _0x4ba7b2.abilImg = "skins/ocean/swordfish/ability.png";
-        continue;
-      case "4":
-        _0x4ba7b2.abilName = "Charge!";
-        continue;
-      case "5":
-        return _0x4ba7b2;
-    }
-    break;
-  }
+  var _0x4ba7b2 = {};
+  _0x4ba7b2.abilName = "Charge!";
+  _0x4ba7b2.abilImg = "skins/ocean/swordfish/ability.png";
+  _0x4ba7b2.skinThemeID = this.skinThemeID;
+  _0x4ba7b2.mopeSeasonID = this.mopeSeasonID;
+  return _0x4ba7b2;
 };
 a0_0x325eea.prototype.getSkinName = function () {
   var _0x33c96c = "";
@@ -30069,33 +25635,13 @@ a0_0x830404.prototype = Object.create(a0_0x36c9c8.prototype);
 a0_0x830404.prototype.constructor = a0_0x830404;
 a0_0x830404.superClass = a0_0x36c9c8;
 a0_0x830404.prototype.animalInfo = function () {
-  var _0x509c53 = "5|6|2|0|3|1|4".split("|");
-  var _0x382e5c = 0;
-  while (true) {
-    switch (_0x509c53[_0x382e5c++]) {
-      case "0":
-        _0x4e81e9.aniDesc = "";
-        continue;
-      case "1":
-        _0x4e81e9.aniCol = "#bf2408";
-        continue;
-      case "2":
-        _0x4e81e9.skinName = "ocean/crab/crab";
-        continue;
-      case "3":
-        _0x4e81e9.upgradeText = "UPGRADED to CRAB!\n Crabs can survive on dry land!\n (On land, Press W to go into your shell!)";
-        continue;
-      case "4":
-        return _0x4e81e9;
-      case "5":
-        var _0x4e81e9 = {};
-        continue;
-      case "6":
-        _0x4e81e9.aniName = "Crab!";
-        continue;
-    }
-    break;
-  }
+  var _0x4e81e9 = {};
+  _0x4e81e9.aniName = "Crab!";
+  _0x4e81e9.skinName = "ocean/crab/crab";
+  _0x4e81e9.aniDesc = "";
+  _0x4e81e9.upgradeText = "UPGRADED to CRAB!\n Crabs can survive on dry land!\n (On land, Press W to go into your shell!)";
+  _0x4e81e9.aniCol = "#bf2408";
+  return _0x4e81e9;
 };
 a0_0x830404.prototype.getAbilityInfo = function (_0x2c231f) {
   var _0x56907c = {
@@ -30181,36 +25727,19 @@ a0_0x4d15ae.prototype.drawUnderSkinImg = function () {
       this.forObj.animationIn = null;
     };
   } else if (!this.flag_usingAbility && this.wasUsingAbility && this.animationOut == null) {
-    var _0x5df715 = "4|0|2|3|1".split("|");
-    var _0x121a83 = 0;
-    while (true) {
-      switch (_0x5df715[_0x121a83++]) {
-        case "0":
-          this.animationOut = new a0_0x1f8844(this, 3, a0_0x1f8844.halfWave);
-          continue;
-        case "1":
-          this.animationOut.onStop = function () {
-            this.forObj.offset = 0;
-            this.forObj.wasUsingAbility = false;
-            this.forObj.animationOut = null;
-          };
-          continue;
-        case "2":
-          this.animationOut.keepLastFrame = true;
-          continue;
-        case "3":
-          this.animationOut.onFrameEntered = function (_0x20145a) {
-            if (!isNaN(_0x20145a)) {
-              this.forObj.offset = 0.34999999999990905 * (1 - _0x20145a);
-            }
-          };
-          continue;
-        case "4":
-          this.wasUsingAbility = true;
-          continue;
+    this.wasUsingAbility = true;
+    this.animationOut = new a0_0x1f8844(this, 3, a0_0x1f8844.halfWave);
+    this.animationOut.keepLastFrame = true;
+    this.animationOut.onFrameEntered = function (_0x20145a) {
+      if (!isNaN(_0x20145a)) {
+        this.forObj.offset = 0.34999999999990905 * (1 - _0x20145a);
       }
-      break;
-    }
+    };
+    this.animationOut.onStop = function () {
+      this.forObj.offset = 0;
+      this.forObj.wasUsingAbility = false;
+      this.forObj.animationOut = null;
+    };
   }
   if (this.animationIn) {
     this.animationIn.run();
@@ -30355,37 +25884,14 @@ a0_0x255daf.prototype.drawSkinCustomization = function () {
   var _0x15d419 = a0_0x771387 != 2 && !a0_0x3df6f5 ? a0_0x3869a5(_0x4591e3, 5, 1, 1) : this.birdNoAnimationFlyWingAngle;
   var _0x1d35ae = this.getSkinImageObj("skins/volcano/kingdragon/" + this.animalSpecies + "/nostrils.png");
   if (_0x1d35ae) {
-    var _0x401423 = "5|7|6|0|4|3|2|1".split("|");
-    var _0xaf87d8 = 0;
-    while (true) {
-      switch (_0x401423[_0xaf87d8++]) {
-        case "0":
-          var _0x563298 = _0x1e40f0 / _0x558ff7;
-          continue;
-        case "1":
-          a0_0x25f5e3.restore();
-          continue;
-        case "2":
-          a0_0x25f5e3.drawImage(_0x1d35ae, -_0x11b33e * _0x3198c1, -_0x11b33e * _0x3198c1, _0x11b33e * 2 * _0x3198c1, _0x11b33e * 2 * _0x3198c1);
-          continue;
-        case "3":
-          var _0x11b33e = this.rad - this.outlineW;
-          continue;
-        case "4":
-          a0_0x25f5e3.globalAlpha = Math.max(0, _0x15d419) * _0x563298;
-          continue;
-        case "5":
-          a0_0x25f5e3.save();
-          continue;
-        case "6":
-          var _0x558ff7 = 100;
-          continue;
-        case "7":
-          var _0x1e40f0 = this.lava;
-          continue;
-      }
-      break;
-    }
+    a0_0x25f5e3.save();
+    var _0x1e40f0 = this.lava;
+    var _0x558ff7 = 100;
+    var _0x563298 = _0x1e40f0 / _0x558ff7;
+    a0_0x25f5e3.globalAlpha = Math.max(0, _0x15d419) * _0x563298;
+    var _0x11b33e = this.rad - this.outlineW;
+    a0_0x25f5e3.drawImage(_0x1d35ae, -_0x11b33e * _0x3198c1, -_0x11b33e * _0x3198c1, _0x11b33e * 2 * _0x3198c1, _0x11b33e * 2 * _0x3198c1);
+    a0_0x25f5e3.restore();
   }
   if (!this.canUseTailslap) {
     var _0x5b179e = this.getSkinImageObj("skins/volcano/kingdragon/" + this.animalSpecies + "/bone1.png");
@@ -30580,28 +26086,11 @@ a0_0x4322c5.prototype.customDraw = function (_0x5617e2) {
       var _0x10358f = "img/disasters/" + this.tornadoFace + ".png";
       var _0x3ac618 = this.getSkinImageObj(_0x10358f);
       if (_0x3ac618) {
-        var _0x4c20c1 = "4|2|1|0|3".split("|");
-        var _0x417e4d = 0;
-        while (true) {
-          switch (_0x4c20c1[_0x417e4d++]) {
-            case "0":
-              a0_0x25f5e3.drawImage(_0x3ac618, -_0x1dc993, -_0x1dc993, _0x1dc993 * 2, _0x1dc993 * 2);
-              continue;
-            case "1":
-              a0_0x25f5e3.globalAlpha = 0.3000000000001819;
-              continue;
-            case "2":
-              a0_0x25f5e3.rotate(this.angle);
-              continue;
-            case "3":
-              a0_0x25f5e3.restore();
-              continue;
-            case "4":
-              a0_0x25f5e3.save();
-              continue;
-          }
-          break;
-        }
+        a0_0x25f5e3.save();
+        a0_0x25f5e3.rotate(this.angle);
+        a0_0x25f5e3.globalAlpha = 0.3000000000001819;
+        a0_0x25f5e3.drawImage(_0x3ac618, -_0x1dc993, -_0x1dc993, _0x1dc993 * 2, _0x1dc993 * 2);
+        a0_0x25f5e3.restore();
       }
     }
   }
@@ -30795,34 +26284,15 @@ a0_0x3af73.prototype = Object.create(a0_0x36c9c8.prototype);
 a0_0x3af73.prototype.constructor = a0_0x3af73;
 a0_0x3af73.superClass = a0_0x36c9c8;
 a0_0x449e75.prototype.customDraw = function (_0x597e7e) {
-  var _0x5ea654 = "0|4|5|3|1|2".split("|");
-  var _0x3c2d1d = 0;
-  while (true) {
-    switch (_0x5ea654[_0x3c2d1d++]) {
-      case "0":
-        a0_0x25f5e3.save();
-        continue;
-      case "1":
-        if (_0x180c40) {
-          var _0x24f2a3 = this.rad * 2;
-          a0_0x25f5e3.drawImage(_0x180c40, -_0x24f2a3, -_0x24f2a3, 2 * _0x24f2a3, _0x24f2a3 * 2);
-        }
-        continue;
-      case "2":
-        a0_0x25f5e3.restore();
-        continue;
-      case "3":
-        var _0x180c40 = this.getSkinImageObj("img/raindrop.png");
-        continue;
-      case "4":
-        a0_0x25f5e3.rotate(this.angle + a0_0x1646c4(180));
-        continue;
-      case "5":
-        a0_0x25f5e3.globalAlpha = 1;
-        continue;
-    }
-    break;
+  a0_0x25f5e3.save();
+  a0_0x25f5e3.rotate(this.angle + a0_0x1646c4(180));
+  a0_0x25f5e3.globalAlpha = 1;
+  var _0x180c40 = this.getSkinImageObj("img/raindrop.png");
+  if (_0x180c40) {
+    var _0x24f2a3 = this.rad * 2;
+    a0_0x25f5e3.drawImage(_0x180c40, -_0x24f2a3, -_0x24f2a3, 2 * _0x24f2a3, _0x24f2a3 * 2);
   }
+  a0_0x25f5e3.restore();
 };
 a0_0x449e75.prototype.updateZ = function () {
   this.z = 10000 + this.rad;
@@ -31035,33 +26505,13 @@ a0_0x1ed3f6.prototype = Object.create(a0_0x36c9c8.prototype);
 a0_0x1ed3f6.prototype.constructor = a0_0x1ed3f6;
 a0_0x1ed3f6.superClass = a0_0x36c9c8;
 a0_0x1ed3f6.prototype.animalInfo = function () {
-  var _0x36d1eb = "5|2|3|0|4|1|6".split("|");
-  var _0x5285f1 = 0;
-  while (true) {
-    switch (_0x36d1eb[_0x5285f1++]) {
-      case "0":
-        _0x2c9503.aniDesc = "";
-        continue;
-      case "1":
-        _0x2c9503.aniCol = "#839eb5";
-        continue;
-      case "2":
-        _0x2c9503.aniName = "The BigFoot";
-        continue;
-      case "3":
-        _0x2c9503.skinName = "land/bigfoot/bigfoot";
-        continue;
-      case "4":
-        _0x2c9503.upgradeText = "UPGRADED to " + _0x2c9503.aniName + "! So it really exists... \n Right click/W to throw Spears. \nHold to make a fire (every 30s)";
-        continue;
-      case "5":
-        var _0x2c9503 = {};
-        continue;
-      case "6":
-        return _0x2c9503;
-    }
-    break;
-  }
+  var _0x2c9503 = {};
+  _0x2c9503.aniName = "The BigFoot";
+  _0x2c9503.skinName = "land/bigfoot/bigfoot";
+  _0x2c9503.aniDesc = "";
+  _0x2c9503.upgradeText = "UPGRADED to " + _0x2c9503.aniName + "! So it really exists... \n Right click/W to throw Spears. \nHold to make a fire (every 30s)";
+  _0x2c9503.aniCol = "#839eb5";
+  return _0x2c9503;
 };
 a0_0x1ed3f6.prototype.getAbilityInfo = function (_0x506056) {
   var _0x184713 = {
@@ -31107,43 +26557,18 @@ a0_0x1ed3f6.prototype.spearThrow = function () {
   a0_0x25f5e3.save();
   var _0xd247a7 = this.getSkinImageObj("skins/land/bigfoot/arm21.png");
   if (_0xd247a7) {
-    var _0x4016d7 = "8|6|7|1|3|4|0|2|5".split("|");
-    var _0xf14ff1 = 0;
-    while (true) {
-      switch (_0x4016d7[_0xf14ff1++]) {
-        case "0":
-          var _0x4a5aed = _0x3801ec * 2;
-          var _0x1ab627 = _0x3801ec * 2 * _0x4cb256;
-          continue;
-        case "1":
-          a0_0x25f5e3.rotate(this.angle + _0x1c251f);
-          continue;
-        case "2":
-          var _0x4c0309 = 0.3000000000001819;
-          var _0x323423 = 0.7999999999992724;
-          continue;
-        case "3":
-          var _0x3801ec = -this.rad * 1.75;
-          continue;
-        case "4":
-          var _0x882802 = this.rad / 2;
-          var _0x99ed7e = this.rad;
-          continue;
-        case "5":
-          a0_0x25f5e3.drawImage(_0xd247a7, _0x882802 + _0x4a5aed * -_0x4c0309, _0x99ed7e + _0x1ab627 * -_0x323423 + _0x3801ec, _0x4a5aed, _0x1ab627);
-          continue;
-        case "6":
-          var _0x2a645b = a0_0x42950d((a0_0x20cc6c - this.biteStart) / 300, 0, 1);
-          continue;
-        case "7":
-          var _0x1c251f = -_0x2a645b * a0_0x1646c4(90);
-          continue;
-        case "8":
-          var _0x4cb256 = Math.min(1, (a0_0x20cc6c - this.biteStart) / 200);
-          continue;
-      }
-      break;
-    }
+    var _0x4cb256 = Math.min(1, (a0_0x20cc6c - this.biteStart) / 200);
+    var _0x2a645b = a0_0x42950d((a0_0x20cc6c - this.biteStart) / 300, 0, 1);
+    var _0x1c251f = -_0x2a645b * a0_0x1646c4(90);
+    a0_0x25f5e3.rotate(this.angle + _0x1c251f);
+    var _0x3801ec = -this.rad * 1.75;
+    var _0x882802 = this.rad / 2;
+    var _0x99ed7e = this.rad;
+    var _0x4a5aed = _0x3801ec * 2;
+    var _0x1ab627 = _0x3801ec * 2 * _0x4cb256;
+    var _0x4c0309 = 0.3000000000001819;
+    var _0x323423 = 0.7999999999992724;
+    a0_0x25f5e3.drawImage(_0xd247a7, _0x882802 + _0x4a5aed * -_0x4c0309, _0x99ed7e + _0x1ab627 * -_0x323423 + _0x3801ec, _0x4a5aed, _0x1ab627);
   }
   a0_0x25f5e3.restore();
 };
@@ -31237,54 +26662,27 @@ a0_0x1ed3f6.prototype.spearHandAnimation = function (_0x1d6040) {
   var _0x109b05 = a0_0x3869a5(_0x926afc, a0_0x4be83, a0_0x43d8e6, 2);
   var _0x21edab = this.getSkinImageObj("skins/land/bigfoot/arm2.png");
   if (_0x21edab) {
-    var _0x174d56 = "5|1|2|6|9|4|3|7|8|0".split("|");
-    var _0x368dd4 = 0;
-    while (true) {
-      switch (_0x174d56[_0x368dd4++]) {
-        case "0":
-          a0_0x25f5e3.restore();
-          continue;
-        case "1":
-          var _0x3b6e70 = -(-0.1999999999998181 + _0x109b05) * a0_0x1646c4(a0_0x4d0da0);
-          continue;
-        case "2":
-          var _0x4a1144 = this.rad * a0_0x48bb34;
-          continue;
-        case "3":
-          var _0x3d263d = a0_0xcf388b;
-          var _0x363933 = a0_0xf9a368;
-          continue;
-        case "4":
-          var _0x33e420 = _0x4a1144 * 2;
-          var _0x23f547 = _0x4a1144 * 2;
-          continue;
-        case "5":
-          a0_0x25f5e3.save();
-          continue;
-        case "6":
-          a0_0x25f5e3.rotate(a0_0x1646c4(a0_0x478ed2) + _0x3b6e70);
-          continue;
-        case "7":
-          a0_0x25f5e3.drawImage(_0x21edab, _0x905cea + _0x33e420 * -_0x3d263d, _0x141246 + _0x23f547 * -_0x363933, _0x33e420, _0x23f547);
-          continue;
-        case "8":
-          if (this.canCreateFire) {
-            var _0x3740ae = this.getSkinImageObj("skins/land/bigfoot/arm2-fire.png");
-            if (_0x3740ae) {
-              var _0x926afc = (a0_0x20cc6c - this.spawnTime) / 1000;
-              var _0x109b05 = a0_0x3869a5(_0x926afc, 5, 1, 1);
-              a0_0x25f5e3.globalAlpha = Math.max(0, _0x109b05);
-              a0_0x25f5e3.drawImage(_0x3740ae, _0x905cea + _0x33e420 * -_0x3d263d, _0x141246 + _0x23f547 * -_0x363933, _0x33e420, _0x23f547);
-            }
-          }
-          continue;
-        case "9":
-          var _0x905cea = 0;
-          var _0x141246 = this.rad;
-          continue;
+    a0_0x25f5e3.save();
+    var _0x3b6e70 = -(-0.1999999999998181 + _0x109b05) * a0_0x1646c4(a0_0x4d0da0);
+    var _0x4a1144 = this.rad * a0_0x48bb34;
+    a0_0x25f5e3.rotate(a0_0x1646c4(a0_0x478ed2) + _0x3b6e70);
+    var _0x905cea = 0;
+    var _0x141246 = this.rad;
+    var _0x33e420 = _0x4a1144 * 2;
+    var _0x23f547 = _0x4a1144 * 2;
+    var _0x3d263d = a0_0xcf388b;
+    var _0x363933 = a0_0xf9a368;
+    a0_0x25f5e3.drawImage(_0x21edab, _0x905cea + _0x33e420 * -_0x3d263d, _0x141246 + _0x23f547 * -_0x363933, _0x33e420, _0x23f547);
+    if (this.canCreateFire) {
+      var _0x3740ae = this.getSkinImageObj("skins/land/bigfoot/arm2-fire.png");
+      if (_0x3740ae) {
+        var _0x926afc = (a0_0x20cc6c - this.spawnTime) / 1000;
+        var _0x109b05 = a0_0x3869a5(_0x926afc, 5, 1, 1);
+        a0_0x25f5e3.globalAlpha = Math.max(0, _0x109b05);
+        a0_0x25f5e3.drawImage(_0x3740ae, _0x905cea + _0x33e420 * -_0x3d263d, _0x141246 + _0x23f547 * -_0x363933, _0x33e420, _0x23f547);
       }
-      break;
     }
+    a0_0x25f5e3.restore();
   }
 };
 a0_0x1ed3f6.prototype.rightHandAnimation = function (_0x1a32f8) {
@@ -31307,67 +26705,25 @@ a0_0x1ed3f6.prototype.rightHandAnimation = function (_0x1a32f8) {
   }
 };
 a0_0x1ed3f6.prototype.leftHandAnimation = function (_0x114360) {
-  var _0xaf2825 = "3|2|0|4|1".split("|");
-  var _0x7a68f1 = 0;
-  while (true) {
-    switch (_0xaf2825[_0x7a68f1++]) {
-      case "0":
-        if (this.id != a0_0x1eed3c || !a0_0x3df6f5) {
-          _0x1faa4c = a0_0x3869a5(_0x9c98de, a0_0x4be83, a0_0x43d8e6, 2);
-        }
-        continue;
-      case "1":
-        if (_0xf8fb59) {
-          var _0x21c969 = "7|0|2|3|1|5|6|4|8".split("|");
-          var _0x165a52 = 0;
-          while (true) {
-            switch (_0x21c969[_0x165a52++]) {
-              case "0":
-                var _0x4cc452 = -_0x1faa4c * a0_0x1646c4(-10);
-                continue;
-              case "1":
-                var _0x50484d = 0;
-                var _0x568243 = this.rad;
-                continue;
-              case "2":
-                var _0x5e32d7 = this.rad * a0_0x48bb34;
-                continue;
-              case "3":
-                a0_0x25f5e3.rotate(a0_0x1646c4(-5) + _0x4cc452);
-                continue;
-              case "4":
-                a0_0x25f5e3.drawImage(_0xf8fb59, _0x50484d + _0x50884c * -_0x54baf3, _0x568243 + _0x88f4e0 * -_0xfb2a8f, _0x50884c, _0x88f4e0);
-                continue;
-              case "5":
-                var _0x50884c = _0x5e32d7 * 2;
-                var _0x88f4e0 = _0x5e32d7 * 2;
-                continue;
-              case "6":
-                var _0x54baf3 = 0.46999999999934516;
-                var _0xfb2a8f = 0.7999999999992724;
-                continue;
-              case "7":
-                a0_0x25f5e3.save();
-                continue;
-              case "8":
-                a0_0x25f5e3.restore();
-                continue;
-            }
-            break;
-          }
-        }
-        continue;
-      case "2":
-        var _0x1faa4c = 0;
-        continue;
-      case "3":
-        var _0x9c98de = (a0_0x20cc6c - this.spawnTime) / 1000;
-        continue;
-      case "4":
-        var _0xf8fb59 = this.getSkinImageObj("skins/land/bigfoot/arm21.png");
-        continue;
-    }
-    break;
+  var _0x9c98de = (a0_0x20cc6c - this.spawnTime) / 1000;
+  var _0x1faa4c = 0;
+  if (this.id != a0_0x1eed3c || !a0_0x3df6f5) {
+    _0x1faa4c = a0_0x3869a5(_0x9c98de, a0_0x4be83, a0_0x43d8e6, 2);
+  }
+  var _0xf8fb59 = this.getSkinImageObj("skins/land/bigfoot/arm21.png");
+  if (_0xf8fb59) {
+    a0_0x25f5e3.save();
+    var _0x4cc452 = -_0x1faa4c * a0_0x1646c4(-10);
+    var _0x5e32d7 = this.rad * a0_0x48bb34;
+    a0_0x25f5e3.rotate(a0_0x1646c4(-5) + _0x4cc452);
+    var _0x50484d = 0;
+    var _0x568243 = this.rad;
+    var _0x50884c = _0x5e32d7 * 2;
+    var _0x88f4e0 = _0x5e32d7 * 2;
+    var _0x54baf3 = 0.46999999999934516;
+    var _0xfb2a8f = 0.7999999999992724;
+    a0_0x25f5e3.drawImage(_0xf8fb59, _0x50484d + _0x50884c * -_0x54baf3, _0x568243 + _0x88f4e0 * -_0xfb2a8f, _0x50884c, _0x88f4e0);
+    a0_0x25f5e3.restore();
   }
 };
 function a0_0x1ed3f6() {
@@ -31394,28 +26750,11 @@ a0_0x5f0de1.prototype.customDraw = function (_0x1cf597) {
   if (this.specType == 0) {
     var _0x65faf3 = this.getSkinImageObj("skins/land/bigfoot/spear.png");
     if (_0x65faf3) {
-      var _0x9ee250 = "3|4|1|2|0".split("|");
-      var _0x3ecacd = 0;
-      while (true) {
-        switch (_0x9ee250[_0x3ecacd++]) {
-          case "0":
-            a0_0x25f5e3.restore();
-            continue;
-          case "1":
-            a0_0x25f5e3.rotate(this.angle + a0_0x1646c4(90));
-            continue;
-          case "2":
-            a0_0x25f5e3.drawImage(_0x65faf3, -_0x269d03 / 2, -_0x269d03 / 2, _0x269d03, _0x269d03 * 4);
-            continue;
-          case "3":
-            a0_0x25f5e3.save();
-            continue;
-          case "4":
-            var _0x269d03 = this.rad * 2;
-            continue;
-        }
-        break;
-      }
+      a0_0x25f5e3.save();
+      var _0x269d03 = this.rad * 2;
+      a0_0x25f5e3.rotate(this.angle + a0_0x1646c4(90));
+      a0_0x25f5e3.drawImage(_0x65faf3, -_0x269d03 / 2, -_0x269d03 / 2, _0x269d03, _0x269d03 * 4);
+      a0_0x25f5e3.restore();
     }
   } else if (this.specType == 3) {
     a0_0x25f5e3.save();
@@ -31430,46 +26769,19 @@ a0_0x5f0de1.prototype.customDraw = function (_0x1cf597) {
     var _0x387f50 = this.specType + (this.specType2 == 1 ? "1" : "");
     var _0x65faf3 = this.getSkinImageObj("skins/land/bigfoot/arm" + _0x387f50 + ".png");
     if (_0x65faf3) {
-      var _0x2ae189 = "0|9|6|8|4|2|1|7|3|5".split("|");
-      var _0x52b4a0 = 0;
-      while (true) {
-        switch (_0x2ae189[_0x52b4a0++]) {
-          case "0":
-            var _0x1cae3d = Math.min(1, (a0_0x20cc6c - this.spawnTime) / 200);
-            continue;
-          case "1":
-            var _0x13bc05 = this.rad / 2;
-            var _0x3af4c2 = this.rad;
-            continue;
-          case "2":
-            var _0x269d03 = -this.rad * 1.5;
-            continue;
-          case "3":
-            var _0x509121 = 0.30000000000001137;
-            var _0x12c3e9 = 0.7999999999992724;
-            continue;
-          case "4":
-            a0_0x25f5e3.rotate(this.angle + _0x5037e4 * (this.specType == 1 ? 1 : -1));
-            continue;
-          case "5":
-            a0_0x25f5e3.drawImage(_0x65faf3, _0x13bc05 + _0x40fce5 * -_0x509121, _0x3af4c2 + _0x47f1af * -_0x12c3e9 + _0x269d03, _0x40fce5, _0x47f1af);
-            continue;
-          case "6":
-            var _0x5037e4 = -_0x2ed229 * a0_0x1646c4(90);
-            continue;
-          case "7":
-            var _0x40fce5 = _0x269d03 * 2;
-            var _0x47f1af = _0x269d03 * 2 * _0x1cae3d;
-            continue;
-          case "8":
-            var _0x240fb5 = this.angle;
-            continue;
-          case "9":
-            var _0x2ed229 = a0_0x42950d((a0_0x20cc6c - this.spawnTime) / 300, 0, 1);
-            continue;
-        }
-        break;
-      }
+      var _0x1cae3d = Math.min(1, (a0_0x20cc6c - this.spawnTime) / 200);
+      var _0x2ed229 = a0_0x42950d((a0_0x20cc6c - this.spawnTime) / 300, 0, 1);
+      var _0x5037e4 = -_0x2ed229 * a0_0x1646c4(90);
+      var _0x240fb5 = this.angle;
+      a0_0x25f5e3.rotate(this.angle + _0x5037e4 * (this.specType == 1 ? 1 : -1));
+      var _0x269d03 = -this.rad * 1.5;
+      var _0x13bc05 = this.rad / 2;
+      var _0x3af4c2 = this.rad;
+      var _0x40fce5 = _0x269d03 * 2;
+      var _0x47f1af = _0x269d03 * 2 * _0x1cae3d;
+      var _0x509121 = 0.30000000000001137;
+      var _0x12c3e9 = 0.7999999999992724;
+      a0_0x25f5e3.drawImage(_0x65faf3, _0x13bc05 + _0x40fce5 * -_0x509121, _0x3af4c2 + _0x47f1af * -_0x12c3e9 + _0x269d03, _0x40fce5, _0x47f1af);
     }
   }
   a0_0x25f5e3.restore();
@@ -31802,63 +27114,21 @@ a0_0x58b01c.prototype.drawBody = function (_0x28130c, _0x30c6f9, _0x3aff8c) {
   if (_0x3aff8c && _0x30c6f9 > 0.2999999999999545) {
     var _0x5aa87b = this.getSkinImageObj("img/riverCurrent" + this.specType + ".png");
     if (_0x5aa87b) {
-      var _0x34bbf8 = "4|3|6|0|5|7|2|1".split("|");
-      var _0x1a6c92 = 0;
-      while (true) {
-        switch (_0x34bbf8[_0x1a6c92++]) {
-          case "0":
-            a0_0x25f5e3.fillStyle = "yellow";
-            continue;
-          case "1":
-            a0_0x25f5e3.restore();
-            continue;
-          case "2":
-            for (i = 0; i < 80; i++) {
-              var _0x45426a = "0|2|3|5|4|1".split("|");
-              var _0x2556e2 = 0;
-              while (true) {
-                switch (_0x45426a[_0x2556e2++]) {
-                  case "0":
-                    var _0xc8d53b = this.speedX * (_0x4b5e6f / _0x47ca51) * 1000;
-                    continue;
-                  case "1":
-                    _0x47f982 += _0x4b5e6f;
-                    continue;
-                  case "2":
-                    var _0x1d9b6a = (a0_0x20cc6c - this.spawnTime) % _0xc8d53b / _0xc8d53b;
-                    continue;
-                  case "3":
-                    var _0x2e631d = _0x4b5e6f;
-                    continue;
-                  case "4":
-                    a0_0x25f5e3.drawImage(_0x5aa87b, _0x587132, 15 + -this.rectH * _0x30c6f9 / 2, _0x4b5e6f * _0x30c6f9, this.riverStreamHeight * _0x30c6f9 - 8);
-                    continue;
-                  case "5":
-                    var _0x587132 = _0x47f982 + _0x2e631d * _0x1d9b6a;
-                    continue;
-                }
-                break;
-              }
-            }
-            continue;
-          case "3":
-            var _0x4b5e6f = 100;
-            continue;
-          case "4":
-            var _0x47f982 = -this.rectW / 2;
-            continue;
-          case "5":
-            a0_0x25f5e3.globalAlpha = 1;
-            continue;
-          case "6":
-            a0_0x25f5e3.save();
-            continue;
-          case "7":
-            var _0x47ca51 = 60;
-            continue;
-        }
-        break;
+      var _0x47f982 = -this.rectW / 2;
+      var _0x4b5e6f = 100;
+      a0_0x25f5e3.save();
+      a0_0x25f5e3.fillStyle = "yellow";
+      a0_0x25f5e3.globalAlpha = 1;
+      var _0x47ca51 = 60;
+      for (i = 0; i < 80; i++) {
+        var _0xc8d53b = this.speedX * (_0x4b5e6f / _0x47ca51) * 1000;
+        var _0x1d9b6a = (a0_0x20cc6c - this.spawnTime) % _0xc8d53b / _0xc8d53b;
+        var _0x2e631d = _0x4b5e6f;
+        var _0x587132 = _0x47f982 + _0x2e631d * _0x1d9b6a;
+        a0_0x25f5e3.drawImage(_0x5aa87b, _0x587132, 15 + -this.rectH * _0x30c6f9 / 2, _0x4b5e6f * _0x30c6f9, this.riverStreamHeight * _0x30c6f9 - 8);
+        _0x47f982 += _0x4b5e6f;
       }
+      a0_0x25f5e3.restore();
     }
   }
 };
@@ -31904,132 +27174,47 @@ a0_0x75d738.prototype.customDraw = function (_0x1923ef) {
 };
 a0_0x75d738.prototype.poisonBody = function (_0x46f114, _0x42b5f2, _0x59411d) {
   {
-    var _0x47636a = "36|31|30|17|21|6|35|19|0|33|34|5|10|32|24|8|11|15|25|1|3|26|27|9|14|13|18|28|29|38|16|7|23|22|20|4|2|37|12".split("|");
-    var _0x468d58 = 0;
-    while (true) {
-      switch (_0x47636a[_0x468d58++]) {
-        case "0":
-          var _0x554fac = 5.5;
-          continue;
-        case "1":
-          var _0x2be41a = _0x3493a6 * 0.5 + this.rPer * 15;
-          continue;
-        case "2":
-          a0_0x25f5e3.fill();
-          continue;
-        case "3":
-          var _0x4134cb = -_0x3493a6 * 0.5499999999992724 * 0.70699999999988;
-          continue;
-        case "4":
-          a0_0x25f5e3.arc(0, 0, Math.max(0, _0x3493a6 - _0x2086cd + _0x1299ef), 0, Math.PI * 2);
-          continue;
-        case "5":
-          a0_0x25f5e3.fillStyle = a0_0x452173;
-          continue;
-        case "6":
-          var _0x1299ef = 0;
-          continue;
-        case "7":
-          a0_0x25f5e3.save();
-          continue;
-        case "8":
-          a0_0x25f5e3.fillStyle = _0x46f114;
-          continue;
-        case "9":
-          var _0xe5ad1e = -_0x3493a6 * 0.3500000000003638 + 15 * this.rPer;
-          continue;
-        case "10":
-          a0_0x25f5e3.beginPath();
-          continue;
-        case "11":
-          var _0x5e9490 = _0x3493a6 * 0.4500000000007276;
-          continue;
-        case "12":
-          a0_0x25f5e3.restore();
-          continue;
-        case "13":
-          var _0x5f0837 = this.rPer * 50;
-          continue;
-        case "14":
-          var _0x166959 = _0x3493a6 + this.rPer * 10;
-          continue;
-        case "15":
-          var _0x1d8c6a = _0x3493a6 * 0.4500000000007276 + 15 * this.rPer;
-          continue;
-        case "16":
-          a0_0x25f5e3.fill();
-          continue;
-        case "17":
-          a0_0x25f5e3.globalAlpha = 1;
-          continue;
-        case "18":
-          var _0x4da474 = _0x3493a6 - this.rPer * 20;
-          continue;
-        case "19":
-          var _0x1094e8 = 4;
-          continue;
-        case "20":
-          a0_0x25f5e3.beginPath();
-          continue;
-        case "21":
-          if (a0_0x771387 != 2) {
-            a0_0x25f5e3.rotate(this.rPer * 2 * Math.PI);
-          }
-          continue;
-        case "22":
-          a0_0x25f5e3.globalAlpha = _0x59411d;
-          continue;
-        case "23":
-          a0_0x25f5e3.fillStyle = _0x2dbf39;
-          continue;
-        case "24":
-          a0_0x25f5e3.fill();
-          continue;
-        case "25":
-          var _0x537389 = _0x3493a6 * 0.5;
-          continue;
-        case "26":
-          var _0xb8b1ac = +_0x3493a6 * 0.5499999999992724 * 0.7070000000003347 + this.rPer * 15;
-          continue;
-        case "27":
-          var _0x5275c5 = -_0x3493a6 * 0.75;
-          continue;
-        case "28":
-          var _0x2e79ed = 50 * this.rPer;
-          continue;
-        case "29":
-          a0_0x25f5e3.beginPath();
-          continue;
-        case "30":
-          a0_0x25f5e3.save();
-          continue;
-        case "31":
-          var _0x3493a6 = this.rad * _0x42b5f2;
-          continue;
-        case "32":
-          a0_0x25f5e3.arc(0, 0, _0x3493a6, 0, Math.PI * 2);
-          continue;
-        case "33":
-          _0x1299ef = _0x554fac * Math.sin(2 * Math.PI / _0x1094e8 * _0x23c5cc);
-          continue;
-        case "34":
-          var _0x2086cd = 4;
-          continue;
-        case "35":
-          var _0x23c5cc = (a0_0x20cc6c - this.spawnTime) / 1000;
-          continue;
-        case "36":
-          var _0x2dbf39 = "#547d24";
-          continue;
-        case "37":
-          a0_0x25f5e3.restore();
-          continue;
-        case "38":
-          a0_0x25f5e3.arc(0, 0, Math.max(0, _0x3493a6 - _0x2086cd + _0x1299ef), 0, Math.PI * 2);
-          continue;
-      }
-      break;
+    var _0x2dbf39 = "#547d24";
+    var _0x3493a6 = this.rad * _0x42b5f2;
+    a0_0x25f5e3.save();
+    a0_0x25f5e3.globalAlpha = 1;
+    if (a0_0x771387 != 2) {
+      a0_0x25f5e3.rotate(this.rPer * 2 * Math.PI);
     }
+    var _0x1299ef = 0;
+    var _0x23c5cc = (a0_0x20cc6c - this.spawnTime) / 1000;
+    var _0x1094e8 = 4;
+    var _0x554fac = 5.5;
+    _0x1299ef = _0x554fac * Math.sin(2 * Math.PI / _0x1094e8 * _0x23c5cc);
+    var _0x2086cd = 4;
+    a0_0x25f5e3.fillStyle = a0_0x452173;
+    a0_0x25f5e3.beginPath();
+    a0_0x25f5e3.arc(0, 0, _0x3493a6, 0, Math.PI * 2);
+    a0_0x25f5e3.fill();
+    a0_0x25f5e3.fillStyle = _0x46f114;
+    var _0x5e9490 = _0x3493a6 * 0.4500000000007276;
+    var _0x1d8c6a = _0x3493a6 * 0.4500000000007276 + 15 * this.rPer;
+    var _0x537389 = _0x3493a6 * 0.5;
+    var _0x2be41a = _0x3493a6 * 0.5 + this.rPer * 15;
+    var _0x4134cb = -_0x3493a6 * 0.5499999999992724 * 0.70699999999988;
+    var _0xb8b1ac = +_0x3493a6 * 0.5499999999992724 * 0.7070000000003347 + this.rPer * 15;
+    var _0x5275c5 = -_0x3493a6 * 0.75;
+    var _0xe5ad1e = -_0x3493a6 * 0.3500000000003638 + 15 * this.rPer;
+    var _0x166959 = _0x3493a6 + this.rPer * 10;
+    var _0x5f0837 = this.rPer * 50;
+    var _0x4da474 = _0x3493a6 - this.rPer * 20;
+    var _0x2e79ed = 50 * this.rPer;
+    a0_0x25f5e3.beginPath();
+    a0_0x25f5e3.arc(0, 0, Math.max(0, _0x3493a6 - _0x2086cd + _0x1299ef), 0, Math.PI * 2);
+    a0_0x25f5e3.fill();
+    a0_0x25f5e3.save();
+    a0_0x25f5e3.fillStyle = _0x2dbf39;
+    a0_0x25f5e3.globalAlpha = _0x59411d;
+    a0_0x25f5e3.beginPath();
+    a0_0x25f5e3.arc(0, 0, Math.max(0, _0x3493a6 - _0x2086cd + _0x1299ef), 0, Math.PI * 2);
+    a0_0x25f5e3.fill();
+    a0_0x25f5e3.restore();
+    a0_0x25f5e3.restore();
   }
 };
 a0_0x75d738.prototype.drawBody = function (_0x1f4e46, _0x42c354, _0x240379) {
@@ -32064,67 +27249,24 @@ a0_0x75d738.prototype.drawBody = function (_0x1f4e46, _0x42c354, _0x240379) {
     a0_0x25f5e3.fill();
     if (!a0_0x3df6f5) {
       if (!(a0_0x771387 == 2)) {
-        var _0x344701 = "12|14|15|10|17|13|6|3|16|4|7|11|9|5|2|0|8|1".split("|");
-        var _0x1f341b = 0;
-        while (true) {
-          switch (_0x344701[_0x1f341b++]) {
-            case "0":
-              a0_0x25f5e3.beginPath();
-              continue;
-            case "1":
-              a0_0x25f5e3.fill();
-              continue;
-            case "2":
-              a0_0x25f5e3.fill();
-              continue;
-            case "3":
-              a0_0x25f5e3.arc(-_0x3a8423 * 0.5499999999992724 * 0.7069999999999936, +_0x3a8423 * 0.5499999999992724 * 0.7070000000001073 + this.rPer * 15, Math.max(0, _0x3a8423 * 0.5 + _0x5108a0), 0, 2 * Math.PI);
-              continue;
-            case "4":
-              a0_0x25f5e3.beginPath();
-              continue;
-            case "5":
-              a0_0x25f5e3.arc(_0x3a8423 + this.rPer * 10, this.rPer * 50, this.specType == 0 ? 8 : 4, 0, Math.PI * 2);
-              continue;
-            case "6":
-              a0_0x25f5e3.beginPath();
-              continue;
-            case "7":
-              a0_0x25f5e3.arc(-_0x3a8423 * 0.75, -_0x3a8423 * 0.3500000000003638 + this.rPer * 15, Math.max(0, _0x3a8423 * 0.3000000000001819 + _0x5108a0), 0, Math.PI * 2);
-              continue;
-            case "8":
-              a0_0x25f5e3.arc(_0x3a8423 - 20 * this.rPer, 50 * this.rPer, 10, 0, 2 * Math.PI);
-              continue;
-            case "9":
-              a0_0x25f5e3.beginPath();
-              continue;
-            case "10":
-              a0_0x25f5e3.beginPath();
-              continue;
-            case "11":
-              a0_0x25f5e3.fill();
-              continue;
-            case "12":
-              a0_0x25f5e3.beginPath();
-              continue;
-            case "13":
-              a0_0x25f5e3.fill();
-              continue;
-            case "14":
-              a0_0x25f5e3.arc(_0x3a8423 * 0.4500000000000455, -_0x3a8423 * 0.4500000000000455 + 15 * this.rPer, Math.max(0, _0x3a8423 * 0.5 + _0x5108a0), 0, Math.PI * 2);
-              continue;
-            case "15":
-              a0_0x25f5e3.fill();
-              continue;
-            case "16":
-              a0_0x25f5e3.fill();
-              continue;
-            case "17":
-              a0_0x25f5e3.arc(_0x3a8423 * 0.5, _0x3a8423 * 0.5 + 15 * this.rPer, Math.max(0, _0x3a8423 * 0.3999999999996362 + _0x5108a0), 0, 2 * Math.PI);
-              continue;
-          }
-          break;
-        }
+        a0_0x25f5e3.beginPath();
+        a0_0x25f5e3.arc(_0x3a8423 * 0.4500000000000455, -_0x3a8423 * 0.4500000000000455 + 15 * this.rPer, Math.max(0, _0x3a8423 * 0.5 + _0x5108a0), 0, Math.PI * 2);
+        a0_0x25f5e3.fill();
+        a0_0x25f5e3.beginPath();
+        a0_0x25f5e3.arc(_0x3a8423 * 0.5, _0x3a8423 * 0.5 + 15 * this.rPer, Math.max(0, _0x3a8423 * 0.3999999999996362 + _0x5108a0), 0, 2 * Math.PI);
+        a0_0x25f5e3.fill();
+        a0_0x25f5e3.beginPath();
+        a0_0x25f5e3.arc(-_0x3a8423 * 0.5499999999992724 * 0.7069999999999936, +_0x3a8423 * 0.5499999999992724 * 0.7070000000001073 + this.rPer * 15, Math.max(0, _0x3a8423 * 0.5 + _0x5108a0), 0, 2 * Math.PI);
+        a0_0x25f5e3.fill();
+        a0_0x25f5e3.beginPath();
+        a0_0x25f5e3.arc(-_0x3a8423 * 0.75, -_0x3a8423 * 0.3500000000003638 + this.rPer * 15, Math.max(0, _0x3a8423 * 0.3000000000001819 + _0x5108a0), 0, Math.PI * 2);
+        a0_0x25f5e3.fill();
+        a0_0x25f5e3.beginPath();
+        a0_0x25f5e3.arc(_0x3a8423 + this.rPer * 10, this.rPer * 50, this.specType == 0 ? 8 : 4, 0, Math.PI * 2);
+        a0_0x25f5e3.fill();
+        a0_0x25f5e3.beginPath();
+        a0_0x25f5e3.arc(_0x3a8423 - 20 * this.rPer, 50 * this.rPer, 10, 0, 2 * Math.PI);
+        a0_0x25f5e3.fill();
       }
     }
     a0_0x25f5e3.restore();
@@ -32413,70 +27555,25 @@ a0_0x3ff5a5.prototype.customDraw = function (_0x11a841) {
     a0_0x25f5e3.restore();
   }
   if (this.timerTxt != null) {
-    var _0x254406 = "16|0|18|14|6|15|7|12|13|9|3|11|10|1|2|5|17|4|8".split("|");
-    var _0x27c407 = 0;
-    while (true) {
-      switch (_0x254406[_0x27c407++]) {
-        case "0":
-          a0_0x25f5e3.globalAlpha = 1;
-          continue;
-        case "1":
-          var _0x2b15bc = this.timeoutTime - Math.round((+new Date() - this.spawnTime) / 1000);
-          continue;
-        case "2":
-          this.timerTxt.setText(_0x2b15bc);
-          continue;
-        case "3":
-          this.timerTxt.setFontSize(16);
-          continue;
-        case "4":
-          this.timerTxt.draw();
-          continue;
-        case "5":
-          this.timerTxt.x = _0x641893 + 12.5;
-          continue;
-        case "6":
-          a0_0x25f5e3.globalAlpha = 0.5;
-          continue;
-        case "7":
-          var _0x641893 = this.rectW / 2 - _0x64eb5c - 1.5;
-          continue;
-        case "8":
-          a0_0x25f5e3.restore();
-          continue;
-        case "9":
-          a0_0x25f5e3.globalAlpha = 1;
-          continue;
-        case "10":
-          this.timerTxt.setStroke(2);
-          continue;
-        case "11":
-          this.timerTxt.setColor("white");
-          continue;
-        case "12":
-          var _0x513afa = -this.rectH / 2 + 1.5;
-          continue;
-        case "13":
-          a0_0x25f5e3.fillRect(_0x641893, _0x513afa, _0x64eb5c, _0x56d5df);
-          continue;
-        case "14":
-          var _0x56d5df = 25;
-          continue;
-        case "15":
-          a0_0x25f5e3.fillStyle = "red";
-          continue;
-        case "16":
-          a0_0x25f5e3.save();
-          continue;
-        case "17":
-          this.timerTxt.y = _0x513afa + 12.5;
-          continue;
-        case "18":
-          var _0x64eb5c = 25;
-          continue;
-      }
-      break;
-    }
+    a0_0x25f5e3.save();
+    a0_0x25f5e3.globalAlpha = 1;
+    var _0x64eb5c = 25;
+    var _0x56d5df = 25;
+    a0_0x25f5e3.globalAlpha = 0.5;
+    a0_0x25f5e3.fillStyle = "red";
+    var _0x641893 = this.rectW / 2 - _0x64eb5c - 1.5;
+    var _0x513afa = -this.rectH / 2 + 1.5;
+    a0_0x25f5e3.fillRect(_0x641893, _0x513afa, _0x64eb5c, _0x56d5df);
+    a0_0x25f5e3.globalAlpha = 1;
+    this.timerTxt.setFontSize(16);
+    this.timerTxt.setColor("white");
+    this.timerTxt.setStroke(2);
+    var _0x2b15bc = this.timeoutTime - Math.round((+new Date() - this.spawnTime) / 1000);
+    this.timerTxt.setText(_0x2b15bc);
+    this.timerTxt.x = _0x641893 + 12.5;
+    this.timerTxt.y = _0x513afa + 12.5;
+    this.timerTxt.draw();
+    a0_0x25f5e3.restore();
   }
   a0_0x25f5e3.save();
   a0_0x457ccf(this);
@@ -32717,170 +27814,59 @@ a0_0x2a44c7.prototype.customDraw = function (_0x28e073) {
 };
 a0_0x2a44c7.prototype.ropeMargin = 0;
 a0_0x2a44c7.prototype.beforeCustomDraw = function (_0x578526) {
-  var _0x1284e0 = "25|9|5|17|0|16|26|11|20|10|3|21|22|15|23|24|1|14|13|6|2|12|7|8|18|4|19".split("|");
-  var _0x1dd4c9 = 0;
-  while (true) {
-    switch (_0x1284e0[_0x1dd4c9++]) {
-      case "0":
-        a0_0x25f5e3.globalAlpha = 1;
-        continue;
-      case "1":
-        a0_0x25f5e3.lineWidth = _0x10a50e * 0.6000000000000227;
-        continue;
-      case "2":
-        a0_0x25f5e3.lineTo(this.base1_X, this.base1_Y);
-        continue;
-      case "3":
-        a0_0x25f5e3.moveTo(this.x, this.y);
-        continue;
-      case "4":
-        a0_0x25f5e3.stroke();
-        continue;
-      case "5":
-        a0_0x25f5e3.strokeStyle = "#4f4f4f";
-        continue;
-      case "6":
-        a0_0x25f5e3.moveTo(this.x, this.y);
-        continue;
-      case "7":
-        a0_0x25f5e3.beginPath();
-        continue;
-      case "8":
-        a0_0x25f5e3.moveTo(this.x, this.y);
-        continue;
-      case "9":
-        a0_0x25f5e3.save();
-        continue;
-      case "10":
-        a0_0x25f5e3.beginPath();
-        continue;
-      case "11":
-        a0_0x25f5e3.lineTo(this.base1_X, this.base1_Y);
-        continue;
-      case "12":
-        a0_0x25f5e3.stroke();
-        continue;
-      case "13":
-        a0_0x25f5e3.beginPath();
-        continue;
-      case "14":
-        a0_0x25f5e3.globalAlpha = 1;
-        continue;
-      case "15":
-        a0_0x25f5e3.restore();
-        continue;
-      case "16":
-        a0_0x25f5e3.beginPath();
-        continue;
-      case "17":
-        a0_0x25f5e3.lineWidth = _0x10a50e;
-        continue;
-      case "18":
-        a0_0x25f5e3.lineTo(this.base2_X, this.base2_Y);
-        continue;
-      case "19":
-        a0_0x25f5e3.restore();
-        continue;
-      case "20":
-        a0_0x25f5e3.stroke();
-        continue;
-      case "21":
-        a0_0x25f5e3.lineTo(this.base2_X, this.base2_Y);
-        continue;
-      case "22":
-        a0_0x25f5e3.stroke();
-        continue;
-      case "23":
-        a0_0x25f5e3.save();
-        continue;
-      case "24":
-        a0_0x25f5e3.strokeStyle = "#222222";
-        continue;
-      case "25":
-        var _0x10a50e = 10;
-        continue;
-      case "26":
-        a0_0x25f5e3.moveTo(this.x, this.y);
-        continue;
-    }
-    break;
-  }
+  var _0x10a50e = 10;
+  a0_0x25f5e3.save();
+  a0_0x25f5e3.strokeStyle = "#4f4f4f";
+  a0_0x25f5e3.lineWidth = _0x10a50e;
+  a0_0x25f5e3.globalAlpha = 1;
+  a0_0x25f5e3.beginPath();
+  a0_0x25f5e3.moveTo(this.x, this.y);
+  a0_0x25f5e3.lineTo(this.base1_X, this.base1_Y);
+  a0_0x25f5e3.stroke();
+  a0_0x25f5e3.beginPath();
+  a0_0x25f5e3.moveTo(this.x, this.y);
+  a0_0x25f5e3.lineTo(this.base2_X, this.base2_Y);
+  a0_0x25f5e3.stroke();
+  a0_0x25f5e3.restore();
+  a0_0x25f5e3.save();
+  a0_0x25f5e3.strokeStyle = "#222222";
+  a0_0x25f5e3.lineWidth = _0x10a50e * 0.6000000000000227;
+  a0_0x25f5e3.globalAlpha = 1;
+  a0_0x25f5e3.beginPath();
+  a0_0x25f5e3.moveTo(this.x, this.y);
+  a0_0x25f5e3.lineTo(this.base1_X, this.base1_Y);
+  a0_0x25f5e3.stroke();
+  a0_0x25f5e3.beginPath();
+  a0_0x25f5e3.moveTo(this.x, this.y);
+  a0_0x25f5e3.lineTo(this.base2_X, this.base2_Y);
+  a0_0x25f5e3.stroke();
+  a0_0x25f5e3.restore();
 };
 a0_0x2a44c7.prototype.readCustomData_onNewlyVisible = function (_0x3e5354) {
-  var _0x51fa5f = "1|4|0|2|3|5".split("|");
-  var _0x3aaf00 = 0;
-  while (true) {
-    switch (_0x51fa5f[_0x3aaf00++]) {
-      case "0":
-        this.base1_oy = this.base1_Y = this.base1_ny = this.y;
-        continue;
-      case "1":
-        a0_0x2a44c7.superClass.prototype.readCustomData_onNewlyVisible.call(this, _0x3e5354);
-        continue;
-      case "2":
-        this.base2_ox = this.base2_X = this.base2_nx = this.x;
-        continue;
-      case "3":
-        this.base2_oy = this.base2_Y = this.base2_ny = this.y;
-        continue;
-      case "4":
-        this.base1_ox = this.base1_X = this.base1_nx = this.x;
-        continue;
-      case "5":
-        this.readBaseData(_0x3e5354);
-        continue;
-    }
-    break;
-  }
+  a0_0x2a44c7.superClass.prototype.readCustomData_onNewlyVisible.call(this, _0x3e5354);
+  this.base1_ox = this.base1_X = this.base1_nx = this.x;
+  this.base1_oy = this.base1_Y = this.base1_ny = this.y;
+  this.base2_ox = this.base2_X = this.base2_nx = this.x;
+  this.base2_oy = this.base2_Y = this.base2_ny = this.y;
+  this.readBaseData(_0x3e5354);
 };
 a0_0x2a44c7.prototype.readCustomData_onUpdate = function (_0x910fc6) {
   a0_0x2a44c7.superClass.prototype.readCustomData_onUpdate.call(this, _0x910fc6);
   this.readBaseData(_0x910fc6);
 };
 a0_0x2a44c7.prototype.readBaseData = function (_0x3102d1) {
-  var _0x36e7ab = "8|2|1|5|6|3|7|11|0|10|4|9".split("|");
-  var _0x5ed911 = 0;
-  while (true) {
-    switch (_0x36e7ab[_0x5ed911++]) {
-      case "0":
-        this.base2_ox = this.base2_X;
-        continue;
-      case "1":
-        var _0xe57095 = _0x3102d1.readUInt32() / 100;
-        continue;
-      case "2":
-        var _0x531968 = _0x3102d1.readUInt32() / 100;
-        continue;
-      case "3":
-        this.base1_oy = this.base1_Y;
-        continue;
-      case "4":
-        this.base2_nx = _0xe57095;
-        continue;
-      case "5":
-        var _0x515254 = _0x3102d1.readUInt32() / 100;
-        continue;
-      case "6":
-        this.base1_ox = this.base1_X;
-        continue;
-      case "7":
-        this.base1_nx = _0x18eda3;
-        continue;
-      case "8":
-        var _0x18eda3 = _0x3102d1.readUInt32() / 100;
-        continue;
-      case "9":
-        this.base2_ny = _0x515254;
-        continue;
-      case "10":
-        this.base2_oy = this.base2_Y;
-        continue;
-      case "11":
-        this.base1_ny = _0x531968;
-        continue;
-    }
-    break;
-  }
+  var _0x18eda3 = _0x3102d1.readUInt32() / 100;
+  var _0x531968 = _0x3102d1.readUInt32() / 100;
+  var _0xe57095 = _0x3102d1.readUInt32() / 100;
+  var _0x515254 = _0x3102d1.readUInt32() / 100;
+  this.base1_ox = this.base1_X;
+  this.base1_oy = this.base1_Y;
+  this.base1_nx = _0x18eda3;
+  this.base1_ny = _0x531968;
+  this.base2_ox = this.base2_X;
+  this.base2_oy = this.base2_Y;
+  this.base2_nx = _0xe57095;
+  this.base2_ny = _0x515254;
 };
 a0_0x2a44c7.prototype.base1_X = 0;
 a0_0x2a44c7.prototype.base1_Y = 0;
@@ -33406,30 +28392,12 @@ a0_0x2b1b83.prototype.animalInfo = function () {
   return _0x214a2e;
 };
 a0_0x2b1b83.prototype.getAbilityInfo = function (_0x951a60) {
-  var _0x22ba6e = "2|3|0|5|1|4".split("|");
-  var _0xd9dff4 = 0;
-  while (true) {
-    switch (_0x22ba6e[_0xd9dff4++]) {
-      case "0":
-        _0x5f09e0.abilImg = "skins/forest/raven/ability.png";
-        continue;
-      case "1":
-        _0x5f09e0.mopeSeasonID = this.mopeSeasonID;
-        continue;
-      case "2":
-        var _0x5f09e0 = {};
-        continue;
-      case "3":
-        _0x5f09e0.abilName = "Loud Caw!";
-        continue;
-      case "4":
-        return _0x5f09e0;
-      case "5":
-        _0x5f09e0.skinThemeID = this.skinThemeID;
-        continue;
-    }
-    break;
-  }
+  var _0x5f09e0 = {};
+  _0x5f09e0.abilName = "Loud Caw!";
+  _0x5f09e0.abilImg = "skins/forest/raven/ability.png";
+  _0x5f09e0.skinThemeID = this.skinThemeID;
+  _0x5f09e0.mopeSeasonID = this.mopeSeasonID;
+  return _0x5f09e0;
 };
 a0_0x2b1b83.prototype.getSkinName = function () {
   var _0x364343 = this.getSpeciesPath("raven") + "/raven";
@@ -33472,83 +28440,33 @@ a0_0x2b1b83.prototype.drawSkinCustomization = function () {
       _0x1e6353 = a0_0x771387 != 2 ? a0_0x3869a5(_0x161804, this.flapDur, 0.049999999999272404, 2) : 0.0500000000001819;
       var _0x1602e4 = this.getSkinImageObj(this.getWing("raven", 1, false));
       if (_0x1602e4) {
-        var _0x37fc2c = "7|4|1|8|3|6|0|5|2".split("|");
-        var _0xa79ee9 = 0;
-        while (true) {
-          switch (_0x37fc2c[_0xa79ee9++]) {
-            case "0":
-              var _0x1c4e0d = a0_0x23836b;
-              var _0x1c89ef = a0_0x573476;
-              continue;
-            case "1":
-              var _0x4949de = this.rad * 0.8999999999996362;
-              continue;
-            case "2":
-              a0_0x25f5e3.restore();
-              continue;
-            case "3":
-              var _0x4be7f4 = 0;
-              var _0x190adb = this.rad;
-              continue;
-            case "4":
-              var _0x21607d = -(-0.2000000000007276 + _0x1e6353) * a0_0x1646c4(90);
-              continue;
-            case "5":
-              a0_0x25f5e3.drawImage(_0x1602e4, _0x4be7f4 + _0x39224a * -_0x1c4e0d, _0x190adb + _0x1d87b9 * -_0x1c89ef, _0x39224a, _0x1d87b9);
-              continue;
-            case "6":
-              var _0x39224a = _0x4949de * 2 * 0.6200000000008004;
-              var _0x1d87b9 = _0x4949de * 2.5;
-              continue;
-            case "7":
-              a0_0x25f5e3.save();
-              continue;
-            case "8":
-              a0_0x25f5e3.rotate(a0_0x1646c4(a0_0x32e328) + _0x21607d);
-              continue;
-          }
-          break;
-        }
+        a0_0x25f5e3.save();
+        var _0x21607d = -(-0.2000000000007276 + _0x1e6353) * a0_0x1646c4(90);
+        var _0x4949de = this.rad * 0.8999999999996362;
+        a0_0x25f5e3.rotate(a0_0x1646c4(a0_0x32e328) + _0x21607d);
+        var _0x4be7f4 = 0;
+        var _0x190adb = this.rad;
+        var _0x39224a = _0x4949de * 2 * 0.6200000000008004;
+        var _0x1d87b9 = _0x4949de * 2.5;
+        var _0x1c4e0d = a0_0x23836b;
+        var _0x1c89ef = a0_0x573476;
+        a0_0x25f5e3.drawImage(_0x1602e4, _0x4be7f4 + _0x39224a * -_0x1c4e0d, _0x190adb + _0x1d87b9 * -_0x1c89ef, _0x39224a, _0x1d87b9);
+        a0_0x25f5e3.restore();
       }
       var _0x1602e4 = this.getSkinImageObj(this.getWing("raven", 2, false));
       if (_0x1602e4) {
-        var _0x5dfdd4 = "7|1|0|5|4|8|2|3|6".split("|");
-        var _0xc38a7c = 0;
-        while (true) {
-          switch (_0x5dfdd4[_0xc38a7c++]) {
-            case "0":
-              var _0x4949de = this.rad * 0.8999999999996362;
-              continue;
-            case "1":
-              var _0x21607d = -(-0.1999999999998181 + _0x1e6353) * a0_0x1646c4(-90);
-              continue;
-            case "2":
-              var _0x1c4e0d = a0_0x2eb49f;
-              var _0x1c89ef = a0_0x573476;
-              continue;
-            case "3":
-              a0_0x25f5e3.drawImage(_0x1602e4, _0x4be7f4 + _0x39224a * -_0x1c4e0d, _0x190adb + _0x1d87b9 * -_0x1c89ef, _0x39224a, _0x1d87b9);
-              continue;
-            case "4":
-              var _0x4be7f4 = 0;
-              var _0x190adb = this.rad;
-              continue;
-            case "5":
-              a0_0x25f5e3.rotate(a0_0x1646c4(-a0_0x32e328) + _0x21607d);
-              continue;
-            case "6":
-              a0_0x25f5e3.restore();
-              continue;
-            case "7":
-              a0_0x25f5e3.save();
-              continue;
-            case "8":
-              var _0x39224a = _0x4949de * 2 * 0.6199999999998909;
-              var _0x1d87b9 = _0x4949de * 2.5;
-              continue;
-          }
-          break;
-        }
+        a0_0x25f5e3.save();
+        var _0x21607d = -(-0.1999999999998181 + _0x1e6353) * a0_0x1646c4(-90);
+        var _0x4949de = this.rad * 0.8999999999996362;
+        a0_0x25f5e3.rotate(a0_0x1646c4(-a0_0x32e328) + _0x21607d);
+        var _0x4be7f4 = 0;
+        var _0x190adb = this.rad;
+        var _0x39224a = _0x4949de * 2 * 0.6199999999998909;
+        var _0x1d87b9 = _0x4949de * 2.5;
+        var _0x1c4e0d = a0_0x2eb49f;
+        var _0x1c89ef = a0_0x573476;
+        a0_0x25f5e3.drawImage(_0x1602e4, _0x4be7f4 + _0x39224a * -_0x1c4e0d, _0x190adb + _0x1d87b9 * -_0x1c89ef, _0x39224a, _0x1d87b9);
+        a0_0x25f5e3.restore();
       }
       if (_0x27d27c) {
         _0x1e6353 = 0;
@@ -33569,43 +28487,18 @@ a0_0x2b1b83.prototype.drawSkinCustomization = function () {
       var _0x1e6353 = a0_0x771387 != 2 && !a0_0x3df6f5 ? a0_0x3869a5(_0x161804, 0.5, 0.3000000000001819, 2) : this.birdNoAnimationFlyWingAngle;
       var _0x1602e4 = this.getSkinImageObj(this.getWing("raven", 1, false));
       if (_0x1602e4) {
-        var _0x1d3e04 = "1|2|4|7|8|3|0|6|5".split("|");
-        var _0x2961df = 0;
-        while (true) {
-          switch (_0x1d3e04[_0x2961df++]) {
-            case "0":
-              var _0x1c4e0d = 0.2000000000007276;
-              var _0x1c89ef = 1.699999999999818;
-              continue;
-            case "1":
-              a0_0x25f5e3.save();
-              continue;
-            case "2":
-              var _0x21607d = -(-0.2000000000007276 + _0x1e6353) * a0_0x1646c4(90);
-              continue;
-            case "3":
-              var _0x39224a = _0x4949de * 2 * 0.6199999999998909;
-              var _0x1d87b9 = _0x4949de * 2.5;
-              continue;
-            case "4":
-              var _0x4949de = this.rad * 0.7999999999992724;
-              continue;
-            case "5":
-              a0_0x25f5e3.restore();
-              continue;
-            case "6":
-              a0_0x25f5e3.drawImage(_0x1602e4, _0x4be7f4 + _0x39224a * -_0x1c4e0d, _0x190adb + _0x1d87b9 * -_0x1c89ef, _0x39224a, _0x1d87b9);
-              continue;
-            case "7":
-              a0_0x25f5e3.rotate(a0_0x1646c4(45) + _0x21607d);
-              continue;
-            case "8":
-              var _0x4be7f4 = 0;
-              var _0x190adb = this.rad;
-              continue;
-          }
-          break;
-        }
+        a0_0x25f5e3.save();
+        var _0x21607d = -(-0.2000000000007276 + _0x1e6353) * a0_0x1646c4(90);
+        var _0x4949de = this.rad * 0.7999999999992724;
+        a0_0x25f5e3.rotate(a0_0x1646c4(45) + _0x21607d);
+        var _0x4be7f4 = 0;
+        var _0x190adb = this.rad;
+        var _0x39224a = _0x4949de * 2 * 0.6199999999998909;
+        var _0x1d87b9 = _0x4949de * 2.5;
+        var _0x1c4e0d = 0.2000000000007276;
+        var _0x1c89ef = 1.699999999999818;
+        a0_0x25f5e3.drawImage(_0x1602e4, _0x4be7f4 + _0x39224a * -_0x1c4e0d, _0x190adb + _0x1d87b9 * -_0x1c89ef, _0x39224a, _0x1d87b9);
+        a0_0x25f5e3.restore();
       }
       var _0x1602e4 = this.getSkinImageObj(this.getWing("raven", 2, false));
       if (_0x1602e4) {
@@ -33649,31 +28542,12 @@ a0_0x51d32f.prototype.updateZ = function () {
   this.z = 100002;
 };
 a0_0x51d32f.prototype.customDraw = function (_0x1130c9) {
-  var _0x32183d = "2|3|5|4|1|0".split("|");
-  var _0x30568d = 0;
-  while (true) {
-    switch (_0x32183d[_0x30568d++]) {
-      case "0":
-        this.drawChat();
-        continue;
-      case "1":
-        a0_0x25f5e3.restore();
-        continue;
-      case "2":
-        a0_0x25f5e3.save();
-        continue;
-      case "3":
-        var _0x2fbbae = a0_0x25f5e3.globalAlpha;
-        continue;
-      case "4":
-        a0_0x322fe4(0, 0, this.rad, "#755A2A");
-        continue;
-      case "5":
-        a0_0x25f5e3.globalAlpha = _0x2fbbae * 0.09999999999990905;
-        continue;
-    }
-    break;
-  }
+  a0_0x25f5e3.save();
+  var _0x2fbbae = a0_0x25f5e3.globalAlpha;
+  a0_0x25f5e3.globalAlpha = _0x2fbbae * 0.09999999999990905;
+  a0_0x322fe4(0, 0, this.rad, "#755A2A");
+  a0_0x25f5e3.restore();
+  this.drawChat();
 };
 a0_0x51d32f.prototype.drawChat = function () {
   if (this.aLine == null) {
@@ -33821,63 +28695,40 @@ a0_0x4a11bd.prototype.drawSkinCustomization = function () {
     } else if (this.flag_flying) {
       var _0x1878c7 = 500 / 340;
       if (this.flag_flying && !this.flag_isGrabbed) {
-        var _0x357eaa = "4|3|5|2|6|7|1|0".split("|");
-        var _0x3f00bd = 0;
-        while (true) {
-          switch (_0x357eaa[_0x3f00bd++]) {
-            case "0":
-              a0_0x25f5e3.restore();
-              continue;
-            case "1":
-              if (_0x596cc3) {
-                a0_0x25f5e3.save();
-                var _0x4516b8 = -(-0.1999999999998181 + _0x1fee8d) * a0_0x1646c4(-90);
-                var _0x35d6b6 = this.rad * 0.8000000000001819;
-                a0_0x25f5e3.rotate(a0_0x1646c4(-45) + _0x4516b8);
-                var _0x43e7b1 = 0;
-                var _0x2c23b2 = this.rad;
-                var _0x83fc35 = _0x35d6b6 * 2 * 0.6199999999989814;
-                var _0x2c0309 = _0x35d6b6 * 2.5;
-                var _0x240981 = 0.7999999999992724;
-                var _0x1bad3b = 1.7000000000007276;
-                a0_0x25f5e3.drawImage(_0x596cc3, _0x43e7b1 + _0x83fc35 * -_0x240981, _0x2c23b2 + _0x2c0309 * -_0x1bad3b, _0x83fc35, _0x2c0309);
-                a0_0x25f5e3.restore();
-              }
-              continue;
-            case "2":
-              var _0x596cc3 = this.getSkinImageObj(this.getWing("kakapo", 1, false));
-              continue;
-            case "3":
-              var _0xaa02a1 = (a0_0x20cc6c - this.spawnTime) / 1000;
-              continue;
-            case "4":
-              a0_0x25f5e3.save();
-              continue;
-            case "5":
-              var _0x1fee8d = a0_0x771387 != 2 && !a0_0x3df6f5 ? a0_0x3869a5(_0xaa02a1, 0.5, 0.30000000000001137, 2) : this.birdNoAnimationFlyWingAngle;
-              continue;
-            case "6":
-              if (_0x596cc3) {
-                a0_0x25f5e3.save();
-                var _0x4516b8 = -(-0.2000000000007276 + _0x1fee8d) * a0_0x1646c4(90);
-                var _0x35d6b6 = this.rad * 0.7999999999992724;
-                a0_0x25f5e3.rotate(a0_0x1646c4(45) + _0x4516b8);
-                var _0x43e7b1 = 0;
-                var _0x2c23b2 = this.rad;
-                var _0x83fc35 = _0x35d6b6 * 2 * 0.6199999999998909;
-                var _0x2c0309 = _0x35d6b6 * 2.5;
-                var _0x240981 = 0.2000000000007276;
-                var _0x1bad3b = 1.7000000000007276;
-                a0_0x25f5e3.drawImage(_0x596cc3, _0x43e7b1 + _0x83fc35 * -_0x240981, _0x2c23b2 + _0x2c0309 * -_0x1bad3b, _0x83fc35, _0x2c0309);
-                a0_0x25f5e3.restore();
-              }
-              continue;
-            case "7":
-              var _0x596cc3 = this.getSkinImageObj(this.getWing("kakapo", 2, false));
-              continue;
-          }
-          break;
+        a0_0x25f5e3.save();
+        var _0xaa02a1 = (a0_0x20cc6c - this.spawnTime) / 1000;
+        var _0x1fee8d = a0_0x771387 != 2 && !a0_0x3df6f5 ? a0_0x3869a5(_0xaa02a1, 0.5, 0.30000000000001137, 2) : this.birdNoAnimationFlyWingAngle;
+        var _0x596cc3 = this.getSkinImageObj(this.getWing("kakapo", 1, false));
+        if (_0x596cc3) {
+          a0_0x25f5e3.save();
+          var _0x4516b8 = -(-0.2000000000007276 + _0x1fee8d) * a0_0x1646c4(90);
+          var _0x35d6b6 = this.rad * 0.7999999999992724;
+          a0_0x25f5e3.rotate(a0_0x1646c4(45) + _0x4516b8);
+          var _0x43e7b1 = 0;
+          var _0x2c23b2 = this.rad;
+          var _0x83fc35 = _0x35d6b6 * 2 * 0.6199999999998909;
+          var _0x2c0309 = _0x35d6b6 * 2.5;
+          var _0x240981 = 0.2000000000007276;
+          var _0x1bad3b = 1.7000000000007276;
+          a0_0x25f5e3.drawImage(_0x596cc3, _0x43e7b1 + _0x83fc35 * -_0x240981, _0x2c23b2 + _0x2c0309 * -_0x1bad3b, _0x83fc35, _0x2c0309);
+          a0_0x25f5e3.restore();
         }
+        var _0x596cc3 = this.getSkinImageObj(this.getWing("kakapo", 2, false));
+        if (_0x596cc3) {
+          a0_0x25f5e3.save();
+          var _0x4516b8 = -(-0.1999999999998181 + _0x1fee8d) * a0_0x1646c4(-90);
+          var _0x35d6b6 = this.rad * 0.8000000000001819;
+          a0_0x25f5e3.rotate(a0_0x1646c4(-45) + _0x4516b8);
+          var _0x43e7b1 = 0;
+          var _0x2c23b2 = this.rad;
+          var _0x83fc35 = _0x35d6b6 * 2 * 0.6199999999989814;
+          var _0x2c0309 = _0x35d6b6 * 2.5;
+          var _0x240981 = 0.7999999999992724;
+          var _0x1bad3b = 1.7000000000007276;
+          a0_0x25f5e3.drawImage(_0x596cc3, _0x43e7b1 + _0x83fc35 * -_0x240981, _0x2c23b2 + _0x2c0309 * -_0x1bad3b, _0x83fc35, _0x2c0309);
+          a0_0x25f5e3.restore();
+        }
+        a0_0x25f5e3.restore();
       }
       if (this.specType != 0 && this.specType != undefined) {
         var _0x1a14a8 = this.getSkinImageObj(this.getHead("kakapo", false));
@@ -33892,30 +28743,12 @@ a0_0x4a11bd.prototype.drawSkinCustomization = function () {
   }
 };
 a0_0x4a11bd.prototype.getAbilityInfo = function (_0xa8cfa5) {
-  var _0x49f48a = "1|4|2|3|0|5".split("|");
-  var _0x466aa9 = 0;
-  while (true) {
-    switch (_0x49f48a[_0x466aa9++]) {
-      case "0":
-        _0x3cb3b3.mopeSeasonID = this.mopeSeasonID;
-        continue;
-      case "1":
-        var _0x3cb3b3 = {};
-        continue;
-      case "2":
-        _0x3cb3b3.abilImg = "skins/forest/kakapo/ability.png";
-        continue;
-      case "3":
-        _0x3cb3b3.skinThemeID = this.skinThemeID;
-        continue;
-      case "4":
-        _0x3cb3b3.abilName = "Hop & Bite!";
-        continue;
-      case "5":
-        return _0x3cb3b3;
-    }
-    break;
-  }
+  var _0x3cb3b3 = {};
+  _0x3cb3b3.abilName = "Hop & Bite!";
+  _0x3cb3b3.abilImg = "skins/forest/kakapo/ability.png";
+  _0x3cb3b3.skinThemeID = this.skinThemeID;
+  _0x3cb3b3.mopeSeasonID = this.mopeSeasonID;
+  return _0x3cb3b3;
 };
 function a0_0x4a11bd() {
   a0_0x4a11bd.superClass.call(this, a0_0x2ec1c6);
@@ -34033,49 +28866,18 @@ a0_0x1d5747.prototype.customDraw = function (_0x2d6e28) {
   a0_0x25f5e3.restore();
 };
 a0_0x1d5747.prototype.drawDangerAreaSegment2 = function (_0x3450d0, _0x3bfe9c, _0x395532, _0x27d76c, _0x841a7e) {
-  var _0x38f114 = "2|5|0|6|9|7|3|8|11|10|4|1".split("|");
-  var _0x588db2 = 0;
-  while (true) {
-    switch (_0x38f114[_0x588db2++]) {
-      case "0":
-        a0_0x25f5e3.fillStyle = _0x3bfe9c;
-        continue;
-      case "1":
-        a0_0x25f5e3.restore();
-        continue;
-      case "2":
-        a0_0x25f5e3.save();
-        continue;
-      case "3":
-        a0_0x25f5e3.lineTo(0, _0x27d76c);
-        continue;
-      case "4":
-        a0_0x25f5e3.fill();
-        continue;
-      case "5":
-        a0_0x25f5e3.globalAlpha = _0x395532;
-        continue;
-      case "6":
-        a0_0x25f5e3.beginPath();
-        continue;
-      case "7":
-        a0_0x25f5e3.arc(0, 0, this.rad, 0, Math.PI * 0.5, false);
-        continue;
-      case "8":
-        a0_0x25f5e3.lineTo(_0x841a7e, _0x27d76c);
-        continue;
-      case "9":
-        a0_0x25f5e3.rotate(_0x3450d0);
-        continue;
-      case "10":
-        a0_0x25f5e3.closePath();
-        continue;
-      case "11":
-        a0_0x25f5e3.lineTo(_0x841a7e, 0);
-        continue;
-    }
-    break;
-  }
+  a0_0x25f5e3.save();
+  a0_0x25f5e3.globalAlpha = _0x395532;
+  a0_0x25f5e3.fillStyle = _0x3bfe9c;
+  a0_0x25f5e3.beginPath();
+  a0_0x25f5e3.rotate(_0x3450d0);
+  a0_0x25f5e3.arc(0, 0, this.rad, 0, Math.PI * 0.5, false);
+  a0_0x25f5e3.lineTo(0, _0x27d76c);
+  a0_0x25f5e3.lineTo(_0x841a7e, _0x27d76c);
+  a0_0x25f5e3.lineTo(_0x841a7e, 0);
+  a0_0x25f5e3.closePath();
+  a0_0x25f5e3.fill();
+  a0_0x25f5e3.restore();
 };
 a0_0x1d5747.prototype.moveUpdate = function () {
   var _0x1b93e2 = (a0_0x20cc6c - this.updateTime) / 1000 / a0_0x54e6fe;
@@ -34240,64 +29042,28 @@ function a0_0x1b2dee(_0x3e9958) {
 }
 var a0_0x3f5d12 = null;
 function a0_0x2aa97c(_0x1335e1) {
-  var _0x5d1a23 = "5|2|0|4|1|3".split("|");
-  var _0xa0a7ce = 0;
-  while (true) {
-    switch (_0x5d1a23[_0xa0a7ce++]) {
-      case "0":
-        a0_0x2a9772 = _0x870863.getBool();
-        continue;
-      case "1":
-        var _0x3d7ce5 = _0x870863.getBool();
-        continue;
-      case "2":
-        var _0x870863 = _0x1335e1.readBitGroup();
-        continue;
-      case "3":
-        if (_0x3d7ce5) {
-          var _0x4bda44 = "3|1|0|4|2".split("|");
-          var _0x5aa3be = 0;
-          while (true) {
-            switch (_0x4bda44[_0x5aa3be++]) {
-              case "0":
-                koaY = _0x1335e1.readUInt16() / 4;
-                continue;
-              case "1":
-                koaX = _0x1335e1.readUInt16() / 4;
-                continue;
-              case "2":
-                console.log(a0_0x3f5d12);
-                continue;
-              case "3":
-                koaID = _0x1335e1.readUInt32();
-                continue;
-              case "4":
-                a0_0x3f5d12 = {
-                  id: koaID,
-                  x: koaX,
-                  y: koaY,
-                  rad: 3
-                };
-                continue;
-            }
-            break;
-          }
-        }
-        continue;
-      case "4":
-        if (a0_0x2a9772) {
-          a0_0x444bf3 = _0x870863.getBool();
-          a0_0x288ba2 = _0x870863.getBool();
-        } else {
-          a0_0x2a9772 = a0_0x444bf3 = false;
-          a0_0x3f5d12 = null;
-        }
-        continue;
-      case "5":
-        var _0x3d7ce5 = false;
-        continue;
-    }
-    break;
+  var _0x3d7ce5 = false;
+  var _0x870863 = _0x1335e1.readBitGroup();
+  a0_0x2a9772 = _0x870863.getBool();
+  if (a0_0x2a9772) {
+    a0_0x444bf3 = _0x870863.getBool();
+    a0_0x288ba2 = _0x870863.getBool();
+  } else {
+    a0_0x2a9772 = a0_0x444bf3 = false;
+    a0_0x3f5d12 = null;
+  }
+  var _0x3d7ce5 = _0x870863.getBool();
+  if (_0x3d7ce5) {
+    koaID = _0x1335e1.readUInt32();
+    koaX = _0x1335e1.readUInt16() / 4;
+    koaY = _0x1335e1.readUInt16() / 4;
+    a0_0x3f5d12 = {
+      id: koaID,
+      x: koaX,
+      y: koaY,
+      rad: 3
+    };
+    console.log(a0_0x3f5d12);
   }
 }
 var a0_0x3c7343 = new Array();
@@ -34429,48 +29195,23 @@ function a0_0xbd6458(_0x35ad8e) {
       a0_0x1478f1 = [];
       if (_0x23525b > 0) {
         for (i = 0; i < _0x23525b; i++) {
-          var _0x137bdf = "5|3|8|0|1|7|6|2|4".split("|");
-          var _0x2d3e08 = 0;
-          while (true) {
-            switch (_0x137bdf[_0x2d3e08++]) {
-              case "0":
-                var _0x20a9ea = _0x35ad8e.readUInt8();
-                continue;
-              case "1":
-                var _0x577f5d = _0x35ad8e.readUInt8();
-                continue;
-              case "2":
-                var _0x19c042 = {
-                  id: _0x1ce8a3,
-                  requestee: _0x31b07e,
-                  aniType: _0x1da260,
-                  wins: _0x20a9ea,
-                  rank: _0x577f5d,
-                  kills: _0x5e3f22,
-                  dur: _0x1a3695
-                };
-                continue;
-              case "3":
-                var _0x31b07e = _0x35ad8e.readString();
-                continue;
-              case "4":
-                a0_0x1478f1.push(_0x19c042);
-                continue;
-              case "5":
-                var _0x1ce8a3 = _0x35ad8e.readUInt8();
-                continue;
-              case "6":
-                var _0x1a3695 = _0x35ad8e.readUInt16() / 100;
-                continue;
-              case "7":
-                var _0x5e3f22 = _0x35ad8e.readUInt8();
-                continue;
-              case "8":
-                var _0x1da260 = _0x35ad8e.readUInt8();
-                continue;
-            }
-            break;
-          }
+          var _0x1ce8a3 = _0x35ad8e.readUInt8();
+          var _0x31b07e = _0x35ad8e.readString();
+          var _0x1da260 = _0x35ad8e.readUInt8();
+          var _0x20a9ea = _0x35ad8e.readUInt8();
+          var _0x577f5d = _0x35ad8e.readUInt8();
+          var _0x5e3f22 = _0x35ad8e.readUInt8();
+          var _0x1a3695 = _0x35ad8e.readUInt16() / 100;
+          var _0x19c042 = {
+            id: _0x1ce8a3,
+            requestee: _0x31b07e,
+            aniType: _0x1da260,
+            wins: _0x20a9ea,
+            rank: _0x577f5d,
+            kills: _0x5e3f22,
+            dur: _0x1a3695
+          };
+          a0_0x1478f1.push(_0x19c042);
         }
       }
     }
@@ -35296,55 +30037,19 @@ function a0_0x415889(_0x23593a, _0x1db83e) {
       {
         if (a0_0x6050a7 != _0x1db83e) {
           if (a0_0x269060() && a0_0x2fadee) {
-            var _0x49e58b = "0|4|5|3|1|2".split("|");
-            var _0x1d5a57 = 0;
-            while (true) {
-              switch (_0x49e58b[_0x1d5a57++]) {
-                case "0":
-                  if (_0x1db83e) {
-                    a0_0x3c61cf();
-                  }
-                  continue;
-                case "1":
-                  a0_0x45360f(_0x5f3b1b);
-                  continue;
-                case "2":
-                  if (a0_0x39f0cb > 0) {
-                    var _0x1d0486 = "2|1|3|0|4".split("|");
-                    var _0x1914ff = 0;
-                    while (true) {
-                      switch (_0x1d0486[_0x1914ff++]) {
-                        case "0":
-                          a0_0x45360f(_0x5f3b1b);
-                          continue;
-                        case "1":
-                          _0x5f3b1b.writeUInt8(a0_0x4f6eb5);
-                          continue;
-                        case "2":
-                          var _0x5f3b1b = new a0_0x6af19e(5);
-                          continue;
-                        case "3":
-                          _0x5f3b1b.writeUInt32(a0_0x39f0cb);
-                          continue;
-                        case "4":
-                          a0_0x39f0cb = 0;
-                          continue;
-                      }
-                      break;
-                    }
-                  }
-                  continue;
-                case "3":
-                  _0x5f3b1b.writeUInt8(_0x1db83e ? 1 : 0);
-                  continue;
-                case "4":
-                  var _0x5f3b1b = new a0_0x6af19e(2);
-                  continue;
-                case "5":
-                  _0x5f3b1b.writeUInt8(21);
-                  continue;
-              }
-              break;
+            if (_0x1db83e) {
+              a0_0x3c61cf();
+            }
+            var _0x5f3b1b = new a0_0x6af19e(2);
+            _0x5f3b1b.writeUInt8(21);
+            _0x5f3b1b.writeUInt8(_0x1db83e ? 1 : 0);
+            a0_0x45360f(_0x5f3b1b);
+            if (a0_0x39f0cb > 0) {
+              var _0x5f3b1b = new a0_0x6af19e(5);
+              _0x5f3b1b.writeUInt8(a0_0x4f6eb5);
+              _0x5f3b1b.writeUInt32(a0_0x39f0cb);
+              a0_0x45360f(_0x5f3b1b);
+              a0_0x39f0cb = 0;
             }
           }
         }
@@ -35601,124 +30306,43 @@ function a0_0x4af694() {
 }
 setInterval(a0_0x4af694, 5000);
 function a0_0x4f2731() {
-  var _0x18b2e3 = "1|27|8|32|9|28|21|23|33|35|29|24|30|0|17|18|20|6|34|7|5|3|2|15|10|22|14|12|36|25|11|19|13|31|26|4|16".split("|");
-  var _0xb3fbf = 0;
-  while (true) {
-    switch (_0x18b2e3[_0xb3fbf++]) {
-      case "0":
-        _0x2cccb8.style.display = a0_0x1bdace ? "block" : "none";
-        continue;
-      case "1":
-        a0_0xdb82cc();
-        continue;
-      case "2":
-        a0_0x52255b = [];
-        continue;
-      case "3":
-        a0_0x556a0d = false;
-        continue;
-      case "4":
-        a0_0x444bf3 = false;
-        continue;
-      case "5":
-        a0_0x36d4d3 = [];
-        continue;
-      case "6":
-        a0_0x1d5b90();
-        continue;
-      case "7":
-        a0_0x2ba189 = 0;
-        continue;
-      case "8":
-        a0_0x1fb0ea = [];
-        continue;
-      case "9":
-        a0_0x2e3edf = 25;
-        continue;
-      case "10":
-        a0_0x5508a3 = 0;
-        continue;
-      case "11":
-        a0_0x728661 = null;
-        continue;
-      case "12":
-        a0_0x1b1a52 = false;
-        continue;
-      case "13":
-        a0_0x540b69 = 0;
-        continue;
-      case "14":
-        a0_0x22f8d2 = 0;
-        continue;
-      case "15":
-        a0_0x36b1ba = 0;
-        continue;
-      case "16":
-        a0_0x3c69c3 = null;
-        continue;
-      case "17":
-        _0x2cccb8.textContent = a0_0x1bdace;
-        continue;
-      case "18":
-        var _0x515c95 = document.getElementById("plusCoins");
-        continue;
-      case "19":
-        a0_0x2afa00 = false;
-        continue;
-      case "20":
-        _0x515c95.style.display = "none";
-        continue;
-      case "21":
-        curBarPerc_n = a0_0x42678b = 100;
-        continue;
-      case "22":
-        isInfected = a0_0x3df6f5 = false;
-        continue;
-      case "23":
-        a0_0x304949 = xpPer = xp = 0;
-        continue;
-      case "24":
-        a0_0x1bdace = "";
-        continue;
-      case "25":
-        a0_0x1478f1 = [];
-        continue;
-      case "26":
-        a0_0x2a9772 = false;
-        continue;
-      case "27":
-        a0_0x39ae24 = {};
-        continue;
-      case "28":
-        waterBarPerc_n = a0_0x1e78cb = 0;
-        continue;
-      case "29":
-        a0_0x28054e = null;
-        continue;
-      case "30":
-        var _0x2cccb8 = document.getElementById("spawnXpLabel");
-        continue;
-      case "31":
-        a0_0x2b62ee = 0;
-        continue;
-      case "32":
-        a0_0x25a4e8 = [];
-        continue;
-      case "33":
-        a0_0x4b9759 = null;
-        continue;
-      case "34":
-        a0_0x4417a6 = false;
-        continue;
-      case "35":
-        a0_0x158c41 = false;
-        continue;
-      case "36":
-        a0_0x5b04d4 = 0;
-        continue;
-    }
-    break;
-  }
+  a0_0xdb82cc();
+  a0_0x39ae24 = {};
+  a0_0x1fb0ea = [];
+  a0_0x25a4e8 = [];
+  a0_0x2e3edf = 25;
+  waterBarPerc_n = a0_0x1e78cb = 0;
+  curBarPerc_n = a0_0x42678b = 100;
+  a0_0x304949 = xpPer = xp = 0;
+  a0_0x4b9759 = null;
+  a0_0x158c41 = false;
+  a0_0x28054e = null;
+  a0_0x1bdace = "";
+  var _0x2cccb8 = document.getElementById("spawnXpLabel");
+  _0x2cccb8.style.display = a0_0x1bdace ? "block" : "none";
+  _0x2cccb8.textContent = a0_0x1bdace;
+  var _0x515c95 = document.getElementById("plusCoins");
+  _0x515c95.style.display = "none";
+  a0_0x1d5b90();
+  a0_0x4417a6 = false;
+  a0_0x2ba189 = 0;
+  a0_0x36d4d3 = [];
+  a0_0x556a0d = false;
+  a0_0x52255b = [];
+  a0_0x36b1ba = 0;
+  a0_0x5508a3 = 0;
+  isInfected = a0_0x3df6f5 = false;
+  a0_0x22f8d2 = 0;
+  a0_0x1b1a52 = false;
+  a0_0x5b04d4 = 0;
+  a0_0x1478f1 = [];
+  a0_0x728661 = null;
+  a0_0x2afa00 = false;
+  a0_0x540b69 = 0;
+  a0_0x2b62ee = 0;
+  a0_0x2a9772 = false;
+  a0_0x444bf3 = false;
+  a0_0x3c69c3 = null;
 }
 window.onload = function () {
   a0_0xdb82cc();
@@ -35750,31 +30374,12 @@ function a0_0x272c0e(_0x47959c) {
   a0_0xde8e5d = Math.max(0, a0_0xde8e5d);
   a0_0xde8e5d = Math.min(10, a0_0xde8e5d);
   if (a0_0x288ba2) {
-    var _0x31457a = "0|3|4|1|2|5".split("|");
-    var _0x13f3d0 = 0;
-    while (true) {
-      switch (_0x31457a[_0x13f3d0++]) {
-        case "0":
-          var _0x5a0519 = Math.abs(a0_0xde8e5d) * 100;
-          continue;
-        case "1":
-          _0x3b3130.writeUInt8(_0x7bbb24 == -1 ? 0 : 1);
-          continue;
-        case "2":
-          _0x3b3130.writeInt16(_0x5a0519);
-          continue;
-        case "3":
-          var _0x3b3130 = new a0_0x6af19e(4);
-          continue;
-        case "4":
-          _0x3b3130.writeUInt8(a0_0xe5a6f0);
-          continue;
-        case "5":
-          a0_0x45360f(_0x3b3130);
-          continue;
-      }
-      break;
-    }
+    var _0x5a0519 = Math.abs(a0_0xde8e5d) * 100;
+    var _0x3b3130 = new a0_0x6af19e(4);
+    _0x3b3130.writeUInt8(a0_0xe5a6f0);
+    _0x3b3130.writeUInt8(_0x7bbb24 == -1 ? 0 : 1);
+    _0x3b3130.writeInt16(_0x5a0519);
+    a0_0x45360f(_0x3b3130);
   }
 }
 var a0_0x290bf3 = null;
@@ -35973,120 +30578,52 @@ function a0_0x555d4e() {
     var _0x39b556 = a0_0x3aa262(ani);
     var _0x94534e = a0_0x121b71(_0x39b556);
     if (_0x94534e) {
-      var _0x19186b = "3|11|5|9|4|10|12|2|0|15|6|1|7|13|8|14".split("|");
-      var _0x3efa67 = 0;
-      while (true) {
-        switch (_0x19186b[_0x3efa67++]) {
-          case "0":
-            if (_0x557de3) {
-              _0x46a5f0.shadowOffsetX = 0;
-              _0x46a5f0.shadowOffsetY = 0;
-              _0x46a5f0.shadowColor = "black";
-              _0x46a5f0.shadowBlur = 8;
-            }
-            continue;
-          case "1":
-            _0x46a5f0.lineWidth = _0x183f1d;
-            continue;
-          case "2":
-            _0x46a5f0.save();
-            continue;
-          case "3":
-            var _0x557de3 = a0_0x1b8d6d[ani] > 0;
-            continue;
-          case "4":
-            if (_0x557de3) {
-              _0x46a5f0.shadowOffsetX = 0;
-              _0x46a5f0.shadowOffsetY = 0;
-              _0x46a5f0.shadowColor = "black";
-              _0x46a5f0.shadowBlur = 8;
-              _0x466e8a -= _0x119df5;
-            }
-            continue;
-          case "5":
-            _0x46a5f0.globalAlpha = _0x557de3 ? 1 : 0.3000000000001819;
-            continue;
-          case "6":
-            var _0x183f1d = _0x557de3 ? 5 : 1;
-            continue;
-          case "7":
-            _0x46a5f0.globalAlpha = _0x557de3 ? 1 : 0.5;
-            continue;
-          case "8":
-            _0x46a5f0.arc(_0x3fa225, _0x3fa225, _0x1058f9 - (_0x183f1d - 2) - _0x38733f / 2, _0x13be7c, _0xe8afb5);
-            continue;
-          case "9":
-            var _0x466e8a = _0x38733f;
-            continue;
-          case "10":
-            _0x46a5f0.drawImage(_0x94534e, _0x56b87b - _0x466e8a / 2, _0x7fa32e - _0x466e8a / 2, _0x466e8a, _0x466e8a);
-            continue;
-          case "11":
-            _0x46a5f0.save();
-            continue;
-          case "12":
-            _0x46a5f0.restore();
-            continue;
-          case "13":
-            _0x46a5f0.beginPath();
-            continue;
-          case "14":
-            _0x46a5f0.stroke();
-            continue;
-          case "15":
-            _0x46a5f0.strokeStyle = _0x557de3 ? "#ff6e00" : "black";
-            continue;
-        }
-        break;
+      var _0x557de3 = a0_0x1b8d6d[ani] > 0;
+      _0x46a5f0.save();
+      _0x46a5f0.globalAlpha = _0x557de3 ? 1 : 0.3000000000001819;
+      var _0x466e8a = _0x38733f;
+      if (_0x557de3) {
+        _0x46a5f0.shadowOffsetX = 0;
+        _0x46a5f0.shadowOffsetY = 0;
+        _0x46a5f0.shadowColor = "black";
+        _0x46a5f0.shadowBlur = 8;
+        _0x466e8a -= _0x119df5;
       }
+      _0x46a5f0.drawImage(_0x94534e, _0x56b87b - _0x466e8a / 2, _0x7fa32e - _0x466e8a / 2, _0x466e8a, _0x466e8a);
+      _0x46a5f0.restore();
+      _0x46a5f0.save();
+      if (_0x557de3) {
+        _0x46a5f0.shadowOffsetX = 0;
+        _0x46a5f0.shadowOffsetY = 0;
+        _0x46a5f0.shadowColor = "black";
+        _0x46a5f0.shadowBlur = 8;
+      }
+      _0x46a5f0.strokeStyle = _0x557de3 ? "#ff6e00" : "black";
+      var _0x183f1d = _0x557de3 ? 5 : 1;
+      _0x46a5f0.lineWidth = _0x183f1d;
+      _0x46a5f0.globalAlpha = _0x557de3 ? 1 : 0.5;
+      _0x46a5f0.beginPath();
+      _0x46a5f0.arc(_0x3fa225, _0x3fa225, _0x1058f9 - (_0x183f1d - 2) - _0x38733f / 2, _0x13be7c, _0xe8afb5);
+      _0x46a5f0.stroke();
     }
   }
   if (a0_0x389b53 != null) {
     if (a0_0x389b53.width) {
-      var _0x441813 = "0|7|8|6|3|1|2|10|5|9|4".split("|");
-      var _0x3b19bf = 0;
-      while (true) {
-        switch (_0x441813[_0x3b19bf++]) {
-          case "0":
-            var _0x48d31d = (a0_0x20cc6c - a0_0x282996) / 600;
-            continue;
-          case "1":
-            var _0x40063c = a0_0x389b53.height * _0x9bb14e;
-            continue;
-          case "2":
-            a0_0x25f5e3.save();
-            continue;
-          case "3":
-            var _0x2df749 = a0_0x389b53.width * _0x9bb14e;
-            continue;
-          case "4":
-            if (a0_0x20cc6c > a0_0x59ec94 || !a0_0x2fadee) {
-              a0_0x1b8d6d = null;
-              a0_0x282996 = 0;
-            }
-            continue;
-          case "5":
-            a0_0x25f5e3.drawImage(a0_0x389b53, a0_0x185708 / 2 - _0x2df749 / 2, a0_0x358c12 / 2 - _0x40063c / 2, _0x2df749, _0x40063c);
-            continue;
-          case "6":
-            var _0x9bb14e = Math.min(1, _0x48d31d);
-            continue;
-          case "7":
-            var _0x27b2c4 = (a0_0x59ec94 - a0_0x20cc6c) / 600;
-            continue;
-          case "8":
-            if (_0x27b2c4 < 1) {
-              _0x48d31d = Math.max(0, _0x27b2c4);
-            }
-            continue;
-          case "9":
-            a0_0x25f5e3.restore();
-            continue;
-          case "10":
-            a0_0x25f5e3.globalAlpha = _0x9bb14e;
-            continue;
-        }
-        break;
+      var _0x48d31d = (a0_0x20cc6c - a0_0x282996) / 600;
+      var _0x27b2c4 = (a0_0x59ec94 - a0_0x20cc6c) / 600;
+      if (_0x27b2c4 < 1) {
+        _0x48d31d = Math.max(0, _0x27b2c4);
+      }
+      var _0x9bb14e = Math.min(1, _0x48d31d);
+      var _0x2df749 = a0_0x389b53.width * _0x9bb14e;
+      var _0x40063c = a0_0x389b53.height * _0x9bb14e;
+      a0_0x25f5e3.save();
+      a0_0x25f5e3.globalAlpha = _0x9bb14e;
+      a0_0x25f5e3.drawImage(a0_0x389b53, a0_0x185708 / 2 - _0x2df749 / 2, a0_0x358c12 / 2 - _0x40063c / 2, _0x2df749, _0x40063c);
+      a0_0x25f5e3.restore();
+      if (a0_0x20cc6c > a0_0x59ec94 || !a0_0x2fadee) {
+        a0_0x1b8d6d = null;
+        a0_0x282996 = 0;
       }
     }
   }
