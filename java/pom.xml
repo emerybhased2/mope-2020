@@ -13,6 +13,8 @@
     <module>gameplay</module>
     <module>modern-protocol</module>
     <module>server</module>
+    <module>master-server</module>
+    <module>region-manager</module>
   </modules>
   <properties>
     <maven.compiler.release>21</maven.compiler.release>

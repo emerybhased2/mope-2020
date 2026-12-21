@@ -13,7 +13,8 @@ Run everything: `cd java && mvn test`
 | `gameplay` | `gameplay/` | **Ported** (tier windows, XP, evolve/upgrade, bites, respawn) — `RulesTest` vs TS golden |
 | `modern-protocol` | `modern-protocol/` (codec + protocol; its demo `game.ts` comes with the server) | **Ported** — 1250 random packets across every schema encode to the same bytes as TS (`CodecParityTest`) |
 | `server` (game loop, WebSocket, sandbox, control API) | `server/` | **Ported** — wire, engine and session replication byte/state-identical to TS (golden tests); Jetty WebSocket server; sandbox + settings + authenticated control API; the real browser client passes E2E against `java -jar server/target/server-0.1.0.jar` (`JAVA_SERVER=1 node tests/client-vs-server.mjs`) |
-| `master-server`, `region-manager` | same names | planned |
+| `master-server` | `master-server/` | **Ported** — registry, matchmaking, 2018 binary reply (packets 100/101), HTTP API, WebSocket; tests mirror the TS suite (`MasterTest`) |
+| `region-manager` | `region-manager/` | **Ported** — config validation, process supervisor (restart/backoff/crash-loop, graceful drain, rolling restart), admin API; `serverEntry` is the Java server jar (`ManagerTest`, `AdminHttpTest`) |
 | `account-server` (live shop) | `account-server/` | planned |
 | `admin-dashboard` | `admin-dashboard/` | planned |
 
