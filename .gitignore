@@ -24,3 +24,4 @@ __pycache__/
 sandbox-data/
 reference/modern-live-store/img/
 /reference/modern-live-animals/img/
+build/

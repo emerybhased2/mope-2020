@@ -5,7 +5,7 @@
 import net from "node:net"; import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import assert from "node:assert/strict";
 import { createRequire } from "node:module"; const require = createRequire(import.meta.url); const { chromium } = require("playwright");
 const { GameServer2020 } = await import("../server/dist/server/src/p2020/game-server.js");
-const root = path.resolve(new URL("../original/untouched-2020-snapshot", import.meta.url).pathname);
+const root = path.resolve(process.env.CLIENT_ROOT ?? new URL("../original/untouched-2020-snapshot", import.meta.url).pathname);   // CLIENT_ROOT=build/client-2020: tree from tools/integrate_assets_2020.rb
 import { overlayPath } from "./lib/overlay.mjs";
 const types = { ".webp": "image/webp", ".svg": "image/svg+xml", ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".png": "image/png", ".ico": "image/x-icon", ".mp3": "audio/mpeg", ".json": "application/json" };
 const web = http.createServer((q, r) => { const up = new URL(q.url, "http://x").pathname; let p = path.join(root, decodeURIComponent(up).replace(/\/$/, "/index.html"));
