@@ -2,7 +2,7 @@
 import { spawnSync } from "node:child_process"; import path from "node:path"; import fs from "node:fs";
 const repo = path.resolve(new URL("..", import.meta.url).pathname), which = process.argv[2] ?? "all";
 const unit = ["server", "master-server", "region-manager", "account-server", "admin-dashboard"].map(d => ({ name: `unit:${d}`, cmd: "npm", args: ["test", "--silent"], cwd: path.join(repo, d) }));
-const integ = ["client-boot", "client-2020-firstlight", "client-2020-live", "client-vs-server", "client-account", "client-desert-chat", "client-store", "master-integration", "region-integration", "sandbox-integration", "account-link-integration", "dashboard-integration", "deploy-smoke", "deploy-all", "load-test"]
+const integ = ["client-boot", "client-2020-firstlight", "client-2020-live", "client-2020-evolve", "client-vs-server", "client-account", "client-desert-chat", "client-store", "master-integration", "region-integration", "sandbox-integration", "account-link-integration", "dashboard-integration", "deploy-smoke", "deploy-all", "load-test"]
   .filter(n => fs.existsSync(path.join(repo, "tests", n + ".mjs"))).map(n => ({ name: `integration:${n}`, cmd: "node", args: [path.join(repo, "tests", n + ".mjs"), ...(n === "load-test" ? ["60", "10"] : [])], cwd: repo }));
 const py = [{ name: "unit:python-tools", cmd: "python3", args: ["-m", "pytest", "-q", "tests"], cwd: repo }];
 const plan = [...(which !== "integration" ? py : []), ...(which !== "integration" ? unit : []), ...(which !== "unit" ? integ : [])], results = [];
