@@ -16,6 +16,7 @@
     <module>master-server</module>
     <module>region-manager</module>
     <module>account-server</module>
+    <module>admin-dashboard</module>
   </modules>
   <properties>
     <maven.compiler.release>21</maven.compiler.release>
