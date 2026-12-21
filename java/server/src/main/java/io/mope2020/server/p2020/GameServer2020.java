@@ -3,6 +3,7 @@ package io.mope2020.server.p2020;
 import io.mope2020.server.*;
 import io.mope2020.server.p2020.Codec2020.*;
 import io.mope2020.world.Biome;
+import io.mope2020.world.Shapes;
 import java.nio.ByteBuffer;
 import java.security.SecureRandom;
 import java.util.*;
@@ -42,7 +43,10 @@ public final class GameServer2020 {
     private MapInfo mapInfo() {
         var w = game.world; var cfg = w.config();
         java.util.function.Function<Biome, int[]> dim = k -> { var r = w.biome(k); return r == null ? new int[] { 0, 0 } : new int[] { (int) Math.round(r.w()), (int) Math.round(r.h()) }; };
-        return new MapInfo(cfg.width(), cfg.height(), dim.apply(Biome.OCEAN), dim.apply(Biome.ARCTIC), dim.apply(Biome.DESERT), dim.apply(Biome.LAND), w.rivers(), w.lakes(), w.mud());
+        java.util.function.BiPredicate<Biome, Shapes.Circle> in = (k, c) -> { for (var b : w.biomes()) if (b.biome() == k && Math.abs(c.x() - b.x()) <= b.w() / 2 && Math.abs(c.y() - b.y()) <= b.h() / 2) return true; return false; };
+        var lakes = new ArrayList<Shapes.Circle>(); var ice = new ArrayList<Shapes.Circle>(); var oases = new ArrayList<Shapes.Circle>();
+        for (var l : w.lakes()) (in.test(Biome.ARCTIC, l) ? ice : in.test(Biome.DESERT, l) ? oases : lakes).add(l);
+        return new MapInfo(cfg.width(), cfg.height(), dim.apply(Biome.OCEAN), dim.apply(Biome.ARCTIC), dim.apply(Biome.DESERT), dim.apply(Biome.LAND), w.rivers(), lakes, w.mud(), ice, oases);
     }
 
     public final class Handler implements Listener.AutoDemanding {

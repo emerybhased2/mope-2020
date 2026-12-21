@@ -24,10 +24,17 @@ export class GameServer2020 {
     });
   }
   stop(): Promise<void> { clearInterval(this.timer); for (const c of this.wss.clients) c.terminate(); return new Promise(r => this.wss.close(() => r())); }
+  /** lakes by the biome they sit in: arctic ponds (ice blue on the minimap), desert oases (teal), everything else */
+  private splitLakes() {
+    const bs = this.game.world.biomes, inB = (k: string, x: number, y: number) => bs.some(b => b.biome === k && Math.abs(x - b.x) <= b.w / 2 && Math.abs(y - b.y) <= b.h / 2);
+    const lakes: { x: number; y: number; r: number }[] = [], iceLakes: typeof lakes = [], oases: typeof lakes = [];
+    for (const l of this.game.world.lakes) (inB("arctic", l.x, l.y) ? iceLakes : inB("desert", l.x, l.y) ? oases : lakes).push(l);
+    return { lakes, iceLakes, oases };
+  }
   private mapInfo(): MapInfo {
     const w = this.game.world, W = w.config.width, H = w.config.height, b = (k: string) => w.biomes.find(x => x.biome === k);
     const dim = (k: string): [number, number] => { const r = b(k); return r ? [Math.round(r.w), Math.round(r.h)] : [0, 0]; };
-    return { width: W, height: H, ocean: dim("ocean"), snow: dim("arctic"), desert: dim("desert"), land: dim("land"), rivers: w.rivers, lakes: w.lakes, mud: w.mud };
+    return { width: W, height: H, ocean: dim("ocean"), snow: dim("arctic"), desert: dim("desert"), land: dim("land"), rivers: w.rivers, mud: w.mud, ...this.splitLakes() };
   }
   private onConnect(ws: WebSocket) {
     if (this.conns.size >= (this.o.maxPlayers ?? 50)) { ws.send(Buffer.from([102, 0, 0])); ws.close(); return; }

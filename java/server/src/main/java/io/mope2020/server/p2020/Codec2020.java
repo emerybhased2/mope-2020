@@ -47,9 +47,10 @@ public final class Codec2020 {
     // ---- server -> client ----
     public static byte[] encodeHello(String sessionId, int gameMode, int state, int players, int seasonId) { return new Writer().u8(HELLO).string(sessionId).u8(gameMode).u8(state).u16(players).u16(CLIENT_VERSION).u8(seasonId).done(); }
     public static byte[] encodeSpawnResult(boolean ok, String msg) { return new Writer().u8(SPAWN).u8(ok ? 1 : 0).string(msg).u8(0).done(); }
-    public record MapInfo(int width, int height, int[] ocean, int[] snow, int[] desert, int[] land, List<io.mope2020.world.Shapes.River> rivers, List<io.mope2020.world.Shapes.Circle> lakes, List<io.mope2020.world.Shapes.Circle> mud) {
-        public MapInfo(int width, int height, int[] ocean, int[] snow, int[] desert, int[] land) { this(width, height, ocean, snow, desert, land, List.of(), List.of(), List.of()); }
+    public record MapInfo(int width, int height, int[] ocean, int[] snow, int[] desert, int[] land, List<io.mope2020.world.Shapes.River> rivers, List<io.mope2020.world.Shapes.Circle> lakes, List<io.mope2020.world.Shapes.Circle> mud, List<io.mope2020.world.Shapes.Circle> iceLakes, List<io.mope2020.world.Shapes.Circle> oases) {
+        public MapInfo(int width, int height, int[] ocean, int[] snow, int[] desert, int[] land) { this(width, height, ocean, snow, desert, land, List.of(), List.of(), List.of(), List.of(), List.of()); }
     }
+    private static void circles(Writer w, MapInfo m, List<io.mope2020.world.Shapes.Circle> cs) { w.u16(cs.size()); for (var c : cs) w.u8(cell(c.x(), m.width)).u8(cell(c.y(), m.height)).u8(rad(c.r())); }
     private static int cell(double v, double size) { return (int) Math.max(0, Math.min(255, Math.round(v / size * 200))); }
     private static int rad(double r) { return (int) Math.max(0, Math.min(255, Math.round(r / 5))); }
     public static byte[] encodeMap(boolean spectating, MapInfo m, int gameMode, double camX, double camY, double zoom) {
@@ -57,9 +58,10 @@ public final class Codec2020 {
         w.u16(m.ocean[0]).u16(m.ocean[1]).u16(m.snow[0]).u16(m.snow[1]).u16(m.desert[0]).u16(m.desert[1]).u16(m.land[0]).u16(m.land[1]);
         w.u16(m.rivers.size()); for (var r : m.rivers) w.u16(r.w()).u16(r.h()).u16(r.x()).u16(r.y());
         w.u16(0);
-        w.u16(m.lakes.size()); for (var c : m.lakes) w.u8(cell(c.x(), m.width)).u8(cell(c.y(), m.height)).u8(rad(c.r()));
-        w.u16(m.mud.size()); for (var c : m.mud) w.u8(cell(c.x(), m.width)).u8(cell(c.y(), m.height)).u8(rad(c.r()));
-        for (int i = 0; i < 8; i++) w.u16(0);
+        circles(w, m, m.lakes); circles(w, m, m.mud); circles(w, m, m.iceLakes);
+        for (int i = 0; i < 5; i++) w.u16(0);
+        circles(w, m, m.oases);
+        w.u16(0);
         return w.done();
     }
     public static byte[] encodeAlive() { return new byte[] { ALIVE }; }

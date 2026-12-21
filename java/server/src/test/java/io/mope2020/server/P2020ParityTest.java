@@ -53,7 +53,8 @@ class P2020ParityTest {
     @Test void minimapDecorations() {
         var mi = new MapInfo(14000, 12000, new int[] { 800, 3600 }, new int[] { 1800, 700 }, new int[] { 1500, 600 }, new int[] { 3000, 2500 },
             List.of(new io.mope2020.world.Shapes.River(7000, 3621.6, 6664, 240, 0)), List.of(new io.mope2020.world.Shapes.Circle(4143.87, 6872.04, 297.58)),
-            List.of(new io.mope2020.world.Shapes.Circle(8876.33, 4984.9, 121.04), new io.mope2020.world.Shapes.Circle(13990, 11990, 9000)));
+            List.of(new io.mope2020.world.Shapes.Circle(8876.33, 4984.9, 121.04), new io.mope2020.world.Shapes.Circle(13990, 11990, 9000)),
+            List.of(new io.mope2020.world.Shapes.Circle(2000, 500, 80)), List.of(new io.mope2020.world.Shapes.Circle(7000, 11000, 150)));
         same("mapDeco", Codec2020.encodeMap(false, mi, 0, 1, 2, 1));
     }
     @Test void chat() {
