@@ -6,9 +6,11 @@ import net from "node:net"; import http from "node:http"; import fs from "node:f
 import { createRequire } from "node:module"; const require = createRequire(import.meta.url); const { chromium } = require("playwright");
 const { GameServer2020 } = await import("../server/dist/server/src/p2020/game-server.js");
 const root = path.resolve(new URL("../original/untouched-2020-snapshot", import.meta.url).pathname);
-const types = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".png": "image/png", ".ico": "image/x-icon", ".mp3": "audio/mpeg", ".json": "application/json" };
-const web = http.createServer((q, r) => { let p = path.join(root, decodeURIComponent(new URL(q.url, "http://x").pathname).replace(/\/$/, "/index.html"));
-  if (!p.startsWith(root) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { r.writeHead(404); return r.end(); }
+import { overlayPath } from "./lib/overlay.mjs";
+const types = { ".webp": "image/webp", ".svg": "image/svg+xml", ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".png": "image/png", ".ico": "image/x-icon", ".mp3": "audio/mpeg", ".json": "application/json" };
+const web = http.createServer((q, r) => { const up = new URL(q.url, "http://x").pathname; let p = path.join(root, decodeURIComponent(up).replace(/\/$/, "/index.html"));
+  if (p.startsWith(root) && !fs.existsSync(p) && !process.env.NO_OVERLAY) p = overlayPath(up) ?? p;   // fetched live/store art for paths the 2020 capture lacks
+  if (!(p.startsWith(root) || p.includes("/client/store-art/") || p.includes("/reference/modern-live-")) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { r.writeHead(404); return r.end(); }
   r.writeHead(200, { "Content-Type": types[path.extname(p)] || "application/octet-stream" }); fs.createReadStream(p).pipe(r); }).listen(0, "127.0.0.1");
 // JAVA_SERVER=1 runs the same checks against the Java port (java/server fat jar, Main2020) instead of the TypeScript server.
 let game, javaProc;
