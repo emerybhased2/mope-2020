@@ -46,3 +46,9 @@
 - 1v1 duels implemented in both servers (`arena1v1.ts`, `Arena1v1.java`); real-client test `tests/client-2020-1v1.mjs` clicks Accept.
 - Open: per-animal extra *values* (shapes are exact now), upgrade-menu round trip against the client, patches in `client/patches.json` are still used only by the 2018-based build.
 - Load test for the 2020 servers: `tests/load-test-2020.mjs [bots] [seconds]` (`TARGET=java` for the Java jar). 60 bots: TS ~22 ms avg tick (budget 40), Java p95 world gap 85 ms; TS saturates near 100 bots. World updates now go out every 2nd tick per client, staggered by id (`netEvery`, env `NET_EVERY`); a death forces an immediate update. `nearbyFood` no longer allocates per empty cell.
+
+## Final polish
+- `java/Dockerfile` (Java 2020 game server, context = repo root) and compose services `game2020` (Node) / `game2020-java`; entrypoint `SERVICE=game2020`. Not deployed.
+- Fixed a pre-existing invalid YAML block (dashboard `environment`) in `docker-compose.yml`; `docker compose config` now validates.
+- `tools/make_icon_art.py`: original placeholder icons (ability/fire/raindrop/etc.) into `client/original-art/img/`; missing client refs 216 -> 197 (remaining: skins/*, root-level files, audio).
+- Black Dragon APEX KILLS panel: not applicable (animal not in roster), documented in PROTOCOL-2020.md.

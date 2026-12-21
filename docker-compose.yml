@@ -26,9 +26,22 @@ services:
   dashboard:
     <<: *common
     environment:
-      SERVICE: dashboard, PORT: "7700", BIND: 0.0.0.0
-      MASTER_URL: "http://master:7510", REGION_URL: "http://regions:7530", ACCOUNT_URL: "http://account:7600"
+      SERVICE: dashboard
+      PORT: "7700"
+      BIND: 0.0.0.0
+      MASTER_URL: "http://master:7510"
+      REGION_URL: "http://regions:7530"
+      ACCOUNT_URL: "http://account:7600"
       SANDBOX_HOST: regions
     ports: ["127.0.0.1:7700:7700"]  # admin UI is loopback-only; publish behind TLS + access control if needed
     depends_on: [master, regions, account]
+  game2020:                         # 2020-protocol game server (Node): for the real 2020 client.js
+    <<: *common
+    environment: { SERVICE: game2020, PORT: "8020", HOST: 0.0.0.0 }
+    ports: ["8020:8020"]
+  game2020-java:                    # the same server, Java port (java/Dockerfile)
+    build: { context: ., dockerfile: java/Dockerfile }
+    restart: unless-stopped
+    environment: { PORT: "8021" }
+    ports: ["8021:8021"]
 volumes: { accounts: {}, sandbox: {} }
