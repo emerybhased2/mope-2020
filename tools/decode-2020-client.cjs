@@ -1,0 +1,10 @@
+const fs=require('fs'),vm=require('vm');
+let src=fs.readFileSync('out/deobfuscated.js','utf8'); const lines=src.split('\n');
+const arrLine=lines[0]; const decl=lines.slice(65,126).join('\n').replace('new _0x413759(a0_0x1601).kQMExv();',''); const ctx={}; vm.createContext(ctx); vm.runInContext(arrLine+';for(var i=0;i<399;i++)a0_0x3f4f.push(a0_0x3f4f.shift());'+decl+';this.dec=a0_0x1601;',ctx);
+let n=0,bad=0; 
+// aliases: var X = a0_0x1601;
+const aliases=new Set(['a0_0x1601']); for(const m of src.matchAll(/\b(?:var|let|const)\s+(a0_0x[0-9a-f]+)\s*=\s*a0_0x1601\s*;/g)) aliases.add(m[1]);
+console.error('aliases',aliases.size);
+const re=new RegExp('\\b(?:'+[...aliases].join('|')+')\\(\\s*"(0x[0-9a-f]+)"\\s*(?:,\\s*"[^"]*"\\s*)?\\)','g');
+let out=lines.slice(126).join('\n').replace(re,(m,i)=>{try{const s=ctx.dec(i);n++;return JSON.stringify(s);}catch(e){bad++;return m;}});
+fs.writeFileSync('out/decoded.js',out); console.error('replaced',n,'bad',bad, 'remaining a0_0x1601 refs', (out.match(/a0_0x1601/g)||[]).length);

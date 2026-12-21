@@ -214,5 +214,15 @@
   "bytes": 9705,
   "sha256": "9b538a509353acb39dff0e94ef4b3ccd267250992485b6ceb6db5a3573689084",
   "mime": "image/png"
+ },
+ {
+  "url": "https://mope.io/client.js",
+  "ts": null,
+  "path": "client.js",
+  "bytes": 3890513,
+  "sha256": "4e187c4702f86e065b34e50d7c2ce3a3b90fd39951b526554b8f1997e9733ca7",
+  "mime": "application/javascript",
+  "source": "supplied by the repository owner (upload); capture timestamp not recorded",
+  "obfuscated": true
  }
 ]
