@@ -63,3 +63,10 @@ Update: `u16 x*4, u16 y*4, u32 rad*10, u8 specType`, (non-animals, non-14: `u8 s
 
 ## Object type ids
 `1` land, `2` animal, `3` …, numeric constants `1…125` are listed at the top of the readable client (`a0_0x… = n`); the names were stripped by the obfuscator, so a name is only assigned here when its behaviour or sprite makes it certain.
+
+## Findings from the live run (GameServer2020 + real client)
+- Object-type ids are shared with the 2018 client for the basic world (1 land, 3 hill, 7 mud, 10 lake, 12 ocean, 16 arctic, 20–39 food, 33 beach, 40 river, 70 desert), but several types need custom data the 2018 client did not read: **10 lake** `u8 isDeathLake [u16]`, **40 river** `u8 specType, u16 streamHeight` (rect w/h in the base block), **70** `u8 speciesType`. Ids 71–132 are real 2020 types (71 species byte, 74 carcass, 80 crystal fire, 129 …) – this project's invented 2018-era desert foods (71–80) collide with them and are not sent to the 2020 client.
+- Animal ids are the 2018 numbering (1 Mouse … 45 Snail, 50 Cobra …) extended: 77 Flamingo, 80 Woodpecker, 81 Peacock, 83 Desert Chipmunk, 86 Armadillo, 87 Fennec Fox, 90 Hyena, 92 Vulture, 97 Gobi Bear, 99 Bullet Ant, 101 Snowman, 108 Raven, 109 Kakapo.
+- Some animal classes append fields after the shared animal data (written as zeros today): new `{69:u32, 58:u8, 77:u8, 89:u8, 32:u8, 101:u8,u8,u16}`, update `{29:u8,u16; 58:u8; 72:u8,u16,u16; 76:u16,u8; 77/89/32:u8; 101:u8,u8,u16; 106:u8,u8,u8}`.
+- Op 24 (upgrade menu): `u8 type(0|1), u8 seasonId, u8 seconds, u8 n, n×{u8 animal, u8 biomeNum, u8 species, u8 subSpecies, u8 premiumSkin, u8 skinTheme}`; type 5 closes it (client pick: C→S `24, u8 index`).
+- `server/test/p2020-reader.ts` is an independent op 4 reader written from the client's reader functions; `p2020-codec.test.ts` checks every packet the game server emits against it.

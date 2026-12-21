@@ -66,15 +66,24 @@ export function encodeAnimal(o: { animalType: number; species: number; kind: num
   return w.done();
 }
 
-export interface NewObj2020 { id: number; otype: number; secondary?: number; x: number; y: number; rad: number; biome?: number; species?: number; angle?: number; seasonId?: number; animal?: { nick: string; species: number; subSpecies: number; premiumSkin: number; skinTheme: number; team?: number } }
+/** Extra fields some animal classes append after the shared animal data (read from each class's readCustomData_*; written as zeros). Widths in bytes. */
+export const ANIMAL_EXTRA_NEW: Record<number, number[]> = { 69: [4], 58: [1], 77: [1], 89: [1], 32: [1], 101: [1, 1, 2] };
+export const ANIMAL_EXTRA_UPD: Record<number, number[]> = { 29: [1, 2], 58: [1], 72: [1, 2, 2], 76: [2, 1], 77: [1], 89: [1], 32: [1], 101: [1, 1, 2], 106: [1, 1, 1] };
+const writeZeros = (w: Writer, widths: number[] | undefined) => { for (const n of widths ?? []) for (let i = 0; i < n; i++) w.u8(0); };
+export interface NewObj2020 { rect?: { w: number; h: number }; riverSpec?: number; id: number; otype: number; secondary?: number; x: number; y: number; rad: number; biome?: number; species?: number; angle?: number; seasonId?: number; animal?: { nick: string; species: number; subSpecies: number; premiumSkin: number; skinTheme: number; team?: number } }
 export function writeNewObj2020(w: Writer, o: NewObj2020, gameMode = 0) {
   w.u8(o.otype); if (SECONDARY_TYPE_OTYPES.has(o.otype)) w.u8(o.secondary ?? 0);
   w.u32(o.id).u32(o.rad * 4).u16(o.x * 4).u16(o.y * 4).u8(o.biome ?? 0).u8(o.species ?? 0);
-  const hasAngle = o.angle !== undefined; new BitGroup().bool(false).bool(false).bool(hasAngle).write(w);
+  const hasAngle = o.angle !== undefined; new BitGroup().bool(false).bool(!!o.rect).bool(hasAngle).write(w);
+  if (o.rect) w.u16(o.rect.w).u16(o.rect.h);
   if (hasAngle) w.u8(Math.round(o.angle! / 2)); w.u8(o.seasonId ?? 1);
-  if (o.otype === OT.animal) { const a = o.animal!; w.string(a.nick).u8(a.species).u8(a.subSpecies).u8(a.premiumSkin).u8(a.skinTheme); if (gameMode === 3) w.u8(a.team ?? 0); }
+  // per-type custom data (client classes' readCustomData_onNewlyVisible)
+  if (o.otype === 10) w.u8(0);                                  // lake: isDeathLake
+  else if (o.otype === 40) w.u8(o.riverSpec ?? 0).u16(o.rect?.h ?? 0);   // river: specType, stream height
+  else if (o.otype === 70) w.u8(o.species ?? 0);                // speciesType
+  if (o.otype === OT.animal) { const a = o.animal!; w.string(a.nick).u8(a.species).u8(a.subSpecies).u8(a.premiumSkin).u8(a.skinTheme); if (gameMode === 3) w.u8(a.team ?? 0); writeZeros(w, ANIMAL_EXTRA_NEW[o.secondary ?? 0]); }
 }
-export interface UpdObj2020 { id: number; otype: number; x: number; y: number; rad: number; hp?: number; hurt?: boolean; angle?: number;   // angle in degrees, only sent when the object was announced with an angle
+export interface UpdObj2020 { secondary?: number; id: number; otype: number; x: number; y: number; rad: number; hp?: number; hurt?: boolean; angle?: number;   // angle in degrees, only sent when the object was announced with an angle
   animal?: { specType?: number; specType2?: number; angle: number; clientId?: number; biome: number; flags?: Partial<Record<AnimalFlag2020, boolean>>; wins?: number; playerNum?: number } }
 export function writeUpdObj2020(w: Writer, o: UpdObj2020) {
   w.u32(o.id).u16(o.x * 4).u16(o.y * 4).u32(o.rad * 10).u8(0);
@@ -88,6 +97,7 @@ export function writeUpdObj2020(w: Writer, o: UpdObj2020) {
     w.u8(a.wins ?? 0).u8(a.playerNum ?? 0);
     if (f.statue) w.u8(0); if (f.constricted) w.u8(0); if (f.webStuck) w.u8(0); if (f.dirty) w.u8(0); if (f.virusInfection) w.u8(0);
     w.u32(0).u16(0); if (f.zombieInfection) w.u8(0);
+    writeZeros(w, ANIMAL_EXTRA_UPD[o.secondary ?? 0]);
   }
 }
 
@@ -109,4 +119,19 @@ export function encodeWorld(h: WorldHeader, news: NewObj2020[], upds: UpdObj2020
   w.u16(upds.length); for (const u of upds) writeUpdObj2020(w, u);
   w.u16(removed.length); for (const r of removed) { w.u32(r.id); if (r.killer) w.u8(1).u32(r.killer); else w.u8(0); }
   return w.done();
+}
+
+/** s2c 8: leaderboard. */
+export function encodeLeaderboard2020(myRank: number, rows: { rank: number; name: string; score: number }[]): Buffer {
+  const w = new Writer().u8(OP2020.LEADERBOARD).u16(myRank).u8(rows.length); for (const r of rows) w.u16(r.rank).string(r.name).u32(r.score); return w.done();
+}
+export const encodePlayers2020 = (n: number) => new Writer().u8(OP2020.PLAYERS).u16(n).done();
+/** s2c 14: you died (cause ids: 1 eaten, 2 tail bite, 4 thirst, 13 burning, 27 air, 28 lava, 29 energy). */
+export const encodeDeath2020 = (cause: number, score: number, killer: string) => new Writer().u8(OP2020.DEATH).u8(cause).u32(score).string(killer).done();
+export interface MenuChoice { animal: number; biome: number; species?: number; subSpecies?: number; premiumSkin?: number; skinTheme?: number }
+/** s2c 24: upgrade menu. type 0 = menu (1 = 1v1-style variant), 5 closes it. Layout of the closing form is the bare opcode + type byte. */
+export function encodeUpgradeMenu2020(type: number, seasonId: number, seconds: number, choices: MenuChoice[]): Buffer {
+  const w = new Writer().u8(OP2020.UPGRADE_MENU).u8(type); if (type > 1) return w.done();
+  w.u8(seasonId).u8(seconds).u8(choices.length);
+  for (const c of choices) w.u8(c.animal).u8(c.biome).u8(c.species ?? 0).u8(c.subSpecies ?? 0).u8(c.premiumSkin ?? 0).u8(c.skinTheme ?? 0); return w.done();
 }
