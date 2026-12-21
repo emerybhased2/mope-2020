@@ -1,0 +1,65 @@
+# 2020 client wire protocol (client version 250)
+
+Decoded from the owner-supplied 2020 `client.js` (`original/untouched-2020-snapshot/client.js`, deobfuscated into
+`reference/2020-client-decoded/client.readable.js` by `tools/decode-2020-client.cjs` → `inline-proxies.cjs` → `fold-dead-branches.cjs` → `deflatten-2020-client.cjs`).
+This is a reconstruction from the client's behaviour; no proprietary server code was recovered. Items marked **[verified]** were exercised by the real client
+against `server/src/p2020` (`tests/client-2020-firstlight.mjs`); the rest are read from the client source and not yet exercised.
+
+## Transport and primitives
+- WebSocket, binary, **big-endian**. The page connects to `ws://<server host>:80` (`wss://…:443` from https). Hosts come from a hard-coded list of `*-gameserver.mope.io` names (client line ~3335).
+- Server pings: client opens a throw-away socket per region and sends `[255]` four times; the server must echo `[255]` **[verified]**.
+- `u8/u16/u32`, `i16`. **Strings**: client→server `u16 n, n bytes` (UTF-8, no terminator); server→client `u16 n+1, n bytes, 0x00` (the reader drops the last counted byte) **[verified]**.
+- **BitGroup** (flags): bytes whose bit 0 = "another byte follows"; payload bits are bits 1..7, LSB-first, then continue in the next byte's bit 1. Reading past the supplied bytes yields `false`. `getIntWithXBits(n)` reads n bits LSB-first **[verified]**.
+- Fixed point: positions `u16 = px*4`, radius `u32 = r*4` (new object) / `u32 = r*10` (update), zoom `u16 = z*1000`, angle `u8 = deg/2`.
+
+## Domain lock (the real client refuses to run elsewhere)
+`addCustomClassType` hides a check: the page's `document.domain`/`location.hostname` must end in one of `.mope.io`, `.m0pe.io`, `.learninganimals.club`, `.tailbite.me`, `.animalfun.club`, `.zooeducation.space`, otherwise it evaluates an undeclared identifier (`ReferenceError: data is not defined`) and the page never starts.
+The test harness does not touch the client: it serves the untouched snapshot as `http://local.mope.io/` using Chromium's `--host-resolver-rules` (and maps every `*-gameserver.mope.io` to the local game server).
+Console output is neutered by the client's anti-tamper, so verify behaviour from the server side.
+
+## Handshake sequence [verified]
+1. C→S `1`: `u8 1, u32 clientId, u32 86544311, u8 hasSession [str], u8 loggedIn [str, str]`.
+2. S→C `1`: `str sessionId, u8 gameMode, u8 state, u16 players, u16 version(250), u8 seasonId` (client reloads if version > 250). Then S→C `65` (empty): only this reveals the Play button (after a 5.5 s timer).
+3. C→S `2` (spectator join): `u8 2, u8 spectate(1), str name, u16 screenW, u16 screenH, u8 flag`; C→S `17`: `u16 w, u16 h` on every resize.
+4. S→C `3` (spectating=1) puts the client in spectator view and re-opens the menu. **Do not send `2` (ok) here**: its handler hides the start menu.
+5. Play: C→S `2` with `spectate=0` and the nick. S→C **`3` (spectating=0), `6`, `18`, then `2`** (ok last, because `2` hides the menu and `3` shows it).
+
+## Server→client opcodes
+| op | layout |
+|---|---|
+| 1 | see handshake |
+| 2 | `u8 ok, str msg, u8 flag` — ok=0 shows `msg`; ok=1 hides the menu (flag=1 then adds `u16,str` = a message with an id) |
+| 3 | `u8 spectating, u16 mapW, u16 mapH, u8 gameMode, u16 camX*4, u16 camY*4, u16 zoom*1000`, then minimap block |
+| 4 | world update (below) |
+| 6 | empty — "you are alive" |
+| 8 | leaderboard `u16 myRank, u8 n, n×{u16 rank, str name, u32 score}` |
+| 10 | `u16 players` (+ `u32×3` infected/recovered/deaths in mode 6) |
+| 14 | death `u8 cause, u32 score, str killer` (+ recap, see 64) |
+| 18 | animal change `u8 animalType, u8 species, u8 kind(0 downgrade,1 new,2 silent), u32 myObjectId, u32 ?, 4×{u8 n, n×u8 1-based ids}` (the four lists: unlocked/available evolutions and similar) |
+| 24 | upgrade menu `u8 t; t∈{0,1}: …` (helper `a0_0x11ab98`, not yet decoded in detail) |
+| 62 / 63 / 67 | toast / player toast / info strings: `u16,str` / `u32,str` / `str` |
+| 64 / 65 | empty |
+| 69 | `str` JSON player list (dev) |
+| 102 | `u8,u8` server full |
+Gameplay opcodes not listed (11,16,19,23,25,56,58,59 …) are tabulated in `docs/2020-client-protocol-findings.md`.
+
+### Minimap block (op 3, after the camera)
+`8×u16`: oceanW, oceanH, snowW, snowH, desertW, desertH, landW, landH; then 12 groups, each `u16 count` + entries:
+1 lake rects `4×u16`; 2 `{u8 r/5, u16 x, u16 y}`; 3–7 `{u8 x, u8 y, u8 r/5}` (x,y in 1/200 of the map); 8–9 `{u8 x, u8 y}`; 10–11 `{u8,u8,u8}`; 12 river/forest rects `4×u16`. Empty groups are valid [verified].
+
+### World update (op 4)
+Header: `u16 camX*4, u16 camY*4, u16 zoom*1000`; BitGroup `{admin overlay, [2 more bits if set], hasKingOfArena}` (+ `u32 id, u16 x*4, u16 y*4`); `u8 n` × `{u16 x*4, u16 y*4, u8 inHole}`; `u8 flags`
+(bit0 = nothing else follows; bit1 ability available, bit2 dive available, bit3 swap buttons, bits4/5/6 = usable/recharging/active, bit7);
+if ability: `u8 abilityType`; if dive: `u8 {usable,recharging,active}`; BitGroup of 7 `{1v1 a,b,c, disable1v1Button, hasHealthStat, spectatingDead, infected}`; spectatingDead → `u32 spectatedId`, else `[u16/10 health] u8 ? , u8 n × {u8 id, str name, u8 aniType, u8 wins, u8 rank, u8 kills, u16/100 duration}`;
+`u8 water%, u8 ?, u32 xp, u8 ?, u8 hasTreeList [u8 count, count×u32]`, (mode 6: `u8`), `u32 timer, str status` ("PAUSED" is special). Then
+`u16 n` new objects, `u16 n` × `{u32 id, update}`, `u16 n` × `{u32 id, u8 hasKiller [u32 killer]}`, then the game-mode tail (mode 0: empty; mode 5: `u16 humans, u16 zombies, zombies×{u16/4 x,u16/4 y,u16/10 r}, 3×u32 safe-zone`) **[header, mouse new/update objects verified]**.
+
+New object: `u8 oType [, u8 secondary if oType ∈ {2,14,117,128}]`, `u32 id, u32 rad*4, u16 x*4, u16 y*4, u8 biome, u8 species`, BitGroup `{hasParent, isRect, hasAngle}`, `[u32 parent]`, `[u16 w, u16 h]`, `[u8 angle/2]`, `u8 seasonId`, then per-type data: oTypes 40/52/53/54/56 `u8 specType`; oType 71 `u8 species`; oTypes 5/9/13 `u16 innerRad*4`; **animals (oType 2)**: `str nick, u8 species, u8 subSpecies, u8 premiumSkin, u8 skinTheme [, u8 team in mode 3]` **[verified]**.
+
+Update: `u16 x*4, u16 y*4, u32 rad*10, u8 specType`, (non-animals, non-14: `u8 specType2, u8 flying`), BitGroup `{hasHp, hurt}`, `[u8 hp%]`, `[u8 angle/2]` (only if the object was announced with an angle), then per-type data: clouds (110, 105) `u8 opacity%`; 5/9/13 `u16 innerRad*4`; **animals**: `u8 specType, u8 specType2, u8 angle/2 (+90°), u32 clientId`, BitGroup `{3-bit biome, 52 flags in the order of ANIMAL_FLAGS_2020}` (`isHideDevPrint` bit follows only if isDevMode), `[u8 dev]`, `u8 wins1v1, u8 playerNum`, conditional `u8`s for statue/constricted/webStuck/dirty/virus, `u32 hidingHoleId, u16 hidingHoleRad*4`, `[u8 zombie infection]` **[verified]**.
+
+## Client→server opcodes
+`1` hello, `2` spawn, `5` steer `i16 x, i16 y` (every 20 ms when the pointer moved) **[verified]**, `17` resize, `19` chat `str`, `24` upgrade pick `u8`, `52`/`53` 1v1 invite/reply, `56`, `62` `str` (every 5 s), `71` login state, `20/21/26–30` abilities (undecoded), `255` ping.
+
+## Object type ids
+`1` land, `2` animal, `3` …, numeric constants `1…125` are listed at the top of the readable client (`a0_0x… = n`); the names were stripped by the obfuscator, so a name is only assigned here when its behaviour or sprite makes it certain.
