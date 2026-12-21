@@ -9,7 +9,8 @@ const web = http.createServer((q, r) => { const p = path.join(root, decodeURICom
   if (!p.startsWith(root) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { r.writeHead(404); return r.end(); }
   r.writeHead(200, { "Content-Type": types[path.extname(p)] || "application/octet-stream" }); fs.createReadStream(p).pipe(r); }).listen(0);
 const shot = process.argv.includes("--screenshot") ? process.argv[process.argv.indexOf("--screenshot") + 1] : null;
-const server = spawn("node", ["server/dist/server/src/main.js"], { cwd: repo, env: { ...process.env, PORT: "7020", SEED: "5" }, stdio: ["ignore", "pipe", "inherit"] });
+// JAVA_SERVER=1 runs the Java port (java/server fat jar) instead of the Node server: same client, same assertions
+const server = process.env.JAVA_SERVER ? spawn("java", ["-jar", "java/server/target/server-0.1.0.jar"], { cwd: repo, env: { ...process.env, PORT: "7020", SEED: "5" }, stdio: ["ignore", "pipe", "inherit"] }) : spawn("node", ["server/dist/server/src/main.js"], { cwd: repo, env: { ...process.env, PORT: "7020", SEED: "5" }, stdio: ["ignore", "pipe", "inherit"] });
 await new Promise((res, rej) => { server.stdout.on("data", d => /game server on/.test(String(d)) && res()); server.on("exit", c => rej(new Error("server exited " + c))); setTimeout(() => rej(new Error("server start timeout")), 10000); });
 const browser = await chromium.launch(); const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
 const errors = [], media = []; page.on("pageerror", e => (/no supported source|NotSupportedError|NotAllowedError/.test(e.message) ? media : errors).push(process.env.STACK ? e.stack : e.message));

@@ -3,7 +3,7 @@ import test from "node:test"; import assert from "node:assert/strict";
 import { GameServer } from "../src/net.js"; import { Sandbox, SandboxError } from "../src/sandbox.js"; import { Session, buildTick, broadcastInfo } from "../src/session.js"; import { speedOf, radiusOf } from "../src/game.js";
 import { decodeWorldForTest } from "./replica.js";
 
-const mk = () => { const s = new GameServer({ port: 0, seed: 6, mode: "sandbox" }); const sb = new Sandbox(s); const e = s.game.join("P", false); return { s, sb, g: s.game, e }; };
+const mk = () => { const s = new GameServer({ port: 0, seed: 6, mode: "sandbox" }); const sb = new Sandbox(s); s.game.world.hills.length = 0; /* geometry-agnostic: no solid hills near the fixed test coordinates */ const e = s.game.join("P", false); return { s, sb, g: s.game, e }; };
 const code = (f: () => unknown) => { try { f(); } catch (x) { return (x as SandboxError).message; } return "no error"; };
 
 test("animals(): roster with tiers, thresholds, evolutions and client visibility", () => {

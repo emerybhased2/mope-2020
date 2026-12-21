@@ -17,9 +17,12 @@ const me = (await ctl("/status")).players.find(p => p.name === "Chatty"); assert
 // the 2018 client has no chat input; a raw peer sends chat and the real client must parse s2c 19 without errors
 await sleep(500); const m = Buffer.from("hi from peer"); obs.send(Buffer.concat([Buffer.from([19, 0, m.length]), m])); await sleep(600);
 // desert: move the animal into the bottom band and sample the canvas centre
-await ctl("/player/teleport", { id: me.id, x: 4500, y: 7300 }); await ctl("/player/freeze", { id: me.id, on: true }); await sleep(1500);
+const { generateWorld, biomeAt } = await import(path.join(repo, "world-generation/dist/src/index.js")), W = generateWorld({ seed: 5 });
+const clear = b => { const bb = W.biomes.find(k => k.biome === b); for (let y = bb.y - bb.h / 2 + 600; y < bb.y + bb.h / 2 - 600; y += 100) for (let x = bb.x - bb.w / 2 + 900; x < bb.x + bb.w / 2 - 300; x += 100) { if (biomeAt(W, x, y) !== b) continue; if ([...W.lakes, ...W.mud, ...W.hills, ...W.rivers.map(r => ({ x, y: r.y, r: r.h }))].every(c => Math.hypot(c.x - (x - 600), c.y - (y + 200)) > c.r + 150) && ["ocean", "arctic", "beach"].every(k => biomeAt(W, x - 600, y + 200) === b)) return [x, y]; } };
+const [dx, dy] = clear("desert"), [gx, gy] = clear("land");
+await ctl("/player/teleport", { id: me.id, x: dx, y: dy }); await ctl("/player/freeze", { id: me.id, on: true }); await sleep(1500);
 const px = async () => page.evaluate(() => { const c = document.querySelector("canvas"), g = c.getContext("2d"), d = g.getImageData(40, c.height / 2 + 200, 1, 1).data; return [...d]; });
 const sand = await px(); console.log("sample pixel in desert:", sand); assert.ok(sand[0] > 200 && sand[1] > 170 && sand[2] < 150, "sand coloured: " + sand);
-await ctl("/player/teleport", { id: me.id, x: 2500, y: 3000 }); await sleep(1500); const grass = await px(); console.log("sample pixel on land:", grass); assert.ok(grass[1] > grass[0] && grass[1] > grass[2], "green on land: " + grass);
+await ctl("/player/teleport", { id: me.id, x: gx, y: gy }); await sleep(1500); const grass = await px(); console.log("sample pixel on land:", grass); assert.ok(grass[1] > grass[0] && grass[1] > grass[2], "green on land: " + grass);
 assert.ok(!logs.some(l => /Unhandled obj/.test(l)), "no debug spam"); assert.deepEqual(errors, []);
 await browser.close(); web.close(); obs.close(); srv.kill(); console.log("client-desert-chat OK");

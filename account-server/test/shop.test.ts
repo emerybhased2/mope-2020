@@ -78,3 +78,12 @@ test("infinite currency: nothing is debited, wallet reports the display value, b
   assert.equal(a.profile.coins, 0); assert.equal(a.profile.gems, 0); assert.ok(a.profile.inventory.includes(dear.id) && a.profile.inventory.includes(gem.id));
   assert.equal(new Shop(c).view(a).infinite, false, "off by default in the class; main.ts turns it on from INFINITE_CURRENCY");
 });
+
+test("buy all skins: grants every purchasable skin once, pays per currency, atomic, infinite mode never debits", () => {
+  const c = loadCatalog(), mk = () => ({ profile: { coins: 0, gems: 0, inventory: [] as string[], loadout: {} } }) as any;
+  const total = c.skins.filter(s => s.purchasable).length, poor = new Shop(c), need = poor.allSkinsView(new Set()), coinSum = need.pay.MOPECOINS, gemSum = need.pay.GEMS, a = mk(); assert.equal(need.count, total); a.profile.coins = coinSum; a.profile.gems = gemSum - 1;
+  assert.throws(() => poor.purchase(a, "all-skins"), /insufficient_funds/); assert.equal(a.profile.inventory.length, 0, "atomic: nothing granted"); assert.equal(a.profile.coins, coinSum, "nothing debited");
+  a.profile.gems = gemSum; const r = poor.purchase(a, "all-skins") as any; assert.equal(r.granted.length, total); assert.deepEqual(r.paidBy, { MOPECOINS: coinSum, GEMS: gemSum }); assert.equal(a.profile.coins, 0); assert.equal(a.profile.gems, 0);
+  assert.throws(() => poor.purchase(a, "all-skins"), /already_owned/); assert.equal(poor.view(a).allSkins.count, 0);
+  const inf = new Shop(c, Date.now, true), b = mk(); assert.equal((inf.purchase(b, "all-skins") as any).granted.length, total); assert.equal(b.profile.coins, 0);
+});

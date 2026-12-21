@@ -3,9 +3,11 @@ import type { Biome, BiomeRect, Circle, Rect, River, World, WorldConfig } from "
 
 /** Defaults: 9000x8000 from universalmope (2021 hobbyist server; the 2018 client takes size from the server). */
 export const DEFAULT_CONFIG: WorldConfig = {
-  seed: 1, width: 9000, height: 8000, desert: true, layout: "original",
-  counts: { hills: 300, mud: 15, lakes: 5, arcticLakes: 3, berrySpots: 300 },
+  seed: 1, width: 14000, height: 12000, desert: true, layout: "original",
+  counts: { hills: 700, mud: 36, lakes: 12, arcticLakes: 6, berrySpots: 700 },
 };
+/** the earlier, smaller reconstructed layout keeps its own size and object counts */
+export const RECONSTRUCTED_DEFAULTS = { width: 9000, height: 8000, counts: { hills: 300, mud: 15, lakes: 5, arcticLakes: 3, berrySpots: 300 } };
 
 const inside = (r: Rect, x: number, y: number, m = 0) => Math.abs(x - r.x) <= r.w / 2 - m && Math.abs(y - r.y) <= r.h / 2 - m;
 
@@ -18,7 +20,8 @@ const inside = (r: Rect, x: number, y: number, m = 0) => Math.abs(x - r.x) <= r.
  *  - two horizontal rivers crossing the land; mud/lakes/hills scattered       [universalmope map.js, positions re-fitted for desert]
  */
 export function generateWorld(partial: Partial<WorldConfig> = {}): World {
-  const config: WorldConfig = { ...DEFAULT_CONFIG, ...partial, counts: { ...DEFAULT_CONFIG.counts, ...partial.counts } };
+  const d = partial.layout === "reconstructed" ? { ...DEFAULT_CONFIG, ...RECONSTRUCTED_DEFAULTS } : DEFAULT_CONFIG;
+  const config: WorldConfig = { ...d, ...partial, counts: { ...d.counts, ...partial.counts } };
   const { width: W, height: H } = config, rng = new Rng(config.seed);
   // "original" layout = this project's own design in the same four-biome spirit: narrower seas, a shorter frozen cap, a deeper desert,
   // three rivers (not two) and a central mere. "reconstructed" keeps the earlier derived proportions.
@@ -50,7 +53,13 @@ export function generateWorld(partial: Partial<WorldConfig> = {}): World {
   const lakes: Circle[] = Array.from({ length: config.counts.lakes }, () => ({ ...inLand(500), y: nearRiver(), r: rng.range(150, 300) }));
   if (orig) for (let i = 0; i < 3; i++) lakes.push({ x: land.x + (i - 1) * 520, y: land.y + (i === 1 ? -260 : 200), r: rng.range(380, 520) });   // the central mere
   for (let i = 0; i < config.counts.arcticLakes; i++) lakes.push({ x: (i + 1) * 2000 % W, y: rng.range(0, arcticH - 300), r: rng.range(150, 300) });
-  const hills: Circle[] = Array.from({ length: config.counts.hills }, () => ({ x: rng.range(0, W), y: rng.range(0, H), r: orig ? rng.range(50, 140) : rng.range(40, 120) }));
+  const hillMaxY = orig && config.desert ? H - desertH : H;   // original layout: the desert has dunes and oases instead of green hills
+  const hills: Circle[] = Array.from({ length: config.counts.hills }, () => ({ x: orig ? rng.range(landX0 + 200, landX1 - 200) : rng.range(0, W), y: rng.range(0, hillMaxY), r: orig ? rng.range(50, 140) : rng.range(40, 120) }));
+  if (orig && config.desert) {
+    const dz = H - desertH / 2;
+    for (let i = 0; i < Math.round(config.counts.mud * 0.8); i++) mud.push({ x: rng.range(300, W - 300), y: rng.range(H - desertH + 250, H - 250), r: rng.range(120, 260) });   // dunes: slow sand
+    for (let i = 0; i < 4; i++) lakes.push({ x: rng.range(W * 0.15, W * 0.85), y: rng.range(dz - desertH * 0.3, dz + desertH * 0.3), r: rng.range(160, 260) });                    // oases
+  }
   const berrySpots: Circle[] = Array.from({ length: config.counts.berrySpots }, () => ({ ...inLand(300), r: 60 }));
 
   const spawn = {} as Record<Biome, Rect>;

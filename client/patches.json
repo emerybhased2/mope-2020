@@ -47,15 +47,15 @@
    "id": "C7-desert-draw",
    "count": 1,
    "regex": "default:console\\.log\\(\"Unhandled obj \"\\+this\\),console\\.log\\(\"rect\\? \"\\+this\\.isRectangle\\+\" pos \"\\+this\\.x\\+\",\"\\+this\\.y\\),this\\.isRectangle\\?\\(Ki\\.fillStyle=\"black\"",
-   "replace": "default:this.isRectangle?(Ki.fillStyle=70==this.oType?\"#E6C86E\":\"black\"",
-   "reason": "RECONSTRUCTED (delta #23/#37): the 2018 client has no desert object type. Server object type 70 is a desert rectangle; unknown rectangles fall into the client's debug 'Unhandled obj' branch (black fill + two console.log per frame). This draws type 70 sand-coloured and drops the per-frame logging."
+   "replace": "default:if(window.MopeFoods&&window.MopeFoods.draw(this,Ki))break;this.isRectangle?(Ki.fillStyle=70==this.oType?\"#E6C86E\":\"black\"",
+   "reason": "RECONSTRUCTED (delta #23/#37): the 2018 client has no desert object type. Server object type 70 is a desert rectangle; unknown rectangles fall into the client's debug 'Unhandled obj' branch (black fill + two console.log per frame). This draws type 70 sand-coloured and drops the per-frame logging. Delta #51: types 71-80 (desert foods, plankton, mushroom bush) are drawn by MopeFoods.draw (own procedural shapes) before the rectangle fallback."
   },
   {
    "id": "C8-desert-z",
    "count": 1,
    "regex": "updateZ=function\\(\\)\\{switch\\(this\\.oType\\)\\{case aa:",
-   "replace": "updateZ=function(){switch(this.oType){case 70:this.z=-221;break;case aa:",
-   "reason": "Draw the desert rectangle (object type 70) below the land rectangle (z -220)."
+   "replace": "updateZ=function(){switch(this.oType){case 71:case 72:case 73:case 74:case 75:case 76:case 77:case 78:case 79:case 80:this.z=-100;break;case 70:this.z=-221;break;case aa:",
+   "reason": "Draw the desert rectangle (object type 70) below the land rectangle (z -220). Delta #51: project food types 71-80 sit at z -100 (above terrain)."
   },
   {
    "id": "C9-skin-packet",

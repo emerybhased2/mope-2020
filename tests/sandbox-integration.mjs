@@ -50,7 +50,7 @@ assert.equal((await ctl("POST", "/player/kill", { id: pid })).status, 200); awai
 assert.equal((await (await ctl("POST", "/player/revive", { id: pid })).json()).alive, true);
 assert.ok((await (await ctl("GET", "/audit")).json()).audit.length >= 5); assert.equal((await ctl("POST", "/command", { line: "bogus 1" })).status, 400);
 // Task 21: world administration over HTTP
-const wi = await (await ctl("GET", "/world")).json(); assert.equal(wi.config.width, 9000); assert.ok(wi.food.total > 1000);
+const wi = await (await ctl("GET", "/world")).json(); assert.equal(wi.config.width, 14000); assert.ok(wi.food.total > 1000);
 assert.equal((await ctl("POST", "/environment", { foodRespawnSeconds: 5, mudSpeed: 0.4 })).status, 200); assert.equal((await ctl("POST", "/environment", { bogus: 1 })).status, 400);
 assert.equal((await (await ctl("POST", "/food/spawn", { type: "banana", count: 5, x: 4500, y: 4000 })).json()).spawned, 5);
 assert.equal((await (await ctl("POST", "/biome/food", { biome: "arctic", multiplier: 0 })).json()).multiplier, 0); assert.equal(Object.keys((await (await ctl("GET", "/world")).json()).food.byBiome).includes("arctic"), false);

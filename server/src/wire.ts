@@ -4,7 +4,9 @@ import { Writer } from "./protocol.js";
 
 export const OTYPE = { land: 1, animal: 2, hill: 3, waterSpot: 4, mud: 7, lake: 10, ocean: 12, desert: 70, arctic: 16, beach: 33, river: 40, berry: 20, mushroom: 22, redMushroom: 24 } as const;
 /** food key -> 2018 client object type (sprite-confirmed ids from food/objects-2018.json + universalmope server ids). Foods absent here do not exist in the 2018 client. */
-export const FOOD_OTYPE: Record<string, number> = { berry: 20, arctic_berry: 21, brown_mushroom: 22, red_mushroom: 24, lilypad: 23, banana: 29, coconut: 30, raspberry: 31, pear: 32, seaweed: 35, starfish: 36, kelp: 37, clam: 38, conch: 39, arctic_nut: 48, carrot: 49, cloudberry: 60 };
+export const FOOD_OTYPE: Record<string, number> = { berry: 20, arctic_berry: 21, brown_mushroom: 22, red_mushroom: 24, lilypad: 23, banana: 29, coconut: 30, raspberry: 31, pear: 32, seaweed: 35, starfish: 36, kelp: 37, clam: 38, conch: 39, arctic_nut: 48, carrot: 49, cloudberry: 60,
+  // Project-defined object types (not in the 2018 client): drawn by client/src/mope-compat.js (MopeFoods) with our own shapes (delta #51)
+  date: 71, orange: 72, cactus_pear: 73, melon: 74, melon_slice: 75, aloevera: 76, aloevera_leaf: 77, cactus: 78, plankton: 79, mushroom_bush: 80 };
 
 export class BitGroup {
   private bits: boolean[] = [];

@@ -2,7 +2,7 @@
 import test from "node:test"; import assert from "node:assert/strict"; import { WebSocket } from "ws";
 import { GameServer } from "../src/net.js"; import { Sandbox, SandboxError } from "../src/sandbox.js"; import { Session, buildTick } from "../src/session.js"; import { decodeWorldForTest } from "./replica.js";
 
-const mk = () => { const s = new GameServer({ port: 0, host: "127.0.0.1", seed: 6, mode: "sandbox" }); const sb = new Sandbox(s), e = s.game.join("P", false); e.x = e.tx = 4500; e.y = e.ty = 4000; return { s, sb, g: s.game, e }; };
+const mk = () => { const s = new GameServer({ port: 0, host: "127.0.0.1", seed: 6, mode: "sandbox" }); const sb = new Sandbox(s); s.game.world.hills.length = 0; const e = s.game.join("P", false); e.x = e.tx = 4500; e.y = e.ty = 4000; return { s, sb, g: s.game, e }; };
 const code = (f: () => unknown) => { try { f(); } catch (x) { return (x as SandboxError).message; } return "no error"; };
 
 test("xp: set, add, subtract, clamp; crossing the threshold opens the normal upgrade menu; validation", () => {

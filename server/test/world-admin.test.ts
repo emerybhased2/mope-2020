@@ -7,13 +7,13 @@ const mk = () => { const s = new GameServer({ port: 0, seed: 6, mode: "sandbox" 
 const code = (f: () => unknown) => { try { f(); } catch (x) { return (x as SandboxError).message; } return "no error"; };
 
 test("worldInfo reports config, biomes, statics, food and AI breakdown", () => {
-  const { sb } = mk(), w = sb.worldInfo(); assert.equal(w.config.width, 9000); assert.ok(w.biomes.some(b => b.biome === "desert")); assert.equal(w.counts.hills, 300);
+  const { sb } = mk(), w = sb.worldInfo(); assert.equal(w.config.width, 14000); assert.ok(w.biomes.some(b => b.biome === "desert")); assert.equal(w.counts.hills, 700);
   assert.ok(w.food.total > 1000 && w.food.byBiome.land.berry > 0); assert.ok(w.ai.total > 0); assert.equal(w.environment.foodRespawnSeconds, 30);
 });
 test("generate: validated config patch rebuilds the world; rules/mods/env persist; clients are kicked", () => {
   const { s, sb } = mk(); sb.setRules({ peaceful: true }); sb.setAnimalConfig("Mouse", { speedMul: 2 }); sb.setEnvironment({ mudSpeed: 0.3 }); const old = s.game;
   const r = sb.generate({ width: 6000, height: 5000, desert: false, seed: 42, counts: { hills: 10, mud: 2 } }); assert.notEqual(s.game, old);
-  const c = s.game.world.config; assert.deepEqual([c.width, c.height, c.desert, c.seed, c.counts.hills, c.counts.mud, c.counts.lakes], [6000, 5000, false, 42, 10, 2, 5]); assert.ok(!s.game.world.biomes.some(b => b.biome === "desert")); assert.equal(s.game.world.hills.length, 10);
+  const c = s.game.world.config; assert.deepEqual([c.width, c.height, c.desert, c.seed, c.counts.hills, c.counts.mud, c.counts.lakes], [6000, 5000, false, 42, 10, 2, 12]); assert.ok(!s.game.world.biomes.some(b => b.biome === "desert")); assert.equal(s.game.world.hills.length, 10);
   assert.equal(s.game.rules.peaceful, true); assert.equal(s.game.animalMods.size, 1); assert.equal(s.game.env.mudSpeed, 0.3); assert.equal(r.config.seed, 42); assert.equal(s.game.mode, "sandbox");
   sb.resetWorld(7); assert.equal(s.game.world.config.width, 6000, "reset keeps the generation config"); assert.equal(s.game.world.config.seed, 7);
   for (const [bad, e] of [[{ width: 100 }, "bad_value:width"], [{ height: 99999 }, "bad_value:height"], [{ desert: "no" }, "bad_value:desert"], [{ counts: { zebras: 1 } }, "unknown_count:zebras"], [{ counts: { hills: -1 } }, "bad_value:counts.hills"], [{ seed: 1.5 }, "bad_seed"], [{ lava: 1 }, "unknown_setting:lava"]] as const) assert.equal(code(() => sb.generate(bad as any)), e);
@@ -24,7 +24,7 @@ test("environment: respawn timing, food switch, mud speed are read by the engine
   const f = [...g.food.values()][0]; (g as any).eatFood(f); const before = g.food.size; for (let i = 0; i < 49; i++) g.step(); assert.equal(g.food.size, before); g.step(); g.step(); assert.equal(g.food.size, before + 1, "respawned after 2 s (50 ticks)");
   sb.setEnvironment({ foodEnabled: false }); const f2 = [...g.food.values()][0]; (g as any).eatFood(f2); for (let i = 0; i < 200; i++) g.step(); assert.equal(g.food.has(f2.id), false); assert.equal(g.food.size, before, "no respawn while disabled");
   assert.equal(code(() => sb.setEnvironment({ foodRespawnSeconds: 0 })), "bad_value:foodRespawnSeconds"); assert.equal(code(() => sb.setEnvironment({ x: 1 })), "unknown_setting:x"); assert.equal(code(() => sb.setEnvironment({ foodEnabled: 1 })), "bad_value:foodEnabled");
-  const mud = g.world.mud[0], e = g.join("M", false); sb.setEnvironment({ mudSpeed: 0.1 }); e.x = e.tx = mud.x; e.y = e.ty = mud.y; e.tx += 50; const x0 = e.x; g.step(); assert.ok(e.x - x0 < 1, "mud speed 0.1 applied"); sb.resetEnvironment(); assert.equal(g.env.mudSpeed, 0.6);
+  g.world.hills.length = 0; const mud = g.world.mud[0], e = g.join("M", false); sb.setEnvironment({ mudSpeed: 0.1 }); e.x = e.tx = mud.x; e.y = e.ty = mud.y; e.tx += 50; const x0 = e.x; g.step(); assert.ok(e.x - x0 < 1, "mud speed 0.1 applied"); sb.resetEnvironment(); assert.equal(g.env.mudSpeed, 0.6);
 });
 test("food spawn/clear: by position and by biome, replicated to clients, validated", () => {
   const { s, sb } = mk(), g = s.game, e = g.join("P", false); e.x = e.tx = 4500; e.y = e.ty = 4000;

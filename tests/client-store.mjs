@@ -31,6 +31,7 @@ try {
   await pg.evaluate(() => document.getElementById("shopbutton2").click()); await pg.waitForSelector("#mopeShop .grid .card", { timeout: 5000 }); assert.equal(await pg.locator("#mopeShop .grid .card").count(), 6, "daily shelf: 6 skins");
   await pg.click("#mopeShop nav button[data-t=deals]"); assert.equal(await pg.locator("#mopeShop .deal").count(), 6, "six deals (3 live + locked packs + cosmic)"); await pg.click("#mopeShop nav button[data-t=packs]"); assert.equal(await pg.locator("#mopeShop .card").count(), 12, "12 currency packs");
   assert.ok(await pg.locator("#mopeShop button[disabled]").count() >= 12, "packs cannot be bought (no payments)");
+  await pg.click("#mopeShop nav button[data-t=skins]"); assert.match(await pg.locator("#mopeShop .body").innerText(), /Buy all skins: \d+ of 356/, "All skins tab offers buy-all");
   await pg.click("#mopeShop nav button[data-t=skins]"); await pg.fill("#mopeShop input[type=search]", skin.animal); await sleep(600);
   const card = pg.locator("#mopeShop .card", { has: pg.locator(`img[src$="${skin.id}.webp"]`) }); await card.locator("button.act").click(); await sleep(800);
   assert.ok((await A("GET", "/api/store", null, { authorization: "Bearer " + login.token })).j.owned.includes(skin.id), "purchase went through the UI");

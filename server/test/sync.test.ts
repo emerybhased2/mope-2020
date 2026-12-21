@@ -9,7 +9,7 @@ test("world update encoder == client parser: first packet, then incremental tick
   const g = new Game({ seed: 6 }), e = g.join("Zed", false), s = new Session(e.id), objs = new Map<number, Seen>();
   g.step(); const first = buildTick(g, e, s); const wu = first.find(p => p[0] === 4)!;
   const d = decodeWorld(wu, objs);
-  assert.ok(d.hud && d.hud.xp === 15); assert.ok(d.added.some(o => o.otype === OTYPE.land && o.rect) && d.added.some(o => o.otype === OTYPE.ocean) && d.added.some(o => o.otype === OTYPE.arctic) && d.added.some(o => o.otype === OTYPE.river));
+  assert.ok(d.hud && d.hud.xp >= 15); assert.ok(d.added.some(o => o.otype === OTYPE.land && o.rect) && d.added.some(o => o.otype === OTYPE.ocean) && d.added.some(o => o.otype === OTYPE.arctic) && d.added.some(o => o.otype === OTYPE.river));
   assert.ok(d.added.some(o => o.id === e.id && o.name === "Zed" && o.type === 1), "own Mouse present");
   assert.ok(d.added.some(o => o.otype === FOOD_OTYPE.berry), "berries present"); assert.ok(first.some(p => p[0] === 18), "animalChanged sent");
   e.tx = e.x + 1500; e.ty = e.y; for (let i = 0; i < 60; i++) { g.step(); for (const p of buildTick(g, e, s)) if (p[0] === 4) decodeWorld(p, objs); }

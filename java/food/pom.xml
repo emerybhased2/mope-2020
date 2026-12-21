@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>io.mope2020</groupId><artifactId>mopeio-2020</artifactId><version>0.1.0</version></parent>
+  <artifactId>food</artifactId>
+  <dependencies>
+    <dependency><groupId>io.mope2020</groupId><artifactId>common</artifactId><version>${project.version}</version></dependency>
+    <dependency><groupId>io.mope2020</groupId><artifactId>world-generation</artifactId><version>${project.version}</version></dependency>
+    <dependency><groupId>com.fasterxml.jackson.core</groupId><artifactId>jackson-databind</artifactId></dependency>
+    <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId></dependency>
+  </dependencies>
+  <build><plugins><plugin><artifactId>maven-surefire-plugin</artifactId><configuration>
+    <systemPropertyVariables><repo.root>${repo.root}</repo.root></systemPropertyVariables>
+  </configuration></plugin></plugins></build>
+</project>
