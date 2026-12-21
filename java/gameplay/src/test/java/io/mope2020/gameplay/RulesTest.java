@@ -20,20 +20,20 @@ class RulesTest {
     }
     @Test void choicesAndSpawnMatch() {
         golden.get("choices").fields().forEachRemaining(e -> { List<String> got = Rules.choicesFor(e.getKey()).stream().map(GameData.RosterAnimal::name).toList(), exp = new ArrayList<>(); e.getValue().forEach(n -> exp.add(n.asText())); assertEquals(exp, got, e.getKey()); });
-        golden.get("spawn").fields().forEachRemaining(e -> { Player p = Rules.spawnAnimal(e.getKey()); assertEquals(e.getValue().get("tier").asInt(), p.tier); assertEquals(e.getValue().get("xp").asLong(), p.xp, e.getKey()); });
+        golden.get("spawn").fields().forEachRemaining(e -> { Player p = Rules.spawnAnimal(e.getKey()); assertEquals(e.getValue().get("tier").asInt(), p.tier); assertEquals(e.getValue().get("xp").asDouble(), p.xp, 0.0, e.getKey()); });
     }
     @Test void respawnAndBitesMatch() {
-        for (JsonNode r : golden.get("resp")) { Player p = Rules.respawnWithXp(r.get(0).asLong(), "Mouse", n -> true); assertEquals(r.get(1).get("name").asText(), p.name); assertEquals(r.get(1).get("xp").asLong(), p.xp); }
+        for (JsonNode r : golden.get("resp")) { Player p = Rules.respawnWithXp(r.get(0).asLong(), "Mouse", n -> true); assertEquals(r.get(1).get("name").asText(), p.name); assertEquals(r.get(1).get("xp").asDouble(), p.xp, 0.0); }
         for (JsonNode b : golden.get("bites")) assertEquals(b.get(3).asText().toUpperCase(), Rules.bite(new Player("x", b.get(0).asInt(), 1, null), new Player("y", b.get(1).asInt(), 1, null), 3500, b.get(2).asDouble() == -1e9 ? Double.NEGATIVE_INFINITY : b.get(2).asDouble()).kind().name(), b.toString());
     }
     @Test void playThroughEvolves() {
-        Player p = Rules.spawnAnimal("Mouse"); assertEquals(15, p.xp);
+        Player p = Rules.spawnAnimal("Mouse"); assertEquals(15.0, p.xp);
         Rules.gainXp(p, 100); assertNull(p.pendingChoices); Rules.gainXp(p, 40); assertFalse(p.pendingChoices.isEmpty());
         assertThrows(IllegalArgumentException.class, () -> Rules.chooseUpgrade(p, "Dragon"));
         Rules.chooseUpgrade(p, p.pendingChoices.get(0)); assertEquals(2, p.tier); assertNull(p.pendingChoices);
     }
     @Test void killAndTailBiteXp() {
-        Player mole = new Player("Mole", 3, 500, null); assertEquals(10, Rules.tailBiteXp(mole)); assertEquals(400, Rules.killReward(mole));
-        assertEquals(Rules.MIN_RESPAWN_XP, Rules.respawn(new Player("Mouse", 1, 3, null)).xp);
+        Player mole = new Player("Mole", 3, 500, null); assertEquals(10L, Rules.tailBiteXp(mole)); assertEquals(400L, Rules.killReward(mole));
+        assertEquals((double) Rules.MIN_RESPAWN_XP, Rules.respawn(new Player("Mouse", 1, 3, null)).xp);
     }
 }

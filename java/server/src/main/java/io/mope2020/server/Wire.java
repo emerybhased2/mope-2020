@@ -38,7 +38,7 @@ public final class Wire {
         return new BitGroupRead(bits, i);
     }
 
-    public record Rect(int w, int h) {}
+    public record Rect(double w, double h) {}
     public record AnimalNew(int type, String name) {}
     public record NewObj(long id, int otype, double x, double y, double rad, int biome, Rect rect, AnimalNew animal, int riverSpec) {
         public NewObj(long id, int otype, double x, double y, double rad) { this(id, otype, x, y, rad, 0, null, null, 0); }

@@ -17,8 +17,8 @@ public final class Rules {
     public static final long UPGRADE_INVINCIBILITY_MS = 3000;                // guess
 
     public static final class Player {
-        public String name; public int tier; public long xp; public List<String> pendingChoices;
-        public Player(String name, int tier, long xp, List<String> pendingChoices) { this.name = name; this.tier = tier; this.xp = xp; this.pendingChoices = pendingChoices; }
+        public String name; public int tier; public double xp; public List<String> pendingChoices;
+        public Player(String name, int tier, double xp, List<String> pendingChoices) { this.name = name; this.tier = tier; this.xp = xp; this.pendingChoices = pendingChoices; }
     }
     public record BiteResult(BiteKind kind, long xpLostByVictim) {}
 
@@ -40,10 +40,10 @@ public final class Rules {
     public static Player spawnAnimal(String name) {
         RosterAnimal a = GameData.BY_NAME.get(GameData.canon(name)); Prog p = GameData.PROG_OF.get(GameData.canon(name));
         long enter = p != null && p.xpToEnter() != null ? p.xpToEnter() : 0;
-        return new Player(name, a.tier(), Math.max(MIN_RESPAWN_XP, enter), null);
+        return new Player(name, a.tier(), (double) Math.max(MIN_RESPAWN_XP, enter), null);
     }
     /** Add XP; crossing the evolve threshold opens the upgrade menu. */
-    public static Player gainXp(Player p, long amount) {
+    public static Player gainXp(Player p, double amount) {
         p.xp += amount; Integer t = xpToEvolve(p.name);
         if (t != null && p.xp >= t && p.pendingChoices == null) { List<RosterAnimal> c = choicesFor(p.name); if (!c.isEmpty()) p.pendingChoices = c.stream().map(RosterAnimal::name).toList(); }
         return p;
@@ -63,9 +63,9 @@ public final class Rules {
     public static BiteResult bite(Player hunter, Player victim, double nowMs) { return bite(hunter, victim, nowMs, Double.NEGATIVE_INFINITY); }
     public static long killReward(Player victim) { return (long) Math.floor(victim.xp * KILL_XP_SHARE); }
     public static long tailBiteXp(Player predator) { return (long) Math.floor(predator.xp * TAIL_BITE_XP_LOSS); }
-    public static Player respawn(Player dead) { return respawnWithXp((long) Math.floor(dead.xp * RESPAWN_XP_KEEP), "Mouse", n -> true); }
-    public static Player respawnWithXp(long keptXp, String starter, Predicate<String> allow) {
-        long kept = Math.max(MIN_RESPAWN_XP, keptXp); RosterAnimal best = GameData.BY_NAME.get(GameData.canon(starter));
+    public static Player respawn(Player dead) { return respawnWithXp(Math.floor(dead.xp * RESPAWN_XP_KEEP), "Mouse", n -> true); }
+    public static Player respawnWithXp(double keptXp, String starter, Predicate<String> allow) {
+        double kept = Math.max(MIN_RESPAWN_XP, keptXp); RosterAnimal best = GameData.BY_NAME.get(GameData.canon(starter));
         for (RosterAnimal a : GameData.ROSTER) {
             if (a.aiCreature() || a.tier() == null || !allow.test(a.name())) continue;
             Prog p = GameData.PROG_OF.get(GameData.canon(a.name())); Integer e = p == null ? null : p.xpToEnter();
