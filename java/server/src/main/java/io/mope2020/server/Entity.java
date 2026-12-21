@@ -4,6 +4,8 @@ import io.mope2020.gameplay.Rules;
 
 /** A player, spectator or sandbox bot (port of the Entity interface in game.ts). */
 public final class Entity {
+    /** Black Dragon APEX KILLS wheel: kills per wheel animal id (reset on respawn) */
+    public java.util.Map<Integer, Integer> apex;
     public int id; public String name; public Rules.Player prog;
     public double x, y, tx, ty, angle;
     public boolean alive, spectating, god, frozen;

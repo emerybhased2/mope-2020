@@ -32,13 +32,17 @@ export interface Gameplay { spawnInvulnSeconds: number; predationRange: number; 
 export const DEFAULT_GAMEPLAY: Readonly<Gameplay> = { spawnInvulnSeconds: 3, predationRange: 1, bodyOverlap: PHYS.bodyOverlap, viewRadius: 1800, foodXpMultiplier: 1, foodXp: {} };
 export interface AbilityCfg { enabled: boolean; cooldownMul: number; durationMul: number }
 
-export interface Entity { /** ability slots (decoded modern cooldown/duration table), reset when the animal changes */ ab?: AbState[]; abAnimal?: string; /** equipped shop skin item id for the current animal (account-linked players only) */ skin?: string | null; /** Dec-2020 rare form of the current animal (delta #41) */ form?: string | null; formAnimal?: string; /** coins earned by kill rewards this life */ bonusCoins?: number; bot?: BotBehavior; /** heading in degrees (0 = +x), updated while moving */ angle: number; /** Sandbox admin state (Task 22): hp is a display percentage (the original damage model is unknown, nothing lowers it in normal play), god = cannot be eaten, frozen = cannot move */ hp: number; god?: boolean; frozen?: boolean; id: number; name: string; prog: Progress; x: number; y: number; tx: number; ty: number; alive: boolean; spectating: boolean; kills: number; invulnUntilTick: number; keptXp: number; deathReason: number; upgradeQueuedTick: number }
+export interface Entity { /** Black Dragon APEX KILLS wheel: victims killed per wheel animal id (reset on respawn) */ apex?: Map<number, number>; /** ability slots (decoded modern cooldown/duration table), reset when the animal changes */ ab?: AbState[]; abAnimal?: string; /** equipped shop skin item id for the current animal (account-linked players only) */ skin?: string | null; /** Dec-2020 rare form of the current animal (delta #41) */ form?: string | null; formAnimal?: string; /** coins earned by kill rewards this life */ bonusCoins?: number; bot?: BotBehavior; /** heading in degrees (0 = +x), updated while moving */ angle: number; /** Sandbox admin state (Task 22): hp is a display percentage (the original damage model is unknown, nothing lowers it in normal play), god = cannot be eaten, frozen = cannot move */ hp: number; god?: boolean; frozen?: boolean; id: number; name: string; prog: Progress; x: number; y: number; tx: number; ty: number; alive: boolean; spectating: boolean; kills: number; invulnUntilTick: number; keptXp: number; deathReason: number; upgradeQueuedTick: number }
 export type GameEvent = { type: "ate"; id: number; food: string; xp: number } | { type: "killed"; killer: number; victim: number } | { type: "levelup"; id: number; choices: string[] };
 
 export interface StaticObj { id: number; otype: number; x: number; y: number; rad: number; rect?: { w: number; h: number }; riverSpec?: number; biome: number }
 /** 2018 client roster ids (animals-2018.json). Desert animals have provisional ids >= 1000 and cannot be shown by the 2018 client. */
-export const clientAnimalId = (name: string): number | null => { const a = byName.get(canon(name)); return a && a.id < 100 ? a.id : null; };
-export const CLIENT_COMPATIBLE = (name: string) => clientAnimalId(name) !== null;
+export const clientAnimalId = (name: string): number | null => { const a = byName.get(canon(name)); return a && (a.id < 100 || canon(name) === "king dragon") ? a.id : null; };
+export const KING_DRAGON_ID = 100;   // client animal id (the 2020 client's "King Dragon"); only reachable by completing the APEX KILLS wheel
+export const CLIENT_COMPATIBLE = (name: string) => clientAnimalId(name) !== null && canon(name) !== "king dragon";
+/** The wheel's 13 slots in the order the client reads them from s2c 59 type 1 (46 Black Dragon, 71/73/70/72 monsters, 95, 68 Phoenix, 14 Dragon, 53 T-Rex, 24 Kraken, 61 King Crab, 32 Yeti, 96). */
+export const APEX_WHEEL = [46, 71, 73, 70, 72, 95, 68, 14, 53, 24, 61, 32, 96] as const;
+export const apexCounts = (e: Entity) => APEX_WHEEL.map(id => Math.min(255, e.apex?.get(id) ?? 0));
 export const AI_CLIENT_ID: Record<string, number> = { snail: 45, lemming: 60, chipmunk_ai: 33, duck: 58, duckling: 59 };
 
 /** numeric spatial-hash key (cell indices may be slightly negative near the map edge); avoids per-lookup string building */
@@ -93,7 +97,7 @@ export class Game {
   /** (Re)roll the rare form whenever the animal changes. Uses the game rng so worlds stay seed-deterministic. */
   /** own stream so rare-form rolls never perturb the world/spawn rng sequence */ private formRng = new Rng(0x2020d3c);
   private syncForm(p: Entity) { if (p.formAnimal !== p.prog.name) { p.formAnimal = p.prog.name; p.form = rollForm(p.prog.name, () => this.formRng.next()); } }
-  play(id: number, name: string) { const e = this.players.get(id); if (!e) return; if (e.spectating || !e.alive) { e.spectating = false; e.alive = true; e.hp = 100; e.kills = 0; e.bonusCoins = 0; e.name = name.replace(/[<>]/g, "").slice(0, 20) || e.name; e.prog = e.keptXp > 0 ? respawnWithXp(e.keptXp, "Mouse", CLIENT_COMPATIBLE) : spawnAnimal("Mouse"); e.keptXp = 0; const sp = this.world.spawn.land; e.x = e.tx = this.rng.range(sp.x - sp.w / 2, sp.x + sp.w / 2); e.y = e.ty = this.rng.range(sp.y - sp.h / 2, sp.y + sp.h / 2); e.invulnUntilTick = this.tick + TICK_HZ * 3; } }
+  play(id: number, name: string) { const e = this.players.get(id); if (!e) return; if (e.spectating || !e.alive) { e.spectating = false; e.alive = true; e.apex = undefined; e.hp = 100; e.kills = 0; e.bonusCoins = 0; e.name = name.replace(/[<>]/g, "").slice(0, 20) || e.name; e.prog = e.keptXp > 0 ? respawnWithXp(e.keptXp, "Mouse", CLIENT_COMPATIBLE) : spawnAnimal("Mouse"); e.keptXp = 0; const sp = this.world.spawn.land; e.x = e.tx = this.rng.range(sp.x - sp.w / 2, sp.x + sp.w / 2); e.y = e.ty = this.rng.range(sp.y - sp.h / 2, sp.y + sp.h / 2); e.invulnUntilTick = this.tick + TICK_HZ * 3; } }
   leave(id: number) { this.players.delete(id); }
   setTarget(id: number, x: number, y: number) { const e = this.players.get(id); if (e?.alive) { e.tx = x; e.ty = y; } }
   mapBlock() { return encodeMapInfo(this.world); }
@@ -156,7 +160,7 @@ export class Game {
     for (const a of live) for (const b of live) {              // predator eats prey on contact (tail-bites/HP: Task 14+)
       if (this.rules.peaceful || a === b || !a.alive || !b.alive || this.rules.invulnerable || b.god || b.invulnUntilTick > this.tick || a.invulnUntilTick > this.tick) continue;
       if (relation(a.prog.tier, b.prog.tier) === "prey" && Math.hypot(a.x - b.x, a.y - b.y) < (this.radiusFor(a) * 0.8 + this.radiusFor(b) * 0.2) * this.gameplay.predationRange) {
-        this.award(a, killReward(b.prog)); a.kills++; a.bonusCoins = (a.bonusCoins ?? 0) + formCoins(b.form); b.alive = false; b.deathReason = 1; b.keptXp = respawn(b.prog).xp; this.events.push({ type: "killed", killer: a.id, victim: b.id });
+        this.award(a, killReward(b.prog)); a.kills++; this.apexKill(a, b); a.bonusCoins = (a.bonusCoins ?? 0) + formCoins(b.form); b.alive = false; b.deathReason = 1; b.keptXp = respawn(b.prog).xp; this.events.push({ type: "killed", killer: a.id, victim: b.id });
       }
     }
     for (const p of [...this.players.values()]) if (p.bot && !p.alive) this.players.delete(p.id);   // dead bots vanish
@@ -186,6 +190,17 @@ export class Game {
     for (const c of this.world.hills) add({ otype: OTYPE.hill, x: c.x, y: c.y, rad: c.r });
     for (const c of this.world.mud) add({ otype: OTYPE.mud, x: c.x, y: c.y, rad: c.r });
     for (const c of this.world.lakes) add({ otype: OTYPE.lake, x: c.x, y: c.y, rad: c.r });
+  }
+  /** Black Dragon only: record the victim on the APEX wheel; once every slot has a kill the player becomes a King Dragon. */
+  apexKill(hunter: Entity, victim: Entity) {
+    if (canon(hunter.prog.name) !== "black dragon") return;
+    const id = clientAnimalId(victim.prog.name); if (id !== null) this.apexRecord(hunter, id);
+  }
+  /** Count one kill of wheel animal `id` for a Black Dragon (ids outside the wheel are ignored). */
+  apexRecord(hunter: Entity, id: number) {
+    if (canon(hunter.prog.name) !== "black dragon" || !(APEX_WHEEL as readonly number[]).includes(id)) return;
+    (hunter.apex ??= new Map()).set(id, (hunter.apex.get(id) ?? 0) + 1);
+    if (apexCounts(hunter).every(n => n > 0)) { hunter.prog.name = byName.get(canon("King Dragon"))!.name; hunter.apex = undefined; hunter.invulnUntilTick = this.tick + TICK_HZ * 2; }
   }
   /** Pick upgrade choice `index` from the pending menu (client c2s 24). Returns the new animal name or null. */
   pickUpgrade(id: number, index: number): string | null {

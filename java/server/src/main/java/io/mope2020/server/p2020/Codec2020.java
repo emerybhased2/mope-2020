@@ -16,15 +16,17 @@ public final class Codec2020 {
         "isDevMode", "slimed", "wobbling", "hot", "sweatPoisoned", "shivering", "inHidingHole", "grabbedByFlytrap", "aloeveraHealing", "tossedInAir", "isOnSpiderWeb",
         "fliesLikeDragon", "isInMud", "statue", "isOnTree", "isUnderTree", "speared", "dirty", "virusInfection", "wearingMask", "sanitized", "viewing1v1Invite", "ytmode",
         "zombieInfection", "isZombie", "can1v1", "isInArena");
-    public static final Map<Integer, int[]> ANIMAL_EXTRA_NEW = Map.of(69, new int[] { 4 }, 58, new int[] { 1 }, 77, new int[] { 1 }, 89, new int[] { 1 }, 32, new int[] { 1 }, 101, new int[] { 1, 1, 2 });
+    public static final Map<Integer, int[]> ANIMAL_EXTRA_NEW = Map.of(69, new int[] { 4 }, 58, new int[] { 1 }, 77, new int[] { 1 }, 89, new int[] { 1 }, 32, new int[] { 1 }, 46, new int[] { 1 }, 100, new int[] { 1, 1, 2 });
     /** Update-time extras per secondary type (see writeAnimalExtraUpd in the TS codec): 29 and 76 only exist while usingAbility (76 also not flying); 72 is `u8 n` + n records. */
-    private static final Map<Integer, int[]> EXTRA_UPD_FIXED = Map.of(58, new int[] { 1 }, 77, new int[] { 1 }, 89, new int[] { 1 }, 32, new int[] { 1 }, 101, new int[] { 1, 1, 2 }, 106, new int[] { 1, 1, 1 });
+    private static final Map<Integer, int[]> EXTRA_UPD_FIXED = Map.of(58, new int[] { 1 }, 77, new int[] { 1 }, 89, new int[] { 1 }, 32, new int[] { 1 }, 46, new int[] { 1 }, 100, new int[] { 1, 1, 2 }, 106, new int[] { 1, 1, 1 });
     private static void extraUpd(Writer w, int sec, Set<String> f) {
         if (sec == 29) { if (f.contains("usingAbility")) zeros(w, new int[] { 1, 2 }); }
         else if (sec == 72) w.u8(0);
         else if (sec == 76) { if (f.contains("usingAbility") && !f.contains("flying")) zeros(w, new int[] { 2, 1 }); }
-        else zeros(w, EXTRA_UPD_FIXED.get(sec));
+        else extra(w, EXTRA_UPD_FIXED.get(sec), sec);
     }
+    /** Dragons are sent full: 46 Black Dragon `u8 lava`=100; 100 King Dragon `u8 lava`=100, `u8 canUseTailslap`=1, `u16 tailState*100`=0. */
+    private static void extra(Writer w, int[] widths, int sec) { if (sec == 46) w.u8(100); else if (sec == 100) w.u8(100).u8(1).u16(0); else zeros(w, widths); }
     private static void zeros(Writer w, int[] widths) { if (widths != null) for (int n : widths) for (int i = 0; i < n; i++) w.u8(0); }
 
     /** oType a food gets on the 2020 wire (see DESERT_FOOD_OTYPE_2020 in the TS codec). */
@@ -82,7 +84,7 @@ public final class Codec2020 {
         if (o.otype == 10) w.u8(0);
         else if (o.otype == 40) w.u8(o.riverSpec).u16(rect ? o.rectH : 0);
         else if (o.otype == 70) w.u8(o.species);
-        if (o.otype == 2) { AnimalNew a = o.animal; w.string(a.nick).u8(a.species).u8(a.subSpecies).u8(a.premiumSkin).u8(a.skinTheme); if (gameMode == 3) w.u8(0); zeros(w, ANIMAL_EXTRA_NEW.get(o.secondary)); }
+        if (o.otype == 2) { AnimalNew a = o.animal; w.string(a.nick).u8(a.species).u8(a.subSpecies).u8(a.premiumSkin).u8(a.skinTheme); if (gameMode == 3) w.u8(0); extra(w, ANIMAL_EXTRA_NEW.get(o.secondary), o.secondary); }
     }
     public record AnimalUpd(double angle, int biome, Set<String> flags, int wins) { public AnimalUpd(double angle, int biome, Set<String> flags) { this(angle, biome, flags, 0); } }
     /** hp < 0: not sent; angle NaN: not sent. */
@@ -135,5 +137,6 @@ public final class Codec2020 {
     public static Reply1v1 decode1v1Reply(byte[] m) { int a = m.length > 1 ? m[1] : 0; return new Reply1v1(a == 1 ? "accept" : a == 2 ? "ignore" : "reject", m.length > 2 ? m[2] & 255 : 0); }
     public static byte[] encodeSpectateMode(boolean on) { return new byte[] { 56, (byte) (on ? 1 : 0) }; }
     public static byte[] encodeBanner(int size, String text) { return new Writer().u8(58).u8(size).string(text).done(); }
+    public static byte[] encodePlayerInterfaceClose(int type) { return new byte[]{59, (byte) type}; }
     public static byte[] encodePlayerInterface(int type, int seconds, int[] values) { Writer w = new Writer().u8(59).u8(type).u8(seconds); for (int v : values) w.u8(v); return w.done(); }
 }

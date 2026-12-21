@@ -34,7 +34,7 @@ class P2020ParityTest {
         assertEquals("accept", Codec2020.decode1v1Reply(new byte[] { 53, 1, 7 }).action());
     }
     @Test void animalExtras() {
-        int[] secs = { 29, 58, 69, 72, 76, 77, 89, 32, 101, 106, 1 }; String[] keys = { "extrasNone", "extrasUsing", "extrasFlying" };
+        int[] secs = { 29, 58, 69, 72, 76, 77, 89, 32, 46, 100, 106, 1 }; String[] keys = { "extrasNone", "extrasUsing", "extrasFlying" };
         List<Set<String>> sets = List.of(Set.of(), Set.of("usingAbility"), Set.of("usingAbility", "flying"));
         for (int k = 0; k < 3; k++) {
             List<NewObj> news = new ArrayList<>(); List<UpdObj> upds = new ArrayList<>();
@@ -68,7 +68,7 @@ class P2020ParityTest {
             NewObj.of(5, 20, 10.5, 20.25, 12), NewObj.of(6, 10, 100, 200, 80),
             new NewObj(7, 40, 0, 300, 400, 60, 0, 0, NA, 1, 500.0, 90.0, 1, null), new NewObj(8, 70, 0, 1, 2, 30, 0, 3, NA, 1, null, null, 0, null),
             new NewObj(9, 2, 58, 50, 60, 20, 0, 0, NA, 1, null, null, 0, new AnimalNew("D\u00fcck", 0, 0, 0, 0)),
-            new NewObj(10, 2, 101, 70, 80, 25, 0, 0, 90, 1, null, null, 0, new AnimalNew("", 1, 2, 0, 3)));
+            new NewObj(10, 2, 100, 70, 80, 25, 0, 0, 90, 1, null, null, 0, new AnimalNew("", 1, 2, 0, 3)));
         List<UpdObj> upds = List.of(
             new UpdObj(9, 2, 58, 51, 61, 20.5, 80, true, NA, new AnimalUpd(45, 2, Set.of("invincible", "usingAbility", "isDevMode", "statue", "zombieInfection"))),
             new UpdObj(10, 2, 29, 71, 81, 25, -1, false, 30, new AnimalUpd(270, 0, Set.of())));

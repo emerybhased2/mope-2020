@@ -3,14 +3,14 @@
 import { Arena1v1, type ArenaEvent } from "../arena1v1.js";
 import { WebSocketServer, type WebSocket } from "ws";
 import { randomBytes } from "node:crypto";
-import { Game, TICK_HZ, AI_CLIENT_ID, clientAnimalId, CLIENT_COMPATIBLE, radiusOf, type Entity } from "../game.js";
+import { Game, TICK_HZ, AI_CLIENT_ID, clientAnimalId, CLIENT_COMPATIBLE, apexCounts, radiusOf, type Entity } from "../game.js";
 import { FOOD_OTYPE } from "../wire.js";
 import { byName, canon } from "../../../gameplay/src/data.js";
 import { menuBiome } from "../session.js";
-import { OP2020, decodeHello, decodeSpawn, decodeSteer, encodeAlive, encodeAnimal, decodeChat, foodOType2020, encodeBanner, decode1v1Reply, decodeKeyOp, sanitizeChat, encodeChat2020, encodeDeath2020, encodeHello, encodeLeaderboard2020, encodeMap, encodePlayers2020, encodeSpawnResult, encodeUpgradeMenu2020, encodeWorld, type MapInfo, type NewObj2020, type UpdObj2020 } from "./codec.js";
+import { OP2020, encodePlayerInterface, encodePlayerInterfaceClose, decodeHello, decodeSpawn, decodeSteer, encodeAlive, encodeAnimal, decodeChat, foodOType2020, encodeBanner, decode1v1Reply, decodeKeyOp, sanitizeChat, encodeChat2020, encodeDeath2020, encodeHello, encodeLeaderboard2020, encodeMap, encodePlayers2020, encodeSpawnResult, encodeUpgradeMenu2020, encodeWorld, type MapInfo, type NewObj2020, type UpdObj2020 } from "./codec.js";
 
 export interface GameServer2020Options { port: number; host?: string; seed?: number; maxPlayers?: number; netEvery?: number; log?: (m: string) => void }
-interface Conn { ws: WebSocket; id: number; sessionId: string; known: Set<number>; lastAnimal: string; menuOpen: boolean; spectating: boolean; lastPing: number; lastChat: number; keys: Record<number, boolean> }
+interface Conn { ws: WebSocket; id: number; sessionId: string; known: Set<number>; lastAnimal: string; menuOpen: boolean; spectating: boolean; lastPing: number; lastChat: number; keys: Record<number, boolean>; apexOpen: boolean; apexSent: string }
 const STATIC_OTYPE_AS_IS = true;
 
 export class GameServer2020 {
@@ -42,7 +42,7 @@ export class GameServer2020 {
   private onConnect(ws: WebSocket) {
     if (this.conns.size >= (this.o.maxPlayers ?? 50)) { ws.send(Buffer.from([102, 0, 0])); ws.close(); return; }
     ws.binaryType = "nodebuffer"; const e = this.game.join("", true);
-    const c: Conn = { ws, id: e.id, sessionId: randomBytes(8).toString("hex"), known: new Set(), lastAnimal: "", menuOpen: false, spectating: true, lastPing: 0, lastChat: 0, keys: {} };
+    const c: Conn = { ws, id: e.id, sessionId: randomBytes(8).toString("hex"), known: new Set(), lastAnimal: "", menuOpen: false, spectating: true, lastPing: 0, lastChat: 0, keys: {}, apexOpen: false, apexSent: "" };
     this.conns.set(ws, c);
     ws.on("message", (d: Buffer) => { try { this.onMessage(c, new Uint8Array(d)); } catch (err) { this.o.log?.("bad packet: " + (err as Error).message); } });
     ws.on("close", () => { this.arena.forget(c.id); this.game.leave(c.id); this.conns.delete(ws); }); ws.on("error", () => ws.terminate());
@@ -61,7 +61,8 @@ export class GameServer2020 {
       case OP2020.STEER: { const s = decodeSteer(m); g.setTarget(c.id, s.x, s.y); break; }
       case 52: if (!c.spectating) this.banners(this.arena.request(c.id)); break;
       case 53: { const r = decode1v1Reply(m); this.banners(this.arena.reply(c.id, r.reqId, r.action)); break; }
-      case 56: case 59: break;   // 56: leave spectate (client handled it); 59: Black Dragon's APEX KILLS toggle (that animal is not in our roster)                                                                                                                                  // leave spectate mode (client already handled it)
+      case 56: break;
+      case 59: { const e = this.game.players.get(c.id); if (e && e.alive && canon(e.prog.name) === "black dragon") { c.apexOpen = !c.apexOpen; c.apexSent = ""; if (!c.apexOpen) c.ws.send(encodePlayerInterfaceClose(1)); } break; }   // Black Dragon's APEX KILLS toggle (S key)   // 56: leave spectate (client handled it); 59: Black Dragon's APEX KILLS toggle (that animal is not in our roster)                                                                                                                                  // leave spectate mode (client already handled it)
       case OP2020.CHAT: this.chat(c, m); break;
       case 26: case 27: case 28: case 29: case 30: { const k = decodeKeyOp(m); c.keys[k.op] = k.pressed; break; }   // 26/27 are admin-overlay-only (dev camera up/down), 28/29/30 are S/E/D held-key state; no animal in the playable roster consumes them, so only the state is tracked
       case 21: case 20: if (m.length >= 2) g.abilityInput(c.id, m[0] === 21 ? 0 : 1, m[1] === 1); break;
@@ -93,6 +94,11 @@ export class GameServer2020 {
   }
   private build(g: Game, e: Entity, c: Conn): Buffer[] {
     const out: Buffer[] = [], R = g.gameplay.viewRadius, near = (x: number, y: number, pad = 0, id = -1) => (x - e.x) ** 2 + (y - e.y) ** 2 <= ((c.known.has(id) ? R * 1.15 : R) + pad) ** 2;
+    if (c.apexOpen) {   // APEX KILLS wheel: resend on every change; close when the animal changes (King Dragon reward / death)
+      const bd = e.alive && canon(e.prog.name) === "black dragon";
+      if (!bd) { c.apexOpen = false; out.push(encodePlayerInterfaceClose(1)); }
+      else { const counts = apexCounts(e), sig = counts.join(","); if (sig !== c.apexSent) { c.apexSent = sig; out.push(encodePlayerInterface(1, 150, counts)); } }
+    }
     if (e.alive && c.lastAnimal !== e.prog.name) { c.lastAnimal = e.prog.name; out.push(encodeAnimal({ animalType: clientAnimalId(e.prog.name) ?? 1, species: 0, kind: 1, myId: e.id, score: 0 })); }
     if (e.alive && e.prog.pendingChoices && !c.menuOpen) {
       const ch = e.prog.pendingChoices.filter(CLIENT_COMPATIBLE).map(n => ({ animal: clientAnimalId(n)!, biome: menuBiome(n) }));

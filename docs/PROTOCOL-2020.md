@@ -68,7 +68,7 @@ Update: `u16 x*4, u16 y*4, u32 rad*10, u8 specType`, (non-animals, non-14: `u8 s
 ## Findings from the live run (GameServer2020 + real client)
 - Object-type ids are shared with the 2018 client for the basic world (1 land, 3 hill, 7 mud, 10 lake, 12 ocean, 16 arctic, 20–39 food, 33 beach, 40 river, 70 desert), but several types need custom data the 2018 client did not read: **10 lake** `u8 isDeathLake [u16]`, **40 river** `u8 specType, u16 streamHeight` (rect w/h in the base block), **70** `u8 speciesType`. Ids 71–132 are real 2020 types (71 species byte, 74 carcass, 80 crystal fire, 129 …) – this project's invented 2018-era desert foods (71–80) collide with them and are not sent to the 2020 client.
 - Animal ids are the 2018 numbering (1 Mouse … 45 Snail, 50 Cobra …) extended: 77 Flamingo, 80 Woodpecker, 81 Peacock, 83 Desert Chipmunk, 86 Armadillo, 87 Fennec Fox, 90 Hyena, 92 Vulture, 97 Gobi Bear, 99 Bullet Ant, 101 Snowman, 108 Raven, 109 Kakapo.
-- Some animal classes append fields after the shared animal data (written as zeros today): new `{69:u32, 58:u8, 77:u8, 89:u8, 32:u8, 101:u8,u8,u16}`, update `{29:u8,u16; 58:u8; 72:u8,u16,u16; 76:u16,u8; 77/89/32:u8; 101:u8,u8,u16; 106:u8,u8,u8}`.
+- Some animal classes append fields after the shared animal data (written as zeros today): new `{69:u32, 58:u8, 77:u8, 89:u8, 32:u8, 46:u8, 100:u8,u8,u16}`, update `{29:u8,u16; 58:u8; 72:u8,u16,u16; 76:u16,u8; 77/89/32:u8; 101:u8,u8,u16; 106:u8,u8,u8}`.
 - Op 24 (upgrade menu): `u8 type(0|1), u8 seasonId, u8 seconds, u8 n, n×{u8 animal, u8 biomeNum, u8 species, u8 subSpecies, u8 premiumSkin, u8 skinTheme}`; type 5 closes it (client pick: C→S `24, u8 index`).
 - `server/test/p2020-reader.ts` is an independent op 4 reader written from the client's reader functions; `p2020-codec.test.ts` checks every packet the game server emits against it.
 
@@ -92,8 +92,11 @@ Update: `u16 x*4, u16 y*4, u32 rad*10, u8 specType`, (non-animals, non-14: `u8 s
 
   **What 26–30 are (decoded):** 26/27 are sent only while the *admin overlay* header bit is set (`a0_0x2a9772`; dev camera up/down, touch label "DOWN↓"), which our servers never enable, so no real player sends them.
   28/29/30 are the held-key state of S/E/D. The only gameplay hook found in the client is Black Dragon (animal 46): pressing S also sends c2s 59 (`u8 59, u8 0`), which toggles that animal's
-  "APEX KILLS" panel (s2c 59 type 1). No user-visible text mentions S/E/D abilities for any other animal (all ability text says "Press/Hold W"), and Black Dragon is not in our roster. Both servers
-  therefore record the key state (`Conn.keys`) and ignore c2s 59; nothing desyncs. The HUD side (what is usable/recharging) is already in the op 4 header ability bytes.
+  "APEX KILLS" panel (s2c 59 type 1: `u8 seconds` + 13 kill counts read in the order 46, 71, 73, 70, 72, 95, 68, 14, 53, 24, 61, 32, 96; the wheel draws them as a ring, lit when > 0).
+  **Implemented (both servers):** a Black Dragon records kills of those animals (`Game.apexRecord`); S opens/closes the panel and it is resent on every change; once all 13 slots
+  have a kill the player becomes a **King Dragon** (client animal 100, tier 17, never offered by the normal evolve menu). Caveat: the wheel includes Land/Sea/Ice/Dino Monster (71/70/72/73),
+  Phoenix (68) and animals 95/96, which are not in our roster, so on the real servers those slots cannot be filled yet and Black Dragon itself is only reachable through the
+  (non-client-compatible) Giant Scorpion; the mechanic is covered by unit tests (TS `p2020-codec.test.ts`, Java `ApexKillsTest`). The HUD side (what is usable/recharging) is already in the op 4 header ability bytes.
 
 ## 1v1, spectate, banner and custom-interface packets [layouts decoded from the client; server side is wire-only]
 
@@ -107,8 +110,8 @@ Update: `u16 x*4, u16 y*4, u32 rad*10, u8 specType`, (non-animals, non-14: `u8 s
 
 ## Per-animal extras (secondary types) [decoded from each class's readCustomData_*; verified for desync with an independent reader]
 
-Appended after the shared animal data. New-object extras: 69 (ostrich baby) `u32 mommyId`; 58 (duck) `u8 isAttacking`; 77/89/32 `u8` (lava/charge level); 101 `u8,u8,u16`.
-Update extras (after the zombie byte): 58 `u8`; 77/89/32 `u8`; 101 `u8,u8,u16`; 106 `u8 showHand, u8 showSpear, u8 canCreateFire`; **conditional/variable ones**
+Appended after the shared animal data. New-object extras: 69 (ostrich baby) `u32 mommyId`; 58 (duck) `u8 isAttacking`; 77/89/32 `u8` (lava/charge level); 46 Black Dragon `u8 lava`; 100 King Dragon `u8 lava, u8 canUseTailslap, u16 tailState*100`.
+Update extras (after the zombie byte): 58 `u8`; 77/89/32 `u8`; 46 Black Dragon `u8 lava`; 100 King Dragon `u8 lava, u8 canUseTailslap, u16 tailState*100` (we send lava 100, slap ready, tail 0); 106 `u8 showHand, u8 showSpear, u8 canCreateFire`; **conditional/variable ones**
 (a fixed zero-fill here desyncs the stream, which the first implementation did): 29 `if usingAbility: u8 isAnimal, u16 objType`; 72 `u8 n, n x {i16 x*100, i16 y*100, u16 rad*100, u16 angle*100}`;
 76 `if usingAbility && !flying: u16 animalType, u8 species`. Values are still zeros (no engine state behind them), but the shapes are now exact; `writeAnimalExtraUpd` (TS) / `extraUpd` (Java).
 
@@ -123,3 +126,11 @@ The snapshot ships no `img/**` game art, so these foods drew nothing. `tools/mak
 
 Snail 45, Chipmunk 33, Lemming 60, Duck 58, Duckling 59 are the client's own animal ids (read from its animal-info and class-registration tables); so are the ids of every player animal we map.
 AI creatures that look like plain circles in the real client are a missing-art effect: the snapshot ships none of `skins/**` (e.g. `skins/arctic/lemming`, `skins/ocean/snail/*`), so the client falls back to a coloured circle.
+
+## King Dragon / Black Dragon (decoded from the 2020 client)
+- **Black Dragon (46)**: extras `u8 lava` (new object and update). The wings are drawn faded when `lava < 50` (the animal "drinks lava instead of water"); the APEX KILLS wheel is its S-key panel.
+- **King Dragon (100)** (`window.KingDragon`): ability name **"Firestream & Tail slap"**; upgrade text "You got firestream that burns your victim alive! Watch your tail and slap them hard."; name colour black.
+  Extras `u8 lava, u8 canUseTailslap, u16 tailState*100` (new object and update). `lava` scales the nostril-glow alpha (0..100); `canUseTailslap` 0 draws the bone/tail pieces by `tailState`
+  (<3 wind-up, 5..11 swing/fade), 1 draws the ready tail. Species 0..6 = King Dragon, Golden King Dragon, King Ripper, King Stan, King Shah, Queen Scarlet, Queen Celeste; the ability icon is `img/fire/<n>/0.png`
+  with n = {0:1, 1:2, 2:4, 3:5, 4:6, 5:9, 6:8}[species]. We send lava 100, tail slap ready, tailState 0 (the firestream/tail-slap damage mechanics are not simulated).
+- Earlier notes listed these extras under id 101; 101 is actually a tree object (`u16 foodType, u8 canopy`), corrected in both codecs.

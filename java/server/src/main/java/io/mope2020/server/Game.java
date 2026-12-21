@@ -45,8 +45,19 @@ public final class Game {
         StaticObj(int id, int otype, double x, double y, double rad, Wire.Rect rect, int riverSpec) { this.id = id; this.otype = otype; this.x = x; this.y = y; this.rad = rad; this.rect = rect; this.riverSpec = riverSpec; } }
 
     /** 2018 client roster ids. Desert animals have provisional ids >= 1000 and cannot be shown by the 2018 client. */
-    public static Integer clientAnimalId(String name) { RosterAnimal a = GameData.BY_NAME.get(GameData.canon(name)); return a != null && a.id() < 100 ? a.id() : null; }
-    public static boolean clientCompatible(String name) { return clientAnimalId(name) != null; }
+    public static Integer clientAnimalId(String name) { RosterAnimal a = GameData.BY_NAME.get(GameData.canon(name)); return a != null && (a.id() < 100 || GameData.canon(name).equals("king dragon")) ? a.id() : null; }
+    public static final int KING_DRAGON_ID = 100;
+    public static boolean clientCompatible(String name) { return clientAnimalId(name) != null && !GameData.canon(name).equals("king dragon"); }
+    /** The APEX KILLS wheel's 13 slots in the order the client reads them (s2c 59 type 1). */
+    public static final int[] APEX_WHEEL = {46, 71, 73, 70, 72, 95, 68, 14, 53, 24, 61, 32, 96};
+    public static int[] apexCounts(Entity e) { int[] r = new int[APEX_WHEEL.length]; for (int i = 0; i < r.length; i++) r[i] = e.apex == null ? 0 : Math.min(255, e.apex.getOrDefault(APEX_WHEEL[i], 0)); return r; }
+    private void apexKill(Entity hunter, Entity victim) { Integer id = clientAnimalId(victim.prog.name); if (id != null) apexRecord(hunter, id); }
+    /** Count one kill of wheel animal id for a Black Dragon; a full wheel turns it into a King Dragon. */
+    public void apexRecord(Entity hunter, int id) {
+        if (!GameData.canon(hunter.prog.name).equals("black dragon") || java.util.Arrays.stream(APEX_WHEEL).noneMatch(x -> x == id)) return;
+        if (hunter.apex == null) hunter.apex = new java.util.HashMap<>(); hunter.apex.merge(id, 1, Integer::sum);
+        if (java.util.Arrays.stream(apexCounts(hunter)).allMatch(n -> n > 0)) { hunter.prog.name = GameData.BY_NAME.get("king dragon").name(); hunter.apex = null; hunter.invulnUntilTick = tick + TICK_HZ * 2; }
+    }
     public static final Map<String, Integer> AI_CLIENT_ID = Map.of("snail", 45, "lemming", 60, "chipmunk_ai", 33, "duck", 58, "duckling", 59);
 
     public final World world; public final GameMode mode;
@@ -113,7 +124,7 @@ public final class Game {
     public void play(int id, String name) {
         Entity e = players.get(id); if (e == null) return;
         if (e.spectating || !e.alive) {
-            e.spectating = false; e.alive = true; e.hp = 100; e.kills = 0; e.bonusCoins = 0; String n = cleanName(name); if (!n.isEmpty()) e.name = n;
+            e.spectating = false; e.alive = true; e.apex = null; e.hp = 100; e.kills = 0; e.bonusCoins = 0; String n = cleanName(name); if (!n.isEmpty()) e.name = n;
             e.prog = e.keptXp > 0 ? Rules.respawnWithXp(e.keptXp, "Mouse", Game::clientCompatible) : Rules.spawnAnimal("Mouse"); e.keptXp = 0;
             Rect sp = world.spawn().get(Biome.LAND); e.x = e.tx = rng.range(sp.x() - sp.w() / 2, sp.x() + sp.w() / 2); e.y = e.ty = rng.range(sp.y() - sp.h() / 2, sp.y() + sp.h() / 2);
             e.invulnUntilTick = tick + TICK_HZ * 3;
@@ -199,7 +210,7 @@ public final class Game {
         for (Entity a : live) for (Entity b : live) {          // predator eats prey on contact
             if (rules.peaceful || a == b || !a.alive || !b.alive || rules.invulnerable || b.god || b.invulnUntilTick > tick || a.invulnUntilTick > tick) continue;
             if (Rules.relation(a.prog.tier, b.prog.tier) == Rules.Relation.PREY && Math.hypot(a.x - b.x, a.y - b.y) < (radiusFor(a) * 0.8 + radiusFor(b) * 0.2) * gameplay.predationRange) {
-                award(a, Rules.killReward(b.prog), false); a.kills++; a.bonusCoins += Seasonal.formCoins(b.form);
+                award(a, Rules.killReward(b.prog), false); a.kills++; apexKill(a, b); a.bonusCoins += Seasonal.formCoins(b.form);
                 b.alive = false; b.deathReason = 1; b.keptXp = Rules.respawn(b.prog).xp; events.add(new Killed(a.id, b.id));
             }
         }

@@ -1,5 +1,5 @@
 {
- "_about": "2020 build roster (user decision): the 2018-client roster + the desert biome line + Giant Scorpion (desert, tier 16). Excluded on purpose: all other post-2018 wiki animals (Pigeon, Chicken, Peacock, Phoenix, Snowy Owl, Dino/Lava/Sea/Ice Monster, King Dragon\u2026), Snowman. Desert ids >=1000 are PROVISIONAL (real 2020 ids unknown). Tier/biome per Fandom wiki (modern game; era unverified). Snail/Duck/Lemming are AI creatures (Task 11), not player tiers: tier=null, aiCreature=true.",
+ "_about": "2020 build roster (user decision): the 2018-client roster + the desert biome line + Giant Scorpion (desert, tier 16). Excluded on purpose: all other post-2018 wiki animals (Pigeon, Chicken, Peacock, Phoenix, Snowy Owl, Dino/Lava/Sea/Ice Monster, King Dragon…), Snowman. Desert ids >=1000 are PROVISIONAL (real 2020 ids unknown). Tier/biome per Fandom wiki (modern game; era unverified). Snail/Duck/Lemming are AI creatures (Task 11), not player tiers: tier=null, aiCreature=true.",
  "animals": [
   {
    "id": 1,
@@ -704,6 +704,15 @@
    "origin": "desert-line (user decision)",
    "source": "fandom-wiki-tiers",
    "confidence": "medium"
+  },
+  {
+   "id": 100,
+   "name": "King Dragon",
+   "tier": 17,
+   "biome": "land",
+   "source": "2020 client (animal 100, 'King Dragon'); Giant Scorpion evolvesInto lists it. Reached here only by completing the Black Dragon APEX KILLS wheel (user-specified)",
+   "confidence": "medium",
+   "origin": "2020-client"
   }
  ]
 }

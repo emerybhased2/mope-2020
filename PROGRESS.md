@@ -51,4 +51,5 @@
 - `java/Dockerfile` (Java 2020 game server, context = repo root) and compose services `game2020` (Node) / `game2020-java`; entrypoint `SERVICE=game2020`. Not deployed.
 - Fixed a pre-existing invalid YAML block (dashboard `environment`) in `docker-compose.yml`; `docker compose config` now validates.
 - `tools/make_icon_art.py`: original placeholder icons (ability/fire/raindrop/etc.) into `client/original-art/img/`; missing client refs 216 -> 197 (remaining: skins/*, root-level files, audio).
-- Black Dragon APEX KILLS panel: not applicable (animal not in roster), documented in PROTOCOL-2020.md.
+- Black Dragon APEX KILLS wheel implemented (TS + Java): S toggles the panel, kills fill slots, a full wheel evolves to King Dragon (id 100). Slots for animals missing from our roster can't be filled yet (see PROTOCOL-2020.md).
+- `tools/make_fallback_art_and_audio.py`: original placeholder sprites (115) + synthesized tones/music; missing client refs now 77 (all bare runtime-assembled fragments).

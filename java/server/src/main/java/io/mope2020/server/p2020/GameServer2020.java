@@ -1,5 +1,6 @@
 package io.mope2020.server.p2020;
 
+import io.mope2020.gameplay.GameData;
 import io.mope2020.server.*;
 import io.mope2020.server.p2020.Codec2020.*;
 import io.mope2020.world.Biome;
@@ -19,7 +20,7 @@ import org.eclipse.jetty.websocket.server.WebSocketUpgradeHandler;
 public final class GameServer2020 {
     public static final class Options { public int port; public String host = "0.0.0.0"; public long seed = 1; public int maxPlayers = 50; public int netEvery = 2; public Consumer<String> log = m -> {}; }
     private static final class Conn2020 {
-        final org.eclipse.jetty.websocket.api.Session ws; final int id; final String sessionId; Set<Long> known = new HashSet<>(); String lastAnimal = ""; boolean menuOpen, spectating = true; long lastChat; final Map<Integer, Boolean> keys = new HashMap<>();
+        final org.eclipse.jetty.websocket.api.Session ws; final int id; final String sessionId; Set<Long> known = new HashSet<>(); String lastAnimal = ""; boolean menuOpen, spectating = true; long lastChat; boolean apexOpen; String apexSent = ""; final Map<Integer, Boolean> keys = new HashMap<>();
         Conn2020(org.eclipse.jetty.websocket.api.Session ws, int id, String sessionId) { this.ws = ws; this.id = id; this.sessionId = sessionId; }
     }
     public Arena1v1 arena; private final Options o; public final Object lock = new Object(); public volatile Game game;
@@ -81,7 +82,8 @@ public final class GameServer2020 {
             case Codec2020.STEER -> { Steer s = Codec2020.decodeSteer(m); g.setTarget(c.id, s.x(), s.y()); }
             case 52 -> { if (!c.spectating) banners(arena.request(c.id)); }
             case 53 -> { var r = Codec2020.decode1v1Reply(m); banners(arena.reply(c.id, r.reqId(), r.action())); }
-            case 56, 59 -> {}
+            case 56 -> {}
+            case 59 -> { Entity e = game.players.get(c.id); if (e != null && e.alive && GameData.canon(e.prog.name).equals("black dragon")) { c.apexOpen = !c.apexOpen; c.apexSent = ""; if (!c.apexOpen) send(c.ws, Codec2020.encodePlayerInterfaceClose(1)); } }   // Black Dragon's APEX KILLS toggle (S key)
             case Codec2020.CHAT -> chat(c, m);
             case 26, 27, 28, 29, 30 -> c.keys.put(m[0] & 255, m.length < 2 || m[1] == 1);   // 26/27 admin-only, 28/29/30 held S/E/D: state tracked only
             case 21, 20 -> { if (m.length >= 2) g.abilityInput(c.id, (m[0] & 255) == 21 ? 0 : 1, m[1] == 1); }
@@ -120,6 +122,11 @@ public final class GameServer2020 {
     private List<byte[]> build(Game g, Entity e, Conn2020 c) {
         List<byte[]> out = new ArrayList<>(); final double R = g.gameplay.viewRadius;
         java.util.function.BiPredicate<double[], Long> near = (p, id) -> { double rr = (c.known.contains(id) ? R * 1.15 : R) + p[2]; return Math.pow(p[0] - e.x, 2) + Math.pow(p[1] - e.y, 2) <= rr * rr; };
+        if (c.apexOpen) {
+            boolean bd = e.alive && GameData.canon(e.prog.name).equals("black dragon");
+            if (!bd) { c.apexOpen = false; out.add(Codec2020.encodePlayerInterfaceClose(1)); }
+            else { int[] counts = Game.apexCounts(e); String sig = java.util.Arrays.toString(counts); if (!sig.equals(c.apexSent)) { c.apexSent = sig; out.add(Codec2020.encodePlayerInterface(1, 150, counts)); } }
+        }
         if (e.alive && !c.lastAnimal.equals(e.prog.name)) { c.lastAnimal = e.prog.name; Integer t = Game.clientAnimalId(e.prog.name); out.add(Codec2020.encodeAnimal(t != null ? t : 1, 0, 1, e.id, 0)); }
         if (e.alive && e.prog.pendingChoices != null && !c.menuOpen) {
             List<Choice> ch = new ArrayList<>(); for (String n : e.prog.pendingChoices) if (Game.clientCompatible(n)) ch.add(new Choice(Game.clientAnimalId(n), Session.menuBiome(n)));

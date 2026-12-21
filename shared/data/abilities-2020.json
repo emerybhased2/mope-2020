@@ -1875,6 +1875,30 @@
     "fandom-wiki-tiers"
    ],
    "values": null
+  },
+  {
+   "animalId": 100,
+   "animal": "King Dragon",
+   "tier": 17,
+   "aiCreature": false,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "projectile",
+    "fly",
+    "tailslap",
+    "burn"
+   ],
+   "wikiDescription": "Decoded from the 2020 client (KingDragon class, animal 100): ability name 'Firestream & Tail slap'; upgrade text 'You got firestream that burns your victim alive! Watch your tail and slap them hard.' Wire state: u8 lava, u8 canUseTailslap, u16 tailState*100 (client draws the tail-slap windup for tailState <3 and the swing for 5..11). Earned by completing the Black Dragon APEX KILLS wheel.",
+   "hint2018": "Firestream & Tail slap",
+   "triggerInferred": false,
+   "sources": [
+    "2020-client-decode",
+    "user-spec: Black Dragon APEX KILLS wheel"
+   ],
+   "values": null
   }
  ]
 }

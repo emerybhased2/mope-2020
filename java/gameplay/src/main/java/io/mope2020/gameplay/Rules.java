@@ -34,7 +34,7 @@ public final class Rules {
     public static List<RosterAnimal> choicesFor(String animal) {
         Prog p = GameData.PROG_OF.get(GameData.canon(animal)); List<RosterAnimal> out = new ArrayList<>();
         if (p == null || p.evolvesInto() == null) return out;
-        for (String n : p.evolvesInto()) { RosterAnimal a = GameData.BY_NAME.get(GameData.canon(n)); if (a != null) out.add(a); }   // only animals in the 2020 roster
+        for (String n : p.evolvesInto()) { RosterAnimal a = GameData.BY_NAME.get(GameData.canon(n)); if (a != null && !a.name().equalsIgnoreCase("King Dragon")) out.add(a); }   // only animals in the 2020 roster; King Dragon is earned via the APEX KILLS wheel
         return out;
     }
     public static Player spawnAnimal(String name) {

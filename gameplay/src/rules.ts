@@ -22,7 +22,7 @@ export interface Player { name: string; tier: number; xp: number; pendingChoices
 export const xpToEvolve = (animal: string): number | null => progOf.get(canon(animal))?.xpToEvolve ?? null;
 export function choicesFor(animal: string): RosterAnimal[] {
   const into = progOf.get(canon(animal))?.evolvesInto ?? [];
-  return into.map(n => byName.get(canon(n))).filter((x): x is RosterAnimal => !!x);   // only animals in the 2020 roster
+  return into.map(n => byName.get(canon(n))).filter((x): x is RosterAnimal => !!x && canon(x.name) !== "king dragon");   // only animals in the 2020 roster; King Dragon is earned by the Black Dragon APEX KILLS wheel, never offered
 }
 export const spawnAnimal = (name: string): Player => ({ name, tier: byName.get(canon(name))!.tier!, xp: Math.max(RULES.minRespawnXp, progOf.get(canon(name))?.xpToEnter ?? 0), pendingChoices: null });
 

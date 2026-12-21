@@ -47,7 +47,7 @@ test("1v1 / banner / interface packets have the layouts the client reads", () =>
 });
 
 test("every animal secondary type with custom data round-trips through the independent reader (flag-conditional extras included)", () => {
-  const secs = [29, 58, 69, 72, 76, 77, 89, 32, 101, 106, 1]; const mk = (flags: Record<string, boolean | undefined>) => {
+  const secs = [29, 58, 69, 72, 76, 77, 89, 32, 46, 100, 106, 1]; const mk = (flags: Record<string, boolean | undefined>) => {
     const news = secs.map((s, i) => ({ id: 100 + i, otype: 2, secondary: s, x: 10, y: 10, rad: 20, animal: { nick: "a", species: 0, subSpecies: 0, premiumSkin: 0, skinTheme: 0 } }));
     const upds = secs.map((s, i) => ({ id: 100 + i, otype: 2, secondary: s, x: 11, y: 10, rad: 20, animal: { angle: 0, biome: 0, flags } }));
     return encodeWorld({ camX: 0, camY: 0, zoom: 1, xp: 0, water: 0 }, news as never, upds as never, []); };
@@ -78,4 +78,21 @@ test("1v1 duel: request -> invite in the header -> accept -> fight -> winner ban
   assert.equal(gs.arena.matchOf(ea.id), undefined, "match over"); const won = [a, b].filter(x => x.banners.some(t => /won the 1v1/.test(t))); assert.equal(won.length, 1, "exactly one winner banner");
   assert.equal(gs.arena.winsOf(ea.id) + gs.arena.winsOf(eb.id), 1); assert.equal(ea.hp, 100); assert.equal(eb.hp, 100);
   assert.deepEqual([...a.errs, ...b.errs], []); a.ws.close(); b.ws.close(); await gs.stop();
+});
+
+test("Black Dragon APEX KILLS wheel: S opens it (s2c 59 type 1, 13 counts), kills fill slots, completing it evolves to King Dragon (id 100)", async () => {
+  const { APEX_WHEEL, KING_DRAGON_ID, clientAnimalId } = await import("../src/game.js");
+  const gs = new GameServer2020({ port: 0, host: "127.0.0.1", netEvery: 1 }); await gs.start(); const w16 = (n: number) => [n >> 8, n & 255];
+  const ws = new WebSocket(`ws://127.0.0.1:${gs.port}`); const panels: number[][] = []; const types: number[] = []; let closed = 0;
+  ws.on("message", (d: Buffer) => { const b = new Uint8Array(d); if (b[0] === 59) { if (b.length === 2) closed++; else panels.push([...b.subarray(2)]); } if (b[0] === 5 || b[0] === 6) types.push(b[0]); });
+  await new Promise(r => ws.on("open", r)); ws.send(Buffer.from([1, 0, 0, 0, 1, 5, 66, 186, 55, 0, 0])); ws.send(Buffer.from([2, 0, ...w16(5), ...Buffer.from("drago"), ...w16(1280), ...w16(720), 0]));
+  await new Promise(r => setTimeout(r, 400)); const e = [...gs.game.players.values()].find(p => p.name === "drago")!;
+  ws.send(Buffer.from([59, 0])); await new Promise(r => setTimeout(r, 200)); assert.equal(panels.length, 0, "a non-Black-Dragon gets no panel");
+  e.prog.name = "Black Dragon"; e.prog.tier = 17; ws.send(Buffer.from([59, 0])); await new Promise(r => setTimeout(r, 300));
+  assert.equal(panels.length, 1); assert.deepEqual(panels[0].slice(0, 1).length, 1); assert.equal(panels[0].length, 1 + 13, "seconds + 13 counts"); assert.deepEqual(panels[0].slice(1), new Array(13).fill(0));
+  gs.game.apexRecord(e, 14); gs.game.apexRecord(e, 14); gs.game.apexRecord(e, 999); await new Promise(r => setTimeout(r, 300));
+  assert.equal(panels.at(-1)![1 + APEX_WHEEL.indexOf(14)], 2, "two Dragon kills"); assert.equal(e.prog.name, "Black Dragon");
+  for (const id of APEX_WHEEL) gs.game.apexRecord(e, id); await new Promise(r => setTimeout(r, 300));
+  assert.equal(e.prog.name, "King Dragon"); assert.equal(clientAnimalId("King Dragon"), KING_DRAGON_ID); assert.ok(closed >= 1, "panel closed after evolving");
+  ws.close(); await gs.stop();
 });
