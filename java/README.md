@@ -12,7 +12,7 @@ Run everything: `cd java && mvn test`
 | `common` | (repo-root + shared JSON data loader) | **Done** |
 | `gameplay` | `gameplay/` | **Ported** (tier windows, XP, evolve/upgrade, bites, respawn) — `RulesTest` vs TS golden |
 | `modern-protocol` | `modern-protocol/` (codec + protocol; its demo `game.ts` comes with the server) | **Ported** — 1250 random packets across every schema encode to the same bytes as TS (`CodecParityTest`) |
-| `server` (game loop, WebSocket, sandbox, control API) | `server/` | planned |
+| `server` (game loop, WebSocket, sandbox, control API) | `server/` | **Ported** — wire, engine and session replication byte/state-identical to TS (golden tests); Jetty WebSocket server; sandbox + settings + authenticated control API; the real browser client passes E2E against `java -jar server/target/server-0.1.0.jar` (`JAVA_SERVER=1 node tests/client-vs-server.mjs`) |
 | `master-server`, `region-manager` | same names | planned |
 | `account-server` (live shop) | `account-server/` | planned |
 | `admin-dashboard` | `admin-dashboard/` | planned |

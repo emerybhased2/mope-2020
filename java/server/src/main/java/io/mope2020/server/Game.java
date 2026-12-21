@@ -51,11 +51,11 @@ public final class Game {
 
     public final World world; public final GameMode mode;
     public RuleSwitches rules = new RuleSwitches(); public Environment env = new Environment(); public Gameplay gameplay = new Gameplay();
-    public final Map<Integer, AbilityCfg> abilityCfg = new HashMap<>(); public final Abilities abilities = new Abilities(); public final List<AbilityEvent> abilityEvents = new ArrayList<>();
+    public Map<Integer, AbilityCfg> abilityCfg = new HashMap<>(); public final Abilities abilities = new Abilities(); public final List<AbilityEvent> abilityEvents = new ArrayList<>();
     public long tick = 0; public List<GameEvent> events = new ArrayList<>();
     public final Map<Integer, Entity> players = new LinkedHashMap<>(); public final Map<Integer, FoodItem> food = new LinkedHashMap<>(); public List<Ai.Creature> ai;
     public final List<StaticObj> statics = new ArrayList<>();
-    public final Map<String, AnimalMods> animalMods = new HashMap<>();
+    public Map<String, AnimalMods> animalMods = new HashMap<>();
     private int nextId = 1; private final Rng rng; private final Rng formRng = new Rng(0x2020d3c);
     private record Respawn(long atTick, String type, String biome) {}
     private List<Respawn> foodRespawn = new ArrayList<>(); private final Map<Integer, List<Integer>> grid = new HashMap<>();

@@ -16,7 +16,11 @@ public final class Main {
         if (env.get("MAX_PLAYERS") != null) o.maxPlayers = Integer.parseInt(env.get("MAX_PLAYERS"));
         if (env.get("NET_EVERY") != null) o.netEvery = Integer.parseInt(env.get("NET_EVERY"));
         GameServer s = new GameServer(o); s.start();
-        if (mode == Game.GameMode.SANDBOX) System.out.println("sandbox control API is not part of the Java port yet; running the world without it");
+        if (mode == Game.GameMode.SANDBOX) {
+            int cp = Integer.parseInt(env(env, "CONTROL_PORT", String.valueOf(port + 100))); String secret = env(env, "SANDBOX_SECRET", "");
+            Control c = new Control(s, secret, env(env, "SANDBOX_DATA", "./sandbox-data")); c.listen(cp, env(env, "CONTROL_BIND", "127.0.0.1")); System.out.println("sandbox control API on :" + cp);
+            if (secret.isEmpty()) System.out.println("SANDBOX_SECRET unset: control API rejects everything");
+        }
         long metrics = Long.parseLong(env(env, "METRICS_INTERVAL", "0"));
         if (metrics > 0) {
             ScheduledExecutorService ses = Executors.newSingleThreadScheduledExecutor(r -> { Thread t = new Thread(r); t.setDaemon(true); return t; });
