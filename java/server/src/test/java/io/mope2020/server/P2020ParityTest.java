@@ -26,6 +26,13 @@ class P2020ParityTest {
         same("players", Codec2020.encodePlayers(42)); same("death", Codec2020.encodeDeath(2, 555, "Wolf"));
         same("menu", Codec2020.encodeUpgradeMenu(0, 1, 15, List.of(new Choice(2, 0), new Choice(9, 1)))); same("menuClose", Codec2020.encodeUpgradeMenu(5, 0, 0, List.of()));
     }
+    @Test void oneVsOneAndBanner() {
+        same("spectate", Codec2020.encodeSpectateMode(true)); same("banner", Codec2020.encodeBanner(50, "H\u00e9"));
+        same("iface", Codec2020.encodePlayerInterface(2, 20, new int[] { 1, 0, 1, 2 }));
+        Header h = new Header(1, 2, 1, 5, 6, 7, "s", null, null);
+        same("worldInvite", Codec2020.encodeWorld(h, List.of(), List.of(), List.of(), 0, true, List.of(new Invite1v1(3, "Bob", 5, 2, 1, 4, 12.5))));
+        assertEquals("accept", Codec2020.decode1v1Reply(new byte[] { 53, 1, 7 }).action());
+    }
     @Test void chat() {
         same("chat", Codec2020.encodeChat(17763, "h\u00e9llo"));
         assertEquals(g.get("sanitized").asText(), Codec2020.sanitizeChat("  hi <b>there</b>\u0007 " + "x".repeat(100)));

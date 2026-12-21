@@ -1,5 +1,6 @@
 import { test } from "node:test"; import assert from "node:assert/strict";
 import { GameServer2020 } from "../src/p2020/game-server.js";
+import { encodeWorld, encodeBanner, encodeSpectateMode, encodePlayerInterface, decode1v1Reply } from "../src/p2020/codec.js";
 import { ANIMAL_EXTRA_NEW, ANIMAL_EXTRA_UPD } from "../src/p2020/codec.js";
 import { parseWorld } from "./p2020-reader.js";
 import WebSocket from "ws";
@@ -33,4 +34,14 @@ test("2020 chat (c2s 19 -> s2c 19) reaches nearby players, is sanitised and rate
   const aliceId = [...gs.game.players.values()].find(p => p.name === "alice")!.id;
   assert.deepEqual(a.chats, [{ id: aliceId, text: "hi bthere/b" }]); assert.deepEqual(b.chats.map(c => c.text), ["hi bthere/b"]);
   a.ws.close(); b.ws.close(); await gs.stop();
+});
+
+test("1v1 / banner / interface packets have the layouts the client reads", () => {
+  assert.deepEqual([...encodeSpectateMode(true)], [56, 1]);
+  assert.deepEqual([...encodeBanner(50, "HI")], [58, 50, 0, 3, 72, 73, 0]);
+  assert.deepEqual([...encodePlayerInterface(2, 20, [1, 0, 1, 2])], [59, 2, 20, 1, 0, 1, 2]);
+  assert.deepEqual(decode1v1Reply(Uint8Array.from([53, 1, 7])), { action: "accept", reqId: 7 });
+  const base = encodeWorld({ camX: 0, camY: 0, zoom: 1, xp: 0, water: 0 }, [], [], []).length;
+  const withInv = encodeWorld({ camX: 0, camY: 0, zoom: 1, xp: 0, water: 0, can1v1: true, invites: [{ id: 3, from: "Bob", aniType: 5, wins: 2, rank: 1, kills: 4, seconds: 12.5 }] }, [], [], []);
+  assert.equal(withInv.length - base, 13, "invite record size");
 });

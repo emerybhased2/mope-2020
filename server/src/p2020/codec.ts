@@ -43,6 +43,15 @@ export function sanitizeChat(t: string): string { return t.replace(/[\u0000-\u00
 /** s2c 19: u8 op, u32 objectId (the speaker's animal), str text. The client shows it as a bubble above that object. */
 export const encodeChat2020 = (id: number, text: string) => new Writer().u8(OP2020.CHAT).u32(id).string(text).done();
 /** Extra ability/key inputs. Client key map (a0_0x415889): space=21 (hold), W=20 (hold), 26/27 = one-shot taps, S=28, E=29, D=30 (held, 1=down 0=up). */
+/** c2s 52 `u8 0`: ask for a 1v1. c2s 53 `u8 action (1 accept, 0 reject, 2 ignore), u8 requestId`. c2s 56 (no body): leave spectate mode. */
+export function decode1v1Reply(msg: Uint8Array): { action: "accept" | "reject" | "ignore"; reqId: number } { return { action: msg[1] === 1 ? "accept" : msg[1] === 2 ? "ignore" : "reject", reqId: msg[2] ?? 0 }; }
+/** s2c 56: `u8 on` toggles the client's spectate mode (shows a BACK button that sends c2s 56). */
+export const encodeSpectateMode = (on: boolean) => Buffer.from([56, on ? 1 : 0]);
+/** s2c 58: banner text for 3.5 s: `u8 fontSize, str text`. */
+export const encodeBanner = (size: number, text: string) => new Writer().u8(58).u8(size).string(text).done();
+/** s2c 59 custom player interface; a second packet while one is open closes it. type 1 "APEX KILLS": `u8 type, u8 seconds, 13x u8 animalId`; others (2 main ability, 3 passive): `u8 type, u8 seconds, u8 selected, 3x u8`. */
+export function encodePlayerInterface(type: number, seconds: number, values: number[]): Buffer { const w = new Writer().u8(59).u8(type).u8(seconds); for (const v of values) w.u8(v); return w.done(); }
+export const encodePlayerInterfaceClose = (type: number) => Buffer.from([59, type]);
 export const ABILITY_KEY_OPS = { RUN: 21, ABILITY2: 20, TAP_A: 26, TAP_B: 27, S: 28, E: 29, D: 30 } as const;
 export function decodeKeyOp(msg: Uint8Array): { op: number; pressed: boolean } { return { op: msg[0], pressed: msg.length >= 2 ? msg[1] === 1 : true }; }
 
@@ -111,7 +120,8 @@ export function writeUpdObj2020(w: Writer, o: UpdObj2020) {
   }
 }
 
-export interface WorldHeader { camX: number; camY: number; zoom: number; xp: number; water: number; timer?: number; status?: string; abilities?: { a1?: { possible: boolean; usable: boolean; recharging: boolean; active: boolean; type: number }; dive?: { possible: boolean; usable: boolean; recharging: boolean; active: boolean } } }
+export interface Invite1v1 { id: number; from: string; aniType: number; wins: number; rank: number; kills: number; seconds: number }
+export interface WorldHeader { invites?: Invite1v1[]; can1v1?: boolean; camX: number; camY: number; zoom: number; xp: number; water: number; timer?: number; status?: string; abilities?: { a1?: { possible: boolean; usable: boolean; recharging: boolean; active: boolean; type: number }; dive?: { possible: boolean; usable: boolean; recharging: boolean; active: boolean } } }
 /** s2c 4. Header (client a0_0xbd6458) + new/updated/removed objects; the game-mode "interface tail" is empty in normal mode (0). */
 export function encodeWorld(h: WorldHeader, news: NewObj2020[], upds: UpdObj2020[], removed: { id: number; killer?: number }[], gameMode = 0): Buffer {
   const w = new Writer().u8(OP2020.WORLD).u16(h.camX * 4).u16(h.camY * 4).u16(h.zoom * 1000);
@@ -121,8 +131,10 @@ export function encodeWorld(h: WorldHeader, news: NewObj2020[], upds: UpdObj2020
   let fl = 0; if (a1?.possible) fl |= 2 | (a1.usable ? 16 : 0) | (a1.recharging ? 32 : 0) | (a1.active ? 64 : 0); if (a2?.possible) fl |= 4; w.u8(fl);
   if (a1?.possible) w.u8(a1.type);
   if (a2?.possible) w.u8((a2.usable ? 1 : 0) | (a2.recharging ? 2 : 0) | (a2.active ? 4 : 0));
-  new BitGroup().bool(false).bool(false).bool(false).bool(false).bool(false).bool(false).bool(false).write(w);   // 1v1 flags x4, hasHealthStat, spectatingDead, isInfected
-  w.u8(0).u8(0);                                              // a0_0x5b04d4, number of 1v1 invites
+  const inv = h.invites ?? [];
+  new BitGroup().bool(false).bool(false).bool(h.can1v1 ?? false).bool(false).bool(false).bool(false).bool(false).write(w);   // 1v1: viewingInvite, ?, can1v1, disable1v1Button; hasHealthStat, spectatingDead, isInfected
+  w.u8(0).u8(inv.length);                                     // a0_0x5b04d4, number of 1v1 invites
+  for (const i of inv) w.u8(i.id).string(i.from).u8(i.aniType).u8(i.wins).u8(i.rank).u8(i.kills).u16(Math.round(i.seconds * 100));
   w.u8(h.water).u8(0).u32(h.xp).u8(0).u8(0);                  // waterBar, ?, xp, ?, tree list flag
   w.u32(h.timer ?? 0).string(h.status ?? "");
   w.u16(news.length); for (const n of news) writeNewObj2020(w, n, gameMode);

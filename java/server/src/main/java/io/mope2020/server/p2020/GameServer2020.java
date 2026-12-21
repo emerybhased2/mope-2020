@@ -75,6 +75,9 @@ public final class GameServer2020 {
                 send(c.ws, Codec2020.encodeMap(false, mapInfo(), 0, e.x, e.y, 1)); send(c.ws, Codec2020.encodeAlive()); send(c.ws, Codec2020.encodeSpawnResult(true, ""));
             }
             case Codec2020.STEER -> { Steer s = Codec2020.decodeSteer(m); g.setTarget(c.id, s.x(), s.y()); }
+            case 52 -> { if (!c.spectating) send(c.ws, Codec2020.encodeBanner(30, "1v1 arenas are not available on this server")); }
+            case 53 -> Codec2020.decode1v1Reply(m);
+            case 56 -> {}
             case Codec2020.CHAT -> chat(c, m);
             case 26, 27, 28, 29, 30 -> c.keys.put(m[0] & 255, m.length < 2 || m[1] == 1);   // semantics not decoded: state is tracked only
             case 21, 20 -> { if (m.length >= 2) g.abilityInput(c.id, (m[0] & 255) == 21 ? 0 : 1, m[1] == 1); }

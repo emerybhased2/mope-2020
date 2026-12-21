@@ -86,14 +86,17 @@ public final class Codec2020 {
     public record Ability(boolean possible, boolean usable, boolean recharging, boolean active, int type) {}
     public record Header(double camX, double camY, double zoom, long xp, int water, long timer, String status, Ability a1, Ability dive) {}
     public record Removed(long id, long killer) {}
-    public static byte[] encodeWorld(Header h, List<NewObj> news, List<UpdObj> upds, List<Removed> removed, int gameMode) {
+    public record Invite1v1(int id, String from, int aniType, int wins, int rank, int kills, double seconds) {}
+    public static byte[] encodeWorld(Header h, List<NewObj> news, List<UpdObj> upds, List<Removed> removed, int gameMode) { return encodeWorld(h, news, upds, removed, gameMode, false, List.of()); }
+    public static byte[] encodeWorld(Header h, List<NewObj> news, List<UpdObj> upds, List<Removed> removed, int gameMode, boolean can1v1, List<Invite1v1> invites) {
         Writer w = new Writer().u8(WORLD).u16(h.camX * 4).u16(h.camY * 4).u16(h.zoom * 1000);
         new BitGroup().bool(false).bool(false).write(w); w.u8(0);
         int fl = 0; if (h.a1 != null && h.a1.possible) fl |= 2 | (h.a1.usable ? 16 : 0) | (h.a1.recharging ? 32 : 0) | (h.a1.active ? 64 : 0); if (h.dive != null && h.dive.possible) fl |= 4; w.u8(fl);
         if (h.a1 != null && h.a1.possible) w.u8(h.a1.type);
         if (h.dive != null && h.dive.possible) w.u8((h.dive.usable ? 1 : 0) | (h.dive.recharging ? 2 : 0) | (h.dive.active ? 4 : 0));
-        new BitGroup().bool(false).bool(false).bool(false).bool(false).bool(false).bool(false).bool(false).write(w);
-        w.u8(0).u8(0).u8(h.water).u8(0).u32(h.xp).u8(0).u8(0).u32(h.timer).string(h.status);
+        new BitGroup().bool(false).bool(false).bool(can1v1).bool(false).bool(false).bool(false).bool(false).write(w);
+        w.u8(0).u8(invites.size()); for (Invite1v1 i : invites) w.u8(i.id).string(i.from).u8(i.aniType).u8(i.wins).u8(i.rank).u8(i.kills).u16(Math.round(i.seconds * 100));
+        w.u8(h.water).u8(0).u32(h.xp).u8(0).u8(0).u32(h.timer).string(h.status);
         w.u16(news.size()); for (NewObj n : news) writeNewObj(w, n, gameMode);
         w.u16(upds.size()); for (UpdObj u : upds) writeUpdObj(w, u);
         w.u16(removed.size()); for (Removed r : removed) { w.u32(r.id); if (r.killer > 0) w.u8(1).u32(r.killer); else w.u8(0); }
@@ -108,4 +111,10 @@ public final class Codec2020 {
         Writer w = new Writer().u8(UPGRADE_MENU).u8(type); if (type > 1) return w.done();
         w.u8(seasonId).u8(seconds).u8(choices.size()); for (Choice c : choices) w.u8(c.animal).u8(c.biome).u8(0).u8(0).u8(0).u8(0); return w.done();
     }
+    // ---- 1v1 / banner / interface (see docs/PROTOCOL-2020.md) ----
+    public record Reply1v1(String action, int reqId) {}
+    public static Reply1v1 decode1v1Reply(byte[] m) { int a = m.length > 1 ? m[1] : 0; return new Reply1v1(a == 1 ? "accept" : a == 2 ? "ignore" : "reject", m.length > 2 ? m[2] & 255 : 0); }
+    public static byte[] encodeSpectateMode(boolean on) { return new byte[] { 56, (byte) (on ? 1 : 0) }; }
+    public static byte[] encodeBanner(int size, String text) { return new Writer().u8(58).u8(size).string(text).done(); }
+    public static byte[] encodePlayerInterface(int type, int seconds, int[] values) { Writer w = new Writer().u8(59).u8(type).u8(seconds); for (int v : values) w.u8(v); return w.done(); }
 }

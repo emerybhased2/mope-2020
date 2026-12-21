@@ -60,7 +60,7 @@ New object: `u8 oType [, u8 secondary if oType ∈ {2,14,117,128}]`, `u32 id, u3
 Update: `u16 x*4, u16 y*4, u32 rad*10, u8 specType`, (non-animals, non-14: `u8 specType2, u8 flying`), BitGroup `{hasHp, hurt}`, `[u8 hp%]`, `[u8 angle/2]` (only if the object was announced with an angle), then per-type data: clouds (110, 105) `u8 opacity%`; 5/9/13 `u16 innerRad*4`; **animals**: `u8 specType, u8 specType2, u8 angle/2 (+90°), u32 clientId`, BitGroup `{3-bit biome, 52 flags in the order of ANIMAL_FLAGS_2020}` (`isHideDevPrint` bit follows only if isDevMode), `[u8 dev]`, `u8 wins1v1, u8 playerNum`, conditional `u8`s for statue/constricted/webStuck/dirty/virus, `u32 hidingHoleId, u16 hidingHoleRad*4`, `[u8 zombie infection]` **[verified]**.
 
 ## Client→server opcodes
-`1` hello, `2` spawn, `5` steer `i16 x, i16 y` (every 20 ms when the pointer moved) **[verified]**, `17` resize, `19` chat `str` **[verified]**, `24` upgrade pick `u8`, `52`/`53` 1v1 invite/reply, `56`, `62` `str` (every 5 s), `71` login state, `20/21/26–30` ability keys (below), `255` ping.
+`1` hello, `2` spawn, `5` steer `i16 x, i16 y` (every 20 ms when the pointer moved) **[verified]**, `17` resize, `19` chat `str` **[verified]**, `24` upgrade pick `u8`, `52`/`53`/`56` 1v1 (below), `62` `str` (every 5 s), `71` login state, `20/21/26–30` ability keys (below), `255` ping.
 
 ## Object type ids
 `1` land, `2` animal, `3` …, numeric constants `1…125` are listed at the top of the readable client (`a0_0x… = n`); the names were stripped by the obfuscator, so a name is only assigned here when its behaviour or sprite makes it certain.
@@ -92,3 +92,10 @@ Update: `u16 x*4, u16 y*4, u32 rad*10, u8 specType`, (non-animals, non-14: `u8 s
 
   Ops 26–30 belong to species-specific abilities of the 2020 roster (dive/climb/etc.). Their effects are not recovered, so both servers record the key state
   (`Conn.keys`) and otherwise ignore them; nothing desyncs. The HUD side (what is usable/recharging) is already in the op 4 header ability bytes.
+
+## 1v1, spectate, banner and custom-interface packets [layouts decoded from the client; server side is wire-only]
+
+* **Invites arrive in the op 4 header**, not in their own packet: BitGroup bit 2 = `can1v1` (shows the 1v1 button), then `u8 ?`, `u8 n` × `{u8 id, str requestee, u8 aniType, u8 wins, u8 rank, u8 kills, u16 seconds*100}`. The client draws a "1v1 REQUEST" panel with Accept/Reject/Ignore.
+* **c2s 52** `u8 0` = ask for a 1v1 (ignored if `disable1v1Button`). **c2s 53** `u8 action (1 accept, 0 reject, 2 ignore), u8 requestId`. **c2s 56** (no body) = BACK button of spectate mode.
+* **s2c 56** `u8 on` toggles spectate mode (banner "SPECTATE MODE" + BACK button). **s2c 58** `u8 fontSize, str text` = banner for 3.5 s. **s2c 59** `u8 type` opens a custom player interface; a second 59 while one is open closes it. Type 1 "APEX KILLS": `u8 seconds, 13 × u8 animalId`; types 2/3 "CHOOSE MAIN/PASSIVE ABILITY": `u8 seconds, u8 selected, 3 × u8`.
+* Our engine has no 1v1 arena: both servers encode these packets (golden-parity tested) and answer c2s 52 with a banner "1v1 arenas are not available"; invites are never issued.
