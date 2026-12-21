@@ -1,0 +1,23 @@
+# mopeio-2020 — Java port of the backend services
+
+A multi-module Maven build (Java 21) that is being ported **module by module** from the Node/TypeScript services.
+The browser client stays JavaScript (`client/`); the Java services keep the same wire protocol, so the existing client works unchanged.
+
+Run everything: `cd java && mvn test`
+
+| Module | TypeScript source | Status |
+|---|---|---|
+| `world-generation` | `world-generation/` | **Ported.** Bit-exact with the TS generator (mulberry32 RNG, both layouts, map block bytes) — `GoldenParityTest` |
+| `food` | `food/` | **Ported** (food spawn, XP, AI creatures) — `FoodParityTest` |
+| `modern-protocol`, `gameplay` | same names | planned |
+| `server` (game loop, WebSocket, sandbox, control API) | `server/` | planned |
+| `master-server`, `region-manager` | same names | planned |
+| `account-server` (live shop) | `account-server/` | planned |
+| `admin-dashboard` | `admin-dashboard/` | planned |
+
+## How parity is kept
+Each ported module has a golden file (`src/test/resources/golden-*.json`) written by the TypeScript build.
+The Java tests must reproduce it (coordinates to 1e-6, map-info bytes exactly). Regenerate after changing TS behaviour:
+see the commit that added them (a short `node -e` script importing `world-generation/dist` and `food/dist`).
+
+The game data files (`food/*.json`, `shared/data/*.json`) are read from the repo root (found via `PROGRESS.md`, or `-Drepo.root=`), so there is one copy of the data.
