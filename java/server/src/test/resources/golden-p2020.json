@@ -9,5 +9,8 @@
  "players": "0a002a",
  "death": "0e020000022b0005576f6c6600",
  "menu": "1800010f02020000000000090100000000",
- "menuClose": "1805"
+ "menuClose": "1805",
+ "chat": "1300004563000768c3a96c6c6f00",
+ "sanitized": "hi bthere/b xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+ "chatDec": "abc"
 }

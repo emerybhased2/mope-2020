@@ -18,7 +18,7 @@ import org.eclipse.jetty.websocket.server.WebSocketUpgradeHandler;
 public final class GameServer2020 {
     public static final class Options { public int port; public String host = "0.0.0.0"; public long seed = 1; public int maxPlayers = 50; public Consumer<String> log = m -> {}; }
     private static final class Conn2020 {
-        final org.eclipse.jetty.websocket.api.Session ws; final int id; final String sessionId; Set<Long> known = new HashSet<>(); String lastAnimal = ""; boolean menuOpen, spectating = true;
+        final org.eclipse.jetty.websocket.api.Session ws; final int id; final String sessionId; Set<Long> known = new HashSet<>(); String lastAnimal = ""; boolean menuOpen, spectating = true; long lastChat; final Map<Integer, Boolean> keys = new HashMap<>();
         Conn2020(org.eclipse.jetty.websocket.api.Session ws, int id, String sessionId) { this.ws = ws; this.id = id; this.sessionId = sessionId; }
     }
     private final Options o; public final Object lock = new Object(); public volatile Game game;
@@ -75,10 +75,20 @@ public final class GameServer2020 {
                 send(c.ws, Codec2020.encodeMap(false, mapInfo(), 0, e.x, e.y, 1)); send(c.ws, Codec2020.encodeAlive()); send(c.ws, Codec2020.encodeSpawnResult(true, ""));
             }
             case Codec2020.STEER -> { Steer s = Codec2020.decodeSteer(m); g.setTarget(c.id, s.x(), s.y()); }
+            case Codec2020.CHAT -> chat(c, m);
+            case 26, 27, 28, 29, 30 -> c.keys.put(m[0] & 255, m.length < 2 || m[1] == 1);   // semantics not decoded: state is tracked only
             case 21, 20 -> { if (m.length >= 2) g.abilityInput(c.id, (m[0] & 255) == 21 ? 0 : 1, m[1] == 1); }
             case Codec2020.UPGRADE_MENU -> { String n = g.pickUpgrade(c.id, m.length > 1 ? m[1] & 255 : -1); if (n != null) c.menuOpen = true; }
             default -> {}
         }
+    }
+
+    /** c2s 19 chat: alive players only, 1/s, delivered to connections whose animal is within view of the speaker (and the speaker). */
+    private void chat(Conn2020 c, byte[] m) {
+        Game g = game; Entity e = g.players.get(c.id); long now = System.currentTimeMillis(); if (e == null || !e.alive || now - c.lastChat < 1000) return;
+        String text = Codec2020.sanitizeChat(Codec2020.decodeChat(m)); if (text.isEmpty()) return; c.lastChat = now;
+        byte[] pkt = Codec2020.encodeChat(c.id, text); double R2 = g.gameplay.viewRadius * g.gameplay.viewRadius;
+        for (Conn2020 o : conns.values()) { Entity p = g.players.get(o.id); if (p != null && o.ws.isOpen() && !o.spectating && (o.id == c.id || Math.pow(p.x - e.x, 2) + Math.pow(p.y - e.y, 2) <= R2)) send(o.ws, pkt); }
     }
 
     private void tick() {

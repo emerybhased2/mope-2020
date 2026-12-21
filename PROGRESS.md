@@ -41,4 +41,5 @@
 ## 2020 wire protocol (post-plan work)
 - Real 2020 `client.js` decoded (`reference/2020-client-decoded/`, `docs/PROTOCOL-2020.md`); `server/src/p2020` (TS) and `java/server/.../p2020` (Java) speak it on top of the shared game engine.
 - `tests/client-2020-firstlight.mjs`, `tests/client-2020-live.mjs` (+`JAVA_SERVER=1`) run the untouched client; `server/test/p2020-codec.test.ts` checks packets with an independent reader; Java `P2020ParityTest` checks bytes against the TS codec.
-- Open: per-animal extras beyond zeros, abilities/1v1/chat packets, desert foods' real 2020 object ids, minimap decorations, upgrade-menu round trip against the client, patches in `client/patches.json` are still used only by the 2018-based build.
+- Chat (c2s/s2c 19) and the ability key packets (20/21/26–30) decoded and implemented in both servers; `tests/client-2020-chat.mjs` drives the real client; s2c 63 is an anti-bot `eval` challenge and is never sent
+- Open: per-animal extras beyond zeros, 1v1 packets, effects of ability keys 26–30, desert foods' real 2020 object ids, minimap decorations, upgrade-menu round trip against the client, patches in `client/patches.json` are still used only by the 2018-based build.

@@ -28,6 +28,13 @@ public final class Codec2020 {
     public record Steer(int x, int y) {}
     public static Steer decodeSteer(byte[] m) { Reader r = new Reader(m); r.u8(); return new Steer(r.i16(), r.i16()); }
 
+    /** c2s 19: u8 op, str text (u16 n + n bytes, no NUL). */
+    public static String decodeChat(byte[] m) { Reader r = new Reader(m); r.u8(); return r.string(400); }
+    /** Chat text policy shared with the 2018 server and the TS 2020 server. */
+    public static String sanitizeChat(String t) { String s = t.replaceAll("[\\u0000-\\u001f\\u007f<>]", "").strip(); return s.length() > 80 ? s.substring(0, 80) : s; }
+    /** s2c 19: u8 op, u32 objectId, str text. */
+    public static byte[] encodeChat(long id, String text) { return new Writer().u8(19).u32(id).string(text).done(); }
+
     // ---- server -> client ----
     public static byte[] encodeHello(String sessionId, int gameMode, int state, int players, int seasonId) { return new Writer().u8(HELLO).string(sessionId).u8(gameMode).u8(state).u16(players).u16(CLIENT_VERSION).u8(seasonId).done(); }
     public static byte[] encodeSpawnResult(boolean ok, String msg) { return new Writer().u8(SPAWN).u8(ok ? 1 : 0).string(msg).u8(0).done(); }

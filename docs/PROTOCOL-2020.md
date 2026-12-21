@@ -37,7 +37,8 @@ Console output is neutered by the client's anti-tamper, so verify behaviour from
 | 14 | death `u8 cause, u32 score, str killer` (+ recap, see 64) |
 | 18 | animal change `u8 animalType, u8 species, u8 kind(0 downgrade,1 new,2 silent), u32 myObjectId, u32 ?, 4×{u8 n, n×u8 1-based ids}` (the four lists: unlocked/available evolutions and similar) |
 | 24 | upgrade menu `u8 t; t∈{0,1}: …` (helper `a0_0x11ab98`, not yet decoded in detail) |
-| 62 / 63 / 67 | toast / player toast / info strings: `u16,str` / `u32,str` / `str` |
+| 19 | chat bubble: `u32 objectId, str text` **[verified]** (shown above that object for 4 s, max 5 lines) |
+| 62 / 63 / 67 | 62/67 toast `str`; **63 is NOT chat**: `u32 n, str js` is an anti-bot challenge the client `eval()`s and answers with c2s 62 `str(result "|" n)`. A server must never send it. |
 | 64 / 65 | empty |
 | 69 | `str` JSON player list (dev) |
 | 102 | `u8,u8` server full |
@@ -59,7 +60,7 @@ New object: `u8 oType [, u8 secondary if oType ∈ {2,14,117,128}]`, `u32 id, u3
 Update: `u16 x*4, u16 y*4, u32 rad*10, u8 specType`, (non-animals, non-14: `u8 specType2, u8 flying`), BitGroup `{hasHp, hurt}`, `[u8 hp%]`, `[u8 angle/2]` (only if the object was announced with an angle), then per-type data: clouds (110, 105) `u8 opacity%`; 5/9/13 `u16 innerRad*4`; **animals**: `u8 specType, u8 specType2, u8 angle/2 (+90°), u32 clientId`, BitGroup `{3-bit biome, 52 flags in the order of ANIMAL_FLAGS_2020}` (`isHideDevPrint` bit follows only if isDevMode), `[u8 dev]`, `u8 wins1v1, u8 playerNum`, conditional `u8`s for statue/constricted/webStuck/dirty/virus, `u32 hidingHoleId, u16 hidingHoleRad*4`, `[u8 zombie infection]` **[verified]**.
 
 ## Client→server opcodes
-`1` hello, `2` spawn, `5` steer `i16 x, i16 y` (every 20 ms when the pointer moved) **[verified]**, `17` resize, `19` chat `str`, `24` upgrade pick `u8`, `52`/`53` 1v1 invite/reply, `56`, `62` `str` (every 5 s), `71` login state, `20/21/26–30` abilities (undecoded), `255` ping.
+`1` hello, `2` spawn, `5` steer `i16 x, i16 y` (every 20 ms when the pointer moved) **[verified]**, `17` resize, `19` chat `str` **[verified]**, `24` upgrade pick `u8`, `52`/`53` 1v1 invite/reply, `56`, `62` `str` (every 5 s), `71` login state, `20/21/26–30` ability keys (below), `255` ping.
 
 ## Object type ids
 `1` land, `2` animal, `3` …, numeric constants `1…125` are listed at the top of the readable client (`a0_0x… = n`); the names were stripped by the obfuscator, so a name is only assigned here when its behaviour or sprite makes it certain.
@@ -70,3 +71,24 @@ Update: `u16 x*4, u16 y*4, u32 rad*10, u8 specType`, (non-animals, non-14: `u8 s
 - Some animal classes append fields after the shared animal data (written as zeros today): new `{69:u32, 58:u8, 77:u8, 89:u8, 32:u8, 101:u8,u8,u16}`, update `{29:u8,u16; 58:u8; 72:u8,u16,u16; 76:u16,u8; 77/89/32:u8; 101:u8,u8,u16; 106:u8,u8,u8}`.
 - Op 24 (upgrade menu): `u8 type(0|1), u8 seasonId, u8 seconds, u8 n, n×{u8 animal, u8 biomeNum, u8 species, u8 subSpecies, u8 premiumSkin, u8 skinTheme}`; type 5 closes it (client pick: C→S `24, u8 index`).
 - `server/test/p2020-reader.ts` is an independent op 4 reader written from the client's reader functions; `p2020-codec.test.ts` checks every packet the game server emits against it.
+
+## Chat and ability keys [verified with the real client, tests/client-2020-chat.mjs]
+
+* **c2s 19** `str text` (`u16 n`, n bytes, no NUL). Sent when the player presses Enter in `#chatinput`; the client drops lines its own filter rejects and
+  `maxLength` is 100 on touch devices. Server policy (same as the 2018 server): alive players only, 1 line/second, control characters and `<>` stripped,
+  trimmed, 80 characters, delivered to the speaker and every non-spectating connection within `gameplay.viewRadius`.
+* **s2c 19** `u32 objectId, str text` → `object.gotChat(text)`; ignored if the id is not currently known to the client (so the speaker must be in the op 4 object set).
+* **Ability / key packets**, all `u8 op [u8 down]` and sent on key transitions only (client function `a0_0x415889(key, down)`):
+
+| op | key | body | server handling |
+|---|---|---|---|
+| 21 | Space (also the touch "HOLD TO RUN") | `u8 down` | `abilityInput(slot 0)` (run / first ability) |
+| 20 | W (touch ability button) | `u8 down` | `abilityInput(slot 1)` |
+| 26 | touch "UP" (only while alive/spectating) | none | state only |
+| 27 | touch "DOWN↓" | none | state only |
+| 28 | S | `u8 down` | state only |
+| 29 | E | `u8 down` | state only |
+| 30 | D | `u8 down` | state only |
+
+  Ops 26–30 belong to species-specific abilities of the 2020 roster (dive/climb/etc.). Their effects are not recovered, so both servers record the key state
+  (`Conn.keys`) and otherwise ignore them; nothing desyncs. The HUD side (what is usable/recharging) is already in the op 4 header ability bytes.

@@ -36,6 +36,16 @@ export function decodeSpawn(msg: Uint8Array): SpawnReq {
 /** c2s 5: u8 op, i16 x, i16 y (steer target relative to the screen centre, client pixels). */
 export function decodeSteer(msg: Uint8Array) { const r = new Reader32(msg); r.u8(); return { x: r.i16(), y: r.i16() }; }
 
+/** c2s 19: u8 op, str text (u16 n + n bytes, no NUL). */
+export function decodeChat(msg: Uint8Array): string { const r = new Reader32(msg); r.u8(); return r.string(400); }
+/** Chat text policy shared with the 2018 server: control characters and angle brackets stripped, trimmed, 80 characters max. */
+export function sanitizeChat(t: string): string { return t.replace(/[\u0000-\u001f\u007f<>]/g, "").trim().slice(0, 80); }
+/** s2c 19: u8 op, u32 objectId (the speaker's animal), str text. The client shows it as a bubble above that object. */
+export const encodeChat2020 = (id: number, text: string) => new Writer().u8(OP2020.CHAT).u32(id).string(text).done();
+/** Extra ability/key inputs. Client key map (a0_0x415889): space=21 (hold), W=20 (hold), 26/27 = one-shot taps, S=28, E=29, D=30 (held, 1=down 0=up). */
+export const ABILITY_KEY_OPS = { RUN: 21, ABILITY2: 20, TAP_A: 26, TAP_B: 27, S: 28, E: 29, D: 30 } as const;
+export function decodeKeyOp(msg: Uint8Array): { op: number; pressed: boolean } { return { op: msg[0], pressed: msg.length >= 2 ? msg[1] === 1 : true }; }
+
 export class Reader32 extends Reader {
   u32() { return this.u16() * 65536 + this.u16(); }
   str() { return this.string(200); }

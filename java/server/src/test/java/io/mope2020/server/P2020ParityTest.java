@@ -26,6 +26,11 @@ class P2020ParityTest {
         same("players", Codec2020.encodePlayers(42)); same("death", Codec2020.encodeDeath(2, 555, "Wolf"));
         same("menu", Codec2020.encodeUpgradeMenu(0, 1, 15, List.of(new Choice(2, 0), new Choice(9, 1)))); same("menuClose", Codec2020.encodeUpgradeMenu(5, 0, 0, List.of()));
     }
+    @Test void chat() {
+        same("chat", Codec2020.encodeChat(17763, "h\u00e9llo"));
+        assertEquals(g.get("sanitized").asText(), Codec2020.sanitizeChat("  hi <b>there</b>\u0007 " + "x".repeat(100)));
+        assertEquals(g.get("chatDec").asText(), Codec2020.decodeChat(new byte[] { 19, 0, 3, 97, 98, 99 }));
+    }
     @Test void world() {
         double NA = Double.NaN;
         List<NewObj> news = List.of(
