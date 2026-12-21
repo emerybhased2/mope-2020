@@ -1,0 +1,42 @@
+package io.mope2020.server;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import io.mope2020.server.p2020.Codec2020;
+import io.mope2020.server.p2020.Codec2020.*;
+import java.io.InputStream;
+import java.util.*;
+import org.junit.jupiter.api.Test;
+
+/** The 2020-protocol encoders must emit the exact bytes of the TypeScript codec (golden-p2020.json, generated from server/src/p2020/codec.ts). */
+class P2020ParityTest {
+    static final JsonNode g;
+    static { try (InputStream in = P2020ParityTest.class.getResourceAsStream("/golden-p2020.json")) { g = new ObjectMapper().readTree(in); } catch (Exception e) { throw new RuntimeException(e); } }
+    static String hex(byte[] b) { return HexFormat.of().formatHex(b); }
+    static void same(String key, byte[] actual) { assertEquals(g.get(key).asText(), hex(actual), key); }
+
+    @Test void simplePackets() {
+        same("hello", Codec2020.encodeHello("abc123", 0, 0, 7, 1));
+        same("spawnOk", Codec2020.encodeSpawnResult(true, "")); same("spawnErr", Codec2020.encodeSpawnResult(false, "Server full"));
+        same("map", Codec2020.encodeMap(false, new MapInfo(6000, 4000, new int[] { 800, 3600 }, new int[] { 1800, 700 }, new int[] { 1500, 600 }, new int[] { 3000, 2500 }), 0, 123.5, 456.25, 1.5));
+        same("animal", Codec2020.encodeAnimal(18, 0, 1, 77, 1234));
+        same("leaderboard", Codec2020.encodeLeaderboard(3, List.of(new Row(1, "A", 99), new Row(2, "B\u00e9", 5))));
+        same("players", Codec2020.encodePlayers(42)); same("death", Codec2020.encodeDeath(2, 555, "Wolf"));
+        same("menu", Codec2020.encodeUpgradeMenu(0, 1, 15, List.of(new Choice(2, 0), new Choice(9, 1)))); same("menuClose", Codec2020.encodeUpgradeMenu(5, 0, 0, List.of()));
+    }
+    @Test void world() {
+        double NA = Double.NaN;
+        List<NewObj> news = List.of(
+            NewObj.of(5, 20, 10.5, 20.25, 12), NewObj.of(6, 10, 100, 200, 80),
+            new NewObj(7, 40, 0, 300, 400, 60, 0, 0, NA, 1, 500.0, 90.0, 1, null), new NewObj(8, 70, 0, 1, 2, 30, 0, 3, NA, 1, null, null, 0, null),
+            new NewObj(9, 2, 58, 50, 60, 20, 0, 0, NA, 1, null, null, 0, new AnimalNew("D\u00fcck", 0, 0, 0, 0)),
+            new NewObj(10, 2, 101, 70, 80, 25, 0, 0, 90, 1, null, null, 0, new AnimalNew("", 1, 2, 0, 3)));
+        List<UpdObj> upds = List.of(
+            new UpdObj(9, 2, 58, 51, 61, 20.5, 80, true, NA, new AnimalUpd(45, 2, Set.of("invincible", "usingAbility", "isDevMode", "statue", "zombieInfection"))),
+            new UpdObj(10, 2, 29, 71, 81, 25, -1, false, 30, new AnimalUpd(270, 0, Set.of())));
+        Header h = new Header(99.25, 88.5, 1, 4321, 77, 5, "GO", new Ability(true, true, false, true, 4), new Ability(true, false, true, false, 0));
+        same("world", Codec2020.encodeWorld(h, news, upds, List.of(new Removed(3, 0), new Removed(4, 9)), 0));
+    }
+}

@@ -37,3 +37,8 @@
 | 28 | Deployment work (hardening/config) | **Done** — env checks refuse weak secrets/wildcard CORS/insecure cookie, config.js generated from env, web server traversal/NUL fix, entrypoint verified by `tests/deploy-smoke.mjs` |
 | 29 | Docker + Sevalla deployment | **Written, not built/deployed** — Dockerfile, compose, `.env.example`, per-service Sevalla guide; no Docker daemon here, nothing deployed (Sevalla API reachable) |
 | 30 | Final release | **Done (docs)** — README, release notes (docs/TASK-25-30-RELEASE.md); gaps listed honestly |
+
+## 2020 wire protocol (post-plan work)
+- Real 2020 `client.js` decoded (`reference/2020-client-decoded/`, `docs/PROTOCOL-2020.md`); `server/src/p2020` (TS) and `java/server/.../p2020` (Java) speak it on top of the shared game engine.
+- `tests/client-2020-firstlight.mjs`, `tests/client-2020-live.mjs` (+`JAVA_SERVER=1`) run the untouched client; `server/test/p2020-codec.test.ts` checks packets with an independent reader; Java `P2020ParityTest` checks bytes against the TS codec.
+- Open: per-animal extras beyond zeros, abilities/1v1/chat packets, desert foods' real 2020 object ids, minimap decorations, upgrade-menu round trip against the client, patches in `client/patches.json` are still used only by the 2018-based build.

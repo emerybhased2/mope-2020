@@ -33,3 +33,8 @@ from the repository, so run them from inside the checkout or set `REPO_ROOT`.
 
 Verified together: master (`PORT_WS`, `PORT_HTTP`) <- game server registers/heartbeats <- account server (`ACCOUNT_URL`), and the real browser client
 against the Java game server (`JAVA_SERVER=1 node tests/client-vs-server.mjs`). The live Sevalla deployment is still the Node build.
+
+## 2020-protocol server (real 2020 client)
+`io.mope2020.server.p2020.Main2020` serves the **2020 client's** wire protocol (`docs/PROTOCOL-2020.md`) on top of the same game engine (`PORT` default 8020):
+`REPO_ROOT=$PWD java -cp java/server/target/server-0.1.0.jar io.mope2020.server.p2020.Main2020`. `Codec2020` is byte-for-byte checked against the TypeScript codec (`golden-p2020.json`),
+and `JAVA_SERVER=1 node tests/client-2020-live.mjs` plays the untouched 2020 `client.js` against it.

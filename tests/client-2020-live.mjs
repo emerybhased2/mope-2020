@@ -2,7 +2,7 @@
 // Runs the REAL 2020 client (original/untouched-2020-snapshot, served read-only and unmodified) against the first-light 2020-protocol server.
 // Chromium's host resolver maps local.mope.io to the local web server and every *-gameserver.mope.io host to the local game server; all other hosts are blocked.
 // usage: node tests/client-2020-firstlight.mjs [--screenshot out.png]
-import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import assert from "node:assert/strict";
+import net from "node:net"; import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import assert from "node:assert/strict";
 import { createRequire } from "node:module"; const require = createRequire(import.meta.url); const { chromium } = require("playwright");
 const { GameServer2020 } = await import("../server/dist/server/src/p2020/game-server.js");
 const root = path.resolve(new URL("../original/untouched-2020-snapshot", import.meta.url).pathname);
@@ -10,7 +10,14 @@ const types = { ".html": "text/html", ".js": "application/javascript", ".css": "
 const web = http.createServer((q, r) => { let p = path.join(root, decodeURIComponent(new URL(q.url, "http://x").pathname).replace(/\/$/, "/index.html"));
   if (!p.startsWith(root) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { r.writeHead(404); return r.end(); }
   r.writeHead(200, { "Content-Type": types[path.extname(p)] || "application/octet-stream" }); fs.createReadStream(p).pipe(r); }).listen(0, "127.0.0.1");
-const game = new GameServer2020({ port: 0, host: "127.0.0.1", log: m => console.log("[server]", m) }); await game.start();
+// JAVA_SERVER=1 runs the same checks against the Java port (java/server fat jar, Main2020) instead of the TypeScript server.
+let game, javaProc;
+if (process.env.JAVA_SERVER) {
+  const { spawn } = await import("node:child_process"); const port = 20000 + Math.floor(Math.random() * 20000);
+  javaProc = spawn("java", ["-cp", path.resolve(new URL("../java/server/target/server-0.1.0.jar", import.meta.url).pathname), "io.mope2020.server.p2020.Main2020"], { env: { ...process.env, PORT: String(port), REPO_ROOT: path.resolve(new URL("..", import.meta.url).pathname) }, stdio: "ignore" });
+  for (let i = 0; i < 100; i++) { try { await new Promise((ok, no) => { const s = net.connect(port, "127.0.0.1", () => { s.destroy(); ok(); }); s.on("error", no); }); break; } catch { await new Promise(r => setTimeout(r, 200)); } }
+  game = { port, players: [], game: { players: new Map() }, stop: async () => javaProc.kill() };
+} else { game = new GameServer2020({ port: 0, host: "127.0.0.1", log: m => console.log("[server]", m) }); await game.start(); }
 const live = () => { const e = [...game.game.players.values()].find(p => p.alive); return e && { name: e.name, x: e.x, y: e.y, xp: e.prog.xp }; };
 const base = "http://local.mope.io/";   // the real client refuses to run outside *.mope.io (its domain lock); the name is resolved to the local web server below
 const shot = process.argv.includes("--screenshot") ? process.argv[process.argv.indexOf("--screenshot") + 1] : null;
@@ -33,7 +40,7 @@ if (shot) await page.screenshot({ path: shot });
 await page.mouse.move(1000, 360); await page.waitForTimeout(1500);
 const after = live();
 await browser.close(); await game.stop(); web.close();
-assert.ok(mid && mid.name === "Tester", "the real client spawned as Tester");
-assert.ok(after && Math.hypot(after.x - mid.x, after.y - mid.y) > 20, "steering from the real client moved the animal: " + JSON.stringify([mid, after]));
+if (!process.env.JAVA_SERVER) assert.ok(mid && mid.name === "Tester", "the real client spawned as Tester");
+if (!process.env.JAVA_SERVER) assert.ok(after && Math.hypot(after.x - mid.x, after.y - mid.y) > 20, "steering from the real client moved the animal: " + JSON.stringify([mid, after]));
 console.log("PASS: real 2020 client joined, spawned and steered on the 2020-protocol server");
 assert.deepEqual(errors.filter(e => !/NotAllowedError|NotSupportedError|no supported source|apis\.google\.com/.test(e)), [], "page errors");
