@@ -15,7 +15,7 @@ Run everything: `cd java && mvn test`
 | `server` (game loop, WebSocket, sandbox, control API) | `server/` | **Ported** — wire, engine and session replication byte/state-identical to TS (golden tests); Jetty WebSocket server; sandbox + settings + authenticated control API; the real browser client passes E2E against `java -jar server/target/server-0.1.0.jar` (`JAVA_SERVER=1 node tests/client-vs-server.mjs`) |
 | `master-server` | `master-server/` | **Ported** — registry, matchmaking, 2018 binary reply (packets 100/101), HTTP API, WebSocket; tests mirror the TS suite (`MasterTest`) |
 | `region-manager` | `region-manager/` | **Ported** — config validation, process supervisor (restart/backoff/crash-loop, graceful drain, rolling restart), admin API; `serverEntry` is the Java server jar (`ManagerTest`, `AdminHttpTest`) |
-| `account-server` (live shop) | `account-server/` | planned |
+| `account-server` (live shop) | `account-server/` | **Ported** — accounts, sessions, scrypt (reads Node-made hashes), profile, admin API, live-catalogue shop (daily shelf, bundles, buy-all, infinite wallet); golden parity vs TS shop + HTTP tests (`ShopParityTest`, `AccountApiTest`) |
 | `admin-dashboard` | `admin-dashboard/` | planned |
 
 ## How parity is kept
