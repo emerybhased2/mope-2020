@@ -24,7 +24,7 @@ def main():
     (OUT / "client.js").write_text(js, encoding="utf-8"); (OUT / "index.html").write_text(html, encoding="utf-8", errors="surrogateescape")
     for f in ("config.default.js", "mope-compat.js", "account-ui.js", "store-ui.js"): shutil.copy(C / "src" / f, OUT / ("config.js" if f.startswith("config") else f))
     # static assets exactly as archived on 2020-12-03 (except files the HTML patches removed)
-    skip = {"index.html", "dfp.js", "robots.txt", "MANIFEST.json"}
+    skip = {"index.html", "client.js", "dfp.js", "robots.txt", "MANIFEST.json"}   # client.js: we serve the patched 2018 baseline built above, never the snapshot copy
     for p in SNAP.rglob("*"):
         rel = p.relative_to(SNAP)
         if p.is_file() and rel.name not in skip and rel.parts[0] != "cdn-cgi":
@@ -36,6 +36,7 @@ def main():
             for p in (pathlib.Path(art) / sub).rglob("*") if (pathlib.Path(art) / sub).exists() else []:
                 d = OUT / p.relative_to(art)
                 if p.is_file() and not d.exists(): d.parent.mkdir(parents=True, exist_ok=True); shutil.copy(p, d); copied += 1
+    if hashlib.sha256((OUT / "client.js").read_bytes()).hexdigest() != hashlib.sha256(js.encode()).hexdigest(): sys.exit("client.js in the output is not the patched build")
     (OUT / "BUILD.json").write_text(json.dumps({"patches": l1 + l2, "extraArtFiles": copied,
         "clientJsSha256": hashlib.sha256(js.encode()).hexdigest()}, indent=1))
     print(f"built {OUT}: {len(l1)+len(l2)} patches applied, {copied} extra art files")
