@@ -62,6 +62,7 @@ POOLS.each do |kind, dir|
   files_under(dir).grep(ASSET_RE).each { |f| by_key[key(f)] << { kind: kind, path: dir.join(f), rel: "#{kind}/#{f}" } }
 end
 
+ORIGINAL_ART = ROOT.join("client/original-art")
 FileUtils.rm_rf(OUT)
 FileUtils.mkdir_p(OUT)
 link = lambda do |dest_rel, target|
@@ -78,6 +79,12 @@ placed = {}
 missing = []
 refs.each do |ref, lines|
   next if snap_set.include?(ref) || snap_set.include?("assets/s/1/#{ref}")
+  orig = ORIGINAL_ART.join(ref)   # our own drawn art (tools/make_desert_food_art.py) wins over a name-only match
+  if orig.file?
+    link.call(ref, orig)
+    placed[ref] = { "served_at" => ref, "from" => "original-art/#{ref}", "alternatives" => 0, "lines" => lines.first(5) }
+    next
+  end
   cand = by_key[key(ref)].first
   if cand
     dest = ref.start_with?("skins/") ? "assets/s/1/#{ref}" : ref
@@ -87,6 +94,10 @@ refs.each do |ref, lines|
     missing << ref
   end
 end
+
+# 4a. our own drawn art (paths are assembled at runtime by the client, so they never show up in the static reference scan)
+original_files = ORIGINAL_ART.directory? ? files_under(ORIGINAL_ART) : []
+original_files.each { |f| link.call(f, ORIGINAL_ART.join(f)); link.call("assets/s/1/#{f}", ORIGINAL_ART.join(f)) }   # the client asks for assets/s/<season>/<path>
 
 # 4b. every fetched live/store-art file stays reachable at its own path (<out>/live/..., <out>/store-art/...) next to the snapshot
 pool_links = POOLS.to_h do |kind, dir|
@@ -120,6 +131,6 @@ File.write(OUT.join("client.readable.annotated.js"), header + File.read(readable
 
 report = { "generated_by" => "tools/integrate_assets_2020.rb", "client_references" => refs.size, "in_snapshot" => refs.size - placed.size - missing.size,
            "linked_from_fetched_assets" => placed.size, "missing" => missing.sort, "shop_skins" => skin_rows.size, "shop_skins_with_art" => skin_rows.count { |r| r["art"] },
-           "placed" => placed, "pool_files_linked" => pool_links, "catalogued_live_assets" => cat.size, "catalogued_but_not_fetched" => not_local.size }
+           "placed" => placed, "pool_files_linked" => pool_links, "original_art_files" => original_files.size, "catalogued_live_assets" => cat.size, "catalogued_but_not_fetched" => not_local.size }
 File.write(OUT.join("INTEGRATION.json"), JSON.pretty_generate(report))
 puts "#{OUT.relative_path_from(ROOT)}: refs=#{refs.size} snapshot=#{report['in_snapshot']} linked=#{placed.size} missing=#{missing.size} skins=#{report['shop_skins_with_art']}/#{skin_rows.size} pools=#{pool_links} catalogued_not_fetched=#{not_local.size}"

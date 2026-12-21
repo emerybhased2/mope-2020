@@ -114,7 +114,7 @@ Update extras (after the zombie byte): 58 `u8`; 77/89/32 `u8`; 101 `u8,u8,u16`; 
 The client registers these food classes (none has custom data): Cactus **82**, Mango 89, DateFruit **90**, Melon **91**, MelonSlice **92**, CactusPear **93**, Orange **95**, AloeveraPlant **96**, AloeveraLeaf **97**.
 The 2018-era numbering we invented (71-80) collided with other real 2020 types (72 SinkHole, 74 AnimalCarcass, 75 Chilli, 76 SafeArea, 80 IceCrystal), so both 2020 servers map foods with
 `foodOType2020` / `Codec2020.foodOType`: ids <= 70 pass through, desert foods use the ids above, `plankton` and `mushroom_bush` (no 2020 class) are not sent.
-The snapshot does not ship `img/desert/food/*` (assets are catalogued, not downloaded), so the client draws nothing for them until those images are supplied.
+The snapshot ships no `img/**` game art, so these foods drew nothing. `tools/make_desert_food_art.py` now draws ORIGINAL placeholder sprites (our own flat designs, not copies) into `client/original-art/img/desert/food/<folder>/<name>.png` plus the white `_e` edible outline variants; `tools/integrate_assets_2020.rb` links them into `build/client-2020` (also under the `assets/s/1/` season prefix the client requests) and `tests/lib/overlay.mjs` serves them. Verified with `CLIENT_ROOT=build/client-2020 node tests/client-2020-desert.mjs --screenshot out.png`.
 
 ## AI creature ids [verified: server/test/p2020-ai-ids.test.ts]
 
