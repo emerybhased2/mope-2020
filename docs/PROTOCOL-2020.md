@@ -84,14 +84,16 @@ Update: `u16 x*4, u16 y*4, u32 rad*10, u8 specType`, (non-animals, non-14: `u8 s
 |---|---|---|---|
 | 21 | Space (also the touch "HOLD TO RUN") | `u8 down` | `abilityInput(slot 0)` (run / first ability) |
 | 20 | W (touch ability button) | `u8 down` | `abilityInput(slot 1)` |
-| 26 | touch "UP" (only while alive/spectating) | none | state only |
-| 27 | touch "DOWN↓" | none | state only |
+| 26 | admin overlay only (dev camera) | none | state only |
+| 27 | admin overlay only (touch "DOWN↓") | none | state only |
 | 28 | S | `u8 down` | state only |
 | 29 | E | `u8 down` | state only |
 | 30 | D | `u8 down` | state only |
 
-  Ops 26–30 belong to species-specific abilities of the 2020 roster (dive/climb/etc.). Their effects are not recovered, so both servers record the key state
-  (`Conn.keys`) and otherwise ignore them; nothing desyncs. The HUD side (what is usable/recharging) is already in the op 4 header ability bytes.
+  **What 26–30 are (decoded):** 26/27 are sent only while the *admin overlay* header bit is set (`a0_0x2a9772`; dev camera up/down, touch label "DOWN↓"), which our servers never enable, so no real player sends them.
+  28/29/30 are the held-key state of S/E/D. The only gameplay hook found in the client is Black Dragon (animal 46): pressing S also sends c2s 59 (`u8 59, u8 0`), which toggles that animal's
+  "APEX KILLS" panel (s2c 59 type 1). No user-visible text mentions S/E/D abilities for any other animal (all ability text says "Press/Hold W"), and Black Dragon is not in our roster. Both servers
+  therefore record the key state (`Conn.keys`) and ignore c2s 59; nothing desyncs. The HUD side (what is usable/recharging) is already in the op 4 header ability bytes.
 
 ## 1v1, spectate, banner and custom-interface packets [layouts decoded from the client; server side is wire-only]
 
@@ -113,3 +115,8 @@ The client registers these food classes (none has custom data): Cactus **82**, M
 The 2018-era numbering we invented (71-80) collided with other real 2020 types (72 SinkHole, 74 AnimalCarcass, 75 Chilli, 76 SafeArea, 80 IceCrystal), so both 2020 servers map foods with
 `foodOType2020` / `Codec2020.foodOType`: ids <= 70 pass through, desert foods use the ids above, `plankton` and `mushroom_bush` (no 2020 class) are not sent.
 The snapshot does not ship `img/desert/food/*` (assets are catalogued, not downloaded), so the client draws nothing for them until those images are supplied.
+
+## AI creature ids [verified: server/test/p2020-ai-ids.test.ts]
+
+Snail 45, Chipmunk 33, Lemming 60, Duck 58, Duckling 59 are the client's own animal ids (read from its animal-info and class-registration tables); so are the ids of every player animal we map.
+AI creatures that look like plain circles in the real client are a missing-art effect: the snapshot ships none of `skins/**` (e.g. `skins/arctic/lemming`, `skins/ocean/snail/*`), so the client falls back to a coloured circle.

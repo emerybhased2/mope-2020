@@ -77,9 +77,9 @@ public final class GameServer2020 {
             case Codec2020.STEER -> { Steer s = Codec2020.decodeSteer(m); g.setTarget(c.id, s.x(), s.y()); }
             case 52 -> { if (!c.spectating) send(c.ws, Codec2020.encodeBanner(30, "1v1 arenas are not available on this server")); }
             case 53 -> Codec2020.decode1v1Reply(m);
-            case 56 -> {}
+            case 56, 59 -> {}
             case Codec2020.CHAT -> chat(c, m);
-            case 26, 27, 28, 29, 30 -> c.keys.put(m[0] & 255, m.length < 2 || m[1] == 1);   // semantics not decoded: state is tracked only
+            case 26, 27, 28, 29, 30 -> c.keys.put(m[0] & 255, m.length < 2 || m[1] == 1);   // 26/27 admin-only, 28/29/30 held S/E/D: state tracked only
             case 21, 20 -> { if (m.length >= 2) g.abilityInput(c.id, (m[0] & 255) == 21 ? 0 : 1, m[1] == 1); }
             case Codec2020.UPGRADE_MENU -> { String n = g.pickUpgrade(c.id, m.length > 1 ? m[1] & 255 : -1); if (n != null) c.menuOpen = true; }
             default -> {}

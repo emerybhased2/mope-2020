@@ -51,9 +51,9 @@ export class GameServer2020 {
       case OP2020.STEER: { const s = decodeSteer(m); g.setTarget(c.id, s.x, s.y); break; }
       case 52: if (!c.spectating) c.ws.send(encodeBanner(30, "1v1 arenas are not available on this server")); break;   // the engine has no 1v1 arena; invites are never issued
       case 53: decode1v1Reply(m); break;                                                                                                              // replies to invites we never send
-      case 56: break;                                                                                                                                  // leave spectate mode (client already handled it)
+      case 56: case 59: break;   // 56: leave spectate (client handled it); 59: Black Dragon's APEX KILLS toggle (that animal is not in our roster)                                                                                                                                  // leave spectate mode (client already handled it)
       case OP2020.CHAT: this.chat(c, m); break;
-      case 26: case 27: case 28: case 29: case 30: { const k = decodeKeyOp(m); c.keys[k.op] = k.pressed; break; }   // semantics of these extra abilities are not decoded: state is tracked only
+      case 26: case 27: case 28: case 29: case 30: { const k = decodeKeyOp(m); c.keys[k.op] = k.pressed; break; }   // 26/27 are admin-overlay-only (dev camera up/down), 28/29/30 are S/E/D held-key state; no animal in the playable roster consumes them, so only the state is tracked
       case 21: case 20: if (m.length >= 2) g.abilityInput(c.id, m[0] === 21 ? 0 : 1, m[1] === 1); break;
       case OP2020.UPGRADE_MENU: { const n = g.pickUpgrade(c.id, m[1]); if (n) c.menuOpen = true; break; }
       default: break;
