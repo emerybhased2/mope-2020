@@ -123,8 +123,10 @@ assets.keys.sort.each do |url|
   cls = classify(uri.path)
   next unless opts[:only].include?(cls)
   head = request("HEAD", uri)
-  row = { "url" => url, "class" => cls, "status" => head ? head.code.to_i : 0, "type" => head && head["content-type"], "bytes" => head && head["content-length"]&.to_i, "referenced_by" => assets[url]["from"] }
-  if opts[:download] && head.is_a?(Net::HTTPSuccess)
+  row = { "url" => url, "class" => cls, "status" => head ? head.code.to_i : 0, "type" => head && head["content-type"], "bytes" => head && head["content-length"]&.to_i,
+          # the site answers unknown paths with its HTML shell (200 text/html): that is NOT an asset
+          "exists" => !!(head.is_a?(Net::HTTPSuccess) && !head["content-type"].to_s.start_with?("text/html")), "referenced_by" => assets[url]["from"] }
+  if opts[:download] && row["exists"]
     res = request("GET", uri)
     if res.is_a?(Net::HTTPSuccess)
       dest = Pathname.new(opts[:download]).join(uri.host, uri.path.sub(%r{\A/}, ""))
@@ -139,7 +141,7 @@ end
 
 out = ROOT.join(opts[:out])
 FileUtils.mkdir_p(out)
-summary = catalogue.group_by { |r| r["class"] }.transform_values { |rows| { "found" => rows.count { |r| r["status"] == 200 }, "not_found" => rows.count { |r| [401, 403, 404].include?(r["status"]) }, "total" => rows.size } }
+summary = catalogue.group_by { |r| r["class"] }.transform_values { |rows| { "found" => rows.count { |r| r["exists"] }, "not_found" => rows.count { |r| [401, 403, 404].include?(r["status"]) }, "total" => rows.size } }
 File.write(out.join("catalogue.json"), JSON.pretty_generate({ "fetched" => Time.now.utc.iso8601, "pages" => statuses, "summary" => summary, "assets" => catalogue }))
 puts JSON.pretty_generate(summary)
 puts "pages: #{statuses.map { |u, s| "#{u} #{s}" }.join(', ')}"
