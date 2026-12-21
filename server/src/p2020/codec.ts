@@ -14,6 +14,12 @@ export const OT = { animal: 2 } as const;
 /** Objects whose new-object message carries a second "secondary type" byte (client table a0_0x7d734d). */
 export const SECONDARY_TYPE_OTYPES = new Set([2, 14, 117, 128]);
 
+/** oType a food gets on the 2020 wire. Ids <= 70 are shared with the 2018 numbering (wire.ts FOOD_OTYPE); the desert foods we invented as 71-80 collide with real 2020 types,
+ *  so they map to the client's own classes (Cactus 82, Melon 91, MelonSlice 92, DateFruit 90, CactusPear 93, Orange 95, AloeveraPlant 96, AloeveraLeaf 97; none carries custom data).
+ *  plankton / mushroom_bush have no 2020 class and are not sent. */
+export const DESERT_FOOD_OTYPE_2020: Record<string, number> = { date: 90, orange: 95, cactus_pear: 93, melon: 91, melon_slice: 92, aloevera: 96, aloevera_leaf: 97, cactus: 82 };
+export function foodOType2020(type: string, base: Record<string, number>): number | undefined { const d = DESERT_FOOD_OTYPE_2020[type]; if (d) return d; const b = base[type]; return b && b <= 70 ? b : undefined; }
+
 /** Bit order of the per-animal flag group in an animal update (client class a0_0x3a1fc8.readCustomData_onUpdate). */
 export const ANIMAL_FLAGS_2020 = ["lowWat", "inHomeBiome", "underWater", "invincible", "usingAbility", "tailBitten", "stunned", "iceSliding", "frozen", "onFire",
   "healing", "poison", "constricted", "webStuck", "stealth", "bleeding", "flying", "isGrabbed", "aniInClaws", "stunk", "cold", "inWater", "inLava", "canClimbHill",

@@ -6,7 +6,7 @@ import { Game, TICK_HZ, AI_CLIENT_ID, clientAnimalId, CLIENT_COMPATIBLE, radiusO
 import { FOOD_OTYPE } from "../wire.js";
 import { byName, canon } from "../../../gameplay/src/data.js";
 import { menuBiome } from "../session.js";
-import { OP2020, decodeHello, decodeSpawn, decodeSteer, encodeAlive, encodeAnimal, decodeChat, encodeBanner, decode1v1Reply, decodeKeyOp, sanitizeChat, encodeChat2020, encodeDeath2020, encodeHello, encodeLeaderboard2020, encodeMap, encodePlayers2020, encodeSpawnResult, encodeUpgradeMenu2020, encodeWorld, type MapInfo, type NewObj2020, type UpdObj2020 } from "./codec.js";
+import { OP2020, decodeHello, decodeSpawn, decodeSteer, encodeAlive, encodeAnimal, decodeChat, foodOType2020, encodeBanner, decode1v1Reply, decodeKeyOp, sanitizeChat, encodeChat2020, encodeDeath2020, encodeHello, encodeLeaderboard2020, encodeMap, encodePlayers2020, encodeSpawnResult, encodeUpgradeMenu2020, encodeWorld, type MapInfo, type NewObj2020, type UpdObj2020 } from "./codec.js";
 
 export interface GameServer2020Options { port: number; host?: string; seed?: number; maxPlayers?: number; netEvery?: number; log?: (m: string) => void }
 interface Conn { ws: WebSocket; id: number; sessionId: string; known: Set<number>; lastAnimal: string; menuOpen: boolean; spectating: boolean; lastPing: number; lastChat: number; keys: Record<number, boolean> }
@@ -99,7 +99,7 @@ export class GameServer2020 {
       const big = !!o.rect; if (!big && !near(o.x, o.y, o.rad, o.id)) continue; visible.add(o.id);
       if (!c.known.has(o.id)) news.push({ id: o.id, otype: o.otype, x: o.x, y: o.y, rad: o.rad, biome: o.biome, rect: o.rect, riverSpec: o.riverSpec });
     }
-    for (const f of g.foodNear(e.x, e.y, R * 1.15)) { const ot = FOOD_OTYPE[f.type]; if (!ot || ot > 70 ||   // ids >70 are this project's own desert foods, which collide with real 2020 object types
+    for (const f of g.foodNear(e.x, e.y, R * 1.15)) { const ot = foodOType2020(f.type, FOOD_OTYPE); if (!ot ||
  (!c.known.has(f.id) && !near(f.x, f.y))) continue; visible.add(f.id); if (!c.known.has(f.id)) news.push({ id: f.id, otype: ot, x: f.x, y: f.y, rad: 12 }); }
     for (const p of g.players.values()) if (p.alive && (p.id === e.id || near(p.x, p.y, 0, p.id))) animal(p.id, p.name, clientAnimalId(p.prog.name) ?? 1, p.x, p.y, g.radiusFor(p), 0, p.hp, (p.invulnUntilTick ?? 0) > g.tick);
     for (const a of g.ai) { const id = 1_000_000_000 + a.id; if (near(a.x, a.y, 0, id)) animal(id, "", AI_CLIENT_ID[a.type] ?? 45, a.x, a.y, radiusOf(2), a.angle * 180 / Math.PI); }

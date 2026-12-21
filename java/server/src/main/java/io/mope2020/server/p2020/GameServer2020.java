@@ -127,7 +127,7 @@ public final class GameServer2020 {
             if (!c.known.contains((long) s.id)) news.add(new NewObj(s.id, s.otype, 0, s.x, s.y, s.rad, 0, 0, Double.NaN, 1, s.rect != null ? s.rect.w() : null, s.rect != null ? s.rect.h() : null, s.riverSpec, null));
         }
         for (var f : g.foodNear(e.x, e.y, R * 1.15)) {
-            Integer ot = Wire.FOOD_OTYPE.get(f.type()); long fid = f.id(); if (ot == null || ot > 70 || (!c.known.contains(fid) && !near.test(new double[] { f.x(), f.y(), 0 }, -1L))) continue;
+            Integer ot = Codec2020.foodOType(f.type(), Wire.FOOD_OTYPE); long fid = f.id(); if (ot == null || (!c.known.contains(fid) && !near.test(new double[] { f.x(), f.y(), 0 }, -1L))) continue;
             visible.add(fid); if (!c.known.contains(fid)) news.add(NewObj.of(fid, ot, f.x(), f.y(), 12));
         }
         for (Entity p : g.players.values()) if (p.alive && (p.id == e.id || near.test(new double[] { p.x, p.y, 0 }, (long) p.id))) {

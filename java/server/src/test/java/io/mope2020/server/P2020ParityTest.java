@@ -45,6 +45,11 @@ class P2020ParityTest {
             same(keys[k], Codec2020.encodeWorld(new Header(0, 0, 1, 0, 0, 0, "", null, null), news, upds, List.of(), 0));
         }
     }
+    @Test void foodOTypes() {
+        assertEquals(20, Codec2020.foodOType("berry", Wire.FOOD_OTYPE)); assertEquals(82, Codec2020.foodOType("cactus", Wire.FOOD_OTYPE)); assertEquals(90, Codec2020.foodOType("date", Wire.FOOD_OTYPE));
+        assertNull(Codec2020.foodOType("plankton", Wire.FOOD_OTYPE)); assertNull(Codec2020.foodOType("mushroom_bush", Wire.FOOD_OTYPE));
+        assertEquals(List.of(82, 90, 91, 92, 93, 95, 96, 97), Codec2020.DESERT_FOOD_OTYPE.values().stream().sorted().toList());
+    }
     @Test void chat() {
         same("chat", Codec2020.encodeChat(17763, "h\u00e9llo"));
         assertEquals(g.get("sanitized").asText(), Codec2020.sanitizeChat("  hi <b>there</b>\u0007 " + "x".repeat(100)));

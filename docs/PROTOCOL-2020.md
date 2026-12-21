@@ -106,3 +106,10 @@ Appended after the shared animal data. New-object extras: 69 (ostrich baby) `u32
 Update extras (after the zombie byte): 58 `u8`; 77/89/32 `u8`; 101 `u8,u8,u16`; 106 `u8 showHand, u8 showSpear, u8 canCreateFire`; **conditional/variable ones**
 (a fixed zero-fill here desyncs the stream, which the first implementation did): 29 `if usingAbility: u8 isAnimal, u16 objType`; 72 `u8 n, n x {i16 x*100, i16 y*100, u16 rad*100, u16 angle*100}`;
 76 `if usingAbility && !flying: u16 animalType, u8 species`. Values are still zeros (no engine state behind them), but the shapes are now exact; `writeAnimalExtraUpd` (TS) / `extraUpd` (Java).
+
+## Desert food object ids [verified: tests/client-2020-desert.mjs]
+
+The client registers these food classes (none has custom data): Cactus **82**, Mango 89, DateFruit **90**, Melon **91**, MelonSlice **92**, CactusPear **93**, Orange **95**, AloeveraPlant **96**, AloeveraLeaf **97**.
+The 2018-era numbering we invented (71-80) collided with other real 2020 types (72 SinkHole, 74 AnimalCarcass, 75 Chilli, 76 SafeArea, 80 IceCrystal), so both 2020 servers map foods with
+`foodOType2020` / `Codec2020.foodOType`: ids <= 70 pass through, desert foods use the ids above, `plankton` and `mushroom_bush` (no 2020 class) are not sent.
+The snapshot does not ship `img/desert/food/*` (assets are catalogued, not downloaded), so the client draws nothing for them until those images are supplied.

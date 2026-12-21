@@ -27,6 +27,10 @@ public final class Codec2020 {
     }
     private static void zeros(Writer w, int[] widths) { if (widths != null) for (int n : widths) for (int i = 0; i < n; i++) w.u8(0); }
 
+    /** oType a food gets on the 2020 wire (see DESERT_FOOD_OTYPE_2020 in the TS codec). */
+    public static final Map<String, Integer> DESERT_FOOD_OTYPE = Map.of("date", 90, "orange", 95, "cactus_pear", 93, "melon", 91, "melon_slice", 92, "aloevera", 96, "aloevera_leaf", 97, "cactus", 82);
+    public static Integer foodOType(String type, Map<String, Integer> base) { Integer d = DESERT_FOOD_OTYPE.get(type); if (d != null) return d; Integer b = base.get(type); return b != null && b <= 70 ? b : null; }
+
     // ---- client -> server ----
     public record Spawn(boolean spectate, String name, int screenW, int screenH, int flag) {}
     public static Spawn decodeSpawn(byte[] m) { Reader r = new Reader(m); r.u8(); boolean sp = r.u8() == 1; String n = r.string(200); int w = r.u16(), h = r.u16(); return new Spawn(sp, n, w, h, r.left() > 0 ? r.u8() : 0); }

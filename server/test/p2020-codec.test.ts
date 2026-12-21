@@ -1,6 +1,6 @@
 import { test } from "node:test"; import assert from "node:assert/strict";
 import { GameServer2020 } from "../src/p2020/game-server.js";
-import { encodeWorld, encodeBanner, encodeSpectateMode, encodePlayerInterface, decode1v1Reply } from "../src/p2020/codec.js";
+import { foodOType2020, DESERT_FOOD_OTYPE_2020, encodeWorld, encodeBanner, encodeSpectateMode, encodePlayerInterface, decode1v1Reply } from "../src/p2020/codec.js";
 import { ANIMAL_EXTRA_NEW } from "../src/p2020/codec.js";
 import { parseWorld } from "./p2020-reader.js";
 import WebSocket from "ws";
@@ -53,4 +53,11 @@ test("every animal secondary type with custom data round-trips through the indep
     return encodeWorld({ camX: 0, camY: 0, zoom: 1, xp: 0, water: 0 }, news as never, upds as never, []); };
   for (const flags of [{} as Record<string, boolean>, { usingAbility: true }, { usingAbility: true, flying: true }, { statue: true, constricted: true }])
     parseWorld(new Uint8Array(mk(flags)), ANIMAL_EXTRA_NEW, {}, new Map());
+});
+
+test("food oTypes on the 2020 wire: shared ids <= 70 pass through, desert foods use the client's own classes, project-only foods are dropped", async () => {
+  const { FOOD_OTYPE } = await import("../src/wire.js");
+  assert.equal(foodOType2020("berry", FOOD_OTYPE), 20); assert.equal(foodOType2020("cactus", FOOD_OTYPE), 82); assert.equal(foodOType2020("date", FOOD_OTYPE), 90);
+  assert.equal(foodOType2020("plankton", FOOD_OTYPE), undefined); assert.equal(foodOType2020("mushroom_bush", FOOD_OTYPE), undefined);
+  assert.deepEqual(Object.values(DESERT_FOOD_OTYPE_2020).sort((a, b) => a - b), [82, 90, 91, 92, 93, 95, 96, 97]);
 });
