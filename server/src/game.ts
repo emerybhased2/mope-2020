@@ -102,8 +102,8 @@ export class Game {
   private rebuildGrid() { this.grid.clear(); for (const f of this.food.values()) { const k = gridKey(f.x / 200 | 0, f.y / 200 | 0); (this.grid.get(k) ?? this.grid.set(k, []).get(k)!).push(f.id); } }
   foodNear(x: number, y: number, r: number): FoodItem[] { return this.nearbyFood(x, y, r); }
   private nearbyFood(x: number, y: number, r: number): FoodItem[] {
-    const out: FoodItem[] = []; const cx = x / 200 | 0, cy = y / 200 | 0, n = Math.ceil(r / 200);
-    for (let i = cx - n; i <= cx + n; i++) for (let j = cy - n; j <= cy + n; j++) for (const id of this.grid.get(gridKey(i, j)) ?? []) { const f = this.food.get(id); if (f && (f.x - x) ** 2 + (f.y - y) ** 2 <= r * r) out.push(f); }
+    const out: FoodItem[] = []; const cx = x / 200 | 0, cy = y / 200 | 0, n = Math.ceil(r / 200), r2 = r * r;
+    for (let i = cx - n; i <= cx + n; i++) for (let j = cy - n; j <= cy + n; j++) { const cell = this.grid.get(gridKey(i, j)); if (!cell) continue; for (let k = 0; k < cell.length; k++) { const f = this.food.get(cell[k]); if (f && (f.x - x) ** 2 + (f.y - y) ** 2 <= r2) out.push(f); } }
     return out;
   }
   private inWater(x: number, y: number) { const w = this.world; return w.rivers.some(r => Math.abs(x - r.x) <= r.w / 2 && Math.abs(y - r.y) <= r.h / 2) || w.lakes.some(l => (l.x - x) ** 2 + (l.y - y) ** 2 <= l.r * l.r); }

@@ -8,7 +8,7 @@ import { byName, canon } from "../../../gameplay/src/data.js";
 import { menuBiome } from "../session.js";
 import { OP2020, decodeHello, decodeSpawn, decodeSteer, encodeAlive, encodeAnimal, decodeChat, encodeBanner, decode1v1Reply, decodeKeyOp, sanitizeChat, encodeChat2020, encodeDeath2020, encodeHello, encodeLeaderboard2020, encodeMap, encodePlayers2020, encodeSpawnResult, encodeUpgradeMenu2020, encodeWorld, type MapInfo, type NewObj2020, type UpdObj2020 } from "./codec.js";
 
-export interface GameServer2020Options { port: number; host?: string; seed?: number; maxPlayers?: number; log?: (m: string) => void }
+export interface GameServer2020Options { port: number; host?: string; seed?: number; maxPlayers?: number; netEvery?: number; log?: (m: string) => void }
 interface Conn { ws: WebSocket; id: number; sessionId: string; known: Set<number>; lastAnimal: string; menuOpen: boolean; spectating: boolean; lastPing: number; lastChat: number; keys: Record<number, boolean> }
 const STATIC_OTYPE_AS_IS = true;
 
@@ -74,7 +74,7 @@ export class GameServer2020 {
     for (const c of this.conns.values()) {
       const e = g.players.get(c.id); if (!e || c.ws.readyState !== c.ws.OPEN) continue;
       if (deaths.has(c.id)) { const k = g.players.get(deaths.get(c.id)!); c.ws.send(encodeDeath2020(e.deathReason || 1, Math.floor(e.keptXp ?? 0), k?.name ?? "")); c.known.clear(); }
-      if (!c.spectating) for (const p of this.build(g, e, c)) c.ws.send(p);
+      if (!c.spectating && ((g.tick + c.id) % (this.o.netEvery ?? 2) === 0 || deaths.has(c.id))) for (const p of this.build(g, e, c)) c.ws.send(p);
       if (info) {
         c.ws.send(encodePlayers2020(this.conns.size));
         c.ws.send(encodeLeaderboard2020(e.alive ? 1 + alive.findIndex(p => p.id === e.id) : 0, alive.slice(0, 10).map((p, i) => ({ rank: i + 1, name: p.name, score: Math.floor(p.prog.xp) }))));

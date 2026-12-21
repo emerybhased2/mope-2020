@@ -16,7 +16,7 @@ import org.eclipse.jetty.websocket.server.WebSocketUpgradeHandler;
 
 /** 2020-protocol front end for the one game engine (port of server/src/p2020/game-server.ts): same world, food, AI, evolution and abilities as {@link GameServer}, replicated with the 2020 client's wire format. */
 public final class GameServer2020 {
-    public static final class Options { public int port; public String host = "0.0.0.0"; public long seed = 1; public int maxPlayers = 50; public Consumer<String> log = m -> {}; }
+    public static final class Options { public int port; public String host = "0.0.0.0"; public long seed = 1; public int maxPlayers = 50; public int netEvery = 2; public Consumer<String> log = m -> {}; }
     private static final class Conn2020 {
         final org.eclipse.jetty.websocket.api.Session ws; final int id; final String sessionId; Set<Long> known = new HashSet<>(); String lastAnimal = ""; boolean menuOpen, spectating = true; long lastChat; final Map<Integer, Boolean> keys = new HashMap<>();
         Conn2020(org.eclipse.jetty.websocket.api.Session ws, int id, String sessionId) { this.ws = ws; this.id = id; this.sessionId = sessionId; }
@@ -102,7 +102,7 @@ public final class GameServer2020 {
         for (Conn2020 c : conns.values()) {
             Entity e = g.players.get(c.id); if (e == null || !c.ws.isOpen()) continue;
             if (deaths.containsKey(c.id)) { Entity k = g.players.get(deaths.get(c.id)); send(c.ws, Codec2020.encodeDeath(e.deathReason != 0 ? e.deathReason : 1, (long) e.keptXp, k != null ? k.name : "")); c.known.clear(); }
-            if (!c.spectating) for (byte[] p : build(g, e, c)) send(c.ws, p);
+            if (!c.spectating && ((g.tick + c.id) % o.netEvery == 0 || deaths.containsKey(c.id))) for (byte[] p : build(g, e, c)) send(c.ws, p);
             if (info) {
                 send(c.ws, Codec2020.encodePlayers(conns.size()));
                 int idx = -1; for (int i = 0; i < alive.size(); i++) if (alive.get(i).id == e.id) { idx = i; break; }
