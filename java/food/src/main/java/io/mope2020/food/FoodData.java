@@ -16,7 +16,7 @@ public final class FoodData {
     public record FoodType(String key, String name, Range xp, Range eaterTiers, List<Biome> biomes) {}
     public record AiType(String key, String name, List<Biome> biomes, Range xp, Range eaterTiers, boolean flees) {}
 
-    public static final Path REPO_ROOT = findRoot();
+    public static final Path REPO_ROOT = io.mope2020.common.Repo.ROOT;
     public static final List<FoodType> FOOD;
     public static final List<AiType> AI_TYPES;
     static {
@@ -32,12 +32,6 @@ public final class FoodData {
     }
     private static Range range(JsonNode n) { return new Range(n.get("min").asInt(), n.get("max").asInt()); }
     private static List<Biome> biomes(JsonNode n) { List<Biome> l = new ArrayList<>(); for (JsonNode b : n) l.add(Biome.of(b.asText())); return l; }
-    private static Path findRoot() {
-        String prop = System.getProperty("repo.root");
-        Path d = prop != null ? Path.of(prop).toAbsolutePath().normalize() : Path.of("").toAbsolutePath();
-        for (Path p = d; p != null; p = p.getParent()) if (Files.exists(p.resolve("PROGRESS.md"))) return p;
-        throw new IllegalStateException("repo root (PROGRESS.md) not found from " + d);
-    }
     public static FoodType food(String key) { return FOOD.stream().filter(f -> f.key().equals(key)).findFirst().orElse(null); }
     public static AiType ai(String key) { return AI_TYPES.stream().filter(a -> a.key().equals(key)).findFirst().orElseThrow(); }
 }

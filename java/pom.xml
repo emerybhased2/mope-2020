@@ -7,8 +7,11 @@
   <packaging>pom</packaging>
   <name>mopeio-2020 (Java port of the backend services)</name>
   <modules>
+    <module>common</module>
     <module>world-generation</module>
     <module>food</module>
+    <module>gameplay</module>
+    <module>modern-protocol</module>
   </modules>
   <properties>
     <maven.compiler.release>21</maven.compiler.release>

@@ -9,7 +9,9 @@ Run everything: `cd java && mvn test`
 |---|---|---|
 | `world-generation` | `world-generation/` | **Ported.** Bit-exact with the TS generator (mulberry32 RNG, both layouts, map block bytes) — `GoldenParityTest` |
 | `food` | `food/` | **Ported** (food spawn, XP, AI creatures) — `FoodParityTest` |
-| `modern-protocol`, `gameplay` | same names | planned |
+| `common` | (repo-root + shared JSON data loader) | **Done** |
+| `gameplay` | `gameplay/` | **Ported** (tier windows, XP, evolve/upgrade, bites, respawn) — `RulesTest` vs TS golden |
+| `modern-protocol` | `modern-protocol/` (codec + protocol; its demo `game.ts` comes with the server) | **Ported** — 1250 random packets across every schema encode to the same bytes as TS (`CodecParityTest`) |
 | `server` (game loop, WebSocket, sandbox, control API) | `server/` | planned |
 | `master-server`, `region-manager` | same names | planned |
 | `account-server` (live shop) | `account-server/` | planned |

@@ -1,0 +1,76 @@
+package io.mope2020.gameplay;
+
+import io.mope2020.gameplay.GameData.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Predicate;
+
+/** Port of gameplay/src/rules.ts. Constants are reconstructed except where marked SOURCED. */
+public final class Rules {
+    private Rules() {}
+    public enum Relation { PREY, PREDATOR, NEUTRAL }
+    public enum BiteKind { NONE, BITE, TAILBITE }
+    public static final double TAIL_BITE_XP_LOSS = 0.02;   // SOURCED
+    public static final long TAIL_BITE_COOLDOWN_MS = 4000;  // SOURCED (~4 s)
+    public static final int MIN_RESPAWN_XP = 15;            // SOURCED (Mouse)
+    public static final double KILL_XP_SHARE = 0.8, RESPAWN_XP_KEEP = 0.5;   // guesses
+    public static final long UPGRADE_INVINCIBILITY_MS = 3000;                // guess
+
+    public static final class Player {
+        public String name; public int tier; public long xp; public List<String> pendingChoices;
+        public Player(String name, int tier, long xp, List<String> pendingChoices) { this.name = name; this.tier = tier; this.xp = xp; this.pendingChoices = pendingChoices; }
+    }
+    public record BiteResult(BiteKind kind, long xpLostByVictim) {}
+
+    /** How `a` (tier) sees `b` (tier). */
+    public static Relation relation(int a, int b) {
+        if (a == b) return Relation.NEUTRAL;
+        Window w = GameData.WINDOWS.get(a);
+        if (w.prey() != null && b >= w.prey()[0] && b <= w.prey()[1]) return Relation.PREY;
+        if (w.predators() != null && b >= w.predators()[0] && b <= w.predators()[1]) return Relation.PREDATOR;
+        return Relation.NEUTRAL;
+    }
+    public static Integer xpToEvolve(String animal) { Prog p = GameData.PROG_OF.get(GameData.canon(animal)); return p == null ? null : p.xpToEvolve(); }
+    public static List<RosterAnimal> choicesFor(String animal) {
+        Prog p = GameData.PROG_OF.get(GameData.canon(animal)); List<RosterAnimal> out = new ArrayList<>();
+        if (p == null || p.evolvesInto() == null) return out;
+        for (String n : p.evolvesInto()) { RosterAnimal a = GameData.BY_NAME.get(GameData.canon(n)); if (a != null) out.add(a); }   // only animals in the 2020 roster
+        return out;
+    }
+    public static Player spawnAnimal(String name) {
+        RosterAnimal a = GameData.BY_NAME.get(GameData.canon(name)); Prog p = GameData.PROG_OF.get(GameData.canon(name));
+        long enter = p != null && p.xpToEnter() != null ? p.xpToEnter() : 0;
+        return new Player(name, a.tier(), Math.max(MIN_RESPAWN_XP, enter), null);
+    }
+    /** Add XP; crossing the evolve threshold opens the upgrade menu. */
+    public static Player gainXp(Player p, long amount) {
+        p.xp += amount; Integer t = xpToEvolve(p.name);
+        if (t != null && p.xp >= t && p.pendingChoices == null) { List<RosterAnimal> c = choicesFor(p.name); if (!c.isEmpty()) p.pendingChoices = c.stream().map(RosterAnimal::name).toList(); }
+        return p;
+    }
+    public static Player chooseUpgrade(Player p, String name) {
+        if (p.pendingChoices == null || p.pendingChoices.stream().noneMatch(n -> GameData.canon(n).equals(GameData.canon(name)))) throw new IllegalArgumentException(name + " is not an offered upgrade");
+        RosterAnimal a = GameData.BY_NAME.get(GameData.canon(name)); p.name = a.name(); p.tier = a.tier(); p.pendingChoices = null;
+        Prog pr = GameData.PROG_OF.get(GameData.canon(name)); p.xp = Math.max(p.xp, pr != null && pr.xpToEnter() != null ? pr.xpToEnter() : 0);
+        return p;
+    }
+    public static BiteResult bite(Player hunter, Player victim, double nowMs, double lastTailBiteMs) {
+        Relation rel = relation(hunter.tier, victim.tier);
+        if (rel == Relation.PREY) return new BiteResult(BiteKind.BITE, 0);
+        if (rel == Relation.PREDATOR) return new BiteResult(nowMs - lastTailBiteMs >= TAIL_BITE_COOLDOWN_MS ? BiteKind.TAILBITE : BiteKind.NONE, 0);
+        return new BiteResult(BiteKind.NONE, 0);
+    }
+    public static BiteResult bite(Player hunter, Player victim, double nowMs) { return bite(hunter, victim, nowMs, Double.NEGATIVE_INFINITY); }
+    public static long killReward(Player victim) { return (long) Math.floor(victim.xp * KILL_XP_SHARE); }
+    public static long tailBiteXp(Player predator) { return (long) Math.floor(predator.xp * TAIL_BITE_XP_LOSS); }
+    public static Player respawn(Player dead) { return respawnWithXp((long) Math.floor(dead.xp * RESPAWN_XP_KEEP), "Mouse", n -> true); }
+    public static Player respawnWithXp(long keptXp, String starter, Predicate<String> allow) {
+        long kept = Math.max(MIN_RESPAWN_XP, keptXp); RosterAnimal best = GameData.BY_NAME.get(GameData.canon(starter));
+        for (RosterAnimal a : GameData.ROSTER) {
+            if (a.aiCreature() || a.tier() == null || !allow.test(a.name())) continue;
+            Prog p = GameData.PROG_OF.get(GameData.canon(a.name())); Integer e = p == null ? null : p.xpToEnter();
+            if (e != null && e <= kept && a.tier() > best.tier()) best = a;
+        }
+        return new Player(best.name(), best.tier(), kept, null);
+    }
+}
