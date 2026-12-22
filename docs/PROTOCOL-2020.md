@@ -134,3 +134,12 @@ AI creatures that look like plain circles in the real client are a missing-art e
   (<3 wind-up, 5..11 swing/fade), 1 draws the ready tail. Species 0..6 = King Dragon, Golden King Dragon, King Ripper, King Stan, King Shah, Queen Scarlet, Queen Celeste; the ability icon is `img/fire/<n>/0.png`
   with n = {0:1, 1:2, 2:4, 3:5, 4:6, 5:9, 6:8}[species]. We send lava 100, tail slap ready, tailState 0 (the firestream/tail-slap damage mechanics are not simulated).
 - Earlier notes listed these extras under id 101; 101 is actually a tree object (`u16 foodType, u8 canopy`), corrected in both codecs.
+
+## Completing the dragon line (roster, ids, milestones)
+- **Real client ids for the late game** (decoded): 68 Phoenix, 70 Sea Monster, 71 Lava Monster (client name "Land Monster"), 72 Ice Monster, 73 Dino Monster, 95 Giant Scorpion, 96 Pterodactyl, 46 Black Dragon, 100 King Dragon. Giant Scorpion/Pterodactyl previously had provisional desert ids 1017/1016; they now use 95/96.
+  The new tier-16 monsters and Phoenix use assumed XP numbers (same as their tier neighbours). Evolve path: Elephant/Mammoth/... -> Dragon/Pterodactyl/Phoenix (15) -> Giant Scorpion/monsters (16) -> Black Dragon (17) -> (APEX wheel) King Dragon.
+- **Extras on the wire:** 95 `u8 poison`, 96 `u8 isGliding` (new + update), 72 `u8 nCrystals` on new objects (update already `u8 n + records`).
+- The 2018 client's roster ends at id 61: `Game.compat` is `CLIENT_COMPATIBLE` (ids <= 61) for the 2018 server and `CLIENT_COMPATIBLE_2020` for the 2020 server, so 2018 players are never offered 2020-only animals.
+- Two Black Dragons are the same tier, so the APEX wheel's Black Dragon slot would be unfillable; invented rule: the one with more XP (ties: lower id) can eat the other.
+- **Fire milestones** (`shared/data/dragon-milestones.json`, thresholds ASSUMED except the wiki's 20M): Black Dragon "Multi Fireballs" 2 -> 3 (20M) -> 5 "MULTI FIRE" (30M) -> 7 -> 9 -> 11 "MAX FIRE" (60M); King Dragon "Firestream" 1 -> 2 sets "DOUBLE FIRE" (25M).
+  `dragonBuff(animal, xp)` (TS `gameplay/src/rules.ts`, Java `Rules.dragonBuff`) gives the level; the 2020 servers announce each new buff with a banner (s2c 58). The servers do not simulate fire projectiles yet, so the counts are data + announcement only.

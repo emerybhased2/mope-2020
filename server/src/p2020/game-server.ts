@@ -3,20 +3,21 @@
 import { Arena1v1, type ArenaEvent } from "../arena1v1.js";
 import { WebSocketServer, type WebSocket } from "ws";
 import { randomBytes } from "node:crypto";
-import { Game, TICK_HZ, AI_CLIENT_ID, clientAnimalId, CLIENT_COMPATIBLE, apexCounts, radiusOf, type Entity } from "../game.js";
+import { Game, TICK_HZ, AI_CLIENT_ID, clientAnimalId, CLIENT_COMPATIBLE_2020, apexCounts, radiusOf, type Entity } from "../game.js";
 import { FOOD_OTYPE } from "../wire.js";
 import { byName, canon } from "../../../gameplay/src/data.js";
+import { dragonBuff } from "../../../gameplay/src/rules.js";
 import { menuBiome } from "../session.js";
 import { OP2020, encodePlayerInterface, encodePlayerInterfaceClose, decodeHello, decodeSpawn, decodeSteer, encodeAlive, encodeAnimal, decodeChat, foodOType2020, encodeBanner, decode1v1Reply, decodeKeyOp, sanitizeChat, encodeChat2020, encodeDeath2020, encodeHello, encodeLeaderboard2020, encodeMap, encodePlayers2020, encodeSpawnResult, encodeUpgradeMenu2020, encodeWorld, type MapInfo, type NewObj2020, type UpdObj2020 } from "./codec.js";
 
 export interface GameServer2020Options { port: number; host?: string; seed?: number; maxPlayers?: number; netEvery?: number; log?: (m: string) => void }
-interface Conn { ws: WebSocket; id: number; sessionId: string; known: Set<number>; lastAnimal: string; menuOpen: boolean; spectating: boolean; lastPing: number; lastChat: number; keys: Record<number, boolean>; apexOpen: boolean; apexSent: string }
+interface Conn { ws: WebSocket; id: number; sessionId: string; known: Set<number>; lastAnimal: string; menuOpen: boolean; spectating: boolean; lastPing: number; lastChat: number; keys: Record<number, boolean>; apexOpen: boolean; apexSent: string; buffAnimal: string; buffLevel: number }
 const STATIC_OTYPE_AS_IS = true;
 
 export class GameServer2020 {
   readonly game: Game; private wss!: WebSocketServer; private conns = new Map<WebSocket, Conn>(); private timer?: NodeJS.Timeout;
   readonly arena: Arena1v1;
-  constructor(private o: GameServer2020Options) { this.game = new Game({ seed: o.seed ?? 1 }, "normal"); this.arena = new Arena1v1(this.game); }
+  constructor(private o: GameServer2020Options) { this.game = new Game({ seed: o.seed ?? 1 }, "normal"); this.game.compat = CLIENT_COMPATIBLE_2020; this.arena = new Arena1v1(this.game); }
   private banners(evs: ArenaEvent[]) { for (const ev of evs) for (const c of this.conns.values()) if (c.id === ev.to && c.ws.readyState === c.ws.OPEN) c.ws.send(encodeBanner(30, ev.text)); }
   get port() { return (this.wss.address() as { port: number }).port; }
   get connectionCount() { return this.conns.size; }
@@ -42,7 +43,7 @@ export class GameServer2020 {
   private onConnect(ws: WebSocket) {
     if (this.conns.size >= (this.o.maxPlayers ?? 50)) { ws.send(Buffer.from([102, 0, 0])); ws.close(); return; }
     ws.binaryType = "nodebuffer"; const e = this.game.join("", true);
-    const c: Conn = { ws, id: e.id, sessionId: randomBytes(8).toString("hex"), known: new Set(), lastAnimal: "", menuOpen: false, spectating: true, lastPing: 0, lastChat: 0, keys: {}, apexOpen: false, apexSent: "" };
+    const c: Conn = { ws, id: e.id, sessionId: randomBytes(8).toString("hex"), known: new Set(), lastAnimal: "", menuOpen: false, spectating: true, lastPing: 0, lastChat: 0, keys: {}, apexOpen: false, apexSent: "", buffAnimal: "", buffLevel: 0 };
     this.conns.set(ws, c);
     ws.on("message", (d: Buffer) => { try { this.onMessage(c, new Uint8Array(d)); } catch (err) { this.o.log?.("bad packet: " + (err as Error).message); } });
     ws.on("close", () => { this.arena.forget(c.id); this.game.leave(c.id); this.conns.delete(ws); }); ws.on("error", () => ws.terminate());
@@ -99,9 +100,12 @@ export class GameServer2020 {
       if (!bd) { c.apexOpen = false; out.push(encodePlayerInterfaceClose(1)); }
       else { const counts = apexCounts(e), sig = counts.join(","); if (sig !== c.apexSent) { c.apexSent = sig; out.push(encodePlayerInterface(1, 150, counts)); } }
     }
+    const fb = e.alive ? dragonBuff(e.prog.name, e.prog.xp) : null;   // dragon fire milestones: announce each new buff (not the one the animal starts with)
+    if (!fb) { c.buffAnimal = ""; c.buffLevel = 0; }
+    else { const key = canon(e.prog.name); if (c.buffAnimal === key && fb.level > c.buffLevel) out.push(encodeBanner(30, `${fb.label ?? "FIRE UP"}: ${fb.value} ${fb.stat === "fireballs" ? "FIREBALLS" : "FIRE STREAMS"}!`)); c.buffAnimal = key; c.buffLevel = fb.level; }
     if (e.alive && c.lastAnimal !== e.prog.name) { c.lastAnimal = e.prog.name; out.push(encodeAnimal({ animalType: clientAnimalId(e.prog.name) ?? 1, species: 0, kind: 1, myId: e.id, score: 0 })); }
     if (e.alive && e.prog.pendingChoices && !c.menuOpen) {
-      const ch = e.prog.pendingChoices.filter(CLIENT_COMPATIBLE).map(n => ({ animal: clientAnimalId(n)!, biome: menuBiome(n) }));
+      const ch = e.prog.pendingChoices.filter(CLIENT_COMPATIBLE_2020).map(n => ({ animal: clientAnimalId(n)!, biome: menuBiome(n) }));
       if (ch.length) { out.push(encodeUpgradeMenu2020(0, 1, 15, ch)); c.menuOpen = true; }
     }
     if (c.menuOpen && !e.prog.pendingChoices) { out.push(encodeUpgradeMenu2020(5, 0, 0, [])); c.menuOpen = false; }

@@ -47,7 +47,13 @@ public final class Game {
     /** 2018 client roster ids. Desert animals have provisional ids >= 1000 and cannot be shown by the 2018 client. */
     public static Integer clientAnimalId(String name) { RosterAnimal a = GameData.BY_NAME.get(GameData.canon(name)); return a != null && (a.id() < 100 || GameData.canon(name).equals("king dragon")) ? a.id() : null; }
     public static final int KING_DRAGON_ID = 100;
-    public static boolean clientCompatible(String name) { return clientAnimalId(name) != null && !GameData.canon(name).equals("king dragon"); }
+    /** Animals the 2018 client can show (its roster ends at id 61); the 2020 client also knows 68-100. King Dragon is earned, never offered. */
+    public static boolean clientCompatible(String name) { Integer id = clientAnimalId(name); return id != null && id <= 61 && !GameData.canon(name).equals("king dragon"); }
+    public static boolean clientCompatible2020(String name) { return clientAnimalId(name) != null && !GameData.canon(name).equals("king dragon"); }
+    /** which animals this front end can show (the 2020 server sets clientCompatible2020) */
+    public java.util.function.Predicate<String> compat = Game::clientCompatible;
+    /** Two Black Dragons are the same tier but the APEX wheel needs a Black Dragon kill: more XP (ties: lower id) eats the other. Invented rule. */
+    static boolean dragonDuel(Entity a, Entity b) { return GameData.canon(a.prog.name).equals("black dragon") && GameData.canon(b.prog.name).equals("black dragon") && (a.prog.xp > b.prog.xp || (a.prog.xp == b.prog.xp && a.id < b.id)); }
     /** The APEX KILLS wheel's 13 slots in the order the client reads them (s2c 59 type 1). */
     public static final int[] APEX_WHEEL = {46, 71, 73, 70, 72, 95, 68, 14, 53, 24, 61, 32, 96};
     public static int[] apexCounts(Entity e) { int[] r = new int[APEX_WHEEL.length]; for (int i = 0; i < r.length; i++) r[i] = e.apex == null ? 0 : Math.min(255, e.apex.getOrDefault(APEX_WHEEL[i], 0)); return r; }
@@ -125,7 +131,7 @@ public final class Game {
         Entity e = players.get(id); if (e == null) return;
         if (e.spectating || !e.alive) {
             e.spectating = false; e.alive = true; e.apex = null; e.hp = 100; e.kills = 0; e.bonusCoins = 0; String n = cleanName(name); if (!n.isEmpty()) e.name = n;
-            e.prog = e.keptXp > 0 ? Rules.respawnWithXp(e.keptXp, "Mouse", Game::clientCompatible) : Rules.spawnAnimal("Mouse"); e.keptXp = 0;
+            e.prog = e.keptXp > 0 ? Rules.respawnWithXp(e.keptXp, "Mouse", compat) : Rules.spawnAnimal("Mouse"); e.keptXp = 0;
             Rect sp = world.spawn().get(Biome.LAND); e.x = e.tx = rng.range(sp.x() - sp.w() / 2, sp.x() + sp.w() / 2); e.y = e.ty = rng.range(sp.y() - sp.h() / 2, sp.y() + sp.h() / 2);
             e.invulnUntilTick = tick + TICK_HZ * 3;
         }
@@ -209,7 +215,7 @@ public final class Game {
         }
         for (Entity a : live) for (Entity b : live) {          // predator eats prey on contact
             if (rules.peaceful || a == b || !a.alive || !b.alive || rules.invulnerable || b.god || b.invulnUntilTick > tick || a.invulnUntilTick > tick) continue;
-            if (Rules.relation(a.prog.tier, b.prog.tier) == Rules.Relation.PREY && Math.hypot(a.x - b.x, a.y - b.y) < (radiusFor(a) * 0.8 + radiusFor(b) * 0.2) * gameplay.predationRange) {
+            if ((Rules.relation(a.prog.tier, b.prog.tier) == Rules.Relation.PREY || dragonDuel(a, b)) && Math.hypot(a.x - b.x, a.y - b.y) < (radiusFor(a) * 0.8 + radiusFor(b) * 0.2) * gameplay.predationRange) {
                 award(a, Rules.killReward(b.prog), false); a.kills++; apexKill(a, b); a.bonusCoins += Seasonal.formCoins(b.form);
                 b.alive = false; b.deathReason = 1; b.keptXp = Rules.respawn(b.prog).xp; events.add(new Killed(a.id, b.id));
             }
@@ -246,7 +252,7 @@ public final class Game {
     /** Pick upgrade choice `index` from the pending menu (client c2s 24). Returns the new animal name or null. */
     public String pickUpgrade(int id, int index) {
         Entity e = players.get(id); if (e == null || !e.alive || e.prog.pendingChoices == null) return null;
-        List<String> c = e.prog.pendingChoices.stream().filter(Game::clientCompatible).toList(); if (index < 0 || index >= c.size()) return null;
+        List<String> c = e.prog.pendingChoices.stream().filter(compat).toList(); if (index < 0 || index >= c.size()) return null;
         Rules.chooseUpgrade(e.prog, c.get(index)); e.invulnUntilTick = tick + TICK_HZ * 2; return e.prog.name;
     }
     public Rules.Player respawnPreview(int id) { Entity e = players.get(id); return e == null ? null : Rules.respawn(e.prog); }
@@ -254,7 +260,7 @@ public final class Game {
     public void award(Entity p, double xp, boolean raw) {
         if (!raw) xp *= rules.xpMultiplier; List<String> before = p.prog.pendingChoices; Rules.gainXp(p.prog, xp);
         if (p.bot != null && p.prog.pendingChoices != null) {
-            String c = p.prog.pendingChoices.stream().filter(Game::clientCompatible).findFirst().orElse(p.prog.pendingChoices.get(0));
+            String c = p.prog.pendingChoices.stream().filter(compat).findFirst().orElse(p.prog.pendingChoices.get(0));
             Rules.chooseUpgrade(p.prog, c); p.name = p.prog.name; return;
         }
         if (before == null && p.prog.pendingChoices != null) events.add(new LevelUp(p.id, p.prog.pendingChoices));

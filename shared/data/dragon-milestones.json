@@ -1,0 +1,5 @@
+{
+ "_about": "XP milestones that buff the dragons' fire. Thresholds are ASSUMED (the client has none; the wiki only says Black Dragon goes from two fireballs to three at 20M XP). Structure from the user: Black Dragon = Multi Fireballs (first multi-fire buff = 5 fireballs, last buff = 11); King Dragon = Firestream, a buff adds one extra set of fire behind the first.",
+ "Black Dragon": { "stat": "fireballs", "levels": [ { "xp": 0, "value": 2 }, { "xp": 20000000, "value": 3, "source": "wiki" }, { "xp": 30000000, "value": 5, "label": "MULTI FIRE" }, { "xp": 40000000, "value": 7 }, { "xp": 50000000, "value": 9 }, { "xp": 60000000, "value": 11, "label": "MAX FIRE" } ] },
+ "King Dragon":  { "stat": "fireSets",  "levels": [ { "xp": 0, "value": 1 }, { "xp": 25000000, "value": 2, "label": "DOUBLE FIRE" } ] }
+}

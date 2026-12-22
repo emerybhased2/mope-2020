@@ -1831,7 +1831,7 @@
    "values": null
   },
   {
-   "animalId": 1016,
+   "animalId": 96,
    "animal": "Pterodactyl",
    "tier": 15,
    "aiCreature": false,
@@ -1846,7 +1846,7 @@
     "dive",
     "climb"
    ],
-   "wikiDescription": "The Pterodactyl is a Tier 15 animal that spawns in the Desert biome. By pressing W, it will start flying high in the air, and by pressing it again it will dive down from the sky and pick up any prey or equivalent that it comes in contact with. After pressing W again, the animal will be dropped onto the ground, taking stun and damage. The Pterodactyl runs on energy rather than water, which can be gained by eating any source. Additionally, it is able to climb hills and rocks, also being fast in Quicksand (not in the Oasis though!).",
+   "wikiDescription": "The Pterodactyl is a Tier 15 animal that spawns in the Desert biome. By pressing W, it will start flying high in the air, and by pressing it again it will dive down from the sky and pick up any prey or equivalent that it comes in contact with. After pressing W again, the animal will be dropped onto the ground, taking stun and damage. The Pterodactyl runs on energy rather than water, which can be gained by eating any source. Additionally, it is able to climb hills and rocks, also being fast in Quicksand (not in the Oasis though!).  [client: 'Fly and dive onto prey to pick it up.'; wire state u8 isGliding]",
    "hint2018": null,
    "triggerInferred": false,
    "sources": [
@@ -1855,7 +1855,7 @@
    "values": null
   },
   {
-   "animalId": 1017,
+   "animalId": 95,
    "animal": "Giant Scorpion",
    "tier": 16,
    "aiCreature": false,
@@ -1868,7 +1868,7 @@
     "hide",
     "climb"
    ],
-   "wikiDescription": "The Giant Scorpion is the 16th animal that can be chosen in the Desert biome. When activating its special ability, the Giant Scorpion will extend its pincers and sting. On an animal, the sting causes shivering, which will stop the victim from boosting or using special abilities. Shivering can be reduced by going into a hiding hole or whirlpool. The Giant Scorpion is able to climb rocks, is fast in Quicksand, and is immune to lava.",
+   "wikiDescription": "The Giant Scorpion is the 16th animal that can be chosen in the Desert biome. When activating its special ability, the Giant Scorpion will extend its pincers and sting. On an animal, the sting causes shivering, which will stop the victim from boosting or using special abilities. Shivering can be reduced by going into a hiding hole or whirlpool. The Giant Scorpion is able to climb rocks, is fast in Quicksand, and is immune to lava.  [client: 'Sting and Shiver your prey to death. (Press W to Sting)'; wire state u8 poison]",
    "hint2018": null,
    "triggerInferred": false,
    "sources": [
@@ -1897,6 +1897,95 @@
    "sources": [
     "2020-client-decode",
     "user-spec: Black Dragon APEX KILLS wheel"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 68,
+   "animal": "Phoenix",
+   "tier": 15,
+   "aiCreature": false,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "fire_tornado"
+   ],
+   "wikiDescription": "Decoded from the 2020 client: 'UPGRADED to Phoenix! Create powerful fire tornados to burn your enemies alive!'",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "2020-client-decode"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 70,
+   "animal": "Sea Monster",
+   "tier": 16,
+   "aiCreature": false,
+   "triggers": null,
+   "cooldownSec": null,
+   "tags": [],
+   "wikiDescription": "Tier-16 monster (client animal 70, ocean). No ability text in the client.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "2020-client-decode"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 71,
+   "animal": "Lava Monster",
+   "tier": 16,
+   "aiCreature": false,
+   "triggers": null,
+   "cooldownSec": null,
+   "tags": [],
+   "wikiDescription": "Tier-16 monster (client animal 71, shown as 'Land Monster'). No ability text in the client.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "2020-client-decode"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 72,
+   "animal": "Ice Monster",
+   "tier": 16,
+   "aiCreature": false,
+   "triggers": [
+    "W"
+   ],
+   "cooldownSec": null,
+   "tags": [
+    "freeze",
+    "crystals"
+   ],
+   "wikiDescription": "Decoded from the 2020 client: ability 'Freeze Prey!'; carries a list of ice crystals {x, y, radius, angle}.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "2020-client-decode"
+   ],
+   "values": null
+  },
+  {
+   "animalId": 73,
+   "animal": "Dino Monster",
+   "tier": 16,
+   "aiCreature": false,
+   "triggers": null,
+   "cooldownSec": null,
+   "tags": [],
+   "wikiDescription": "Tier-16 monster (client animal 73). No ability text in the client.",
+   "hint2018": null,
+   "triggerInferred": false,
+   "sources": [
+    "2020-client-decode"
    ],
    "values": null
   }

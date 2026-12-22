@@ -1,4 +1,4 @@
-import { WINDOWS, ROSTER, byName, progOf, canon, type RosterAnimal } from "./data.js";
+import { DRAGON_MILESTONES, WINDOWS, ROSTER, byName, progOf, canon, type RosterAnimal } from "./data.js";
 
 export type Relation = "prey" | "predator" | "neutral";
 /** How `a` (tier) sees `b` (tier). Prey = a may bite/eat b; predator = b may eat a; otherwise neutral (can't hurt each other). */
@@ -55,4 +55,11 @@ export function respawnWithXp(keptXp: number, starterName = "Mouse", allow: (nam
   let best = byName.get(canon(starterName))!;
   for (const a of ROSTER) { if (a.aiCreature || a.tier === null || !allow(a.name)) continue; const e = progOf.get(canon(a.name))?.xpToEnter; if (e !== null && e !== undefined && e <= kept && a.tier > best.tier!) best = a; }
   return { name: best.name, tier: best.tier!, xp: kept, pendingChoices: null };
+}
+
+/** Black Dragon / King Dragon fire buffs by XP milestone: `level` is the 0-based milestone reached, `value` the fireball count (Black) or fire-set count (King), `next` the XP of the next buff. */
+export function dragonBuff(animal: string, xp: number): { stat: "fireballs" | "fireSets"; level: number; value: number; label?: string; next: number | null } | null {
+  const m = DRAGON_MILESTONES[canon(animal)]; if (!m) return null;
+  let level = 0; for (let i = 0; i < m.levels.length; i++) if (xp >= m.levels[i].xp) level = i;
+  return { stat: m.stat, level, value: m.levels[level].value, label: m.levels[level].label, next: m.levels[level + 1]?.xp ?? null };
 }

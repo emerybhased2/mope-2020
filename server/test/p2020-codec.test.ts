@@ -47,7 +47,7 @@ test("1v1 / banner / interface packets have the layouts the client reads", () =>
 });
 
 test("every animal secondary type with custom data round-trips through the independent reader (flag-conditional extras included)", () => {
-  const secs = [29, 58, 69, 72, 76, 77, 89, 32, 46, 100, 106, 1]; const mk = (flags: Record<string, boolean | undefined>) => {
+  const secs = [29, 58, 69, 72, 76, 77, 89, 32, 46, 95, 96, 100, 106, 1]; const mk = (flags: Record<string, boolean | undefined>) => {
     const news = secs.map((s, i) => ({ id: 100 + i, otype: 2, secondary: s, x: 10, y: 10, rad: 20, animal: { nick: "a", species: 0, subSpecies: 0, premiumSkin: 0, skinTheme: 0 } }));
     const upds = secs.map((s, i) => ({ id: 100 + i, otype: 2, secondary: s, x: 11, y: 10, rad: 20, animal: { angle: 0, biome: 0, flags } }));
     return encodeWorld({ camX: 0, camY: 0, zoom: 1, xp: 0, water: 0 }, news as never, upds as never, []); };
@@ -95,4 +95,27 @@ test("Black Dragon APEX KILLS wheel: S opens it (s2c 59 type 1, 13 counts), kill
   for (const id of APEX_WHEEL) gs.game.apexRecord(e, id); await new Promise(r => setTimeout(r, 300));
   assert.equal(e.prog.name, "King Dragon"); assert.equal(clientAnimalId("King Dragon"), KING_DRAGON_ID); assert.ok(closed >= 1, "panel closed after evolving");
   ws.close(); await gs.stop();
+});
+
+test("the APEX wheel is completable: every slot is a real roster animal, the evolve path reaches Black Dragon, and two Black Dragons can eat each other", async () => {
+  const { APEX_WHEEL, clientAnimalId, dragonDuel, CLIENT_COMPATIBLE, CLIENT_COMPATIBLE_2020, Game } = await import("../src/game.js");
+  const { choicesFor } = await import("../../gameplay/src/rules.js"); const { ROSTER } = await import("../../gameplay/src/data.js");
+  const nameOf = (id: number) => ROSTER.find(a => a.id === id && !a.aiCreature)?.name;
+  for (const id of APEX_WHEEL) { const n = nameOf(id); assert.ok(n, "wheel slot " + id + " has a roster animal"); assert.equal(clientAnimalId(n!), id); assert.ok(CLIENT_COMPATIBLE_2020(n!)); }
+  assert.equal(CLIENT_COMPATIBLE("Giant Scorpion"), false, "the 2018 client is never offered 2020-only animals"); assert.equal(CLIENT_COMPATIBLE("King Crab"), true);
+  assert.ok(choicesFor("Dragon").some(a => a.name === "Giant Scorpion") && choicesFor("Giant Scorpion").some(a => a.name === "Black Dragon"));
+  assert.ok(!choicesFor("Giant Scorpion").some(a => a.name === "King Dragon"), "King Dragon is never a normal evolve choice");
+  const g = new Game({ seed: 1 }, "normal"); const mk = (id: number, xp: number) => ({ id, prog: { name: "Black Dragon", tier: 17, xp, pendingChoices: null } }) as never;
+  assert.equal(dragonDuel(mk(1, 100), mk(2, 50)), true); assert.equal(dragonDuel(mk(2, 50), mk(1, 100)), false);
+  const hunter = mk(3, 1) as { prog: { name: string }; apex?: Map<number, number> };
+  for (const id of APEX_WHEEL) g.apexKill(hunter as never, { prog: { name: nameOf(id)! } } as never);
+  assert.equal(hunter.prog.name, "King Dragon");
+});
+
+test("dragon fire milestones: Black Dragon 2 -> 3 -> 5 (first multi fire) -> ... -> 11 (max); King Dragon gets one extra fire set; others have none", async () => {
+  const { dragonBuff } = await import("../../gameplay/src/rules.js");
+  const bd = (xp: number) => dragonBuff("Black Dragon", xp)!;
+  assert.deepEqual([10e6, 20e6, 30e6, 40e6, 50e6, 60e6, 999e6].map(x => bd(x).value), [2, 3, 5, 7, 9, 11, 11]); assert.equal(bd(30e6).label, "MULTI FIRE"); assert.equal(bd(60e6).next, null);
+  assert.deepEqual([10e6, 25e6, 99e6].map(x => dragonBuff("King Dragon", x)!.value), [1, 2, 2]); assert.equal(dragonBuff("King Dragon", 1)!.stat, "fireSets");
+  assert.equal(dragonBuff("Dragon", 1e9), null);
 });

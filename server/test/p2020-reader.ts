@@ -44,7 +44,7 @@ export function parseWorld(buf: Uint8Array, extraNew: Record<number, number[]>, 
       if (sec === 29) { if (fl("usingAbility")) { r.u8(); r.u16(); } }
       else if (sec === 72) { for (let c = r.u8(); c > 0; c--) { r.u16(); r.u16(); r.u16(); r.u16(); } }
       else if (sec === 76) { if (fl("usingAbility") && !fl("flying")) { r.u16(); r.u8(); } }
-      else if ([58, 77, 89, 32].includes(sec)) r.u8(); else if (sec === 46) r.u8(); else if (sec === 100) { r.u8(); r.u8(); r.u16(); } else if (sec === 106) { r.u8(); r.u8(); r.u8(); }
+      else if ([58, 77, 89, 32, 95, 96].includes(sec)) r.u8(); else if (sec === 46) r.u8(); else if (sec === 100) { r.u8(); r.u8(); r.u16(); } else if (sec === 106) { r.u8(); r.u8(); r.u8(); }
     }
     out.upds.push(id);
   }

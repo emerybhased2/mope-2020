@@ -34,7 +34,7 @@ class P2020ParityTest {
         assertEquals("accept", Codec2020.decode1v1Reply(new byte[] { 53, 1, 7 }).action());
     }
     @Test void animalExtras() {
-        int[] secs = { 29, 58, 69, 72, 76, 77, 89, 32, 46, 100, 106, 1 }; String[] keys = { "extrasNone", "extrasUsing", "extrasFlying" };
+        int[] secs = { 29, 58, 69, 72, 76, 77, 89, 32, 46, 95, 96, 100, 106, 1 }; String[] keys = { "extrasNone", "extrasUsing", "extrasFlying" };
         List<Set<String>> sets = List.of(Set.of(), Set.of("usingAbility"), Set.of("usingAbility", "flying"));
         for (int k = 0; k < 3; k++) {
             List<NewObj> news = new ArrayList<>(); List<UpdObj> upds = new ArrayList<>();

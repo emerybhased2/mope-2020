@@ -104,7 +104,7 @@ export function encodeAnimal(o: { animalType: number; species: number; kind: num
 }
 
 /** Extra fields some animal classes append after the shared animal data (read from each class's readCustomData_*; written as zeros). Widths in bytes. */
-export const ANIMAL_EXTRA_NEW: Record<number, number[]> = { 69: [4], 58: [1], 77: [1], 89: [1], 32: [1], 46: [1], 100: [1, 1, 2] };
+export const ANIMAL_EXTRA_NEW: Record<number, number[]> = { 69: [4], 58: [1], 77: [1], 89: [1], 32: [1], 46: [1], 72: [1], 95: [1], 96: [1], 100: [1, 1, 2] };   // 72 Ice Monster `u8 nCrystals` (we send 0), 95 Giant Scorpion `u8 poison`, 96 Pterodactyl `u8 isGliding`
 /** Dragons (46 Black Dragon `u8 lava`; 100 King Dragon `u8 lava, u8 canUseTailslap, u16 tailState*100`) are sent full: lava 100 (wings/nostrils drawn at full strength), tail slap ready, tail at rest. */
 const DRAGON_EXTRA: Record<number, number[]> = { 46: [100], 100: [100, 1, 0] };
 function writeExtra(w: Writer, widths: number[] | undefined, secondary: number) {
@@ -114,7 +114,7 @@ function writeExtra(w: Writer, widths: number[] | undefined, secondary: number) 
 /** Update-time extras per secondary type, from each class's readCustomData_onUpdate. Conditional/variable ones are written by writeAnimalExtraUpd:
  *  29 (octopus-like, a0_0x394681) `if usingAbility: u8 isAnimal, u16 objType`; 72 (crystal-bearer) `u8 n, n x {i16 x*100, i16 y*100, u16 rad*100, u16 angle*100}`;
  *  76 (disguise) `if usingAbility && !flying: u16 animalType, u8 species`. */
-const ANIMAL_EXTRA_UPD_FIXED: Record<number, number[]> = { 58: [1], 77: [1], 89: [1], 32: [1], 46: [1], 100: [1, 1, 2], 106: [1, 1, 1] };
+const ANIMAL_EXTRA_UPD_FIXED: Record<number, number[]> = { 58: [1], 77: [1], 89: [1], 32: [1], 46: [1], 95: [1], 96: [1], 100: [1, 1, 2], 106: [1, 1, 1] };
 export function writeAnimalExtraUpd(w: Writer, secondary: number, f: Partial<Record<AnimalFlag2020, boolean>>) {
   if (secondary === 29) { if (f.usingAbility) writeZeros(w, [1, 2]); }
   else if (secondary === 72) w.u8(0);

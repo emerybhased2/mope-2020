@@ -53,3 +53,4 @@
 - `tools/make_icon_art.py`: original placeholder icons (ability/fire/raindrop/etc.) into `client/original-art/img/`; missing client refs 216 -> 197 (remaining: skins/*, root-level files, audio).
 - Black Dragon APEX KILLS wheel implemented (TS + Java): S toggles the panel, kills fill slots, a full wheel evolves to King Dragon (id 100). Slots for animals missing from our roster can't be filled yet (see PROTOCOL-2020.md).
 - `tools/make_fallback_art_and_audio.py`: original placeholder sprites (115) + synthesized tones/music; missing client refs now 77 (all bare runtime-assembled fragments).
+- Dragon line completed: roster/progression/abilities for Phoenix, Sea/Lava/Ice/Dino Monster; Giant Scorpion=95, Pterodactyl=96; per-server `compat` (2018 vs 2020); Black Dragon duel rule; dragon fire milestones (`dragon-milestones.json`) with banners; extras for 72/95/96. Fire projectiles are still not simulated.

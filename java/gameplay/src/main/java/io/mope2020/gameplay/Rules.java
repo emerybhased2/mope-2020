@@ -73,4 +73,14 @@ public final class Rules {
         }
         return new Player(best.name(), best.tier(), kept, null);
     }
+
+    /** Dragon fire milestones (shared/data/dragon-milestones.json): level reached, value (fireballs / fire sets), label, next XP (null at max). */
+    public record DragonBuff(String stat, int level, int value, String label, Double next) {}
+    private static final com.fasterxml.jackson.databind.JsonNode MILESTONES = io.mope2020.common.Repo.read("shared/data/dragon-milestones.json");
+    public static DragonBuff dragonBuff(String animal, double xp) {
+        com.fasterxml.jackson.databind.JsonNode m = null; for (var it = MILESTONES.fields(); it.hasNext();) { var e = it.next(); if (!e.getKey().startsWith("_") && GameData.canon(e.getKey()).equals(GameData.canon(animal))) m = e.getValue(); }
+        if (m == null) return null;
+        var lv = m.get("levels"); int level = 0; for (int i = 0; i < lv.size(); i++) if (xp >= lv.get(i).get("xp").asDouble()) level = i;
+        return new DragonBuff(m.get("stat").asText(), level, lv.get(level).get("value").asInt(), lv.get(level).has("label") ? lv.get(level).get("label").asText() : null, level + 1 < lv.size() ? lv.get(level + 1).get("xp").asDouble() : null);
+    }
 }

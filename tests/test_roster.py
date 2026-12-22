@@ -8,10 +8,10 @@ class T(unittest.TestCase):
         self.assertEqual(len({x["id"] for x in self.r}), len(self.r))
     def test_desert_and_scorpion_only(self):
         new = [x for x in self.r if x["origin"] not in ("2018-client", "2020-client")]   # King Dragon (2020-client) is earned via the Black Dragon APEX KILLS wheel
-        self.assertTrue(all(x["biome"] == "desert" for x in new))
+        self.assertTrue(all(x["biome"] == "desert" for x in new))   # (2020-client animals - King Dragon, Phoenix, the monsters - are the late dragon line, added on request)
         self.assertTrue(any(x["name"] == "Giant Scorpion" and x["tier"] == 16 for x in new))
         names = {x["name"] for x in self.r}
-        for banned in ("Pigeon", "Chicken", "Phoenix", "Snowman", "Peacock"): self.assertNotIn(banned, names)
+        for banned in ("Pigeon", "Chicken", "Snowman", "Peacock"): self.assertNotIn(banned, names)
     def test_all_tiered_and_every_tier_populated(self):
         ai = [x for x in self.r if x.get("aiCreature")]
         self.assertEqual(sorted(x["name"] for x in ai), ["Duck", "Lemming", "Snail"])

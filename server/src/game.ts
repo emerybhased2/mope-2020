@@ -39,7 +39,11 @@ export interface StaticObj { id: number; otype: number; x: number; y: number; ra
 /** 2018 client roster ids (animals-2018.json). Desert animals have provisional ids >= 1000 and cannot be shown by the 2018 client. */
 export const clientAnimalId = (name: string): number | null => { const a = byName.get(canon(name)); return a && (a.id < 100 || canon(name) === "king dragon") ? a.id : null; };
 export const KING_DRAGON_ID = 100;   // client animal id (the 2020 client's "King Dragon"); only reachable by completing the APEX KILLS wheel
-export const CLIENT_COMPATIBLE = (name: string) => clientAnimalId(name) !== null && canon(name) !== "king dragon";
+/** Animals the 2018 client can show (its roster ends at id 61). The 2020 client also knows ids 68-100 (monsters, Phoenix, desert Giant Scorpion/Pterodactyl); King Dragon is earned, never offered. */
+export const CLIENT_COMPATIBLE = (name: string) => { const id = clientAnimalId(name); return id !== null && id <= 61 && canon(name) !== "king dragon"; };
+export const CLIENT_COMPATIBLE_2020 = (name: string) => clientAnimalId(name) !== null && canon(name) !== "king dragon";
+/** Two Black Dragons are the same tier (so normally neutral) but the APEX wheel needs a Black Dragon kill: the one with more XP (ties: lower id) can eat the other. Invented rule; the wiki only says they hurt each other. */
+export const dragonDuel = (a: Entity, b: Entity) => canon(a.prog.name) === "black dragon" && canon(b.prog.name) === "black dragon" && (a.prog.xp > b.prog.xp || (a.prog.xp === b.prog.xp && a.id < b.id));
 /** The wheel's 13 slots in the order the client reads them from s2c 59 type 1 (46 Black Dragon, 71/73/70/72 monsters, 95, 68 Phoenix, 14 Dragon, 53 T-Rex, 24 Kraken, 61 King Crab, 32 Yeti, 96). */
 export const APEX_WHEEL = [46, 71, 73, 70, 72, 95, 68, 14, 53, 24, 61, 32, 96] as const;
 export const apexCounts = (e: Entity) => APEX_WHEEL.map(id => Math.min(255, e.apex?.get(id) ?? 0));
@@ -54,6 +58,7 @@ export class Game {
   readonly players = new Map<number, Entity>(); food = new Map<number, FoodItem>(); ai: AiCreature[];
   readonly statics: StaticObj[] = [];
   private nextId = 1; private rng: Rng; private foodRespawn: { atTick: number; type: string; biome: string }[] = []; private grid = new Map<number, number[]>();
+  /** which animals this front end can show (the 2020 server sets CLIENT_COMPATIBLE_2020) */ compat: (name: string) => boolean = CLIENT_COMPATIBLE;
   constructor(cfg: Partial<WorldConfig> = {}, mode: GameMode = "normal") {
     this.mode = mode;
     this.world = generateWorld(cfg); this.rng = new Rng((cfg.seed ?? 1) ^ 0xabcdef);
@@ -97,7 +102,7 @@ export class Game {
   /** (Re)roll the rare form whenever the animal changes. Uses the game rng so worlds stay seed-deterministic. */
   /** own stream so rare-form rolls never perturb the world/spawn rng sequence */ private formRng = new Rng(0x2020d3c);
   private syncForm(p: Entity) { if (p.formAnimal !== p.prog.name) { p.formAnimal = p.prog.name; p.form = rollForm(p.prog.name, () => this.formRng.next()); } }
-  play(id: number, name: string) { const e = this.players.get(id); if (!e) return; if (e.spectating || !e.alive) { e.spectating = false; e.alive = true; e.apex = undefined; e.hp = 100; e.kills = 0; e.bonusCoins = 0; e.name = name.replace(/[<>]/g, "").slice(0, 20) || e.name; e.prog = e.keptXp > 0 ? respawnWithXp(e.keptXp, "Mouse", CLIENT_COMPATIBLE) : spawnAnimal("Mouse"); e.keptXp = 0; const sp = this.world.spawn.land; e.x = e.tx = this.rng.range(sp.x - sp.w / 2, sp.x + sp.w / 2); e.y = e.ty = this.rng.range(sp.y - sp.h / 2, sp.y + sp.h / 2); e.invulnUntilTick = this.tick + TICK_HZ * 3; } }
+  play(id: number, name: string) { const e = this.players.get(id); if (!e) return; if (e.spectating || !e.alive) { e.spectating = false; e.alive = true; e.apex = undefined; e.hp = 100; e.kills = 0; e.bonusCoins = 0; e.name = name.replace(/[<>]/g, "").slice(0, 20) || e.name; e.prog = e.keptXp > 0 ? respawnWithXp(e.keptXp, "Mouse", this.compat) : spawnAnimal("Mouse"); e.keptXp = 0; const sp = this.world.spawn.land; e.x = e.tx = this.rng.range(sp.x - sp.w / 2, sp.x + sp.w / 2); e.y = e.ty = this.rng.range(sp.y - sp.h / 2, sp.y + sp.h / 2); e.invulnUntilTick = this.tick + TICK_HZ * 3; } }
   leave(id: number) { this.players.delete(id); }
   setTarget(id: number, x: number, y: number) { const e = this.players.get(id); if (e?.alive) { e.tx = x; e.ty = y; } }
   mapBlock() { return encodeMapInfo(this.world); }
@@ -159,7 +164,7 @@ export class Game {
     }
     for (const a of live) for (const b of live) {              // predator eats prey on contact (tail-bites/HP: Task 14+)
       if (this.rules.peaceful || a === b || !a.alive || !b.alive || this.rules.invulnerable || b.god || b.invulnUntilTick > this.tick || a.invulnUntilTick > this.tick) continue;
-      if (relation(a.prog.tier, b.prog.tier) === "prey" && Math.hypot(a.x - b.x, a.y - b.y) < (this.radiusFor(a) * 0.8 + this.radiusFor(b) * 0.2) * this.gameplay.predationRange) {
+      if ((relation(a.prog.tier, b.prog.tier) === "prey" || dragonDuel(a, b)) && Math.hypot(a.x - b.x, a.y - b.y) < (this.radiusFor(a) * 0.8 + this.radiusFor(b) * 0.2) * this.gameplay.predationRange) {
         this.award(a, killReward(b.prog)); a.kills++; this.apexKill(a, b); a.bonusCoins = (a.bonusCoins ?? 0) + formCoins(b.form); b.alive = false; b.deathReason = 1; b.keptXp = respawn(b.prog).xp; this.events.push({ type: "killed", killer: a.id, victim: b.id });
       }
     }
@@ -204,13 +209,13 @@ export class Game {
   }
   /** Pick upgrade choice `index` from the pending menu (client c2s 24). Returns the new animal name or null. */
   pickUpgrade(id: number, index: number): string | null {
-    const e = this.players.get(id); const c = e?.prog.pendingChoices?.filter(CLIENT_COMPATIBLE); if (!e || !e.alive || !c || index < 0 || index >= c.length) return null;
+    const e = this.players.get(id); const c = e?.prog.pendingChoices?.filter(this.compat); if (!e || !e.alive || !c || index < 0 || index >= c.length) return null;
     chooseUpgrade(e.prog, c[index]); e.invulnUntilTick = this.tick + TICK_HZ * 2; return e.prog.name;
   }
   /** After death the client sees the death screen; pressing Play calls play(). The kept-XP rule lives in gameplay `respawn`. */
   respawnPreview(id: number) { const e = this.players.get(id); return e ? respawn(e.prog) : null; }
 
-  award(p: Entity, xp: number, raw = false) { if (!raw) xp *= this.rules.xpMultiplier; const before = p.prog.pendingChoices; gainXp(p.prog, xp); if (p.bot && p.prog.pendingChoices) { const c = p.prog.pendingChoices.find(CLIENT_COMPATIBLE) ?? p.prog.pendingChoices[0]; chooseUpgrade(p.prog, c); p.name = p.prog.name; return; } if (!before && p.prog.pendingChoices) this.events.push({ type: "levelup", id: p.id, choices: p.prog.pendingChoices }); }
+  award(p: Entity, xp: number, raw = false) { if (!raw) xp *= this.rules.xpMultiplier; const before = p.prog.pendingChoices; gainXp(p.prog, xp); if (p.bot && p.prog.pendingChoices) { const c = p.prog.pendingChoices.find(this.compat) ?? p.prog.pendingChoices[0]; chooseUpgrade(p.prog, c); p.name = p.prog.name; return; } if (!before && p.prog.pendingChoices) this.events.push({ type: "levelup", id: p.id, choices: p.prog.pendingChoices }); }
   private eatFood(f: FoodItem) { this.food.delete(f.id); const biome = biomeAt(this.world, f.x, f.y) ?? "land"; if (this.env.foodEnabled && (this.env.biomeFoodMul[biome] ?? 1) > 0) this.foodRespawn.push({ atTick: this.tick + Math.round(this.env.foodRespawnSeconds * TICK_HZ), type: f.type, biome }); const k = gridKey(f.x / 200 | 0, f.y / 200 | 0); this.grid.set(k, (this.grid.get(k) ?? []).filter(i => i !== f.id)); }
   private spawnOne(type: string, biome: string) {
     const b = this.world.biomes.find(x => x.biome === biome); if (!b) return;

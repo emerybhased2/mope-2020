@@ -16,9 +16,9 @@ public final class Codec2020 {
         "isDevMode", "slimed", "wobbling", "hot", "sweatPoisoned", "shivering", "inHidingHole", "grabbedByFlytrap", "aloeveraHealing", "tossedInAir", "isOnSpiderWeb",
         "fliesLikeDragon", "isInMud", "statue", "isOnTree", "isUnderTree", "speared", "dirty", "virusInfection", "wearingMask", "sanitized", "viewing1v1Invite", "ytmode",
         "zombieInfection", "isZombie", "can1v1", "isInArena");
-    public static final Map<Integer, int[]> ANIMAL_EXTRA_NEW = Map.of(69, new int[] { 4 }, 58, new int[] { 1 }, 77, new int[] { 1 }, 89, new int[] { 1 }, 32, new int[] { 1 }, 46, new int[] { 1 }, 100, new int[] { 1, 1, 2 });
+    public static final Map<Integer, int[]> ANIMAL_EXTRA_NEW = Map.of(69, new int[] { 4 }, 58, new int[] { 1 }, 77, new int[] { 1 }, 89, new int[] { 1 }, 32, new int[] { 1 }, 46, new int[] { 1 }, 72, new int[] { 1 }, 95, new int[] { 1 }, 96, new int[] { 1 }, 100, new int[] { 1, 1, 2 });
     /** Update-time extras per secondary type (see writeAnimalExtraUpd in the TS codec): 29 and 76 only exist while usingAbility (76 also not flying); 72 is `u8 n` + n records. */
-    private static final Map<Integer, int[]> EXTRA_UPD_FIXED = Map.of(58, new int[] { 1 }, 77, new int[] { 1 }, 89, new int[] { 1 }, 32, new int[] { 1 }, 46, new int[] { 1 }, 100, new int[] { 1, 1, 2 }, 106, new int[] { 1, 1, 1 });
+    private static final Map<Integer, int[]> EXTRA_UPD_FIXED = Map.of(58, new int[] { 1 }, 77, new int[] { 1 }, 89, new int[] { 1 }, 32, new int[] { 1 }, 46, new int[] { 1 }, 95, new int[] { 1 }, 96, new int[] { 1 }, 100, new int[] { 1, 1, 2 }, 106, new int[] { 1, 1, 1 });
     private static void extraUpd(Writer w, int sec, Set<String> f) {
         if (sec == 29) { if (f.contains("usingAbility")) zeros(w, new int[] { 1, 2 }); }
         else if (sec == 72) w.u8(0);

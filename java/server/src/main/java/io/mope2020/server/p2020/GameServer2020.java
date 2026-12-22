@@ -1,5 +1,6 @@
 package io.mope2020.server.p2020;
 
+import io.mope2020.gameplay.Rules;
 import io.mope2020.gameplay.GameData;
 import io.mope2020.server.*;
 import io.mope2020.server.p2020.Codec2020.*;
@@ -20,14 +21,14 @@ import org.eclipse.jetty.websocket.server.WebSocketUpgradeHandler;
 public final class GameServer2020 {
     public static final class Options { public int port; public String host = "0.0.0.0"; public long seed = 1; public int maxPlayers = 50; public int netEvery = 2; public Consumer<String> log = m -> {}; }
     private static final class Conn2020 {
-        final org.eclipse.jetty.websocket.api.Session ws; final int id; final String sessionId; Set<Long> known = new HashSet<>(); String lastAnimal = ""; boolean menuOpen, spectating = true; long lastChat; boolean apexOpen; String apexSent = ""; final Map<Integer, Boolean> keys = new HashMap<>();
+        final org.eclipse.jetty.websocket.api.Session ws; final int id; final String sessionId; Set<Long> known = new HashSet<>(); String lastAnimal = ""; boolean menuOpen, spectating = true; long lastChat; boolean apexOpen; String apexSent = ""; String buffAnimal = ""; int buffLevel; final Map<Integer, Boolean> keys = new HashMap<>();
         Conn2020(org.eclipse.jetty.websocket.api.Session ws, int id, String sessionId) { this.ws = ws; this.id = id; this.sessionId = sessionId; }
     }
     public Arena1v1 arena; private final Options o; public final Object lock = new Object(); public volatile Game game;
     private final Map<org.eclipse.jetty.websocket.api.Session, Conn2020> conns = new ConcurrentHashMap<>();
     private Server server; private ServerConnector connector; private ScheduledExecutorService timer; private final SecureRandom rnd = new SecureRandom();
 
-    public GameServer2020(Options o) { this.o = o; this.game = new Game(io.mope2020.world.WorldConfig.original(o.seed), Game.GameMode.NORMAL); this.arena = new Arena1v1(this.game); }
+    public GameServer2020(Options o) { this.o = o; this.game = new Game(io.mope2020.world.WorldConfig.original(o.seed), Game.GameMode.NORMAL); this.game.compat = Game::clientCompatible2020; this.arena = new Arena1v1(this.game); }
     public int port() { return connector.getLocalPort(); }
     public int connectionCount() { return conns.size(); }
 
@@ -122,6 +123,9 @@ public final class GameServer2020 {
     private List<byte[]> build(Game g, Entity e, Conn2020 c) {
         List<byte[]> out = new ArrayList<>(); final double R = g.gameplay.viewRadius;
         java.util.function.BiPredicate<double[], Long> near = (p, id) -> { double rr = (c.known.contains(id) ? R * 1.15 : R) + p[2]; return Math.pow(p[0] - e.x, 2) + Math.pow(p[1] - e.y, 2) <= rr * rr; };
+        Rules.DragonBuff fb = e.alive ? Rules.dragonBuff(e.prog.name, e.prog.xp) : null;   // announce each new dragon fire buff (not the one the animal starts with)
+        if (fb == null) { c.buffAnimal = ""; c.buffLevel = 0; }
+        else { String key = GameData.canon(e.prog.name); if (c.buffAnimal.equals(key) && fb.level() > c.buffLevel) out.add(Codec2020.encodeBanner(30, (fb.label() != null ? fb.label() : "FIRE UP") + ": " + fb.value() + (fb.stat().equals("fireballs") ? " FIREBALLS!" : " FIRE STREAMS!"))); c.buffAnimal = key; c.buffLevel = fb.level(); }
         if (c.apexOpen) {
             boolean bd = e.alive && GameData.canon(e.prog.name).equals("black dragon");
             if (!bd) { c.apexOpen = false; out.add(Codec2020.encodePlayerInterfaceClose(1)); }
@@ -129,7 +133,7 @@ public final class GameServer2020 {
         }
         if (e.alive && !c.lastAnimal.equals(e.prog.name)) { c.lastAnimal = e.prog.name; Integer t = Game.clientAnimalId(e.prog.name); out.add(Codec2020.encodeAnimal(t != null ? t : 1, 0, 1, e.id, 0)); }
         if (e.alive && e.prog.pendingChoices != null && !c.menuOpen) {
-            List<Choice> ch = new ArrayList<>(); for (String n : e.prog.pendingChoices) if (Game.clientCompatible(n)) ch.add(new Choice(Game.clientAnimalId(n), Session.menuBiome(n)));
+            List<Choice> ch = new ArrayList<>(); for (String n : e.prog.pendingChoices) if (Game.clientCompatible2020(n)) ch.add(new Choice(Game.clientAnimalId(n), Session.menuBiome(n)));
             if (!ch.isEmpty()) { out.add(Codec2020.encodeUpgradeMenu(0, 1, 15, ch)); c.menuOpen = true; }
         }
         if (c.menuOpen && e.prog.pendingChoices == null) { out.add(Codec2020.encodeUpgradeMenu(5, 0, 0, List.of())); c.menuOpen = false; }

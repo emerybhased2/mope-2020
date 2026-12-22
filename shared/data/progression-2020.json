@@ -2237,6 +2237,124 @@
    },
    "predators": null,
    "source": "fandom-wiki-animal-page"
+  },
+  {
+   "animal": "Phoenix",
+   "tier": 15,
+   "xpToEnter": 1000000,
+   "upgradesFrom": [
+    "Mammoth",
+    "Elephant",
+    "Giant Spider",
+    "Blackwidow Spider"
+   ],
+   "xpToEvolve": 5000000,
+   "evolvesInto": [
+    "Giant Scorpion",
+    "Sea Monster",
+    "Ice Monster",
+    "Dino Monster",
+    "Lava Monster"
+   ],
+   "prey": null,
+   "predators": null,
+   "source": "ASSUMED: same tier-15 numbers as Dragon/Kraken; client id 68; Mammoth/Elephant/Giant Spider list it as an evolve target"
+  },
+  {
+   "animal": "Sea Monster",
+   "tier": 16,
+   "xpToEnter": 5000000,
+   "upgradesFrom": [
+    "Dragon",
+    "Kraken",
+    "Yeti",
+    "T-Rex",
+    "King Crab",
+    "Pterodactyl",
+    "Phoenix"
+   ],
+   "xpToEvolve": 10000000,
+   "evolvesInto": [
+    "Black Dragon"
+   ],
+   "prey": {
+    "minTier": 7,
+    "maxTier": 15
+   },
+   "predators": null,
+   "source": "ASSUMED: same tier-16 numbers as Giant Scorpion; Black Dragon lists it in upgradesFrom"
+  },
+  {
+   "animal": "Ice Monster",
+   "tier": 16,
+   "xpToEnter": 5000000,
+   "upgradesFrom": [
+    "Dragon",
+    "Kraken",
+    "Yeti",
+    "T-Rex",
+    "King Crab",
+    "Pterodactyl",
+    "Phoenix"
+   ],
+   "xpToEvolve": 10000000,
+   "evolvesInto": [
+    "Black Dragon"
+   ],
+   "prey": {
+    "minTier": 7,
+    "maxTier": 15
+   },
+   "predators": null,
+   "source": "ASSUMED: same tier-16 numbers as Giant Scorpion; Black Dragon lists it in upgradesFrom"
+  },
+  {
+   "animal": "Dino Monster",
+   "tier": 16,
+   "xpToEnter": 5000000,
+   "upgradesFrom": [
+    "Dragon",
+    "Kraken",
+    "Yeti",
+    "T-Rex",
+    "King Crab",
+    "Pterodactyl",
+    "Phoenix"
+   ],
+   "xpToEvolve": 10000000,
+   "evolvesInto": [
+    "Black Dragon"
+   ],
+   "prey": {
+    "minTier": 7,
+    "maxTier": 15
+   },
+   "predators": null,
+   "source": "ASSUMED: same tier-16 numbers as Giant Scorpion; Black Dragon lists it in upgradesFrom"
+  },
+  {
+   "animal": "Lava Monster",
+   "tier": 16,
+   "xpToEnter": 5000000,
+   "upgradesFrom": [
+    "Dragon",
+    "Kraken",
+    "Yeti",
+    "T-Rex",
+    "King Crab",
+    "Pterodactyl",
+    "Phoenix"
+   ],
+   "xpToEvolve": 10000000,
+   "evolvesInto": [
+    "Black Dragon"
+   ],
+   "prey": {
+    "minTier": 7,
+    "maxTier": 15
+   },
+   "predators": null,
+   "source": "ASSUMED: same tier-16 numbers as Giant Scorpion; Black Dragon lists it in upgradesFrom"
   }
  ]
 }

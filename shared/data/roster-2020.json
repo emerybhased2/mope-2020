@@ -686,23 +686,21 @@
    "confidence": "medium"
   },
   {
-   "id": 1016,
-   "provisionalId": true,
+   "id": 96,
    "name": "Pterodactyl",
    "tier": 15,
    "biome": "desert",
    "origin": "desert-line (user decision)",
-   "source": "fandom-wiki-tiers",
+   "source": "fandom-wiki-tiers; id 96 = the 2020 client's Pterodactyl",
    "confidence": "medium"
   },
   {
-   "id": 1017,
-   "provisionalId": true,
+   "id": 95,
    "name": "Giant Scorpion",
    "tier": 16,
    "biome": "desert",
    "origin": "desert-line (user decision)",
-   "source": "fandom-wiki-tiers",
+   "source": "fandom-wiki-tiers; id 95 = the 2020 client's Giant Scorpion",
    "confidence": "medium"
   },
   {
@@ -711,6 +709,51 @@
    "tier": 17,
    "biome": "land",
    "source": "2020 client (animal 100, 'King Dragon'); Giant Scorpion evolvesInto lists it. Reached here only by completing the Black Dragon APEX KILLS wheel (user-specified)",
+   "confidence": "medium",
+   "origin": "2020-client"
+  },
+  {
+   "id": 68,
+   "name": "Phoenix",
+   "tier": 15,
+   "biome": "land",
+   "source": "2020 client animal id 68; tier from the wiki evolve edges (Dragon/Kraken/... evolvesInto). volcano; \"Create powerful fire tornados to burn your enemies alive!\"",
+   "confidence": "medium",
+   "origin": "2020-client"
+  },
+  {
+   "id": 70,
+   "name": "Sea Monster",
+   "tier": 16,
+   "biome": "ocean",
+   "source": "2020 client animal id 70; tier from the wiki evolve edges (Dragon/Kraken/... evolvesInto). ",
+   "confidence": "medium",
+   "origin": "2020-client"
+  },
+  {
+   "id": 71,
+   "name": "Lava Monster",
+   "tier": 16,
+   "biome": "land",
+   "source": "2020 client animal id 71; tier from the wiki evolve edges (Dragon/Kraken/... evolvesInto). the 2020 client calls it \"Land Monster\" (volcano)",
+   "confidence": "medium",
+   "origin": "2020-client"
+  },
+  {
+   "id": 72,
+   "name": "Ice Monster",
+   "tier": 16,
+   "biome": "arctic",
+   "source": "2020 client animal id 72; tier from the wiki evolve edges (Dragon/Kraken/... evolvesInto). \"Freeze Prey!\"",
+   "confidence": "medium",
+   "origin": "2020-client"
+  },
+  {
+   "id": 73,
+   "name": "Dino Monster",
+   "tier": 16,
+   "biome": "land",
+   "source": "2020 client animal id 73; tier from the wiki evolve edges (Dragon/Kraken/... evolvesInto). ",
    "confidence": "medium",
    "origin": "2020-client"
   }

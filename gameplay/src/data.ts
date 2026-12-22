@@ -14,3 +14,6 @@ const alias: Record<string, string> = { croc: "crocodile", stringray: "stingray"
 export const canon = (n: string) => alias[norm(n)] ?? norm(n);
 export const byName = new Map(ROSTER.filter(a => !a.aiCreature).map(a => [canon(a.name), a]));
 export const progOf = new Map(PROGRESSION.map(p => [canon(p.animal), p]));
+
+export interface DragonLevel { xp: number; value: number; label?: string }
+export const DRAGON_MILESTONES: Record<string, { stat: "fireballs" | "fireSets"; levels: DragonLevel[] }> = Object.fromEntries(Object.entries(read("shared/data/dragon-milestones.json")).filter(([k]) => !k.startsWith("_")).map(([k, v]) => [canon(k), v as never]));
