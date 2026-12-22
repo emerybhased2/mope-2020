@@ -7,6 +7,10 @@ import java.util.List;
 
 /** Port of world-generation/src/generate.ts. Same seed -> same world as the TypeScript generator (checked by the golden test). */
 public final class WorldGenerator {
+    /** Which land corner holds the minimap forest block, picked per region from the seed (seed 1 = bottom-right, like the live map). */
+    public static final String[] FOREST_CORNERS = { "top-left", "top-right", "bottom-left", "bottom-right" };
+    public static int forestCornerIndex(long seed) { return (int) Math.floorMod(seed + 2, 4L); }
+
     private WorldGenerator() {}
 
     public static World generate(WorldConfig config) {

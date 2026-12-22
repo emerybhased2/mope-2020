@@ -1,15 +1,17 @@
 /** Sandbox command layer (Task 19). It does NOT contain a second game: every command mutates the same `Game` engine instance
  *  that normal servers run, through `game.rules` and the public Game API. Tasks 20-23 add spawning/world/player/config commands here. */
-import { Game, DEFAULT_RULES, DEFAULT_ENV, CLIENT_COMPATIBLE, modKey, type Rules, type BotBehavior, type Entity } from "./game.js";
-import { byName, canon, progOf } from "../../gameplay/src/data.js";
+import { Game, DEFAULT_RULES, DEFAULT_ENV, CLIENT_COMPATIBLE, CLIENT_COMPATIBLE_2020, APEX_WHEEL, apexCounts, modKey, type Rules, type BotBehavior, type Entity } from "./game.js";
+import { byName, canon, progOf, DRAGON_MILESTONES, ABILITY_MILESTONES, ABILITY_MILESTONE_XP } from "../../gameplay/src/data.js";
 import { FOOD, AI_TYPES } from "../../food/src/data.js";
 import { SPAWNABLE_FOOD } from "../../food/src/food.js";
-import { biomeAt, DEFAULT_CONFIG, type Biome, type WorldConfig } from "../../world-generation/src/index.js";
-import { choicesFor, chooseUpgrade } from "../../gameplay/src/rules.js";
+import { biomeAt, FOREST_CORNERS, forestCornerIndex, DEFAULT_CONFIG, type Biome, type WorldConfig } from "../../world-generation/src/index.js";
+import { choicesFor, chooseUpgrade, dragonBuff, abilityBuff } from "../../gameplay/src/rules.js";
 import type { GameServer } from "./net.js";
 import * as St from "./settings.js";
 import { SettingsError, type SettingsDoc, SettingsStore } from "./settings.js";
 
+/** the Black Dragon fire tiers go up to 60M XP, so the sandbox allows 100M */
+const XP_CAP = 100_000_000;
 export class SandboxError extends Error { constructor(public status: number, m: string) { super(m); } }
 const RULE_KEYS: Record<keyof Rules, "boolean" | "number"> = { paused: "boolean", peaceful: "boolean", xpMultiplier: "number", invulnerable: "boolean" };
 
@@ -65,7 +67,7 @@ export class Sandbox {
     const g = this.game, w = g.world, foodBy: Record<string, Record<string, number>> = {}, aiBy: Record<string, number> = {};
     for (const f of g.food.values()) { const b = biomeAt(w, f.x, f.y) ?? "none"; ((foodBy[b] ??= {})[f.type] = (foodBy[b][f.type] ?? 0) + 1); }
     for (const c of g.ai) aiBy[c.type] = (aiBy[c.type] ?? 0) + 1;
-    return { config: w.config, biomes: w.biomes, counts: { hills: w.hills.length, mud: w.mud.length, lakes: w.lakes.length, rivers: w.rivers.length, beaches: w.beaches.length, berrySpots: w.berrySpots.length },
+    return { config: w.config, forestCorner: FOREST_CORNERS[forestCornerIndex(w.config.seed)], biomes: w.biomes, counts: { hills: w.hills.length, mud: w.mud.length, lakes: w.lakes.length, rivers: w.rivers.length, beaches: w.beaches.length, berrySpots: w.berrySpots.length },
       environment: g.env, food: { total: g.food.size, byBiome: foodBy, types: FOOD.filter(f => SPAWNABLE_FOOD(f.key)).map(f => ({ key: f.key, biomes: f.biomes })) }, ai: { total: g.ai.length, byType: aiBy, types: AI_TYPES.map(a => ({ key: a.key, biomes: a.biomes })) } };
   }
   setEnvironment(patch: Record<string, unknown>) {
@@ -177,14 +179,82 @@ export class Sandbox {
   playerInfo(id: unknown) {
     const e = this.entity(id), p = progOf.get(canon(e.prog.name));
     return { id: e.id, name: e.name, bot: !!e.bot, alive: e.alive, spectating: e.spectating, animal: e.prog.name, tier: e.prog.tier, xp: Math.floor(e.prog.xp), xpToEvolve: p?.xpToEvolve ?? null, pendingChoices: e.prog.pendingChoices,
-      hp: e.hp, god: !!e.god, frozen: !!e.frozen, kills: e.kills, x: Math.round(e.x), y: Math.round(e.y), connected: !e.bot && this.srv.isConnected(e.id) };
+      hp: e.hp, god: !!e.god, frozen: !!e.frozen, kills: e.kills, x: Math.round(e.x), y: Math.round(e.y), connected: !e.bot && this.srv.isConnected(e.id),
+      buff: this.buffInfo(e), apex: canon(e.prog.name) === "black dragon" ? Object.fromEntries(APEX_WHEEL.map((id, i) => [id, apexCounts(e)[i]])) : null };
   }
+  // ---- upgrading: milestone buffs, APEX wheel, evolution choices, AI creatures ----
+  /** XP steps at which this animal gets a buff: the Black/King Dragon fire levels, or its tier 15/16 ability milestone. */
+  private ladder(animal: string): { xp: number; label: string; kind: "dragon-fire" | "ability" }[] {
+    const c = canon(animal), d = DRAGON_MILESTONES[c];
+    if (d) return d.levels.map((l, i) => ({ xp: l.xp, label: l.label ?? `${d.stat} ${l.value}`, kind: "dragon-fire" as const })).filter(s => s.xp > 0);
+    const a = ABILITY_MILESTONES[c]; if (!a) return [];
+    return [{ xp: ABILITY_MILESTONE_XP[String(a.tier)], label: a.label ?? `tier ${a.tier} buff`, kind: "ability" as const }];
+  }
+  private buffInfo(e: Entity) {
+    const steps = this.ladder(e.prog.name); if (!steps.length) return null;
+    const d = dragonBuff(e.prog.name, e.prog.xp), a = abilityBuff(e.prog.name, e.prog.xp), next = steps.find(s => s.xp > e.prog.xp) ?? null;
+    return { kind: steps[0].kind, current: d ? { level: d.level, stat: d.stat, value: d.value, label: d.label ?? null } : a ? { active: a.active, tier: a.tier, label: a.label ?? null, implemented: a.implemented ?? false } : null, next };
+  }
+  /** Jump to the next milestone of the player's animal (or to step `level`, 0-based). Fire levels and tier 15/16 buffs are driven by XP, so this sets the XP. */
+  upgrade(id: unknown, o: { level?: unknown } = {}) {
+    return this.run("upgrade", { id, ...o }, () => {
+      const e = this.entity(id), steps = this.ladder(e.prog.name); if (!steps.length) throw new SandboxError(409, "no_milestones");
+      const target = o.level !== undefined ? steps[this.num(o.level, 0, steps.length - 1, "level")] : steps.find(s => s.xp > e.prog.xp);
+      if (!target) throw new SandboxError(409, "max_level");
+      e.prog.xp = Math.min(XP_CAP, target.xp); this.game.award(e, 0, true);
+      return { id: e.id, animal: e.prog.name, xp: Math.floor(e.prog.xp), reached: target.label, next: steps.find(s => s.xp > e.prog.xp) ?? null, pendingChoices: e.prog.pendingChoices };
+    });
+  }
+  /** Black Dragon APEX kill wheel: `fill` completes it (the dragon becomes a King Dragon), `clear` empties it, `counts` sets all 13 slots (see APEX_WHEEL order). */
+  apex(id: unknown, o: { action?: unknown; counts?: unknown }) {
+    return this.run("apex", { id, ...o }, () => {
+      const e = this.entity(id); if (canon(e.prog.name) !== "black dragon") throw new SandboxError(409, "not_a_black_dragon");
+      if (o.action === "clear") e.apex = undefined;
+      else if (o.action === "fill") { for (const w of APEX_WHEEL) if (canon(e.prog.name) === "black dragon") this.game.apexRecord(e, w); }
+      else if (o.action === "counts") {
+        if (!Array.isArray(o.counts) || o.counts.length !== APEX_WHEEL.length || o.counts.some(n => !Number.isInteger(n) || n < 0 || n > 255)) throw new SandboxError(400, "bad_value:counts");
+        e.apex = new Map(); APEX_WHEEL.forEach((w, i) => { const n = (o.counts as number[])[i]; if (n > 0) e.apex!.set(w, n); });
+        if (apexCounts(e).every(n => n > 0)) { e.apex = undefined; this.game.apexRecord(e, APEX_WHEEL[0]); e.prog.name = byName.get(canon("King Dragon"))!.name; }
+      } else throw new SandboxError(400, "bad_value:action");
+      return { id: e.id, animal: e.prog.name, wheel: canon(e.prog.name) === "black dragon" ? apexCounts(e) : null, kingDragon: canon(e.prog.name) === "king dragon" };
+    });
+  }
+  /** What the in-game upgrade menu offers this player (pending menu if open, else the legal evolutions). */
+  choices(id: unknown) {
+    const e = this.entity(id), opts = (e.prog.pendingChoices ?? choicesFor(e.prog.name).map(o => o.name)).map(n => ({ name: n, tier: byName.get(canon(n))?.tier ?? 0 }));
+    return { id: e.id, animal: e.prog.name, open: !!e.prog.pendingChoices, options: opts.map((o, i) => ({ index: i, name: o.name, tier: o.tier, clientVisible2020: CLIENT_COMPATIBLE_2020(o.name) })) };
+  }
+  /** Pick from the upgrade menu by index (like the c2s 24 click) or by animal name; without an open menu this is a normal one-step evolution. */
+  choose(id: unknown, pick: unknown) {
+    return this.run("choose", { id, pick }, () => {
+      const e = this.entity(id);
+      if (typeof pick === "number") {
+        const name = e.prog.pendingChoices ? this.game.pickUpgrade(e.id, pick) : null; if (!name) throw new SandboxError(409, "no_such_choice"); return { id: e.id, animal: name };
+      }
+      if (e.prog.pendingChoices) { const c = e.prog.pendingChoices.filter(this.game.compat), i = c.findIndex(o => canon(o) === canon(String(pick))); if (i >= 0 && this.game.pickUpgrade(e.id, i)) return { id: e.id, animal: e.prog.name }; throw new SandboxError(409, "no_such_choice"); }
+      return this.evolve(id, pick);
+    });
+  }
+  /** AI creature types the world can hold (every one the 2020 client knows). */
+  aiTypes() { return AI_TYPES.map(t => ({ key: t.key, name: t.name, biomes: t.biomes, client2020AnimalId: t.client2020AnimalId ?? t.client2018AnimalId ?? null })); }
+  /** Spawn AI creatures of one type next to a player or at x,y (default: the biome's centre). */
+  spawnAi(o: { type?: unknown; count?: unknown; x?: unknown; y?: unknown; near?: unknown }) {
+    const t = AI_TYPES.find(a => a.key === o.type); if (!t) throw new SandboxError(400, "unknown_ai_type");
+    const count = this.num(o.count, 1, 50, "count", 1), g = this.game, { width: W, height: H } = g.world.config; let cx: number, cy: number;
+    if (o.near !== undefined) { const e = this.entity(o.near); cx = e.x; cy = e.y; } else if (o.x !== undefined || o.y !== undefined) { cx = this.num(o.x, 0, W, "x"); cy = this.num(o.y, 0, H, "y"); }
+    else { const s = g.world.spawn[t.biomes[0]] ?? g.world.spawn.land; cx = s.x; cy = s.y; }
+    if (g.ai.length + count > 2000) throw new SandboxError(409, "too_many_entities");
+    let next = g.ai.reduce((m, c) => Math.max(m, c.id), 0) + 1; const ids: number[] = [];
+    for (let i = 0; i < count; i++) { const ang = (i / count) * Math.PI * 2, r = count > 1 ? 100 + 30 * Math.floor(i / 8) : 0; g.ai.push({ id: next, type: t.key, x: Math.min(W, Math.max(0, cx + Math.cos(ang) * r)), y: Math.min(H, Math.max(0, cy + Math.sin(ang) * r)), angle: ang, fleeing: false }); ids.push(next++); }
+    return { spawned: ids, type: t.key };
+  }
+
   /** Set (xp) or change (delta) XP of a player/bot. Crossing the evolve threshold opens the normal upgrade menu; lowering XP never devolves. 0..10,000,000. */
   setXp(id: unknown, o: { xp?: unknown; delta?: unknown }) {
     return this.run("xp", { id, ...o }, () => {
       const e = this.entity(id); if ((o.xp === undefined) === (o.delta === undefined)) throw new SandboxError(400, "give_xp_or_delta");
-      const next = o.xp !== undefined ? this.num(o.xp, 0, 10_000_000, "xp") : e.prog.xp + this.num(o.delta, -10_000_000, 10_000_000, "delta");
-      e.prog.xp = Math.min(10_000_000, Math.max(0, next)); this.game.award(e, 0, true); return { id: e.id, xp: Math.floor(e.prog.xp), pendingChoices: e.prog.pendingChoices };
+      const next = o.xp !== undefined ? this.num(o.xp, 0, XP_CAP, "xp") : e.prog.xp + this.num(o.delta, -XP_CAP, XP_CAP, "delta");
+      e.prog.xp = Math.min(XP_CAP, Math.max(0, next)); this.game.award(e, 0, true); return { id: e.id, xp: Math.floor(e.prog.xp), pendingChoices: e.prog.pendingChoices };
     });
   }
   /** Health is a display percentage in this reconstruction (damage model unrecovered): 0 kills. */
@@ -212,6 +282,7 @@ export class Sandbox {
     const [cmd, ...a] = line.trim().split(/\s+/), id = a[0] === undefined ? undefined : Number(a[0]); const flag = (v?: string) => v === "on" ? true : v === "off" ? false : undefined;
     if (!cmd) throw new SandboxError(400, "bad_command");
     if (cmd === "players") return { players: this.status().players };
+    if (cmd === "ai") { const near = a[2] !== undefined ? Number(a[2]) : undefined; return this.spawnAi({ type: a[0], count: a[1] !== undefined ? Number(a[1]) : undefined, near }); }
     if (id === undefined || !Number.isInteger(id)) throw new SandboxError(400, "usage:id_required");
     switch (cmd) {
       case "info": return this.playerInfo(id);
@@ -220,6 +291,10 @@ export class Sandbox {
       case "hp": return this.setHealth(id, Number(a[1]));
       case "heal": return this.heal(id); case "kill": return this.kill(id); case "revive": return this.revive(id); case "kick": return this.kick(id);
       case "god": return this.setGod(id, flag(a[1])); case "freeze": return this.setFrozen(id, flag(a[1]));
+      case "upgrade": return this.upgrade(id, a[1] !== undefined ? { level: Number(a[1]) } : {});
+      case "apex": return this.apex(id, { action: a[1] });
+      case "choices": return this.choices(id);
+      case "choose": return this.choose(id, /^\d+$/.test(a[1] ?? "") ? Number(a[1]) : a.slice(1).join(" "));
       case "evolve": return this.evolve(id, a.slice(1).join(" ") || undefined); case "animal": return this.select(id, a.slice(1).join(" "));
       default: throw new SandboxError(400, `unknown_command:${cmd}`);
     }

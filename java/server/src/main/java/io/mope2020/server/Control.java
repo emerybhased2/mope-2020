@@ -63,6 +63,12 @@ public final class Control {
             case "POST /despawn": return ok(200, sb.despawn(b));
             case "POST /animal/select": return ok(200, sb.select(f(b, "id"), f(b, "animal")));
             case "POST /animal/evolve": return ok(200, sb.evolve(f(b, "id"), f(b, "animal"), f(b, "force") != null && f(b, "force").isBoolean() && f(b, "force").asBoolean()));
+            case "POST /player/upgrade": return ok(200, sb.upgrade(f(b, "id"), b));
+            case "POST /player/apex": return ok(200, sb.apex(f(b, "id"), b));
+            case "GET /player/choices": { String id = null; if (query != null) for (String p : query.split("&")) if (p.startsWith("id=")) id = p.substring(3); return ok(200, sb.choices(id == null ? JSON.getNodeFactory().numberNode(Double.NaN) : JSON.getNodeFactory().numberNode(parse(id)))); }
+            case "POST /player/choose": return ok(200, sb.choose(f(b, "id"), f(b, "pick")));
+            case "GET /ai/types": return ok(200, sb.aiTypes());
+            case "POST /ai/spawn": return ok(201, sb.spawnAi(b));
             case "POST /animal/devolve": return ok(200, sb.devolve(f(b, "id")));
             case "POST /animal-config": return ok(200, sb.setAnimalConfig(f(b, "animal"), b));
             case "POST /animal-config/reset": return ok(200, sb.resetAnimalConfig(f(b, "animal")));

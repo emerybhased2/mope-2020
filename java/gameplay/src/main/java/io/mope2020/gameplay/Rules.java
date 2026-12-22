@@ -92,6 +92,16 @@ public final class Rules {
         if (m == null) return null; int tier = m.get("tier").asInt(); double need = AM.get("tiers").get(String.valueOf(tier)).get("xp").asDouble();
         return new AbilityBuff(tier, m.get("label").isNull() ? null : m.get("label").asText(), m.get("ability").isNull() ? null : m.get("ability").asText(), m.get("implemented").asBoolean(), m.get("text").asText(), m.get("effects"), m.path("pendingSpec").asBoolean(false), need, xp >= need);
     }
+    /** XP steps at which an animal gets a buff (sandbox upgrading): Black/King Dragon fire levels, or its tier 15/16 ability milestone. */
+    public record LadderStep(double xp, String label, String kind) {}
+    public static java.util.List<LadderStep> ladder(String animal) {
+        java.util.List<LadderStep> out = new java.util.ArrayList<>(); String c = GameData.canon(animal);
+        for (var it = MILESTONES.fields(); it.hasNext();) { var e = it.next(); if (e.getKey().startsWith("_") || !GameData.canon(e.getKey()).equals(c)) continue;
+            for (var l : e.getValue().get("levels")) if (l.get("xp").asDouble() > 0) out.add(new LadderStep(l.get("xp").asDouble(), l.has("label") ? l.get("label").asText() : e.getValue().get("stat").asText() + " " + l.get("value").asInt(), "dragon-fire")); return out; }
+        for (var it = AM.get("animals").fields(); it.hasNext();) { var e = it.next(); if (!GameData.canon(e.getKey()).equals(c)) continue; var m = e.getValue(); int tier = m.get("tier").asInt();
+            out.add(new LadderStep(AM.get("tiers").get(String.valueOf(tier)).get("xp").asDouble(), m.get("label").isNull() ? "tier " + tier + " buff" : m.get("label").asText(), "ability")); }
+        return out;
+    }
     private static final java.util.Map<String, String> SKIN_ANIMAL = new java.util.HashMap<>();
     static { for (var k : io.mope2020.common.Repo.read("shared/data/store.json").get("skins")) if (k.hasNonNull("animal2020")) SKIN_ANIMAL.put(k.get("id").asText(), k.get("animal2020").asText()); }
     /** Milestone buff of the animal a shop skin dresses (same as the plain animal's: skins are cosmetic). */

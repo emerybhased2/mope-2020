@@ -67,6 +67,10 @@ export function generateWorld(partial: Partial<WorldConfig> = {}): World {
   return { config, biomes, beaches, rivers, lakes, mud, hills, berrySpots, spawn };
 }
 
+/** Which land corner holds the dense forest block (the minimap shows it): picked per region from the world seed; seed 1 = bottom-right like the live map. */
+export const FOREST_CORNERS = ["top-left", "top-right", "bottom-left", "bottom-right"] as const;
+export const forestCornerIndex = (seed: number): number => (((seed + 2) % 4) + 4) % 4;
+
 /** Which biome a point lies in (first match; ocean/arctic/desert/land are disjoint by construction). */
 export function biomeAt(w: World, x: number, y: number): Biome | null {
   for (const b of w.biomes) if (inside(b, x, y)) return b.biome;

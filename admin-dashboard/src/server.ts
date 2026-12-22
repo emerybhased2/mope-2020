@@ -12,8 +12,8 @@ const ID = /^[\w.-]{1,64}$/;
 const STATIC: Record<string, [string, string]> = { "/": ["index.html", "text/html; charset=utf-8"], "/app.js": ["app.js", "text/javascript; charset=utf-8"], "/style.css": ["style.css", "text/css; charset=utf-8"] };
 // sandbox control routes the dashboard may forward (everything else is 404, so a new backend route is never exposed by accident)
 const SANDBOX_ALLOW: [string, RegExp][] = [
-  ["GET", /^\/(status|animals|world|audit|settings|settings\/presets|player)$/],
-  ["POST", /^\/(rules|rules\/reset|pause|resume|reset|spawn|despawn|animal\/(select|evolve|devolve)|animal-config|animal-config\/reset|world\/generate|environment|environment\/reset|biome\/food|food\/(spawn|clear|rescatter)|ai\/population|command|player\/(xp|health|heal|kill|revive|god|freeze|teleport|kick)|settings|settings\/reset|settings\/presets\/(save|load|delete))$/],
+  ["GET", /^\/(status|animals|world|audit|settings|settings\/presets|player|player\/choices|ai\/types)$/],
+  ["POST", /^\/(rules|rules\/reset|pause|resume|reset|spawn|despawn|animal\/(select|evolve|devolve)|animal-config|animal-config\/reset|world\/generate|environment|environment\/reset|biome\/food|food\/(spawn|clear|rescatter)|ai\/population|command|player\/(xp|health|heal|kill|revive|god|freeze|teleport|kick|upgrade|apex|choose)|ai\/spawn|settings|settings\/reset|settings\/presets\/(save|load|delete))$/],
 ];
 const REGION_ALLOW: [string, RegExp][] = [["GET", /^\/instances$/], ["POST", /^\/instances$/], ["POST", /^\/instances\/[\w.-]+\/(start|stop|restart)$/], ["DELETE", /^\/instances\/[\w.-]+$/], ["POST", /^\/regions\/[\w .-]+\/rolling-restart$/]];
 const ACCOUNT_ALLOW: [string, RegExp][] = [["GET", /^\/admin\/(stats|accounts)$/], ["GET", /^\/admin\/accounts\/[\w-]+$/], ["POST", /^\/admin\/accounts\/[\w-]+\/(ban|unban|revoke-sessions|coins|wallet|grant)$/], ["DELETE", /^\/admin\/accounts\/[\w-]+$/]];

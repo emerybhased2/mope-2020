@@ -118,7 +118,7 @@ public final class Sandbox {
         List<Object> ft = new ArrayList<>(); for (var f : FoodData.FOOD) if (Foods.spawnable(f.key())) ft.add(map("key", f.key(), "biomes", f.biomes().stream().map(b -> b.key).toList()));
         List<Object> at = new ArrayList<>(); for (var a : FoodData.AI_TYPES) at.add(map("key", a.key(), "biomes", a.biomes().stream().map(b -> b.key).toList()));
         List<Object> biomes = new ArrayList<>(); for (var b : w.biomes()) biomes.add(map("biome", b.biome().key, "x", b.x(), "y", b.y(), "w", b.w(), "h", b.h()));
-        return map("config", configMap(w.config()), "biomes", biomes, "counts", map("hills", w.hills().size(), "mud", w.mud().size(), "lakes", w.lakes().size(), "rivers", w.rivers().size(), "beaches", w.beaches().size(), "berrySpots", w.berrySpots().size()),
+        return map("config", configMap(w.config()), "forestCorner", WorldGenerator.FOREST_CORNERS[WorldGenerator.forestCornerIndex(w.config().seed())], "biomes", biomes, "counts", map("hills", w.hills().size(), "mud", w.mud().size(), "lakes", w.lakes().size(), "rivers", w.rivers().size(), "beaches", w.beaches().size(), "berrySpots", w.berrySpots().size()),
             "environment", Settings.env(g.env), "food", map("total", g.food.size(), "byBiome", foodBy, "types", ft), "ai", map("total", g.ai.size(), "byType", aiBy, "types", at));
     }
     public Object setEnvironment(JsonNode patch) {
@@ -229,14 +229,88 @@ public final class Sandbox {
     public Map<String, Object> playerInfo(JsonNode id) {
         Entity e = entity(id); var p = GameData.PROG_OF.get(GameData.canon(e.prog.name));
         return map("id", e.id, "name", e.name, "bot", e.bot != null, "alive", e.alive, "spectating", e.spectating, "animal", e.prog.name, "tier", e.prog.tier, "xp", (long) Math.floor(e.prog.xp), "xpToEvolve", p == null ? null : p.xpToEvolve(),
-            "pendingChoices", e.prog.pendingChoices, "hp", e.hp, "god", e.god, "frozen", e.frozen, "kills", e.kills, "x", Math.round(e.x), "y", Math.round(e.y), "connected", e.bot == null && srv.isConnected(e.id));
+            "pendingChoices", e.prog.pendingChoices, "hp", e.hp, "god", e.god, "frozen", e.frozen, "kills", e.kills, "x", Math.round(e.x), "y", Math.round(e.y), "connected", e.bot == null && srv.isConnected(e.id),
+            "buff", buffInfo(e), "apex", GameData.canon(e.prog.name).equals("black dragon") ? apexMap(e) : null);
+    }
+    private static final double XP_CAP = 100_000_000;   // the Black Dragon fire tiers go up to 60M XP
+    private static Map<String, Object> apexMap(Entity e) { Map<String, Object> m = new LinkedHashMap<>(); int[] c = Game.apexCounts(e); for (int i = 0; i < c.length; i++) m.put(String.valueOf(Game.APEX_WHEEL[i]), c[i]); return m; }
+    // ---- upgrading: milestone buffs, APEX wheel, evolution choices, AI creatures ----
+    private Map<String, Object> buffInfo(Entity e) {
+        var steps = Rules.ladder(e.prog.name); if (steps.isEmpty()) return null;
+        var d = Rules.dragonBuff(e.prog.name, e.prog.xp); var a = Rules.abilityBuff(e.prog.name, e.prog.xp);
+        var next = steps.stream().filter(s -> s.xp() > e.prog.xp).findFirst().orElse(null);
+        Object cur = d != null ? map("level", d.level(), "stat", d.stat(), "value", d.value(), "label", d.label()) : a != null ? map("active", a.active(), "tier", a.tier(), "label", a.label(), "implemented", a.implemented()) : null;
+        return map("kind", steps.get(0).kind(), "current", cur, "next", next == null ? null : map("xp", next.xp(), "label", next.label(), "kind", next.kind()));
+    }
+    /** Jump to the next milestone of the player's animal (or to step `level`, 0-based). */
+    public Map<String, Object> upgrade(JsonNode id, JsonNode o) {
+        return run("upgrade", o, () -> {
+            Entity e = entity(id); var steps = Rules.ladder(e.prog.name); if (steps.isEmpty()) throw err(409, "no_milestones");
+            Rules.LadderStep target = has(o, "level") ? steps.get((int) num(get(o, "level"), 0, steps.size() - 1, "level")) : steps.stream().filter(s -> s.xp() > e.prog.xp).findFirst().orElse(null);
+            if (target == null) throw err(409, "max_level");
+            e.prog.xp = Math.min(XP_CAP, target.xp()); game().award(e, 0, true);
+            var nx = steps.stream().filter(s -> s.xp() > e.prog.xp).findFirst().orElse(null);
+            return map("id", e.id, "animal", e.prog.name, "xp", (long) Math.floor(e.prog.xp), "reached", target.label(), "next", nx == null ? null : map("xp", nx.xp(), "label", nx.label(), "kind", nx.kind()), "pendingChoices", e.prog.pendingChoices);
+        });
+    }
+    /** Black Dragon APEX kill wheel: fill (becomes a King Dragon), clear, or counts (13 slots, APEX_WHEEL order). */
+    public Map<String, Object> apex(JsonNode id, JsonNode o) {
+        return run("apex", o, () -> {
+            Entity e = entity(id); if (!GameData.canon(e.prog.name).equals("black dragon")) throw err(409, "not_a_black_dragon");
+            String action = has(o, "action") ? get(o, "action").asText() : "";
+            switch (action) {
+                case "clear" -> e.apex = null;
+                case "fill" -> { for (int w : Game.APEX_WHEEL) if (GameData.canon(e.prog.name).equals("black dragon")) game().apexRecord(e, w); }
+                case "counts" -> {
+                    JsonNode c = get(o, "counts"); if (c == null || !c.isArray() || c.size() != Game.APEX_WHEEL.length) throw err(400, "bad_value:counts");
+                    for (JsonNode x : c) if (!x.isInt() || x.asInt() < 0 || x.asInt() > 255) throw err(400, "bad_value:counts");
+                    e.apex = new HashMap<>(); boolean all = true; for (int i = 0; i < c.size(); i++) { int v = c.get(i).asInt(); if (v > 0) e.apex.put(Game.APEX_WHEEL[i], v); else all = false; }
+                    if (all) { e.apex = null; e.prog.name = GameData.BY_NAME.get(GameData.canon("King Dragon")).name(); }
+                }
+                default -> throw err(400, "bad_value:action");
+            }
+            boolean bd = GameData.canon(e.prog.name).equals("black dragon");
+            return map("id", e.id, "animal", e.prog.name, "wheel", bd ? Arrays.stream(Game.apexCounts(e)).boxed().toList() : null, "kingDragon", GameData.canon(e.prog.name).equals("king dragon"));
+        });
+    }
+    /** What the in-game upgrade menu offers this player (the pending menu if open, else the legal evolutions). */
+    public Map<String, Object> choices(JsonNode id) {
+        Entity e = entity(id); List<String> names = e.prog.pendingChoices != null ? e.prog.pendingChoices : Rules.choicesFor(e.prog.name).stream().map(RosterAnimal::name).toList();
+        List<Object> opts = new ArrayList<>(); for (int i = 0; i < names.size(); i++) { RosterAnimal a = GameData.BY_NAME.get(GameData.canon(names.get(i))); opts.add(map("index", i, "name", names.get(i), "tier", a == null || a.tier() == null ? 0 : a.tier(), "clientVisible2020", Game.clientCompatible2020(names.get(i)))); }
+        return map("id", e.id, "animal", e.prog.name, "open", e.prog.pendingChoices != null, "options", opts);
+    }
+    /** Pick from the upgrade menu by index or by animal name; without an open menu this is a normal one-step evolution. */
+    public Map<String, Object> choose(JsonNode id, JsonNode pick) {
+        return run("choose", map("id", id, "pick", pick), () -> {
+            Entity e = entity(id);
+            if (pick != null && pick.isNumber()) { String name = e.prog.pendingChoices != null ? game().pickUpgrade(e.id, pick.asInt()) : null; if (name == null) throw err(409, "no_such_choice"); return map("id", e.id, "animal", name); }
+            if (e.prog.pendingChoices != null) { var c = e.prog.pendingChoices.stream().filter(game().compat).toList(); String want = GameData.canon(pick == null ? "" : pick.asText()); int i = -1;
+                for (int k = 0; k < c.size(); k++) if (GameData.canon(c.get(k)).equals(want)) i = k; if (i >= 0 && game().pickUpgrade(e.id, i) != null) return map("id", e.id, "animal", e.prog.name); throw err(409, "no_such_choice"); }
+            return evolve(id, pick, false);
+        });
+    }
+    /** AI creature types the world can hold (every one the 2020 client knows). */
+    public Map<String, Object> aiTypes() {
+        List<Object> out = new ArrayList<>(); for (var t : FoodData.AI_TYPES) out.add(map("key", t.key(), "name", t.name(), "biomes", t.biomes().stream().map(b -> b.key).toList(), "client2020AnimalId", Game.AI_CLIENT_ID_2020.get(t.key())));
+        return map("types", out);
+    }
+    /** Spawn AI creatures of one type next to a player or at x,y (default: the biome's centre). */
+    public Map<String, Object> spawnAi(JsonNode o) {
+        String type = has(o, "type") ? get(o, "type").asText() : ""; var t = FoodData.AI_TYPES.stream().filter(a -> a.key().equals(type)).findFirst().orElseThrow(() -> err(400, "unknown_ai_type"));
+        int count = (int) num(get(o, "count"), 1, 50, "count", 1.0); Game g = game(); var cfg = g.world.config(); double W = cfg.width(), H = cfg.height(), cx, cy;
+        if (has(o, "near")) { Entity e = entity(get(o, "near")); cx = e.x; cy = e.y; } else if (has(o, "x") || has(o, "y")) { cx = num(get(o, "x"), 0, W, "x"); cy = num(get(o, "y"), 0, H, "y"); }
+        else { var s = g.world.spawn().get(t.biomes().get(0)); if (s == null) s = g.world.spawn().get(Biome.LAND); cx = s.x(); cy = s.y(); }
+        if (g.ai.size() + count > 2000) throw err(409, "too_many_entities");
+        int next = g.ai.stream().mapToInt(c -> c.id).max().orElse(0) + 1; List<Integer> ids = new ArrayList<>();
+        for (int i = 0; i < count; i++) { double ang = (double) i / count * Math.PI * 2, r = count > 1 ? 100 + 30 * Math.floor(i / 8.0) : 0; g.ai.add(new Ai.Creature(next, t.key(), Math.min(W, Math.max(0, cx + Math.cos(ang) * r)), Math.min(H, Math.max(0, cy + Math.sin(ang) * r)), ang)); ids.add(next++); }
+        return map("spawned", ids, "type", t.key());
     }
     /** Set (xp) or change (delta) XP of a player/bot. Crossing the evolve threshold opens the normal upgrade menu; lowering XP never devolves. 0..10,000,000. */
     public Map<String, Object> setXp(JsonNode id, JsonNode o) {
         return run("xp", o, () -> {
             Entity e = entity(id); if (has(o, "xp") == has(o, "delta")) throw err(400, "give_xp_or_delta");
-            double next = has(o, "xp") ? num(get(o, "xp"), 0, 10_000_000, "xp") : e.prog.xp + num(get(o, "delta"), -10_000_000, 10_000_000, "delta");
-            e.prog.xp = Math.min(10_000_000, Math.max(0, next)); game().award(e, 0, true); return map("id", e.id, "xp", (long) Math.floor(e.prog.xp), "pendingChoices", e.prog.pendingChoices);
+            double next = has(o, "xp") ? num(get(o, "xp"), 0, XP_CAP, "xp") : e.prog.xp + num(get(o, "delta"), -XP_CAP, XP_CAP, "delta");
+            e.prog.xp = Math.min(XP_CAP, Math.max(0, next)); game().award(e, 0, true); return map("id", e.id, "xp", (long) Math.floor(e.prog.xp), "pendingChoices", e.prog.pendingChoices);
         });
     }
     /** Health is a display percentage in this reconstruction (damage model unrecovered): 0 kills. */
@@ -263,6 +337,7 @@ public final class Sandbox {
         if (lineNode == null || !lineNode.isTextual() || lineNode.asText().length() > 200) throw err(400, "bad_command");
         String[] parts = lineNode.asText().trim().split("\\s+"); String cmd = parts[0]; String[] a = Arrays.copyOfRange(parts, 1, parts.length);
         if (cmd.isEmpty()) throw err(400, "bad_command"); if (cmd.equals("players")) return map("players", status().get("players"));
+        if (cmd.equals("ai")) { ObjectNode o = Settings.JSON.createObjectNode(); if (a.length > 0) o.put("type", a[0]); if (a.length > 1) o.set("count", n(parse(a[1]))); if (a.length > 2) o.set("near", n(parse(a[2]))); return spawnAi(o); }
         double idd = a.length == 0 ? Double.NaN : parse(a[0]); if (a.length == 0 || idd != Math.floor(idd) || Double.isNaN(idd)) throw err(400, "usage:id_required"); JsonNode id = n(idd);
         java.util.function.Function<String, Boolean> flag = v -> "on".equals(v) ? Boolean.TRUE : "off".equals(v) ? Boolean.FALSE : null;
         var jf = Settings.JSON.getNodeFactory();
@@ -275,6 +350,10 @@ public final class Sandbox {
             case "heal": return heal(id); case "kill": return kill(id); case "revive": return revive(id); case "kick": return kick(id);
             case "god": { Boolean f = flag.apply(a.length > 1 ? a[1] : null); return setGod(id, f == null ? null : jf.booleanNode(f)); }
             case "freeze": { Boolean f = flag.apply(a.length > 1 ? a[1] : null); return setFrozen(id, f == null ? null : jf.booleanNode(f)); }
+            case "upgrade": { ObjectNode o = Settings.JSON.createObjectNode(); if (a.length > 1) o.set("level", n(parse(a[1]))); return upgrade(id, o); }
+            case "apex": { ObjectNode o = Settings.JSON.createObjectNode(); if (a.length > 1) o.put("action", a[1]); return apex(id, o); }
+            case "choices": return choices(id);
+            case "choose": { String rest = String.join(" ", Arrays.copyOfRange(a, 1, a.length)); return choose(id, rest.matches("\\d+") ? n(parse(rest)) : jf.textNode(rest)); }
             case "evolve": { String rest = String.join(" ", Arrays.copyOfRange(a, 1, a.length)); return evolve(id, rest.isEmpty() ? null : jf.textNode(rest), false); }
             case "animal": return select(id, jf.textNode(String.join(" ", Arrays.copyOfRange(a, 1, a.length))));
             default: throw err(400, "unknown_command:" + cmd);

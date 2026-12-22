@@ -1,6 +1,7 @@
 /** 2020-protocol front end for the one game engine (server/src/game.ts): the same worlds, food, AI, evolution and abilities,
  *  replicated with the 2020 client's wire format. Object-type ids are the shared numbering of the 2018 and 2020 clients (verified visually by tests/client-2020-live.mjs). */
 import { Arena1v1, type ArenaEvent } from "../arena1v1.js";
+import { forestCornerIndex } from "../../../world-generation/src/index.js";
 import { WebSocketServer, type WebSocket } from "ws";
 import { randomBytes } from "node:crypto";
 import { Game, TICK_HZ, AI_CLIENT_ID_2020, clientAnimalId, CLIENT_COMPATIBLE_2020, apexCounts, radiusOf, type Entity } from "../game.js";
@@ -36,7 +37,7 @@ export class GameServer2020 {
     return { lakes, iceLakes, oases };
   }
   /** the dense forest block sits in one corner of the land, picked per region from the world seed (0 top-left, 1 top-right, 2 bottom-left, 3 bottom-right; the live minimap showed it bottom-right) */
-  private forests() { const wd = this.game.world, l = wd.biomes.find(x => x.biome === "land"); if (!l) return []; const c = (((wd.config.seed + 2) % 4) + 4) % 4, w = l.w * 0.38, h = l.h * 0.36;
+  private forests() { const wd = this.game.world, l = wd.biomes.find(x => x.biome === "land"); if (!l) return []; const c = forestCornerIndex(wd.config.seed), w = l.w * 0.38, h = l.h * 0.36;
     return [{ x: Math.round(c & 1 ? l.x + l.w / 2 - w / 2 : l.x - l.w / 2 + w / 2), y: Math.round(c & 2 ? l.y + l.h / 2 - h / 2 : l.y - l.h / 2 + h / 2), w: Math.round(w), h: Math.round(h) }]; }
   private inDesert(c: { x: number; y: number }) { const d = this.game.world.biomes.find(b => b.biome === "desert"); return !!d && Math.abs(c.x - d.x) <= d.w / 2 && Math.abs(c.y - d.y) <= d.h / 2; }
   private mapInfo(): MapInfo {

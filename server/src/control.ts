@@ -22,6 +22,12 @@ export function createControl(srv: GameServer, secret: string, dataDir?: string)
       if (key === "POST /despawn") return send(200, sb.despawn(b));
       if (key === "POST /animal/select") return send(200, sb.select(b.id, b.animal));
       if (key === "POST /animal/evolve") return send(200, sb.evolve(b.id, b.animal, b.force === true));
+      if (key === "POST /player/upgrade") return send(200, sb.upgrade(b.id, b));
+      if (key === "POST /player/apex") return send(200, sb.apex(b.id, b));
+      if (key === "GET /player/choices") return send(200, sb.choices(Number(u.searchParams.get("id"))));
+      if (key === "POST /player/choose") return send(200, sb.choose(b.id, b.pick));
+      if (key === "GET /ai/types") return send(200, { types: sb.aiTypes() });
+      if (key === "POST /ai/spawn") return send(201, sb.spawnAi(b));
       if (key === "POST /animal/devolve") return send(200, sb.devolve(b.id));
       if (key === "POST /animal-config") return send(200, sb.setAnimalConfig(b.animal, b));
       if (key === "POST /animal-config/reset") return send(200, sb.resetAnimalConfig(b.animal));

@@ -19,3 +19,11 @@ server 23 tests (5 new in `sandbox.test.ts`), master 6, region-manager 10 — al
 
 ## Not done
 No client-facing sandbox UI yet (Task 24), no persistence of sandbox rules across restarts (Task 23 settings).
+
+## Sandbox upgrading
+Control routes (also whitelisted on the dashboard proxy) and text commands, TS and Java:
+- `POST /player/upgrade {id, level?}` / `upgrade <id> [level]`: jump to the next milestone of the player's animal (Black/King Dragon fire levels 20M..60M XP, or the tier 15 / 16 ability buff at 3.5M / 7.5M XP). `playerInfo` now returns `buff` (current + next step) and, for a Black Dragon, the `apex` wheel counts. The XP cap is 100M so every fire level is reachable.
+- `POST /player/apex {id, action: fill|clear|counts, counts?}` / `apex <id> fill|clear`: fill or clear the Black Dragon APEX wheel (filling makes a King Dragon).
+- `GET /player/choices?id=` / `choices <id>` and `POST /player/choose {id, pick}` / `choose <id> <n|animal>`: the in-game upgrade menu (index or name); without an open menu it is a normal evolution.
+- `GET /ai/types`, `POST /ai/spawn {type, count, near|x,y}` / `ai <type> [count] [nearId]`: every AI creature the 2020 client knows, including the 9 added by `tools/add_ai_animals.rb`.
+- `GET /world` reports `forestCorner` (bottom-right for seed 1); `/animals` lists the new roster animals (King Dragon, Phoenix, the monsters, ...).
