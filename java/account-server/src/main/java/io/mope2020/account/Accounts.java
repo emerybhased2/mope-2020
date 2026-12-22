@@ -86,6 +86,11 @@ public final class Accounts {
         if (!intIn(amount, 1e9)) throw new Errors.Account(400, "bad_amount"); if (c.equals("GEMS")) p.gems = amount.asLong(); else p.coins = amount.asLong(); store.putAccount(a); return adminView(a);
     }
     public Map<String, Object> adminGrantItem(String id, JsonNode itemId) {
+        if (itemId != null && itemId.isTextual() && itemId.asText().equals("all-skins")) {
+            var a = target(id); Profile p = Models.economy(a); if (shop == null) throw new Errors.Account(404, "unknown_item");
+            Set<String> have = new HashSet<>(p.inventory); int n = 0; for (var s : shop.cat.skins) if (have.add(s.id())) { p.inventory.add(s.id()); n++; }
+            store.putAccount(a); Map<String, Object> r = new LinkedHashMap<>(adminView(a)); r.put("granted", n); return r;
+        }
         var a = target(id); Profile p = Models.economy(a); if (shop == null || itemId == null || !itemId.isTextual() || shop.skin(itemId.asText()) == null) throw new Errors.Account(404, "unknown_item");
         if (!p.inventory.contains(itemId.asText())) p.inventory.add(itemId.asText()); store.putAccount(a); return adminView(a);
     }

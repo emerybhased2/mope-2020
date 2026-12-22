@@ -166,7 +166,13 @@ export class Accounts {
     if (!Number.isInteger(amount) || (amount as number) < 0 || (amount as number) > 1e9) throw new AccountError(400, "bad_amount");
     if (currency === "GEMS") p.gems = amount; else p.coins = amount; await this.store.putAccount(a); return this.adminView(a);
   }
+  /** Grant one skin by id, or every skin in the catalogue (free, incl. ones not for sale) with itemId "all-skins". */
   async adminGrantItem(id: string, itemId: unknown) {
+    if (itemId === "all-skins") {
+      const a = this.target(id), p = emptyEconomy(a); if (!this.shop) throw new AccountError(404, "unknown_item");
+      const have = new Set<string>(p.inventory), add = this.shop.cat.skins.map(s => s.id).filter(s => !have.has(s)); p.inventory.push(...add);
+      await this.store.putAccount(a); return { ...this.adminView(a), granted: add.length };
+    }
     const a = this.target(id), p = emptyEconomy(a); if (!this.shop || typeof itemId !== "string" || !this.shop.cat.skins.some(s => s.id === itemId)) throw new AccountError(404, "unknown_item");
     if (!p.inventory.includes(itemId)) p.inventory.push(itemId); await this.store.putAccount(a); return this.adminView(a);
   }

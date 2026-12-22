@@ -87,3 +87,14 @@ test("buy all skins: grants every purchasable skin once, pays per currency, atom
   assert.throws(() => poor.purchase(a, "all-skins"), /already_owned/); assert.equal(poor.view(a).allSkins.count, 0);
   const inf = new Shop(c, Date.now, true), b = mk(); assert.equal((inf.purchase(b, "all-skins") as any).granted.length, total); assert.equal(b.profile.coins, 0);
 });
+
+test("admin grant all skins: every catalogue skin (incl. not-for-sale), once, idempotent, auth required", async () => {
+  const t = await boot(); try {
+    const u = await t.user("granted1"), cat = loadCatalog();
+    assert.equal((await t.call("POST", `/admin/accounts/${u.id}/grant`, { itemId: "all-skins" })).status, 401, "admin secret needed");
+    const r = await t.call("POST", `/admin/accounts/${u.id}/grant`, { itemId: "all-skins" }, undefined, "adm1n"); assert.equal(r.status, 200); assert.equal(r.json.granted, cat.skins.length);
+    const owned = new Set((await t.call("GET", "/api/store", undefined, u.token)).json.owned); for (const sk of cat.skins) assert.ok(owned.has(sk.id), sk.id);
+    assert.equal((await t.call("POST", `/admin/accounts/${u.id}/grant`, { itemId: "all-skins" }, undefined, "adm1n")).json.granted, 0, "second call grants nothing");
+    assert.equal((await t.call("POST", "/api/store/purchase", { productId: "all-skins" }, u.token)).status, 409, "nothing left to buy");
+  } finally { t.close(); }
+});
