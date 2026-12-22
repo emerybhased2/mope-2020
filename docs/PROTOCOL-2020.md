@@ -154,3 +154,13 @@ AI creatures that look like plain circles in the real client are a missing-art e
 
 ## AI creatures (all of them)
 `tools/add_ai_animals.rb` reads the client's animal-info table and adds the AI-only animals missing from `food/ai-creatures-2020.json`: Deer 5, Frog 62, Ostrich 63, Pelican 64, Falcon 65, Snowy Owl 66, Baby Ostrich 69, Pigeon 74, Toucan 75 (with Snail 45, Lemming 60, Chipmunk 33, Duck 58, Duckling 59 that were there). The client ids are the client's own; biomes, XP, eater tiers and behaviour are ASSUMED (flagged `assumed` in the JSON). The 2020 servers announce them with `client2020AnimalId`; the 2018 server skips any type the 2018 client cannot draw (ids above 61). The script also draws original portrait + four walk frames per animal under `client/original-art/ai/<key>/`; no live sprite is copied or fetched.
+
+## Upgrade-choice menu (s2c 24 / c2s 24) — decoded in full
+
+Client handler `a0_0x11ab98` (menu build), draw loop (~line 4753 of `reference/2020-client-decoded/client.readable.js`), key handler (~29680), pick `a0_0x510c35`.
+
+- **s2c 24** `u8 type`: `0` normal menu, `1` "Choose which animal to spawn as:" (1v1 style), `5` close (nothing follows). For 0/1: `u8 seasonId` (sprite season folder `assets/s/<id>`), `u8 seconds`, `u8 n`, then n × `u8 animal, u8 biome, u8 species, u8 subSpecies, u8 premiumSkin, u8 skinTheme`. The client builds a preview animal object per choice (so the button shows the right sprite/skin/biome backdrop) and labels it with the animal's name.
+- **Layout (client side, nothing to send):** buttons are laid out in rows of 6; the first option is drawn 1.2x larger (it is the one Enter picks). Hotkeys per row: `1-7`, `Q E R T Y U I`, `A D F G H J K`, `Z X C V B N M`. Enter = first option. Tab is swallowed.
+- **Countdown:** the title reads `Choose an upgrade: (auto in Ns)`; under 8 s it turns red and pulses. The client never picks for you: **the server must auto-pick when `seconds` runs out** — ours takes option 0 (`MENU_SECONDS = 15`, TS `p2020/game-server.ts`, Java `GameServer2020.java`).
+- **c2s 24** `u8 index` into the list we sent (the client also closes its own menu on send). The server maps it onto the same compat-filtered list it announced.
+- Tested with the real client: `tests/client-2020-upgrade-menu.mjs` (countdown drawn, auto-pick after 15 s, Enter picks first), plus `client-2020-evolve.mjs` (hotkey 1).

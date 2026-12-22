@@ -11,8 +11,10 @@ import { abilityBuff, dragonBuff } from "../../../gameplay/src/rules.js";
 import { menuBiome } from "../session.js";
 import { OP2020, encodePlayerInterface, encodePlayerInterfaceClose, decodeHello, decodeSpawn, decodeSteer, encodeAlive, encodeAnimal, decodeChat, foodOType2020, encodeBanner, decode1v1Reply, decodeKeyOp, sanitizeChat, encodeChat2020, encodeDeath2020, encodeHello, encodeLeaderboard2020, encodeMap, encodePlayers2020, encodeSpawnResult, encodeUpgradeMenu2020, encodeWorld, type MapInfo, type NewObj2020, type UpdObj2020 } from "./codec.js";
 
+/** seconds the upgrade menu stays open before the server auto-picks (sent in s2c 24 and shown by the client as "auto in Ns") */
+export const MENU_SECONDS = 15;
 export interface GameServer2020Options { port: number; host?: string; seed?: number; maxPlayers?: number; netEvery?: number; log?: (m: string) => void }
-interface Conn { ws: WebSocket; id: number; sessionId: string; known: Set<number>; lastAnimal: string; menuOpen: boolean; spectating: boolean; lastPing: number; lastChat: number; keys: Record<number, boolean>; types: Map<number, number>; apexOpen: boolean; apexSent: string; apexUntil: number; buffAnimal: string; buffLevel: number; msAnimal: string; msActive: boolean }
+interface Conn { ws: WebSocket; id: number; sessionId: string; known: Set<number>; lastAnimal: string; menuOpen: boolean; menuAt: number; spectating: boolean; lastPing: number; lastChat: number; keys: Record<number, boolean>; types: Map<number, number>; apexOpen: boolean; apexSent: string; apexUntil: number; buffAnimal: string; buffLevel: number; msAnimal: string; msActive: boolean }
 const STATIC_OTYPE_AS_IS = true;
 
 export class GameServer2020 {
@@ -48,7 +50,7 @@ export class GameServer2020 {
   private onConnect(ws: WebSocket) {
     if (this.conns.size >= (this.o.maxPlayers ?? 50)) { ws.send(Buffer.from([102, 0, 0])); ws.close(); return; }
     ws.binaryType = "nodebuffer"; const e = this.game.join("", true);
-    const c: Conn = { ws, id: e.id, sessionId: randomBytes(8).toString("hex"), known: new Set(), lastAnimal: "", menuOpen: false, spectating: true, lastPing: 0, lastChat: 0, keys: {}, types: new Map(), apexOpen: false, apexSent: "", apexUntil: 0, buffAnimal: "", buffLevel: 0, msAnimal: "", msActive: false };
+    const c: Conn = { ws, id: e.id, sessionId: randomBytes(8).toString("hex"), known: new Set(), lastAnimal: "", menuOpen: false, menuAt: 0, spectating: true, lastPing: 0, lastChat: 0, keys: {}, types: new Map(), apexOpen: false, apexSent: "", apexUntil: 0, buffAnimal: "", buffLevel: 0, msAnimal: "", msActive: false };
     this.conns.set(ws, c);
     ws.on("message", (d: Buffer) => { try { this.onMessage(c, new Uint8Array(d)); } catch (err) { this.o.log?.("bad packet: " + (err as Error).message); } });
     ws.on("close", () => { this.arena.forget(c.id); this.game.leave(c.id); this.conns.delete(ws); }); ws.on("error", () => ws.terminate());
@@ -115,8 +117,10 @@ export class GameServer2020 {
     if (e.alive && c.lastAnimal !== e.prog.name) { c.lastAnimal = e.prog.name; out.push(encodeAnimal({ animalType: clientAnimalId(e.prog.name) ?? 1, species: 0, kind: 1, myId: e.id, score: 0 })); }
     if (e.alive && e.prog.pendingChoices && !c.menuOpen) {
       const ch = e.prog.pendingChoices.filter(CLIENT_COMPATIBLE_2020).map(n => ({ animal: clientAnimalId(n)!, biome: menuBiome(n) }));
-      if (ch.length) { out.push(encodeUpgradeMenu2020(0, 1, 15, ch)); c.menuOpen = true; }
+      if (ch.length) { out.push(encodeUpgradeMenu2020(0, 1, MENU_SECONDS, ch)); c.menuOpen = true; c.menuAt = g.tick; }
     }
+    // the client prints "Choose an upgrade: (auto in Ns)" and expects the server to pick when it runs out: take the first (highlighted, enlarged) option
+    if (c.menuOpen && e.alive && e.prog.pendingChoices && g.tick - c.menuAt >= TICK_HZ * MENU_SECONDS) g.pickUpgrade(c.id, 0);
     if (c.menuOpen && !e.prog.pendingChoices) { out.push(encodeUpgradeMenu2020(5, 0, 0, [])); c.menuOpen = false; }
     const news: NewObj2020[] = [], upds: UpdObj2020[] = [], visible = new Set<number>();
     const animal = (id: number, nick: string, type: number, x: number, y: number, rad: number, angle = 0, hp = 100, god = false, burning = false) => {

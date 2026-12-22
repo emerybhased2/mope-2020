@@ -19,9 +19,11 @@ import org.eclipse.jetty.websocket.server.WebSocketUpgradeHandler;
 
 /** 2020-protocol front end for the one game engine (port of server/src/p2020/game-server.ts): same world, food, AI, evolution and abilities as {@link GameServer}, replicated with the 2020 client's wire format. */
 public final class GameServer2020 {
+    /** seconds the upgrade menu stays open before the server auto-picks (sent in s2c 24, shown by the client as "auto in Ns") */
+    public static final int MENU_SECONDS = 15;
     public static final class Options { public int port; public String host = "0.0.0.0"; public long seed = 1; public int maxPlayers = 50; public int netEvery = 2; public Consumer<String> log = m -> {}; }
     private static final class Conn2020 {
-        final org.eclipse.jetty.websocket.api.Session ws; final int id; final String sessionId; Set<Long> known = new HashSet<>(); String lastAnimal = ""; boolean menuOpen, spectating = true; long lastChat; boolean apexOpen; long apexUntil; String apexSent = ""; String buffAnimal = ""; int buffLevel; String msAnimal = ""; boolean msActive; final Map<Long, Integer> types = new HashMap<>(); final Map<Integer, Boolean> keys = new HashMap<>();
+        final org.eclipse.jetty.websocket.api.Session ws; final int id; final String sessionId; Set<Long> known = new HashSet<>(); String lastAnimal = ""; boolean menuOpen, spectating = true; long menuAt; long lastChat; boolean apexOpen; long apexUntil; String apexSent = ""; String buffAnimal = ""; int buffLevel; String msAnimal = ""; boolean msActive; final Map<Long, Integer> types = new HashMap<>(); final Map<Integer, Boolean> keys = new HashMap<>();
         Conn2020(org.eclipse.jetty.websocket.api.Session ws, int id, String sessionId) { this.ws = ws; this.id = id; this.sessionId = sessionId; }
     }
     public Arena1v1 arena; private final Options o; public final Object lock = new Object(); public volatile Game game;
@@ -144,8 +146,10 @@ public final class GameServer2020 {
         if (e.alive && !c.lastAnimal.equals(e.prog.name)) { c.lastAnimal = e.prog.name; Integer t = Game.clientAnimalId(e.prog.name); out.add(Codec2020.encodeAnimal(t != null ? t : 1, 0, 1, e.id, 0)); }
         if (e.alive && e.prog.pendingChoices != null && !c.menuOpen) {
             List<Choice> ch = new ArrayList<>(); for (String n : e.prog.pendingChoices) if (Game.clientCompatible2020(n)) ch.add(new Choice(Game.clientAnimalId(n), Session.menuBiome(n)));
-            if (!ch.isEmpty()) { out.add(Codec2020.encodeUpgradeMenu(0, 1, 15, ch)); c.menuOpen = true; }
+            if (!ch.isEmpty()) { out.add(Codec2020.encodeUpgradeMenu(0, 1, MENU_SECONDS, ch)); c.menuOpen = true; c.menuAt = g.tick; }
         }
+        // the client prints "Choose an upgrade: (auto in Ns)" and expects the server to pick when it runs out: first (highlighted) option
+        if (c.menuOpen && e.alive && e.prog.pendingChoices != null && g.tick - c.menuAt >= Game.TICK_HZ * MENU_SECONDS) g.pickUpgrade(c.id, 0);
         if (c.menuOpen && e.prog.pendingChoices == null) { out.add(Codec2020.encodeUpgradeMenu(5, 0, 0, List.of())); c.menuOpen = false; }
         List<NewObj> news = new ArrayList<>(); List<UpdObj> upds = new ArrayList<>(); Set<Long> visible = new LinkedHashSet<>();
         for (Game.StaticObj s : g.statics) {
