@@ -27,7 +27,7 @@ export function parseWorld(buf: Uint8Array, extraNew: Record<number, number[]>, 
     const ot = r.u8(); const sec = SECONDARY.has(ot) ? r.u8() : 0; const id = r.u32(); r.u32(); r.u16(); r.u16(); r.u8(); r.u8();
     const bg = r.bits(); const par = bg.bool(), rect = bg.bool(), ang = bg.bool(); if (par) r.u32(); if (rect) { r.u16(); r.u16(); } if (ang) r.u8(); r.u8();
     if ([56, 54, 53, 52].includes(ot)) r.u8();   // 40 (river) has its own class that does not call the base reader if (ot === 71) r.u8(); if ([5, 9, 13].includes(ot)) r.u16();
-    if (ot === 10) { if (r.u8() === 1) r.u16(); } else if (ot === 40) { r.u8(); r.u16(); } else if (ot === 70) r.u8();
+    if (ot === 10) { if (r.u8() === 1) r.u16(); } else if (ot === 40) { r.u8(); r.u16(); } else if (ot === 70 || ot === 18) r.u8();
     if (ot === 2) { r.str(); r.u8(); r.u8(); r.u8(); r.u8(); for (const w of extraNew[sec] ?? []) for (let k = 0; k < w; k++) r.u8(); }
     if (process.env.TRACE) console.log("obj", ot, sec, id, "at", r.i);
     known.set(id, { otype: ot, secondary: sec, angle: ang }); out.news.push({ id, otype: ot });

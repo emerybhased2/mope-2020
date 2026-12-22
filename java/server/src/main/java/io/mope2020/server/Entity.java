@@ -6,6 +6,7 @@ import io.mope2020.gameplay.Rules;
 public final class Entity {
     /** Black Dragon APEX KILLS wheel: kills per wheel animal id (reset on respawn) */
     public java.util.Map<Integer, Integer> apex;
+    /** dragon fire state */ public long burnUntil, fireReadyTick; public int burnOwner = -1; public boolean firing; public double fireEnergy = -1;
     public int id; public String name; public Rules.Player prog;
     public double x, y, tx, ty, angle;
     public boolean alive, spectating, god, frozen;

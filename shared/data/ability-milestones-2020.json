@@ -1,0 +1,18 @@
+{
+ "_about": "XP milestone buffs for the late-game animals, each on the animal's OWN ability (spec from the project owner). Tier 15 apexes unlock at 3,500,000 XP, tier 16 monsters at 7,500,000 XP. All numbers marked 'guess' are reconstructed, not sourced. `effects` are the parameters an ability implementation reads; `implemented` says whether the server simulates that ability yet (otherwise the buff is announced and exposed, not played). Shop skins inherit the buffs of their base animal (store.json animal2020), because a skin is cosmetic and never changes the animal.",
+ "tiers": { "15": { "xp": 3500000 }, "16": { "xp": 7500000 } },
+ "animals": {
+  "Dragon": { "tier": 15, "label": "TRIPLE FIREBALL", "ability": "Fireball", "implemented": true, "text": "2 extra fireballs sprayed across a tiny area near the original fireball", "effects": { "extraFireballs": 2, "sprayRadiusPx": 70 } },
+  "Phoenix": { "tier": 15, "label": "FIRE TORNADOES", "ability": "Fire tornado", "implemented": false, "text": "1 more fire tornado, extra damage with each fire, more lava capacity so it spews 3 extra fire", "effects": { "extraTornadoes": 1, "fireDamageMul": 1.25, "extraLavaCapacity": 3, "extraFireSpew": 3 } },
+  "T-REX": { "tier": 15, "label": "LONG JAW", "ability": "Jaw bite", "implemented": false, "text": "longer-ranged jaw bite, small extra damage on release, bleed ticks stun briefly", "effects": { "biteRangeMul": 1.3, "releaseDamagePct": 3, "bleedTickStunMs": 150 } },
+  "The Kraken": { "tier": 15, "label": null, "ability": null, "implemented": false, "text": "no buff specified yet", "effects": {}, "pendingSpec": true },
+  "The Yeti!": { "tier": 15, "label": null, "ability": null, "implemented": false, "text": "no buff specified yet", "effects": {}, "pendingSpec": true },
+  "King Crab": { "tier": 15, "label": null, "ability": null, "implemented": false, "text": "no buff specified yet", "effects": {}, "pendingSpec": true },
+  "Pterodactyl": { "tier": 15, "label": null, "ability": null, "implemented": false, "text": "no buff specified yet", "effects": {}, "pendingSpec": true },
+  "Lava Monster": { "tier": 16, "label": "FIRE SQUARE", "ability": "Sinkhole", "implemented": false, "text": "larger sinkhole; spews 4 fireballs in a square, and 6 fire in a hexagon when the sinkhole collapses", "effects": { "sinkholeRadiusMul": 1.5, "spew": { "count": 4, "shape": "square" }, "collapseSpew": { "count": 6, "shape": "hexagon" } } },
+  "Dino Monster": { "tier": 16, "label": "GROUND POUND", "ability": "Charge", "implemented": false, "text": "longer charge; prey that fall lose 25% HP, the hit itself only ~10%", "effects": { "chargeTimeMul": 1.5, "fallDamagePct": 25, "hitDamagePct": 10 } },
+  "Sea Monster": { "tier": 16, "label": "PENTAGON WAVES", "ability": "Whirlpool", "implemented": false, "text": "larger whirlpool; 5 waves shaped into a pentagon that push prey inward into the whirlpool", "effects": { "whirlpoolRadiusMul": 1.5, "waves": { "count": 5, "shape": "pentagon", "push": "inward" } } },
+  "Giant Scorpion": { "tier": 16, "label": "LONG SHIVER", "ability": "Sting / shiver", "implemented": false, "text": "longer shiver time and each shiver tick does 2% more damage", "effects": { "shiverTimeMul": 1.5, "shiverTickDamageMul": 1.02 } },
+  "Ice Monster": { "tier": 16, "label": "ICE V", "ability": "Freeze prey (ice crystals)", "implemented": false, "text": "shoots 2 ice crystals shaped into the letter V", "effects": { "crystals": { "count": 2, "shape": "V" } } }
+ }
+}

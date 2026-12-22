@@ -13,9 +13,9 @@ public final class WorldGenerator {
         final int W = config.width(), H = config.height();
         final Rng rng = new Rng(config.seed());
         final boolean orig = config.layout() == WorldConfig.Layout.ORIGINAL;
-        final long oceanW = orig ? Math.round(W * 0.16) : Math.round((double) W / ((double) W / 1000)) * 2;
-        final double arcticH = orig ? Math.round(H * 0.21) : H / 4.0;
-        final double desertH = config.desert() ? (orig ? Math.round(H * 0.28) : H / 4.0) : 0;
+        final long oceanW = orig ? Math.round(W * 0.19) : Math.round((double) W / ((double) W / 1000)) * 2;
+        final double arcticH = orig ? Math.round(H * 0.18) : H / 4.0;
+        final double desertH = config.desert() ? (orig ? Math.round(H * 0.18) : H / 4.0) : 0;
         final double landTop = arcticH, landBottom = H - desertH;
         final double landX0 = oceanW, landX1 = W - oceanW;
 
@@ -33,11 +33,11 @@ public final class WorldGenerator {
 
         final double span = landBottom - landTop;
         final double[] riverY = orig
-            ? new double[] { landTop + span * 0.18, landTop + span * 0.5, landTop + span * 0.82 }
+            ? new double[] { landTop + span * 0.31, landTop + span * 0.69 }
             : new double[] { landTop + span * 0.25, landTop + span * 0.75 };
         List<River> rivers = new ArrayList<>();
         for (int i = 0; i < riverY.length; i++)
-            rivers.add(new River(W / 2.0, riverY[i], orig ? Math.round((landX1 - landX0) * 0.7) : W / 2.0 + 600, orig ? 240 : 300, i % 2));
+            rivers.add(new River(W / 2.0, riverY[i], orig ? Math.round((landX1 - landX0) * 0.96) : W / 2.0 + 600, orig ? 260 : 300, i % 2));
 
         final WorldConfig.Counts n = config.counts();
         List<Circle> mud = new ArrayList<>(), lakes = new ArrayList<>(), hills = new ArrayList<>(), berrySpots = new ArrayList<>();

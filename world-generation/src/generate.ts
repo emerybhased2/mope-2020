@@ -23,11 +23,11 @@ export function generateWorld(partial: Partial<WorldConfig> = {}): World {
   const d = partial.layout === "reconstructed" ? { ...DEFAULT_CONFIG, ...RECONSTRUCTED_DEFAULTS } : DEFAULT_CONFIG;
   const config: WorldConfig = { ...d, ...partial, counts: { ...d.counts, ...partial.counts } };
   const { width: W, height: H } = config, rng = new Rng(config.seed);
-  // "original" layout = this project's own design in the same four-biome spirit: narrower seas, a shorter frozen cap, a deeper desert,
-  // three rivers (not two) and a central mere. "reconstructed" keeps the earlier derived proportions.
+  // "original" layout = this project's own design in the same four-biome spirit: seas ~19% of the width, frozen cap and desert ~18% of the height each,
+  // two thin rivers across the land and a central mere. "reconstructed" keeps the earlier derived proportions.
   const orig = config.layout === "original";
-  const oceanW = orig ? Math.round(W * 0.16) : Math.round(W / (W / 1000)) * 2;   // reconstructed: 2000 on a 9000 map
-  const arcticH = orig ? Math.round(H * 0.21) : H / 4, desertH = config.desert ? (orig ? Math.round(H * 0.28) : H / 4) : 0;
+  const oceanW = orig ? Math.round(W * 0.19) : Math.round(W / (W / 1000)) * 2;   // reconstructed: 2000 on a 9000 map
+  const arcticH = orig ? Math.round(H * 0.18) : H / 4, desertH = config.desert ? (orig ? Math.round(H * 0.18) : H / 4) : 0;
   const landTop = arcticH, landBottom = H - desertH;
   const landX0 = oceanW, landX1 = W - oceanW;
 
@@ -43,8 +43,8 @@ export function generateWorld(partial: Partial<WorldConfig> = {}): World {
   const bw = orig ? 220 : 300;
   const beaches: Rect[] = [0, 1].map(i => ({ x: i ? oceanW + bw / 2 : W - oceanW - bw / 2, y: (landTop + landBottom) / 2, w: bw, h: landBottom - landTop }));
 
-  const riverY = orig ? [0.18, 0.5, 0.82].map(f => landTop + (landBottom - landTop) * f) : [landTop + (landBottom - landTop) * 0.25, landTop + (landBottom - landTop) * 0.75];
-  const rivers: River[] = riverY.map((y, i) => ({ x: W / 2, y, w: orig ? Math.round((landX1 - landX0) * 0.7) : W / 2 + 600, h: orig ? 240 : 300, spec: (i % 2) as 0 | 1 }));
+  const riverY = orig ? [0.31, 0.69].map(f => landTop + (landBottom - landTop) * f) : [landTop + (landBottom - landTop) * 0.25, landTop + (landBottom - landTop) * 0.75];
+  const rivers: River[] = riverY.map((y, i) => ({ x: W / 2, y, w: orig ? Math.round((landX1 - landX0) * 0.96) : W / 2 + 600, h: orig ? 260 : 300, spec: (i % 2) as 0 | 1 }));
 
   const inLand = (m: number): Circle & { } => ({ x: rng.range(land.x - land.w / 2 + m, land.x + land.w / 2 - m), y: rng.range(land.y - land.h / 2 + m, land.y + land.h / 2 - m), r: 0 });
   const clampY = (y: number) => Math.min(land.y + land.h / 2 - 300, Math.max(land.y - land.h / 2 + 300, y));

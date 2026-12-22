@@ -77,6 +77,8 @@ export interface MapInfo {
   width: number; height: number; ocean: [number, number]; snow: [number, number]; desert: [number, number]; land: [number, number];
   /** minimap decorations in world units (rect = centre + size, circle = centre + radius); missing = none */
   rivers?: { x: number; y: number; w: number; h: number }[]; lakes?: { x: number; y: number; r: number }[]; iceLakes?: { x: number; y: number; r: number }[]; oases?: { x: number; y: number; r: number }[]; mud?: { x: number; y: number; r: number }[];
+  /** green circles (group 6), red berry-spot dots (group 8), dark forest rectangles (group 12) */
+  hills?: { x: number; y: number; r: number }[]; berries?: { x: number; y: number }[]; sand?: { x: number; y: number; r: number }[]; forests?: { x: number; y: number; w: number; h: number }[];
 }
 /** s2c 3: join/respawn state + the minimap description (client a0_0x6dfe91). Minimap decoration groups are written empty. */
 export function encodeMap(o: { spectating: boolean; map: MapInfo; gameMode: number; camX: number; camY: number; zoom: number }): Buffer {
@@ -90,9 +92,12 @@ export function encodeMap(o: { spectating: boolean; map: MapInfo; gameMode: numb
   w.u16(0);
   const circles = (cs: { x: number; y: number; r: number }[]) => { w.u16(cs.length); for (const c of cs) w.u8(cell(c.x, m.width)).u8(cell(c.y, m.height)).u8(rad(c.r)); };
   circles(lakes); circles(mud); circles(m.iceLakes ?? []);   // 3 lakes, 4 mud, 5 arctic ponds (ice blue)
-  for (let i = 0; i < 5; i++) w.u16(0);                         // 6-10 unused
+  circles(m.hills ?? []);                                      // 6 hills / bushes (green)
+  circles(m.sand ?? []);                                       // 7 desert dunes (sand)
+  w.u16((m.berries ?? []).length); for (const b of m.berries ?? []) w.u8(cell(b.x, m.width)).u8(cell(b.y, m.height));   // 8 berry spots (red dots)
+  w.u16(0); w.u16(0);                                          // 9 blue dots, 10
   circles(m.oases ?? []);                                      // 11 desert oases (teal)
-  w.u16(0);                                                    // 12
+  w.u16((m.forests ?? []).length); for (const f of m.forests ?? []) w.u16(f.w).u16(f.h).u16(f.x).u16(f.y);   // 12 forest rectangles (dark green)
   return w.done();
 }
 export const encodeAlive = () => Buffer.from([OP2020.ALIVE]);
@@ -132,13 +137,14 @@ export function writeNewObj2020(w: Writer, o: NewObj2020, gameMode = 0) {
   // per-type custom data (client classes' readCustomData_onNewlyVisible)
   if (o.otype === 10) w.u8(0);                                  // lake: isDeathLake
   else if (o.otype === 40) w.u8(o.riverSpec ?? 0).u16(o.rect?.h ?? 0);   // river: specType, stream height
-  else if (o.otype === 70) w.u8(o.species ?? 0);                // speciesType
+  else if (o.otype === 70 || o.otype === 18) w.u8(o.species ?? 0);   // Fire / FireBall: speciesType
   if (o.otype === OT.animal) { const a = o.animal!; w.string(a.nick).u8(a.species).u8(a.subSpecies).u8(a.premiumSkin).u8(a.skinTheme); if (gameMode === 3) w.u8(a.team ?? 0); writeExtra(w, ANIMAL_EXTRA_NEW[o.secondary ?? 0], o.secondary ?? 0); }
 }
 export interface UpdObj2020 { secondary?: number; id: number; otype: number; x: number; y: number; rad: number; hp?: number; hurt?: boolean; angle?: number;   // angle in degrees, only sent when the object was announced with an angle
   animal?: { specType?: number; specType2?: number; angle: number; clientId?: number; biome: number; flags?: Partial<Record<AnimalFlag2020, boolean>>; wins?: number; playerNum?: number } }
 export function writeUpdObj2020(w: Writer, o: UpdObj2020) {
   w.u32(o.id).u16(o.x * 4).u16(o.y * 4).u32(o.rad * 10).u8(0);
+  if (o.otype !== OT.animal && o.otype !== 14) w.u8(0).u8(0);   // specType2 + flying: every update of a non-animal object carries them (client worldUpd_readMsgUpdate)
   new BitGroup().bool(o.hp !== undefined).bool(!!o.hurt).write(w); if (o.hp !== undefined) w.u8(o.hp);
   if (o.angle !== undefined) w.u8(Math.round(o.angle / 2));
   if (o.otype === OT.animal) {

@@ -6,12 +6,12 @@ import { randomBytes } from "node:crypto";
 import { Game, TICK_HZ, AI_CLIENT_ID, clientAnimalId, CLIENT_COMPATIBLE_2020, apexCounts, radiusOf, type Entity } from "../game.js";
 import { FOOD_OTYPE } from "../wire.js";
 import { byName, canon } from "../../../gameplay/src/data.js";
-import { dragonBuff } from "../../../gameplay/src/rules.js";
+import { abilityBuff, dragonBuff } from "../../../gameplay/src/rules.js";
 import { menuBiome } from "../session.js";
 import { OP2020, encodePlayerInterface, encodePlayerInterfaceClose, decodeHello, decodeSpawn, decodeSteer, encodeAlive, encodeAnimal, decodeChat, foodOType2020, encodeBanner, decode1v1Reply, decodeKeyOp, sanitizeChat, encodeChat2020, encodeDeath2020, encodeHello, encodeLeaderboard2020, encodeMap, encodePlayers2020, encodeSpawnResult, encodeUpgradeMenu2020, encodeWorld, type MapInfo, type NewObj2020, type UpdObj2020 } from "./codec.js";
 
 export interface GameServer2020Options { port: number; host?: string; seed?: number; maxPlayers?: number; netEvery?: number; log?: (m: string) => void }
-interface Conn { ws: WebSocket; id: number; sessionId: string; known: Set<number>; lastAnimal: string; menuOpen: boolean; spectating: boolean; lastPing: number; lastChat: number; keys: Record<number, boolean>; apexOpen: boolean; apexSent: string; buffAnimal: string; buffLevel: number }
+interface Conn { ws: WebSocket; id: number; sessionId: string; known: Set<number>; lastAnimal: string; menuOpen: boolean; spectating: boolean; lastPing: number; lastChat: number; keys: Record<number, boolean>; types: Map<number, number>; apexOpen: boolean; apexSent: string; apexUntil: number; buffAnimal: string; buffLevel: number; msAnimal: string; msActive: boolean }
 const STATIC_OTYPE_AS_IS = true;
 
 export class GameServer2020 {
@@ -35,15 +35,19 @@ export class GameServer2020 {
     for (const l of this.game.world.lakes) (inB("arctic", l.x, l.y) ? iceLakes : inB("desert", l.x, l.y) ? oases : lakes).push(l);
     return { lakes, iceLakes, oases };
   }
+  /** the dense forest block sits in one corner of the land, picked per region from the world seed (0 top-left, 1 top-right, 2 bottom-left, 3 bottom-right; the live minimap showed it bottom-right) */
+  private forests() { const wd = this.game.world, l = wd.biomes.find(x => x.biome === "land"); if (!l) return []; const c = (((wd.config.seed + 2) % 4) + 4) % 4, w = l.w * 0.38, h = l.h * 0.36;
+    return [{ x: Math.round(c & 1 ? l.x + l.w / 2 - w / 2 : l.x - l.w / 2 + w / 2), y: Math.round(c & 2 ? l.y + l.h / 2 - h / 2 : l.y - l.h / 2 + h / 2), w: Math.round(w), h: Math.round(h) }]; }
+  private inDesert(c: { x: number; y: number }) { const d = this.game.world.biomes.find(b => b.biome === "desert"); return !!d && Math.abs(c.x - d.x) <= d.w / 2 && Math.abs(c.y - d.y) <= d.h / 2; }
   private mapInfo(): MapInfo {
     const w = this.game.world, W = w.config.width, H = w.config.height, b = (k: string) => w.biomes.find(x => x.biome === k);
     const dim = (k: string): [number, number] => { const r = b(k); return r ? [Math.round(r.w), Math.round(r.h)] : [0, 0]; };
-    return { width: W, height: H, ocean: dim("ocean"), snow: dim("arctic"), desert: dim("desert"), land: dim("land"), rivers: w.rivers, mud: w.mud, ...this.splitLakes() };
+    return { width: W, height: H, ocean: dim("ocean"), snow: dim("arctic"), desert: dim("desert"), land: dim("land"), rivers: w.rivers, mud: w.mud.filter(m => !this.inDesert(m)), sand: w.mud.filter(m => this.inDesert(m)), hills: w.hills, berries: w.berrySpots.filter((_, i) => i % 10 === 0), forests: this.forests(), ...this.splitLakes() };
   }
   private onConnect(ws: WebSocket) {
     if (this.conns.size >= (this.o.maxPlayers ?? 50)) { ws.send(Buffer.from([102, 0, 0])); ws.close(); return; }
     ws.binaryType = "nodebuffer"; const e = this.game.join("", true);
-    const c: Conn = { ws, id: e.id, sessionId: randomBytes(8).toString("hex"), known: new Set(), lastAnimal: "", menuOpen: false, spectating: true, lastPing: 0, lastChat: 0, keys: {}, apexOpen: false, apexSent: "", buffAnimal: "", buffLevel: 0 };
+    const c: Conn = { ws, id: e.id, sessionId: randomBytes(8).toString("hex"), known: new Set(), lastAnimal: "", menuOpen: false, spectating: true, lastPing: 0, lastChat: 0, keys: {}, types: new Map(), apexOpen: false, apexSent: "", apexUntil: 0, buffAnimal: "", buffLevel: 0, msAnimal: "", msActive: false };
     this.conns.set(ws, c);
     ws.on("message", (d: Buffer) => { try { this.onMessage(c, new Uint8Array(d)); } catch (err) { this.o.log?.("bad packet: " + (err as Error).message); } });
     ws.on("close", () => { this.arena.forget(c.id); this.game.leave(c.id); this.conns.delete(ws); }); ws.on("error", () => ws.terminate());
@@ -63,7 +67,7 @@ export class GameServer2020 {
       case 52: if (!c.spectating) this.banners(this.arena.request(c.id)); break;
       case 53: { const r = decode1v1Reply(m); this.banners(this.arena.reply(c.id, r.reqId, r.action)); break; }
       case 56: break;
-      case 59: { const e = this.game.players.get(c.id); if (e && e.alive && canon(e.prog.name) === "black dragon") { c.apexOpen = !c.apexOpen; c.apexSent = ""; if (!c.apexOpen) c.ws.send(encodePlayerInterfaceClose(1)); } break; }   // Black Dragon's APEX KILLS toggle (S key)   // 56: leave spectate (client handled it); 59: Black Dragon's APEX KILLS toggle (that animal is not in our roster)                                                                                                                                  // leave spectate mode (client already handled it)
+      case 59: { const e = this.game.players.get(c.id); if (e && e.alive && canon(e.prog.name) === "black dragon") { if (!c.apexOpen) { c.apexOpen = true; c.apexSent = ""; } c.apexUntil = Date.now() + 150_000; } break; }   // Black Dragon's S key (sent on key down AND key up): the client toggles the panel itself on every s2c 59, so the server only opens it when closed
       case OP2020.CHAT: this.chat(c, m); break;
       case 26: case 27: case 28: case 29: case 30: { const k = decodeKeyOp(m); c.keys[k.op] = k.pressed; break; }   // 26/27 are admin-overlay-only (dev camera up/down), 28/29/30 are S/E/D held-key state; no animal in the playable roster consumes them, so only the state is tracked
       case 21: case 20: if (m.length >= 2) g.abilityInput(c.id, m[0] === 21 ? 0 : 1, m[1] === 1); break;
@@ -98,11 +102,15 @@ export class GameServer2020 {
     if (c.apexOpen) {   // APEX KILLS wheel: resend on every change; close when the animal changes (King Dragon reward / death)
       const bd = e.alive && canon(e.prog.name) === "black dragon";
       if (!bd) { c.apexOpen = false; out.push(encodePlayerInterfaceClose(1)); }
-      else { const counts = apexCounts(e), sig = counts.join(","); if (sig !== c.apexSent) { c.apexSent = sig; out.push(encodePlayerInterface(1, 150, counts)); } }
+      else if (Date.now() > c.apexUntil) c.apexOpen = false;   // the client's panel expired by itself
+      else { const counts = apexCounts(e), sig = counts.join(","); if (sig !== c.apexSent) { if (c.apexSent !== "") out.push(encodePlayerInterfaceClose(1)); c.apexSent = sig; out.push(encodePlayerInterface(1, 150, counts)); } }   // a refresh = close then re-open (any s2c 59 toggles)
     }
     const fb = e.alive ? dragonBuff(e.prog.name, e.prog.xp) : null;   // dragon fire milestones: announce each new buff (not the one the animal starts with)
     if (!fb) { c.buffAnimal = ""; c.buffLevel = 0; }
     else { const key = canon(e.prog.name); if (c.buffAnimal === key && fb.level > c.buffLevel) out.push(encodeBanner(30, `${fb.label ?? "FIRE UP"}: ${fb.value} ${fb.stat === "fireballs" ? "FIREBALLS" : "FIRE STREAMS"}!`)); c.buffAnimal = key; c.buffLevel = fb.level; }
+    const ms = e.alive ? abilityBuff(e.prog.name, e.prog.xp) : null;   // tier 15 / 16 ability milestone: announce when it switches on (not when the animal already had it)
+    if (!ms) { c.msAnimal = ""; c.msActive = false; }
+    else { const key = canon(e.prog.name); if (c.msAnimal === key && ms.active && !c.msActive && ms.label) out.push(encodeBanner(30, `${ms.label}: ${ms.text.split(",")[0].toUpperCase()}`.slice(0, 80))); c.msAnimal = key; c.msActive = ms.active; }
     if (e.alive && c.lastAnimal !== e.prog.name) { c.lastAnimal = e.prog.name; out.push(encodeAnimal({ animalType: clientAnimalId(e.prog.name) ?? 1, species: 0, kind: 1, myId: e.id, score: 0 })); }
     if (e.alive && e.prog.pendingChoices && !c.menuOpen) {
       const ch = e.prog.pendingChoices.filter(CLIENT_COMPATIBLE_2020).map(n => ({ animal: clientAnimalId(n)!, biome: menuBiome(n) }));
@@ -110,10 +118,11 @@ export class GameServer2020 {
     }
     if (c.menuOpen && !e.prog.pendingChoices) { out.push(encodeUpgradeMenu2020(5, 0, 0, [])); c.menuOpen = false; }
     const news: NewObj2020[] = [], upds: UpdObj2020[] = [], visible = new Set<number>();
-    const animal = (id: number, nick: string, type: number, x: number, y: number, rad: number, angle = 0, hp = 100, god = false) => {
+    const animal = (id: number, nick: string, type: number, x: number, y: number, rad: number, angle = 0, hp = 100, god = false, burning = false) => {
       visible.add(id);
-      if (!c.known.has(id)) news.push({ id, otype: 2, secondary: type, x, y, rad, animal: { nick, species: 0, subSpecies: 0, premiumSkin: 0, skinTheme: 0 } });
-      else upds.push({ id, otype: 2, secondary: type, x, y, rad, hp: hp < 100 ? Math.max(0, Math.round(hp)) : undefined, animal: { angle, biome: 0, clientId: 0, wins: this.arena.winsOf(id), flags: { invincible: god, isInArena: !!this.arena.matchOf(id) } } });
+      const retyped = c.known.has(id) && c.types.get(id) !== type; c.types.set(id, type);   // an evolved animal is a different client class (own extras): announce it again as a new object
+      if (!c.known.has(id) || retyped) news.push({ id, otype: 2, secondary: type, x, y, rad, animal: { nick, species: 0, subSpecies: 0, premiumSkin: 0, skinTheme: 0 } });
+      else upds.push({ id, otype: 2, secondary: type, x, y, rad, hp: hp < 100 ? Math.max(0, Math.round(hp)) : undefined, animal: { angle, biome: 0, clientId: 0, wins: this.arena.winsOf(id), flags: { invincible: god, isInArena: !!this.arena.matchOf(id), onFire: burning } } });
     };
     for (const o of g.statics) {
       const big = !!o.rect; if (!big && !near(o.x, o.y, o.rad, o.id)) continue; visible.add(o.id);
@@ -121,8 +130,12 @@ export class GameServer2020 {
     }
     for (const f of g.foodNear(e.x, e.y, R * 1.15)) { const ot = foodOType2020(f.type, FOOD_OTYPE); if (!ot ||
  (!c.known.has(f.id) && !near(f.x, f.y))) continue; visible.add(f.id); if (!c.known.has(f.id)) news.push({ id: f.id, otype: ot, x: f.x, y: f.y, rad: 12 }); }
-    for (const p of g.players.values()) if (p.alive && (p.id === e.id || near(p.x, p.y, 0, p.id))) animal(p.id, p.name, clientAnimalId(p.prog.name) ?? 1, p.x, p.y, g.radiusFor(p), 0, p.hp, (p.invulnUntilTick ?? 0) > g.tick);
+    for (const p of g.players.values()) if (p.alive && (p.id === e.id || near(p.x, p.y, 0, p.id))) animal(p.id, p.name, clientAnimalId(p.prog.name) ?? 1, p.x, p.y, g.radiusFor(p), 0, p.hp, (p.invulnUntilTick ?? 0) > g.tick, (p.burnUntil ?? 0) > g.tick);
     for (const a of g.ai) { const id = 1_000_000_000 + a.id; if (near(a.x, a.y, 0, id)) animal(id, "", AI_CLIENT_ID[a.type] ?? 45, a.x, a.y, radiusOf(2), a.angle * 180 / Math.PI); }
+    for (const f of g.fire.projectiles.values()) {            // dragon fireballs / firestream particles: FireBall objects (otype 18) with a heading
+      if (!near(f.x, f.y, f.rad, f.id)) continue; visible.add(f.id); const ang = (((f.angle + 90) % 360) + 360) % 360;
+      if (!c.known.has(f.id)) news.push({ id: f.id, otype: 18, x: f.x, y: f.y, rad: f.rad, angle: ang, species: f.species }); else upds.push({ id: f.id, otype: 18, x: f.x, y: f.y, rad: f.rad, angle: ang });
+    }
     const removed = [...c.known].filter(id => !visible.has(id)).map(id => ({ id })); c.known = visible;
     const xp = Math.floor(e.prog.xp); void STATIC_OTYPE_AS_IS; void byName; void canon;
     const invites = this.arena.invitesFor(e.id).map(i => { const f = g.players.get(i.from)!; return { id: i.id, from: f.name, aniType: clientAnimalId(f.prog.name) ?? 1, wins: this.arena.winsOf(f.id), rank: 0, kills: f.kills, seconds: i.seconds }; });

@@ -17,3 +17,11 @@ export const progOf = new Map(PROGRESSION.map(p => [canon(p.animal), p]));
 
 export interface DragonLevel { xp: number; value: number; label?: string }
 export const DRAGON_MILESTONES: Record<string, { stat: "fireballs" | "fireSets"; levels: DragonLevel[] }> = Object.fromEntries(Object.entries(read("shared/data/dragon-milestones.json")).filter(([k]) => !k.startsWith("_")).map(([k, v]) => [canon(k), v as never]));
+
+export interface AbilityMilestone { tier: number; label: string | null; ability: string | null; implemented: boolean; text: string; effects: Record<string, unknown>; pendingSpec?: boolean }
+const AM = read("shared/data/ability-milestones-2020.json");
+export const ABILITY_MILESTONE_XP: Record<string, number> = Object.fromEntries(Object.entries(AM.tiers as Record<string, { xp: number }>).map(([k, v]) => [k, v.xp]));
+export const ABILITY_MILESTONES: Record<string, AbilityMilestone> = Object.fromEntries(Object.entries(AM.animals as Record<string, AbilityMilestone>).map(([k, v]) => [canon(k), v]));
+
+/** shop skin id -> the animal it dresses (store.json `animal2020`); skins are cosmetic, so they use that animal's milestones */
+export const SKIN_ANIMAL: Record<string, string> = Object.fromEntries((read("shared/data/store.json").skins as { id: string; animal2020?: string }[]).filter(k => k.animal2020).map(k => [k.id, k.animal2020!]));

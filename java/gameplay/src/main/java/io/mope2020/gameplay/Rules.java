@@ -83,4 +83,20 @@ public final class Rules {
         var lv = m.get("levels"); int level = 0; for (int i = 0; i < lv.size(); i++) if (xp >= lv.get(i).get("xp").asDouble()) level = i;
         return new DragonBuff(m.get("stat").asText(), level, lv.get(level).get("value").asInt(), lv.get(level).has("label") ? lv.get(level).get("label").asText() : null, level + 1 < lv.size() ? lv.get(level + 1).get("xp").asDouble() : null);
     }
+
+    /** Tier 15 (3.5M XP) / tier 16 (7.5M XP) ability buffs (shared/data/ability-milestones-2020.json). */
+    public record AbilityBuff(int tier, String label, String ability, boolean implemented, String text, com.fasterxml.jackson.databind.JsonNode effects, boolean pendingSpec, double xp, boolean active) {}
+    private static final com.fasterxml.jackson.databind.JsonNode AM = io.mope2020.common.Repo.read("shared/data/ability-milestones-2020.json");
+    public static AbilityBuff abilityBuff(String animal, double xp) {
+        com.fasterxml.jackson.databind.JsonNode m = null; for (var it = AM.get("animals").fields(); it.hasNext();) { var e = it.next(); if (GameData.canon(e.getKey()).equals(GameData.canon(animal))) m = e.getValue(); }
+        if (m == null) return null; int tier = m.get("tier").asInt(); double need = AM.get("tiers").get(String.valueOf(tier)).get("xp").asDouble();
+        return new AbilityBuff(tier, m.get("label").isNull() ? null : m.get("label").asText(), m.get("ability").isNull() ? null : m.get("ability").asText(), m.get("implemented").asBoolean(), m.get("text").asText(), m.get("effects"), m.path("pendingSpec").asBoolean(false), need, xp >= need);
+    }
+    private static final java.util.Map<String, String> SKIN_ANIMAL = new java.util.HashMap<>();
+    static { for (var k : io.mope2020.common.Repo.read("shared/data/store.json").get("skins")) if (k.hasNonNull("animal2020")) SKIN_ANIMAL.put(k.get("id").asText(), k.get("animal2020").asText()); }
+    /** Milestone buff of the animal a shop skin dresses (same as the plain animal's: skins are cosmetic). */
+    public static AbilityBuff skinBuff(String skinId, double xp) { String a = SKIN_ANIMAL.get(skinId); return a == null ? null : abilityBuff(a, xp); }
+    public static int skinCount() { return SKIN_ANIMAL.size(); }
+    public static java.util.Set<String> skinIds() { return SKIN_ANIMAL.keySet(); }
+    public static String skinAnimal(String id) { return SKIN_ANIMAL.get(id); }
 }

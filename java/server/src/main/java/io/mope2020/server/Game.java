@@ -77,6 +77,9 @@ public final class Game {
     private record Respawn(long atTick, String type, String biome) {}
     private List<Respawn> foodRespawn = new ArrayList<>(); private final Map<Integer, List<Integer>> grid = new HashMap<>();
     private List<GameEvent> pendingEvents = new ArrayList<>();
+    public final DragonFire fire = new DragonFire(this);
+    void pushEvent(GameEvent ev) { pendingEvents.add(ev); }
+    void apexKillPublic(Entity hunter, Entity victim) { apexKill(hunter, victim); }
 
     public Game(WorldConfig cfg) { this(cfg, GameMode.NORMAL); }
     public Game(WorldConfig cfg, GameMode mode) {
@@ -168,7 +171,7 @@ public final class Game {
     public void abilityInput(int id, int slot, boolean pressed) {
         Entity e = players.get(id); if (e == null || !e.alive || rules.paused) return;
         if (!e.prog.name.equals(e.abAnimal)) { e.abAnimal = e.prog.name; e.ab = abilities.fresh(); }
-        Abilities.Def d = abilities.defs(e.prog.name)[slot]; if (d == null) return;
+        fire.input(e, slot, pressed); Abilities.Def d = abilities.defs(e.prog.name)[slot]; if (d == null) return;
         Double ms = abilities.input(d, e.ab[slot], pressed, nowMs()); if (ms != null) abilityEvents.add(new AbilityEvent(id, slot, ms));
     }
     /** HUD view for the owner: `possible` per slot + usable/recharging/active */
@@ -193,7 +196,7 @@ public final class Game {
             double dx = p.tx - p.x, dy = p.ty - p.y, d = Math.hypot(dx, dy), s = Math.min(d, speedFor(p) * (cm != null ? cm : (inMud ? env.mudSpeed : 1)));
             if (d > 1) { p.angle = Math.atan2(dy, dx) * 180 / Math.PI; p.x = Math.min(W, Math.max(0, p.x + (dx / d) * s)); p.y = Math.min(H, Math.max(0, p.y + (dy / d) * s)); }
         }
-        stepAbilities(live); collide(live, W, H);
+        stepAbilities(live); fire.step(live); collide(live, W, H);
         for (Entity p : live) {                                // eat food
             double R = radiusFor(p) + FOOD_RADIUS;
             for (FoodItem f : nearbyFood(p.x, p.y, R)) {

@@ -69,3 +69,19 @@ save(swirl((250, 150, 50, 255)), "firetornado.png"); save(howto(), "howToPlay1.p
 save(drop((90, 170, 240, 255)), "raindrop.png"); save(speaker_off(), "sound_off.png"); save(web(), "spiderWeb.png")
 save(wave((90, 170, 240, 255)), "wave.png"); save(swirl((80, 160, 230, 255)), "whirlpool2.png")
 print("wrote", len(os.listdir(OUT)), "icons")
+
+# ---- fireball frames (img/fireball/<species>/0..4.png, drawn pointing up, 5-frame flicker) and fire ability icons (img/fire/<n>/0.png) ----
+def fireball_frame(k):
+    im = Image.new("RGBA", (96, 192), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    wob = [0, 5, -4, 3, -5][k]
+    d.polygon([(48 + wob, 6), (92, 120), (80, 178), (16, 178), (4, 120)], fill=(255, 120, 20, 235))          # outer flame
+    d.polygon([(48 - wob, 40), (76, 124), (68, 172), (28, 172), (20, 124)], fill=(255, 190, 50, 245))        # mid
+    d.polygon([(48, 90), (62, 138), (56, 168), (40, 168), (34, 138)], fill=(255, 245, 170, 255))              # core
+    return im
+for sp in range(0, 9):
+    os.makedirs(os.path.join(OUT, "fireball", str(sp)), exist_ok=True)
+    for k in range(5): fireball_frame(k).save(os.path.join(OUT, "fireball", str(sp), f"{k}.png"))
+for n in (1, 2, 4, 5, 6, 7, 8, 9):
+    os.makedirs(os.path.join(OUT, "fire", str(n)), exist_ok=True)
+    flame((240, 110 + n * 8, 30, 255), (255, 225, 90, 255)).save(os.path.join(OUT, "fire", str(n), "0.png"))
+print("fireballs + fire icons written")

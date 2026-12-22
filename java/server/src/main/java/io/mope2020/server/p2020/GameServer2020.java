@@ -21,7 +21,7 @@ import org.eclipse.jetty.websocket.server.WebSocketUpgradeHandler;
 public final class GameServer2020 {
     public static final class Options { public int port; public String host = "0.0.0.0"; public long seed = 1; public int maxPlayers = 50; public int netEvery = 2; public Consumer<String> log = m -> {}; }
     private static final class Conn2020 {
-        final org.eclipse.jetty.websocket.api.Session ws; final int id; final String sessionId; Set<Long> known = new HashSet<>(); String lastAnimal = ""; boolean menuOpen, spectating = true; long lastChat; boolean apexOpen; String apexSent = ""; String buffAnimal = ""; int buffLevel; final Map<Integer, Boolean> keys = new HashMap<>();
+        final org.eclipse.jetty.websocket.api.Session ws; final int id; final String sessionId; Set<Long> known = new HashSet<>(); String lastAnimal = ""; boolean menuOpen, spectating = true; long lastChat; boolean apexOpen; long apexUntil; String apexSent = ""; String buffAnimal = ""; int buffLevel; String msAnimal = ""; boolean msActive; final Map<Long, Integer> types = new HashMap<>(); final Map<Integer, Boolean> keys = new HashMap<>();
         Conn2020(org.eclipse.jetty.websocket.api.Session ws, int id, String sessionId) { this.ws = ws; this.id = id; this.sessionId = sessionId; }
     }
     public Arena1v1 arena; private final Options o; public final Object lock = new Object(); public volatile Game game;
@@ -48,7 +48,13 @@ public final class GameServer2020 {
         java.util.function.BiPredicate<Biome, Shapes.Circle> in = (k, c) -> { for (var b : w.biomes()) if (b.biome() == k && Math.abs(c.x() - b.x()) <= b.w() / 2 && Math.abs(c.y() - b.y()) <= b.h() / 2) return true; return false; };
         var lakes = new ArrayList<Shapes.Circle>(); var ice = new ArrayList<Shapes.Circle>(); var oases = new ArrayList<Shapes.Circle>();
         for (var l : w.lakes()) (in.test(Biome.ARCTIC, l) ? ice : in.test(Biome.DESERT, l) ? oases : lakes).add(l);
-        return new MapInfo(cfg.width(), cfg.height(), dim.apply(Biome.OCEAN), dim.apply(Biome.ARCTIC), dim.apply(Biome.DESERT), dim.apply(Biome.LAND), w.rivers(), lakes, w.mud(), ice, oases);
+        return new MapInfo(cfg.width(), cfg.height(), dim.apply(Biome.OCEAN), dim.apply(Biome.ARCTIC), dim.apply(Biome.DESERT), dim.apply(Biome.LAND), w.rivers(), lakes, w.mud().stream().filter(m -> !in.test(Biome.DESERT, m)).toList(), ice, oases, w.hills(), java.util.stream.IntStream.range(0, w.berrySpots().size()).filter(i -> i % 10 == 0).mapToObj(w.berrySpots()::get).toList(), forests(w), w.mud().stream().filter(m -> in.test(Biome.DESERT, m)).toList());
+    }
+    /** the dense forest block sits in one corner of the land, picked per region from the world seed (0 top-left, 1 top-right, 2 bottom-left, 3 bottom-right) */
+    private static List<int[]> forests(io.mope2020.world.World w) {
+        var l = w.biome(Biome.LAND); if (l == null) return List.of();
+        int c = (int) Math.floorMod(w.config().seed() + 2, 4L); double fw = l.w() * 0.38, fh = l.h() * 0.36;
+        return List.<int[]>of(new int[] { (int) Math.round((c & 1) != 0 ? l.x() + l.w() / 2 - fw / 2 : l.x() - l.w() / 2 + fw / 2), (int) Math.round((c & 2) != 0 ? l.y() + l.h() / 2 - fh / 2 : l.y() - l.h() / 2 + fh / 2), (int) Math.round(fw), (int) Math.round(fh) });
     }
 
     public final class Handler implements Listener.AutoDemanding {
@@ -84,7 +90,7 @@ public final class GameServer2020 {
             case 52 -> { if (!c.spectating) banners(arena.request(c.id)); }
             case 53 -> { var r = Codec2020.decode1v1Reply(m); banners(arena.reply(c.id, r.reqId(), r.action())); }
             case 56 -> {}
-            case 59 -> { Entity e = game.players.get(c.id); if (e != null && e.alive && GameData.canon(e.prog.name).equals("black dragon")) { c.apexOpen = !c.apexOpen; c.apexSent = ""; if (!c.apexOpen) send(c.ws, Codec2020.encodePlayerInterfaceClose(1)); } }   // Black Dragon's APEX KILLS toggle (S key)
+            case 59 -> { Entity e = game.players.get(c.id); if (e != null && e.alive && GameData.canon(e.prog.name).equals("black dragon")) { if (!c.apexOpen) { c.apexOpen = true; c.apexSent = ""; } c.apexUntil = System.currentTimeMillis() + 150_000; } }   // S key (down AND up): the client toggles the panel itself on every s2c 59, so only open it when closed
             case Codec2020.CHAT -> chat(c, m);
             case 26, 27, 28, 29, 30 -> c.keys.put(m[0] & 255, m.length < 2 || m[1] == 1);   // 26/27 admin-only, 28/29/30 held S/E/D: state tracked only
             case 21, 20 -> { if (m.length >= 2) g.abilityInput(c.id, (m[0] & 255) == 21 ? 0 : 1, m[1] == 1); }
@@ -123,13 +129,17 @@ public final class GameServer2020 {
     private List<byte[]> build(Game g, Entity e, Conn2020 c) {
         List<byte[]> out = new ArrayList<>(); final double R = g.gameplay.viewRadius;
         java.util.function.BiPredicate<double[], Long> near = (p, id) -> { double rr = (c.known.contains(id) ? R * 1.15 : R) + p[2]; return Math.pow(p[0] - e.x, 2) + Math.pow(p[1] - e.y, 2) <= rr * rr; };
+        Rules.AbilityBuff ms = e.alive ? Rules.abilityBuff(e.prog.name, e.prog.xp) : null;   // tier 15 / 16 ability milestone: announce when it switches on
+        if (ms == null) { c.msAnimal = ""; c.msActive = false; }
+        else { String key = GameData.canon(e.prog.name); if (c.msAnimal.equals(key) && ms.active() && !c.msActive && ms.label() != null) { String t = (ms.label() + ": " + ms.text().split(",")[0].toUpperCase()); out.add(Codec2020.encodeBanner(30, t.length() > 80 ? t.substring(0, 80) : t)); } c.msAnimal = key; c.msActive = ms.active(); }
         Rules.DragonBuff fb = e.alive ? Rules.dragonBuff(e.prog.name, e.prog.xp) : null;   // announce each new dragon fire buff (not the one the animal starts with)
         if (fb == null) { c.buffAnimal = ""; c.buffLevel = 0; }
         else { String key = GameData.canon(e.prog.name); if (c.buffAnimal.equals(key) && fb.level() > c.buffLevel) out.add(Codec2020.encodeBanner(30, (fb.label() != null ? fb.label() : "FIRE UP") + ": " + fb.value() + (fb.stat().equals("fireballs") ? " FIREBALLS!" : " FIRE STREAMS!"))); c.buffAnimal = key; c.buffLevel = fb.level(); }
         if (c.apexOpen) {
             boolean bd = e.alive && GameData.canon(e.prog.name).equals("black dragon");
             if (!bd) { c.apexOpen = false; out.add(Codec2020.encodePlayerInterfaceClose(1)); }
-            else { int[] counts = Game.apexCounts(e); String sig = java.util.Arrays.toString(counts); if (!sig.equals(c.apexSent)) { c.apexSent = sig; out.add(Codec2020.encodePlayerInterface(1, 150, counts)); } }
+            else if (System.currentTimeMillis() > c.apexUntil) c.apexOpen = false;
+            else { int[] counts = Game.apexCounts(e); String sig = java.util.Arrays.toString(counts); if (!sig.equals(c.apexSent)) { if (!c.apexSent.isEmpty()) out.add(Codec2020.encodePlayerInterfaceClose(1)); c.apexSent = sig; out.add(Codec2020.encodePlayerInterface(1, 150, counts)); } }
         }
         if (e.alive && !c.lastAnimal.equals(e.prog.name)) { c.lastAnimal = e.prog.name; Integer t = Game.clientAnimalId(e.prog.name); out.add(Codec2020.encodeAnimal(t != null ? t : 1, 0, 1, e.id, 0)); }
         if (e.alive && e.prog.pendingChoices != null && !c.menuOpen) {
@@ -150,6 +160,10 @@ public final class GameServer2020 {
             Integer t = Game.clientAnimalId(p.prog.name); animal(g, c, news, upds, visible, p.id, p.name, t != null ? t : 1, p.x, p.y, g.radiusFor(p), p.hp, p.god || p.invulnUntilTick > g.tick, 0);
         }
         for (var a : g.ai) { long id = Session.AI_ID_BASE + (long) a.id; if (near.test(new double[] { a.x, a.y, 0 }, id)) { Integer t = Game.AI_CLIENT_ID.get(a.type); animal(g, c, news, upds, visible, id, "", t != null ? t : 45, a.x, a.y, Game.radiusOf(2), 100, false, a.angle * 180 / Math.PI); } }
+        for (var f : g.fire.projectiles.values()) {            // dragon fireballs / firestream particles: FireBall objects (otype 18) with a heading
+            if (!near.test(new double[] { f.x, f.y, f.rad }, f.id)) continue; visible.add(f.id); double ang = (((f.angle + 90) % 360) + 360) % 360;
+            if (!c.known.contains(f.id)) news.add(new NewObj(f.id, 18, 0, f.x, f.y, f.rad, 0, f.species, ang, 1, null, null, 0, null)); else upds.add(new UpdObj(f.id, 18, 0, f.x, f.y, f.rad, -1, false, ang, null));
+        }
         List<Removed> removed = new ArrayList<>(); for (long id : c.known) if (!visible.contains(id)) removed.add(new Removed(id, 0));
         c.known = visible;
         List<Invite1v1> invites = new ArrayList<>(); for (var i : arena.invitesFor(e.id)) { Entity f = g.players.get(i.from); if (f != null) invites.add(new Invite1v1(i.id, f.name, Optional.ofNullable(Game.clientAnimalId(f.prog.name)).orElse(1), arena.winsOf(f.id), 0, f.kills, arena.secondsLeft(i))); }
@@ -157,9 +171,9 @@ public final class GameServer2020 {
         return out;
     }
     private void animal(Game g, Conn2020 c, List<NewObj> news, List<UpdObj> upds, Set<Long> visible, long id, String nick, int type, double x, double y, double rad, double hp, boolean god, double angle) {
-        visible.add(id);
-        if (!c.known.contains(id)) { news.add(new NewObj(id, 2, type, x, y, rad, 0, 0, Double.NaN, 1, null, null, 0, new AnimalNew(nick, 0, 0, 0, 0))); return; }
-        Set<String> flags = new HashSet<>(); if (god) flags.add("invincible"); if (arena.matchOf((int) id) != null) flags.add("isInArena");
+        visible.add(id); boolean retyped = c.known.contains(id) && !Integer.valueOf(type).equals(c.types.get(id)); c.types.put(id, type);   // an evolved animal is a different client class: announce it again as a new object
+        if (!c.known.contains(id) || retyped) { news.add(new NewObj(id, 2, type, x, y, rad, 0, 0, Double.NaN, 1, null, null, 0, new AnimalNew(nick, 0, 0, 0, 0))); return; }
+        Set<String> flags = new HashSet<>(); if (god) flags.add("invincible"); { Entity pe = g.players.get((int) id); if (pe != null && pe.burnUntil > g.tick) flags.add("onFire"); } if (arena.matchOf((int) id) != null) flags.add("isInArena");
         upds.add(new UpdObj(id, 2, type, x, y, rad, hp < 100 ? (int) Math.max(0, Math.floor(hp + 0.5)) : -1, false, Double.NaN, new AnimalUpd(angle, 0, flags, arena.winsOf((int) id))));
     }
 }

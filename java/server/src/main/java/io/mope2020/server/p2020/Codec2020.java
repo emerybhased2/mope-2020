@@ -49,8 +49,9 @@ public final class Codec2020 {
     // ---- server -> client ----
     public static byte[] encodeHello(String sessionId, int gameMode, int state, int players, int seasonId) { return new Writer().u8(HELLO).string(sessionId).u8(gameMode).u8(state).u16(players).u16(CLIENT_VERSION).u8(seasonId).done(); }
     public static byte[] encodeSpawnResult(boolean ok, String msg) { return new Writer().u8(SPAWN).u8(ok ? 1 : 0).string(msg).u8(0).done(); }
-    public record MapInfo(int width, int height, int[] ocean, int[] snow, int[] desert, int[] land, List<io.mope2020.world.Shapes.River> rivers, List<io.mope2020.world.Shapes.Circle> lakes, List<io.mope2020.world.Shapes.Circle> mud, List<io.mope2020.world.Shapes.Circle> iceLakes, List<io.mope2020.world.Shapes.Circle> oases) {
+    public record MapInfo(int width, int height, int[] ocean, int[] snow, int[] desert, int[] land, List<io.mope2020.world.Shapes.River> rivers, List<io.mope2020.world.Shapes.Circle> lakes, List<io.mope2020.world.Shapes.Circle> mud, List<io.mope2020.world.Shapes.Circle> iceLakes, List<io.mope2020.world.Shapes.Circle> oases, List<io.mope2020.world.Shapes.Circle> hills, List<io.mope2020.world.Shapes.Circle> berries, List<int[]> forests, List<io.mope2020.world.Shapes.Circle> sand) {
         public MapInfo(int width, int height, int[] ocean, int[] snow, int[] desert, int[] land) { this(width, height, ocean, snow, desert, land, List.of(), List.of(), List.of(), List.of(), List.of()); }
+        public MapInfo(int width, int height, int[] ocean, int[] snow, int[] desert, int[] land, List<io.mope2020.world.Shapes.River> rivers, List<io.mope2020.world.Shapes.Circle> lakes, List<io.mope2020.world.Shapes.Circle> mud, List<io.mope2020.world.Shapes.Circle> iceLakes, List<io.mope2020.world.Shapes.Circle> oases) { this(width, height, ocean, snow, desert, land, rivers, lakes, mud, iceLakes, oases, List.of(), List.of(), List.of(), List.of()); }
     }
     private static void circles(Writer w, MapInfo m, List<io.mope2020.world.Shapes.Circle> cs) { w.u16(cs.size()); for (var c : cs) w.u8(cell(c.x(), m.width)).u8(cell(c.y(), m.height)).u8(rad(c.r())); }
     private static int cell(double v, double size) { return (int) Math.max(0, Math.min(255, Math.round(v / size * 200))); }
@@ -61,9 +62,12 @@ public final class Codec2020 {
         w.u16(m.rivers.size()); for (var r : m.rivers) w.u16(r.w()).u16(r.h()).u16(r.x()).u16(r.y());
         w.u16(0);
         circles(w, m, m.lakes); circles(w, m, m.mud); circles(w, m, m.iceLakes);
-        for (int i = 0; i < 5; i++) w.u16(0);
+        circles(w, m, m.hills);
+        circles(w, m, m.sand);
+        w.u16(m.berries.size()); for (var b : m.berries) w.u8(cell(b.x(), m.width)).u8(cell(b.y(), m.height));
+        w.u16(0); w.u16(0);
         circles(w, m, m.oases);
-        w.u16(0);
+        w.u16(m.forests.size()); for (int[] f : m.forests) w.u16(f[2]).u16(f[3]).u16(f[0]).u16(f[1]);
         return w.done();
     }
     public static byte[] encodeAlive() { return new byte[] { ALIVE }; }
@@ -83,7 +87,7 @@ public final class Codec2020 {
         if (hasAngle) w.u8(Math.floor(o.angle / 2 + 0.5)); w.u8(o.seasonId);
         if (o.otype == 10) w.u8(0);
         else if (o.otype == 40) w.u8(o.riverSpec).u16(rect ? o.rectH : 0);
-        else if (o.otype == 70) w.u8(o.species);
+        else if (o.otype == 70 || o.otype == 18) w.u8(o.species);
         if (o.otype == 2) { AnimalNew a = o.animal; w.string(a.nick).u8(a.species).u8(a.subSpecies).u8(a.premiumSkin).u8(a.skinTheme); if (gameMode == 3) w.u8(0); extra(w, ANIMAL_EXTRA_NEW.get(o.secondary), o.secondary); }
     }
     public record AnimalUpd(double angle, int biome, Set<String> flags, int wins) { public AnimalUpd(double angle, int biome, Set<String> flags) { this(angle, biome, flags, 0); } }
@@ -91,6 +95,7 @@ public final class Codec2020 {
     public record UpdObj(long id, int otype, int secondary, double x, double y, double rad, int hp, boolean hurt, double angle, AnimalUpd animal) {}
     public static void writeUpdObj(Writer w, UpdObj o) {
         w.u32(o.id).u16(o.x * 4).u16(o.y * 4).u32(o.rad * 10).u8(0);
+        if (o.otype != 2 && o.otype != 14) w.u8(0).u8(0);   // specType2 + flying on every non-animal update
         new BitGroup().bool(o.hp >= 0).bool(o.hurt).write(w); if (o.hp >= 0) w.u8(o.hp);
         if (!Double.isNaN(o.angle)) w.u8(Math.floor(o.angle / 2 + 0.5));
         if (o.otype == 2) {

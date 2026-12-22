@@ -1,4 +1,4 @@
-import { DRAGON_MILESTONES, WINDOWS, ROSTER, byName, progOf, canon, type RosterAnimal } from "./data.js";
+import { SKIN_ANIMAL, type AbilityMilestone, ABILITY_MILESTONES, ABILITY_MILESTONE_XP, DRAGON_MILESTONES, WINDOWS, ROSTER, byName, progOf, canon, type RosterAnimal } from "./data.js";
 
 export type Relation = "prey" | "predator" | "neutral";
 /** How `a` (tier) sees `b` (tier). Prey = a may bite/eat b; predator = b may eat a; otherwise neutral (can't hurt each other). */
@@ -63,3 +63,11 @@ export function dragonBuff(animal: string, xp: number): { stat: "fireballs" | "f
   let level = 0; for (let i = 0; i < m.levels.length; i++) if (xp >= m.levels[i].xp) level = i;
   return { stat: m.stat, level, value: m.levels[level].value, label: m.levels[level].label, next: m.levels[level + 1]?.xp ?? null };
 }
+
+/** Tier 15 (3.5M XP) / tier 16 (7.5M XP) ability buffs: `active` once the animal has the XP. Skins never change the animal, so they inherit this (see `skinBuff`). */
+export function abilityBuff(animal: string, xp: number): (AbilityMilestone & { active: boolean; xp: number }) | null {
+  const m = ABILITY_MILESTONES[canon(animal)]; if (!m) return null; const need = ABILITY_MILESTONE_XP[String(m.tier)];
+  return { ...m, xp: need, active: xp >= need };
+}
+/** Milestone buff of the animal a shop skin belongs to (identical to the plain animal's by construction). */
+export const skinBuff = (skinId: string, xp: number) => SKIN_ANIMAL[skinId] ? abilityBuff(SKIN_ANIMAL[skinId], xp) : null;

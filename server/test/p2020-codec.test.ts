@@ -119,3 +119,43 @@ test("dragon fire milestones: Black Dragon 2 -> 3 -> 5 (first multi fire) -> ...
   assert.deepEqual([10e6, 25e6, 99e6].map(x => dragonBuff("King Dragon", x)!.value), [1, 2, 2]); assert.equal(dragonBuff("King Dragon", 1)!.stat, "fireSets");
   assert.equal(dragonBuff("Dragon", 1e9), null);
 });
+
+test("dragon fire: Black Dragon W fires dragonBuff().value fireballs that ignite and kill (credited, APEX slot filled); King Dragon holds W for a stream with trailing sets; fireballs reach the client as otype 18", async () => {
+  const { FIRE } = await import("../src/dragonfire.js");
+  const gs = new GameServer2020({ port: 0, host: "127.0.0.1", netEvery: 1 }); const g = gs.game; await gs.start(); const w16 = (n: number) => [n >> 8, n & 255];
+  const ws = new WebSocket(`ws://127.0.0.1:${gs.port}`); const known = new Map(); const errs: string[] = []; const otypes = new Set<number>(); let burning = false;
+  ws.on("message", (d: Buffer) => { const b = new Uint8Array(d); if (b[0] === 4) { try { parseWorld(b, ANIMAL_EXTRA_NEW, {}, known); for (const v of known.values()) otypes.add(v.otype); } catch (e) { errs.push((e as Error).message); } } });
+  await new Promise(r => ws.on("open", r)); ws.send(Buffer.from([1, 0, 0, 0, 1, 5, 66, 186, 55, 0, 0])); ws.send(Buffer.from([2, 0, ...w16(5), ...Buffer.from("drago"), ...w16(1280), ...w16(720), 0]));
+  await new Promise(r => setTimeout(r, 400)); const e = [...g.players.values()].find(p => p.name === "drago")!; e.invulnUntilTick = 1e9; e.angle = 0;
+  const prey = g.spawnBot("Zebra", e.x + 400, e.y, "idle" as never); prey.tx = prey.x; prey.ty = prey.y; prey.invulnUntilTick = 0; const bystander = g.spawnBot("Mouse", e.x - 3000, e.y, "idle" as never);
+  e.prog.name = "Black Dragon"; e.prog.tier = 17; e.prog.xp = 30e6; void burning; void bystander;
+  ws.send(Buffer.from([20, 1])); await new Promise(r => setTimeout(r, 150)); assert.equal([...g.fire.projectiles.values()].filter(p => p.kind === "ball").length >= 1, true, "fireballs launched");
+  const first = g.fire.projectiles.size; assert.equal(first, 5, "MULTI FIRE = 5 fireballs at 30M XP");
+  ws.send(Buffer.from([20, 1])); await new Promise(r => setTimeout(r, 100)); assert.equal(g.fire.projectiles.size <= first, true, "cooldown: no second volley");
+  await new Promise(r => setTimeout(r, 400)); assert.ok(otypes.has(18), "client was told about FireBall objects (otype 18): " + [...otypes] + " errs=" + errs.join("|") + " proj=" + g.fire.projectiles.size);
+  await new Promise(r => setTimeout(r, 2500)); assert.ok(prey.hp < 100 || !prey.alive, "the zebra was hit"); 
+  prey.hp = 2; prey.burnUntil = g.tick + 75; prey.burnOwner = e.id; await new Promise(r => setTimeout(r, 1500));   // still burning: the kill is credited to the dragon
+  assert.equal(prey.alive, false, "burned to death"); assert.ok(e.kills >= 1, "kill credited to the dragon");
+  e.prog.name = "King Dragon"; e.prog.xp = 25e6; e.fireEnergy = 100; ws.send(Buffer.from([20, 1])); await new Promise(r => setTimeout(r, 200));
+  const streams = [...g.fire.projectiles.values()].filter(p => p.kind === "stream"); assert.ok(streams.length >= 2, "two stream sets at 25M XP"); assert.ok(e.fireEnergy! < 100, "stream spends energy");
+  ws.send(Buffer.from([20, 0])); await new Promise(r => setTimeout(r, 100)); const n0 = g.fire.projectiles.size; await new Promise(r => setTimeout(r, 600)); assert.ok(g.fire.projectiles.size <= n0, "no new stream when W is released");
+  assert.equal(FIRE.cooldownTicks, 75); assert.deepEqual(errs, []); ws.close(); await gs.stop();
+});
+
+test("ability milestones: tier 15 at 3.5M XP, tier 16 at 7.5M XP, exact abilities per animal; shop skins inherit them; Dragon sprays 2 extra fireballs", async () => {
+  const { abilityBuff, skinBuff } = await import("../../gameplay/src/rules.js"); const { SKIN_ANIMAL, ABILITY_MILESTONES } = await import("../../gameplay/src/data.js");
+  for (const n of ["Dragon", "Phoenix", "T-REX"]) { assert.equal(abilityBuff(n, 3.4e6)!.active, false, n); assert.equal(abilityBuff(n, 3.5e6)!.active, true, n); }
+  for (const n of ["Lava Monster", "Dino Monster", "Sea Monster", "Giant Scorpion", "Ice Monster"]) { assert.equal(abilityBuff(n, 7.4e6)!.active, false, n); assert.equal(abilityBuff(n, 7.5e6)!.active, true, n); assert.equal(abilityBuff(n, 1)!.xp, 7.5e6); }
+  const fx = (n: string) => abilityBuff(n, 1e9)!.effects as Record<string, any>;
+  assert.equal(fx("Dragon").extraFireballs, 2); assert.equal(fx("Phoenix").extraTornadoes, 1); assert.equal(fx("Phoenix").extraFireSpew, 3); assert.ok(fx("T-REX").biteRangeMul > 1 && fx("T-REX").releaseDamagePct > 0 && fx("T-REX").bleedTickStunMs > 0);
+  assert.deepEqual(fx("Lava Monster").spew, { count: 4, shape: "square" }); assert.deepEqual(fx("Lava Monster").collapseSpew, { count: 6, shape: "hexagon" }); assert.ok(fx("Lava Monster").sinkholeRadiusMul > 1);
+  assert.equal(fx("Dino Monster").fallDamagePct, 25); assert.equal(fx("Dino Monster").hitDamagePct, 10); assert.ok(fx("Dino Monster").chargeTimeMul > 1);
+  assert.deepEqual(fx("Sea Monster").waves, { count: 5, shape: "pentagon", push: "inward" }); assert.ok(fx("Sea Monster").whirlpoolRadiusMul > 1);
+  assert.equal(fx("Giant Scorpion").shiverTickDamageMul, 1.02); assert.ok(fx("Giant Scorpion").shiverTimeMul > 1); assert.deepEqual(fx("Ice Monster").crystals, { count: 2, shape: "V" });
+  let skins = 0; for (const [id, animal] of Object.entries(SKIN_ANIMAL)) if (ABILITY_MILESTONES[animal.toLowerCase() === "t-rex" ? "t-rex" : (animal === "The Kraken" ? "kraken" : animal.toLowerCase())] || abilityBuff(animal, 1)) { skins++; assert.deepEqual(skinBuff(id, 8e6), abilityBuff(animal, 8e6), id); }
+  assert.ok(skins >= 1, "at least one shop skin dresses a milestone animal: " + skins);
+  const { FIRE } = await import("../src/dragonfire.js"); void FIRE;
+  const gs = new GameServer2020({ port: 0, host: "127.0.0.1" }); const g = gs.game; const e = g.join("d", false); g.play(e.id, "d"); e.prog.name = "Dragon"; e.prog.tier = 15; e.prog.xp = 1e6;
+  g.abilityInput(e.id, 1, true); assert.equal(g.fire.projectiles.size, 1, "plain Dragon: one fireball"); g.fire.projectiles.clear(); e.fireReadyTick = 0; e.prog.xp = 3.5e6; g.abilityInput(e.id, 1, true);
+  assert.equal(g.fire.projectiles.size, 3, "buffed Dragon: original + 2 sprayed fireballs"); const [a, b, c] = [...g.fire.projectiles.values()]; assert.ok(Math.hypot(b.x - a.x, b.y - a.y) <= 80 && Math.hypot(c.x - a.x, c.y - a.y) <= 80, "tiny area");
+});

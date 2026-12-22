@@ -1,3 +1,4 @@
+import { DragonFire } from "./dragonfire.js";
 import { generateWorld, biomeAt, encodeMapInfo, Rng, type World, type WorldConfig } from "../../world-generation/src/index.js";
 import { rollForm, formCoins } from "./seasonal.js";
 import { spawnFood, canEat, xpFor, SPAWNABLE_FOOD, type FoodItem } from "../../food/src/food.js";
@@ -32,7 +33,7 @@ export interface Gameplay { spawnInvulnSeconds: number; predationRange: number; 
 export const DEFAULT_GAMEPLAY: Readonly<Gameplay> = { spawnInvulnSeconds: 3, predationRange: 1, bodyOverlap: PHYS.bodyOverlap, viewRadius: 1800, foodXpMultiplier: 1, foodXp: {} };
 export interface AbilityCfg { enabled: boolean; cooldownMul: number; durationMul: number }
 
-export interface Entity { /** Black Dragon APEX KILLS wheel: victims killed per wheel animal id (reset on respawn) */ apex?: Map<number, number>; /** ability slots (decoded modern cooldown/duration table), reset when the animal changes */ ab?: AbState[]; abAnimal?: string; /** equipped shop skin item id for the current animal (account-linked players only) */ skin?: string | null; /** Dec-2020 rare form of the current animal (delta #41) */ form?: string | null; formAnimal?: string; /** coins earned by kill rewards this life */ bonusCoins?: number; bot?: BotBehavior; /** heading in degrees (0 = +x), updated while moving */ angle: number; /** Sandbox admin state (Task 22): hp is a display percentage (the original damage model is unknown, nothing lowers it in normal play), god = cannot be eaten, frozen = cannot move */ hp: number; god?: boolean; frozen?: boolean; id: number; name: string; prog: Progress; x: number; y: number; tx: number; ty: number; alive: boolean; spectating: boolean; kills: number; invulnUntilTick: number; keptXp: number; deathReason: number; upgradeQueuedTick: number }
+export interface Entity { /** dragon fire state */ burnUntil?: number; burnOwner?: number; fireReadyTick?: number; firing?: boolean; fireEnergy?: number; /** Black Dragon APEX KILLS wheel: victims killed per wheel animal id (reset on respawn) */ apex?: Map<number, number>; /** ability slots (decoded modern cooldown/duration table), reset when the animal changes */ ab?: AbState[]; abAnimal?: string; /** equipped shop skin item id for the current animal (account-linked players only) */ skin?: string | null; /** Dec-2020 rare form of the current animal (delta #41) */ form?: string | null; formAnimal?: string; /** coins earned by kill rewards this life */ bonusCoins?: number; bot?: BotBehavior; /** heading in degrees (0 = +x), updated while moving */ angle: number; /** Sandbox admin state (Task 22): hp is a display percentage (the original damage model is unknown, nothing lowers it in normal play), god = cannot be eaten, frozen = cannot move */ hp: number; god?: boolean; frozen?: boolean; id: number; name: string; prog: Progress; x: number; y: number; tx: number; ty: number; alive: boolean; spectating: boolean; kills: number; invulnUntilTick: number; keptXp: number; deathReason: number; upgradeQueuedTick: number }
 export type GameEvent = { type: "ate"; id: number; food: string; xp: number } | { type: "killed"; killer: number; victim: number } | { type: "levelup"; id: number; choices: string[] };
 
 export interface StaticObj { id: number; otype: number; x: number; y: number; rad: number; rect?: { w: number; h: number }; riverSpec?: number; biome: number }
@@ -74,6 +75,8 @@ export class Game {
     e.x = e.tx = x; e.y = e.ty = y; e.bot = behavior; e.name = a.name; return e;
   }
   private pendingEvents: GameEvent[] = [];
+  readonly fire = new DragonFire(this);
+  pushEvent(ev: GameEvent) { this.pendingEvents.push(ev); }
   /** Kill an entity out of band (admin); the death packet goes out with the next tick. */
   killEntity(id: number, killer = 0): boolean {
     const e = this.players.get(id); if (!e || !e.alive) return false;
@@ -128,7 +131,7 @@ export class Game {
   /** c2s 21 (slot 0) / 20 (slot 1) */
   abilityInput(id: number, slot: 0 | 1, pressed: boolean) {
     const e = this.players.get(id); if (!e?.alive || this.rules.paused) return; if (e.abAnimal !== e.prog.name) { e.abAnimal = e.prog.name; e.ab = this.abilities.fresh(); }
-    const d = this.abilities.defs(e.prog.name)[slot]; if (!d) return; const ms = this.abilities.input(d, e.ab![slot], pressed, this.tick * 1000 / TICK_HZ); if (ms) this.abilityEvents.push({ id, slot, ms });
+    this.fire.input(e, slot, pressed); const d = this.abilities.defs(e.prog.name)[slot]; if (!d) return; const ms = this.abilities.input(d, e.ab![slot], pressed, this.tick * 1000 / TICK_HZ); if (ms) this.abilityEvents.push({ id, slot, ms });
   }
   /** HUD view for the owner: `possible` per slot + usable/recharging/active */
   abilityHud(e: Entity) {
@@ -145,7 +148,7 @@ export class Game {
       const dx = p.tx - p.x, dy = p.ty - p.y, d = Math.hypot(dx, dy), s = Math.min(d, this.speedFor(p) * (cm ?? (inMud ? this.env.mudSpeed : 1)));
       if (d > 1) { p.angle = Math.atan2(dy, dx) * 180 / Math.PI; p.x = Math.min(W, Math.max(0, p.x + (dx / d) * s)); p.y = Math.min(H, Math.max(0, p.y + (dy / d) * s)); }
     }
-    this.stepAbilities(live);
+    this.stepAbilities(live); this.fire.step(live);
     this.collide(live, W, H);
     for (const p of live) {                                    // eat food
       const R = this.radiusFor(p) + PHYS.foodRadius;
