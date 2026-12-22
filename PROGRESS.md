@@ -57,4 +57,4 @@
 - Fire attacks built (Black Dragon fan, Dragon fireball + milestone spray, King Dragon firestream with trailing sets; burn + kill credit), FireBall otype 18 on the wire, non-animal update bytes fixed, retype re-announce, S-key panel semantics fixed, ability milestones for tier 15/16 (+ skin parity). `tests/client-2020-dragon.mjs` drives the real client and writes screenshots.
 - `tools/import_art.rb DIR`: imports image files you supply into client/original-art/ at the paths the client requests (exact path, layout, or unique file name; `--prefix` for loose folders; `--dry-run`), logs to IMPORTED.json, then re-links the build.
 
-- `tools/bundle_snapshot_2020.rb [--fetch] [--from DIR]`: self-contained copy of the playable 2020 client with all held assets as real files in `build/snapshot-2020-full` (git-ignored; report in `BUNDLE.json`).
+- `tools/bundle_snapshot_2020.rb [--fetch] [--from DIR] [--client 2018]`: self-contained copy of the 2020 snapshot (its own client.js; run with `server/src/p2020` under a *.mope.io name) with held assets as real files in `build/snapshot-2020-full`; run-time sprite paths in `client/runtime-sprites-2020.txt`.

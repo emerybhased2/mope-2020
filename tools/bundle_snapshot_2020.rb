@@ -5,8 +5,10 @@
 #   ruby tools/bundle_snapshot_2020.rb                  # -> build/snapshot-2020-full
 #   ruby tools/bundle_snapshot_2020.rb --fetch          # first download the live art (tools/fetch_live_art.rb), then bundle it
 #   ruby tools/bundle_snapshot_2020.rb --from DIR       # add a folder of your own assets (repeatable, wins over the others)
-# Base: client/public (client/build.py: the 2020 page + patched client.js). For each image/audio path client.js names
-# and the base lacks, the first hit wins:
+#   ruby tools/bundle_snapshot_2020.rb --client 2018    # base on client/public (patched 2018 client) instead
+# Base: the Dec-2020 snapshot with its own client.js. That client only runs on a *.mope.io name and needs the
+# 2020-protocol server (server/src/p2020). For each image/audio path the 2020 client names and the base lacks,
+# the first hit wins:
 #   1. the same relative path in --from, client/original-art, the fetched files or client/store-art
 #   2. a file with the same name, but never for numbered frames (0.png, 1.png ...), whose name says nothing about them
 # Everything else is kept under extra/<pool>/ and listed, with the report, in BUNDLE.json.
@@ -20,11 +22,12 @@ ROOT = Pathname.new(__dir__).parent.realpath
 ASSET_RE = /\.(png|webp|svg|jpe?g|gif|mp3|ogg)\z/i
 SEASON = "assets/s/1" # the client asks for most art under assets/s/<season>/
 
-opts = { out: "build/snapshot-2020-full", from: [], fetch: false }
+opts = { out: "build/snapshot-2020-full", from: [], fetch: false, client: "2020" }
 OptionParser.new do |o|
   o.on("--out DIR") { |v| opts[:out] = v }
   o.on("--from DIR") { |v| opts[:from] << v }
   o.on("--fetch") { opts[:fetch] = true }
+  o.on("--client YEAR", %w[2020 2018]) { |v| opts[:client] = v }
 end.parse!
 
 # The output is deleted and rebuilt, so it must be a folder under build/.
@@ -54,10 +57,15 @@ pools.merge!(
   "store-art" => ROOT.join("client/store-art")
 )
 
-system("python3", "-I", ROOT.join("client/build.py").to_s) or abort("client/build.py failed")
 FileUtils.rm_rf(out)
 FileUtils.mkdir_p(out.dirname)
-FileUtils.cp_r(ROOT.join("client/public"), out)
+if opts[:client] == "2018"
+  system("python3", "-I", ROOT.join("client/build.py").to_s) or abort("client/build.py failed")
+  FileUtils.cp_r(ROOT.join("client/public"), out)
+else
+  FileUtils.cp_r(ROOT.join("original/untouched-2020-snapshot"), out)
+  FileUtils.rm_f(out.join("MANIFEST.json"))
+end
 
 exact = {}                              # relative path => [pool, file]
 by_name = Hash.new { |h, k| h[k] = [] } # normalised file name => [[pool, file]]
@@ -103,6 +111,27 @@ refs.each do |ref|
   placed[ref] = { "pool" => pool, "file" => file.to_s.delete_prefix("#{ROOT}/"), "match" => how }
 end
 
+# Animal body sprites: their paths are built at run time, so they come from a recorded list. The fetched body.webp
+# (or the store art) has the same top-down layout as the 2020 sprite. Separate parts (tails, stingers) have no source.
+ALIASES = { "croc" => "crocodile", "rhino" => "rhinoceros", "hippo" => "hippopotamus", "duckling" => "baby_duck",
+            "jellyfish_body" => "jellyfish", "killerwhale" => "orca", "sabertooth" => "sabertooth_tiger",
+            "boaconstrictor" => "boa", "scorpion" => "giant_scorpion", "arctic/bear" => "polar_bear",
+            "dinomonster1" => "dino_monster", "dinomonster2" => "dino_monster" }.freeze
+norm = ->(s) { s.downcase.gsub(/[^a-z0-9]/, "") }
+bodies = {}
+assets.each do |_, rel, file| # earlier pools win: fetched before store-art
+  if (m = rel.match(%r{(?:\A|/)animals/(?:[^/]+/([^/]+)/body|([^/]+))\.webp\z}))
+    bodies[norm.call(m[1] || m[2])] ||= file
+  end
+end
+sprites = ROOT.join("client/runtime-sprites-2020.txt").readlines(chomp: true).reject { |l| l.empty? || l.start_with?("#") }
+sprites_filled = sprites.count do |path|
+  stem = File.basename(path, ".png")
+  file = bodies[norm.call(ALIASES["#{path.split('/')[1]}/#{stem}"] || ALIASES[stem] || stem)]
+  place.call("#{SEASON}/#{path}", file) if file
+  file
+end
+
 # Paths the client assembles at run time never appear in the scan above, so copy whole trees to where it looks for them.
 assets.each do |pool, rel, file|
   if pool == "original-art" || pool.start_with?("from")
@@ -116,7 +145,7 @@ end
 
 counts = assets.group_by(&:first).transform_values(&:size)
 report = { "client_references" => refs.size, "placed" => placed.size, "placed_by_name_only" => placed.values.count { |v| v["match"] == "name" },
-           "missing" => missing, "assets_per_pool" => counts, "files" => placed }
+           "missing" => missing, "runtime_sprites" => sprites.size, "runtime_sprites_filled" => sprites_filled, "assets_per_pool" => counts, "files" => placed }
 out.join("BUNDLE.json").write(JSON.pretty_generate(report))
 puts "#{out}: #{refs.size} referenced paths, #{placed.size} filled (#{report['placed_by_name_only']} by name only), " \
-     "#{missing.size} still missing; assets per pool: #{counts}"
+     "#{missing.size} still missing; #{sprites_filled}/#{sprites.size} run-time sprites; assets per pool: #{counts}"
