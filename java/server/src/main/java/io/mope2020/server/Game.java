@@ -65,6 +65,8 @@ public final class Game {
         if (java.util.Arrays.stream(apexCounts(hunter)).allMatch(n -> n > 0)) { hunter.prog.name = GameData.BY_NAME.get("king dragon").name(); hunter.apex = null; hunter.invulnUntilTick = tick + TICK_HZ * 2; }
     }
     public static final Map<String, Integer> AI_CLIENT_ID = Map.of("snail", 45, "lemming", 60, "chipmunk_ai", 33, "duck", 58, "duckling", 59);
+    /** the 2020 client's own animal id for every AI creature (food/ai-creatures-2020.json, written by tools/add_ai_animals.rb) */
+    public static final Map<String, Integer> AI_CLIENT_ID_2020 = io.mope2020.food.FoodData.AI_TYPES.stream().collect(java.util.stream.Collectors.toUnmodifiableMap(t -> t.key(), t -> t.client2020AnimalId() != null ? t.client2020AnimalId() : AI_CLIENT_ID.getOrDefault(t.key(), 45)));
 
     public final World world; public final GameMode mode;
     public RuleSwitches rules = new RuleSwitches(); public Environment env = new Environment(); public Gameplay gameplay = new Gameplay();

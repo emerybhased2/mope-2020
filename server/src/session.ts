@@ -57,7 +57,7 @@ export function buildTick(game: Game, e: Entity, s: Session): Buffer[] {
   }
   for (const f of game.foodNear(e.x, e.y, R * VIEW_HYSTERESIS)) { if (!s.known.has(f.id) && !near(f.x, f.y)) continue; const ot = FOOD_OTYPE[f.type]; if (!ot) continue; visible.add(f.id); if (!s.known.has(f.id)) added.push({ id: f.id, otype: ot, x: f.x, y: f.y, rad: 12 }); }
   for (const p of game.players.values()) if (p.alive && (p.id === e.id || near(p.x, p.y, 0, p.id))) animalObj(p.id, p.name, clientAnimalId(p.prog.name) ?? 1, p.x, p.y, game.radiusFor(p), false, p.hp, !!p.god, p.angle);
-  for (const c of game.ai) if (near(c.x, c.y, 0, 1_000_000_000 + c.id)) animalObj(1_000_000_000 + c.id, "", AI_CLIENT_ID[c.type] ?? 45, c.x, c.y, radiusOf(2), false, 100, false, c.angle * 180 / Math.PI);
+  for (const c of game.ai) if (AI_CLIENT_ID[c.type] !== undefined && near(c.x, c.y, 0, 1_000_000_000 + c.id)) animalObj(1_000_000_000 + c.id, "", AI_CLIENT_ID[c.type] ?? 45, c.x, c.y, radiusOf(2), false, 100, false, c.angle * 180 / Math.PI);
   const removed = [...s.known].filter(id => !visible.has(id)).map(id => ({ id }));
   s.known = visible;
   out.unshift(encodeWorldUpdate({ camX: e.x, camY: e.y, zoom: 1, hud: e.alive ? { waterPct: 100, xp: Math.floor(e.prog.xp), xpPct: xpPct(e), abilities: game.abilityHud(e) } : undefined, added, updated, removed }));

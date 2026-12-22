@@ -3,7 +3,7 @@
 import { Arena1v1, type ArenaEvent } from "../arena1v1.js";
 import { WebSocketServer, type WebSocket } from "ws";
 import { randomBytes } from "node:crypto";
-import { Game, TICK_HZ, AI_CLIENT_ID, clientAnimalId, CLIENT_COMPATIBLE_2020, apexCounts, radiusOf, type Entity } from "../game.js";
+import { Game, TICK_HZ, AI_CLIENT_ID_2020, clientAnimalId, CLIENT_COMPATIBLE_2020, apexCounts, radiusOf, type Entity } from "../game.js";
 import { FOOD_OTYPE } from "../wire.js";
 import { byName, canon } from "../../../gameplay/src/data.js";
 import { abilityBuff, dragonBuff } from "../../../gameplay/src/rules.js";
@@ -131,7 +131,7 @@ export class GameServer2020 {
     for (const f of g.foodNear(e.x, e.y, R * 1.15)) { const ot = foodOType2020(f.type, FOOD_OTYPE); if (!ot ||
  (!c.known.has(f.id) && !near(f.x, f.y))) continue; visible.add(f.id); if (!c.known.has(f.id)) news.push({ id: f.id, otype: ot, x: f.x, y: f.y, rad: 12 }); }
     for (const p of g.players.values()) if (p.alive && (p.id === e.id || near(p.x, p.y, 0, p.id))) animal(p.id, p.name, clientAnimalId(p.prog.name) ?? 1, p.x, p.y, g.radiusFor(p), 0, p.hp, (p.invulnUntilTick ?? 0) > g.tick, (p.burnUntil ?? 0) > g.tick);
-    for (const a of g.ai) { const id = 1_000_000_000 + a.id; if (near(a.x, a.y, 0, id)) animal(id, "", AI_CLIENT_ID[a.type] ?? 45, a.x, a.y, radiusOf(2), a.angle * 180 / Math.PI); }
+    for (const a of g.ai) { const id = 1_000_000_000 + a.id; if (near(a.x, a.y, 0, id)) animal(id, "", AI_CLIENT_ID_2020[a.type] ?? 45, a.x, a.y, radiusOf(2), a.angle * 180 / Math.PI); }
     for (const f of g.fire.projectiles.values()) {            // dragon fireballs / firestream particles: FireBall objects (otype 18) with a heading
       if (!near(f.x, f.y, f.rad, f.id)) continue; visible.add(f.id); const ang = (((f.angle + 90) % 360) + 360) % 360;
       if (!c.known.has(f.id)) news.push({ id: f.id, otype: 18, x: f.x, y: f.y, rad: f.rad, angle: ang, species: f.species }); else upds.push({ id: f.id, otype: 18, x: f.x, y: f.y, rad: f.rad, angle: ang });

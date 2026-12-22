@@ -79,7 +79,7 @@ public final class Session {
             Integer t = Game.clientAnimalId(p.prog.name); animalObj(game, e, s, added, updated, visible, p.id, p.name, t != null ? t : 1, p.x, p.y, game.radiusFor(p), p.hp, p.god, p.angle);
         }
         for (var c : game.ai) if (near.test(new double[] { c.x, c.y, 0 }, AI_ID_BASE + c.id)) {
-            Integer t = Game.AI_CLIENT_ID.get(c.type); animalObj(game, e, s, added, updated, visible, AI_ID_BASE + c.id, "", t != null ? t : 45, c.x, c.y, Game.radiusOf(2), 100, false, c.angle * 180 / Math.PI);
+            Integer t = Game.AI_CLIENT_ID.get(c.type); if (t == null) continue; animalObj(game, e, s, added, updated, visible, AI_ID_BASE + c.id, "", t != null ? t : 45, c.x, c.y, Game.radiusOf(2), 100, false, c.angle * 180 / Math.PI);
         }
         List<Removed> removed = new ArrayList<>(); for (int id : s.known) if (!visible.contains(id)) removed.add(new Removed(id, 0));
         s.known = visible;

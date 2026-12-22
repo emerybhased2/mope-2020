@@ -14,7 +14,7 @@ public final class FoodData {
     private FoodData() {}
     public record Range(int min, int max) {}
     public record FoodType(String key, String name, Range xp, Range eaterTiers, List<Biome> biomes) {}
-    public record AiType(String key, String name, List<Biome> biomes, Range xp, Range eaterTiers, boolean flees) {}
+    public record AiType(String key, String name, List<Biome> biomes, Range xp, Range eaterTiers, boolean flees, Integer client2020AnimalId) {}
 
     public static final Path REPO_ROOT = io.mope2020.common.Repo.ROOT;
     public static final List<FoodType> FOOD;
@@ -27,7 +27,7 @@ public final class FoodData {
                 FOOD.add(new FoodType(n.get("key").asText(), n.get("name").asText(), range(n.get("xp")), range(n.get("eaterTiers")), biomes(n.get("biomes"))));
             AI_TYPES = new ArrayList<>();
             for (JsonNode n : om.readTree(Files.readString(REPO_ROOT.resolve("food/ai-creatures-2020.json"))).get("creatures"))
-                AI_TYPES.add(new AiType(n.get("key").asText(), n.get("name").asText(), biomes(n.get("biomes")), range(n.get("xp")), range(n.get("eaterTiers")), n.get("flees").asBoolean()));
+                AI_TYPES.add(new AiType(n.get("key").asText(), n.get("name").asText(), biomes(n.get("biomes")), range(n.get("xp")), range(n.get("eaterTiers")), n.get("flees").asBoolean(), n.hasNonNull("client2020AnimalId") ? n.get("client2020AnimalId").asInt() : null));
         } catch (IOException e) { throw new ExceptionInInitializerError(e); }
     }
     private static Range range(JsonNode n) { return new Range(n.get("min").asInt(), n.get("max").asInt()); }

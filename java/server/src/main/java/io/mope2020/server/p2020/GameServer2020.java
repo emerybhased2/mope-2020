@@ -159,7 +159,7 @@ public final class GameServer2020 {
         for (Entity p : g.players.values()) if (p.alive && (p.id == e.id || near.test(new double[] { p.x, p.y, 0 }, (long) p.id))) {
             Integer t = Game.clientAnimalId(p.prog.name); animal(g, c, news, upds, visible, p.id, p.name, t != null ? t : 1, p.x, p.y, g.radiusFor(p), p.hp, p.god || p.invulnUntilTick > g.tick, 0);
         }
-        for (var a : g.ai) { long id = Session.AI_ID_BASE + (long) a.id; if (near.test(new double[] { a.x, a.y, 0 }, id)) { Integer t = Game.AI_CLIENT_ID.get(a.type); animal(g, c, news, upds, visible, id, "", t != null ? t : 45, a.x, a.y, Game.radiusOf(2), 100, false, a.angle * 180 / Math.PI); } }
+        for (var a : g.ai) { long id = Session.AI_ID_BASE + (long) a.id; if (near.test(new double[] { a.x, a.y, 0 }, id)) { Integer t = Game.AI_CLIENT_ID_2020.get(a.type); animal(g, c, news, upds, visible, id, "", t != null ? t : 45, a.x, a.y, Game.radiusOf(2), 100, false, a.angle * 180 / Math.PI); } }
         for (var f : g.fire.projectiles.values()) {            // dragon fireballs / firestream particles: FireBall objects (otype 18) with a heading
             if (!near.test(new double[] { f.x, f.y, f.rad }, f.id)) continue; visible.add(f.id); double ang = (((f.angle + 90) % 360) + 360) % 360;
             if (!c.known.contains(f.id)) news.add(new NewObj(f.id, 18, 0, f.x, f.y, f.rad, 0, f.species, ang, 1, null, null, 0, null)); else upds.add(new UpdObj(f.id, 18, 0, f.x, f.y, f.rad, -1, false, ang, null));

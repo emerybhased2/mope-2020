@@ -1,129 +1,426 @@
 {
- "_about": "AI creatures (prey). Speeds/flee radii/hp are NOT recoverable: null here, reconstructed defaults live in food/src/ai.ts and are labelled. Snail/Duck/Lemming being AI explains their absence from the wiki player tiers (shared/data/roster-2020.json guessed tiers for them: superseded).",
- "creatures": [
-  {
-   "key": "snail",
-   "name": "Snail",
-   "client2018AnimalId": 45,
-   "biomes": [
-    "ocean"
-   ],
-   "xp": {
-    "min": 4000,
-    "max": 10000
-   },
-   "eaterTiers": {
-    "min": 8,
-    "max": 17
-   },
-   "behaviour": "slow wander",
-   "flees": false,
-   "speed": null,
-   "fleeRadius": null,
-   "hp": null,
-   "sources": [
-    "fandom-wiki-food",
-    "2018-client"
-   ]
-  },
-  {
-   "key": "lemming",
-   "name": "Lemming",
-   "client2018AnimalId": 60,
-   "biomes": [
-    "arctic"
-   ],
-   "xp": {
-    "min": 60,
-    "max": 5000
-   },
-   "eaterTiers": {
-    "min": 2,
-    "max": 5
-   },
-   "behaviour": "wander, flee from larger animals",
-   "flees": true,
-   "speed": null,
-   "fleeRadius": null,
-   "hp": null,
-   "sources": [
-    "fandom-wiki-food",
-    "2018-client"
-   ]
-  },
-  {
-   "key": "chipmunk_ai",
-   "name": "Chipmunk (AI)",
-   "client2018AnimalId": 33,
-   "biomes": [
-    "arctic"
-   ],
-   "xp": {
-    "min": 60,
-    "max": 5000
-   },
-   "eaterTiers": {
-    "min": 2,
-    "max": 5
-   },
-   "behaviour": "wander, flee from larger animals",
-   "flees": true,
-   "speed": null,
-   "fleeRadius": null,
-   "hp": null,
-   "sources": [
-    "fandom-wiki-food",
-    "2018-client"
-   ]
-  },
-  {
-   "key": "duck",
-   "name": "Duck",
-   "client2018AnimalId": 58,
-   "biomes": [
-    "land"
-   ],
-   "xp": {
-    "min": 1000,
-    "max": 15000
-   },
-   "eaterTiers": {
-    "min": 7,
-    "max": 17
-   },
-   "behaviour": "wander near lakes, flee; lays eggs",
-   "flees": true,
-   "speed": null,
-   "fleeRadius": null,
-   "hp": null,
-   "sources": [
-    "fandom-wiki-food",
-    "2018-client"
-   ]
-  },
-  {
-   "key": "duckling",
-   "name": "Duckling",
-   "client2018AnimalId": null,
-   "biomes": [
-    "land"
-   ],
-   "xp": {
-    "min": 73,
-    "max": 73
-   },
-   "eaterTiers": {
-    "min": 4,
-    "max": 10
-   },
-   "behaviour": "follows duck near lakes",
-   "flees": false,
-   "speed": null,
-   "fleeRadius": null,
-   "hp": null,
-   "sources": [
-    "fandom-wiki-food"
-   ]
-  }
- ]
+  "_about": "AI creatures (prey). Speeds/flee radii/hp are NOT recoverable: null here, reconstructed defaults live in food/src/ai.ts and are labelled. Snail/Duck/Lemming being AI explains their absence from the wiki player tiers (shared/data/roster-2020.json guessed tiers for them: superseded).",
+  "creatures": [
+    {
+      "key": "snail",
+      "name": "Snail",
+      "client2018AnimalId": 45,
+      "biomes": [
+        "ocean"
+      ],
+      "xp": {
+        "min": 4000,
+        "max": 10000
+      },
+      "eaterTiers": {
+        "min": 8,
+        "max": 17
+      },
+      "behaviour": "slow wander",
+      "flees": false,
+      "speed": null,
+      "fleeRadius": null,
+      "hp": null,
+      "sources": [
+        "fandom-wiki-food",
+        "2018-client"
+      ]
+    },
+    {
+      "key": "lemming",
+      "name": "Lemming",
+      "client2018AnimalId": 60,
+      "biomes": [
+        "arctic"
+      ],
+      "xp": {
+        "min": 60,
+        "max": 5000
+      },
+      "eaterTiers": {
+        "min": 2,
+        "max": 5
+      },
+      "behaviour": "wander, flee from larger animals",
+      "flees": true,
+      "speed": null,
+      "fleeRadius": null,
+      "hp": null,
+      "sources": [
+        "fandom-wiki-food",
+        "2018-client"
+      ]
+    },
+    {
+      "key": "chipmunk_ai",
+      "name": "Chipmunk (AI)",
+      "client2018AnimalId": 33,
+      "biomes": [
+        "arctic"
+      ],
+      "xp": {
+        "min": 60,
+        "max": 5000
+      },
+      "eaterTiers": {
+        "min": 2,
+        "max": 5
+      },
+      "behaviour": "wander, flee from larger animals",
+      "flees": true,
+      "speed": null,
+      "fleeRadius": null,
+      "hp": null,
+      "sources": [
+        "fandom-wiki-food",
+        "2018-client"
+      ]
+    },
+    {
+      "key": "duck",
+      "name": "Duck",
+      "client2018AnimalId": 58,
+      "biomes": [
+        "land"
+      ],
+      "xp": {
+        "min": 1000,
+        "max": 15000
+      },
+      "eaterTiers": {
+        "min": 7,
+        "max": 17
+      },
+      "behaviour": "wander near lakes, flee; lays eggs",
+      "flees": true,
+      "speed": null,
+      "fleeRadius": null,
+      "hp": null,
+      "sources": [
+        "fandom-wiki-food",
+        "2018-client"
+      ]
+    },
+    {
+      "key": "duckling",
+      "name": "Duckling",
+      "client2018AnimalId": null,
+      "biomes": [
+        "land"
+      ],
+      "xp": {
+        "min": 73,
+        "max": 73
+      },
+      "eaterTiers": {
+        "min": 4,
+        "max": 10
+      },
+      "behaviour": "follows duck near lakes",
+      "flees": false,
+      "speed": null,
+      "fleeRadius": null,
+      "hp": null,
+      "sources": [
+        "fandom-wiki-food"
+      ]
+    },
+    {
+      "key": "deer",
+      "name": "Deer",
+      "client2018AnimalId": null,
+      "client2020AnimalId": 5,
+      "skin": "deer",
+      "colour": "#C4773E",
+      "biomes": [
+        "land"
+      ],
+      "xp": {
+        "min": 800,
+        "max": 12000
+      },
+      "eaterTiers": {
+        "min": 5,
+        "max": 17
+      },
+      "behaviour": "wander, flee from larger animals",
+      "flees": true,
+      "speed": null,
+      "fleeRadius": null,
+      "hp": null,
+      "sources": [
+        "2020-client-animal-table"
+      ],
+      "assumed": [
+        "biomes",
+        "xp",
+        "eaterTiers",
+        "behaviour"
+      ]
+    },
+    {
+      "key": "frog",
+      "name": "Frog",
+      "client2018AnimalId": null,
+      "client2020AnimalId": 62,
+      "skin": "frog/frog",
+      "colour": "#FF9000",
+      "biomes": [
+        "land"
+      ],
+      "xp": {
+        "min": 100,
+        "max": 3000
+      },
+      "eaterTiers": {
+        "min": 2,
+        "max": 9
+      },
+      "behaviour": "hop near lakes, flee",
+      "flees": true,
+      "speed": null,
+      "fleeRadius": null,
+      "hp": null,
+      "sources": [
+        "2020-client-animal-table"
+      ],
+      "assumed": [
+        "biomes",
+        "xp",
+        "eaterTiers",
+        "behaviour"
+      ]
+    },
+    {
+      "key": "ostrich",
+      "name": "Ostrich",
+      "client2018AnimalId": null,
+      "client2020AnimalId": 63,
+      "skin": "ostrich/ostrich",
+      "colour": "#FF9000",
+      "biomes": [
+        "desert"
+      ],
+      "xp": {
+        "min": 3000,
+        "max": 30000
+      },
+      "eaterTiers": {
+        "min": 8,
+        "max": 17
+      },
+      "behaviour": "wander, fast flee",
+      "flees": true,
+      "speed": null,
+      "fleeRadius": null,
+      "hp": null,
+      "sources": [
+        "2020-client-animal-table"
+      ],
+      "assumed": [
+        "biomes",
+        "xp",
+        "eaterTiers",
+        "behaviour"
+      ]
+    },
+    {
+      "key": "baby_ostrich",
+      "name": "Baby Ostrich",
+      "client2018AnimalId": null,
+      "client2020AnimalId": 69,
+      "skin": "ostrich/baby-ostrich",
+      "colour": "#FF9000",
+      "biomes": [
+        "desert"
+      ],
+      "xp": {
+        "min": 150,
+        "max": 150
+      },
+      "eaterTiers": {
+        "min": 4,
+        "max": 10
+      },
+      "behaviour": "follows an ostrich",
+      "flees": false,
+      "speed": null,
+      "fleeRadius": null,
+      "hp": null,
+      "sources": [
+        "2020-client-animal-table"
+      ],
+      "assumed": [
+        "biomes",
+        "xp",
+        "eaterTiers",
+        "behaviour"
+      ]
+    },
+    {
+      "key": "pelican",
+      "name": "Pelican",
+      "client2018AnimalId": null,
+      "client2020AnimalId": 64,
+      "skin": "pelican/pelican",
+      "colour": "#FF9000",
+      "biomes": [
+        "ocean"
+      ],
+      "xp": {
+        "min": 1500,
+        "max": 18000
+      },
+      "eaterTiers": {
+        "min": 7,
+        "max": 17
+      },
+      "behaviour": "glides along the shore, flees",
+      "flees": true,
+      "speed": null,
+      "fleeRadius": null,
+      "hp": null,
+      "sources": [
+        "2020-client-animal-table"
+      ],
+      "assumed": [
+        "biomes",
+        "xp",
+        "eaterTiers",
+        "behaviour"
+      ]
+    },
+    {
+      "key": "falcon",
+      "name": "Falcon",
+      "client2018AnimalId": null,
+      "client2020AnimalId": 65,
+      "skin": "falcon/falcon",
+      "colour": "#FF9000",
+      "biomes": [
+        "land"
+      ],
+      "xp": {
+        "min": 600,
+        "max": 8000
+      },
+      "eaterTiers": {
+        "min": 5,
+        "max": 17
+      },
+      "behaviour": "wander, flee",
+      "flees": true,
+      "speed": null,
+      "fleeRadius": null,
+      "hp": null,
+      "sources": [
+        "2020-client-animal-table"
+      ],
+      "assumed": [
+        "biomes",
+        "xp",
+        "eaterTiers",
+        "behaviour"
+      ]
+    },
+    {
+      "key": "snowy_owl",
+      "name": "Snowy Owl",
+      "client2018AnimalId": null,
+      "client2020AnimalId": 66,
+      "skin": "snowyowl/snowyowl",
+      "colour": "#FF9000",
+      "biomes": [
+        "arctic"
+      ],
+      "xp": {
+        "min": 400,
+        "max": 6000
+      },
+      "eaterTiers": {
+        "min": 4,
+        "max": 15
+      },
+      "behaviour": "wander, flee",
+      "flees": true,
+      "speed": null,
+      "fleeRadius": null,
+      "hp": null,
+      "sources": [
+        "2020-client-animal-table"
+      ],
+      "assumed": [
+        "biomes",
+        "xp",
+        "eaterTiers",
+        "behaviour"
+      ]
+    },
+    {
+      "key": "pigeon",
+      "name": "Pigeon",
+      "client2018AnimalId": null,
+      "client2020AnimalId": 74,
+      "skin": "pigeon/pigeon",
+      "colour": "#FF9000",
+      "biomes": [
+        "land"
+      ],
+      "xp": {
+        "min": 60,
+        "max": 2000
+      },
+      "eaterTiers": {
+        "min": 2,
+        "max": 8
+      },
+      "behaviour": "wander, flee",
+      "flees": true,
+      "speed": null,
+      "fleeRadius": null,
+      "hp": null,
+      "sources": [
+        "2020-client-animal-table"
+      ],
+      "assumed": [
+        "biomes",
+        "xp",
+        "eaterTiers",
+        "behaviour"
+      ]
+    },
+    {
+      "key": "toucan",
+      "name": "Toucan",
+      "client2018AnimalId": null,
+      "client2020AnimalId": 75,
+      "skin": "toucan/toucan",
+      "colour": "#FF9000",
+      "biomes": [
+        "land"
+      ],
+      "xp": {
+        "min": 500,
+        "max": 7000
+      },
+      "eaterTiers": {
+        "min": 4,
+        "max": 14
+      },
+      "behaviour": "wander, flee",
+      "flees": true,
+      "speed": null,
+      "fleeRadius": null,
+      "hp": null,
+      "sources": [
+        "2020-client-animal-table"
+      ],
+      "assumed": [
+        "biomes",
+        "xp",
+        "eaterTiers",
+        "behaviour"
+      ]
+    }
+  ]
 }

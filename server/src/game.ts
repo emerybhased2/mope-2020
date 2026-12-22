@@ -48,7 +48,9 @@ export const dragonDuel = (a: Entity, b: Entity) => canon(a.prog.name) === "blac
 /** The wheel's 13 slots in the order the client reads them from s2c 59 type 1 (46 Black Dragon, 71/73/70/72 monsters, 95, 68 Phoenix, 14 Dragon, 53 T-Rex, 24 Kraken, 61 King Crab, 32 Yeti, 96). */
 export const APEX_WHEEL = [46, 71, 73, 70, 72, 95, 68, 14, 53, 24, 61, 32, 96] as const;
 export const apexCounts = (e: Entity) => APEX_WHEEL.map(id => Math.min(255, e.apex?.get(id) ?? 0));
-export const AI_CLIENT_ID: Record<string, number> = { snail: 45, lemming: 60, chipmunk_ai: 33, duck: 58, duckling: 59 };
+export const AI_CLIENT_ID: Record<string, number> = { snail: 45, lemming: 60, chipmunk_ai: 33, duck: 58, duckling: 59 };   // the 2018 client only knows ids <= 61
+/** the 2020 client's own animal ids for every AI creature (food/ai-creatures-2020.json, written by tools/add_ai_animals.rb) */
+export const AI_CLIENT_ID_2020: Record<string, number> = Object.fromEntries(AI_TYPES.map(t => [t.key, t.client2020AnimalId ?? AI_CLIENT_ID[t.key] ?? 45]));
 
 /** numeric spatial-hash key (cell indices may be slightly negative near the map edge); avoids per-lookup string building */
 const gridKey = (i: number, j: number) => (i + 1024) * 4096 + (j + 1024);
