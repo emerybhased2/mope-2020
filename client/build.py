@@ -22,7 +22,7 @@ def main():
     js, l1 = apply(BASE.read_text(encoding="utf-8"), patches["client.js"], "client.js")
     html, l2 = apply((SNAP / "index.html").read_text(encoding="utf-8", errors="surrogateescape"), patches["index.html"], "index.html")
     (OUT / "client.js").write_text(js, encoding="utf-8"); (OUT / "index.html").write_text(html, encoding="utf-8", errors="surrogateescape")
-    for f in ("config.default.js", "mope-compat.js", "account-ui.js", "store-ui.js"): shutil.copy(C / "src" / f, OUT / ("config.js" if f.startswith("config") else f))
+    for f in ("config.default.js", "mope-compat.js", "account-ui.js", "store-ui.js", "animal-ids.js", "upgrade-ui.js"): shutil.copy(C / "src" / f, OUT / ("config.js" if f.startswith("config") else f))
     # static assets exactly as archived on 2020-12-03 (except files the HTML patches removed)
     skip = {"index.html", "client.js", "dfp.js", "robots.txt", "MANIFEST.json"}   # client.js: we serve the patched 2018 baseline built above, never the snapshot copy
     for p in SNAP.rglob("*"):

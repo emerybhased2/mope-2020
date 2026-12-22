@@ -98,7 +98,7 @@
    "id": "H4-config-and-compat",
    "count": 1,
    "regex": "(<script>\\s*var script = document\\.createElement\\('script'\\);)",
-   "replace": "<script src=\"config.js\"></script>\n<script src=\"mope-compat.js\"></script>\n<script src=\"account-ui.js\"></script>\n<script src=\"store-ui.js\"></script>\n\\1",
+   "replace": "<script src=\"config.js\"></script>\n<script src=\"mope-compat.js\"></script>\n<script src=\"account-ui.js\"></script>\n<script src=\"store-ui.js\"></script>\n<script src=\"animal-ids.js\"></script>\n<script src=\"upgrade-ui.js\"></script>\n\\1",
    "reason": "Load deployment config and the 2018->2020 DOM compatibility shim right before client.js is injected."
   }
  ]
