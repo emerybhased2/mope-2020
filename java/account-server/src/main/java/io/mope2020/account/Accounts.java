@@ -24,9 +24,17 @@ public final class Accounts {
     public static String cleanNickname(JsonNode s) { String t = s == null || s.isNull() ? "" : s.isTextual() ? s.asText() : s.toString(); t = CTRL_ANGLE.matcher(t).replaceAll("").strip(); return t.length() > NICK_MAX ? t.substring(0, NICK_MAX) : t; }
     public static Map<String, Object> pub(Models.Account a) { Map<String, Object> m = new LinkedHashMap<>(); m.put("id", a.id); m.put("username", a.username); m.put("createdAt", a.createdAt); m.put("profile", Models.economy(a)); return m; }
 
+    /** Says which part of the username was rejected, e.g. "Username must be 3-16 letters, digits or underscore (not allowed: - @ space)". */
+    static String usernameHint(JsonNode u) {
+        String base = "Username must be " + USERNAME_MIN + "-" + USERNAME_MAX + " letters, digits or underscore"; if (u == null || !u.isTextual()) return base;
+        String s = u.asText(); java.util.LinkedHashSet<String> bad = new java.util.LinkedHashSet<>();
+        s.codePoints().forEach(c -> { if (!(c < 128 && (Character.isLetterOrDigit(c) || c == '_'))) bad.add(c == ' ' ? "space" : new String(Character.toChars(c))); });
+        if (!bad.isEmpty()) return base + " (not allowed: " + String.join(" ", bad.stream().limit(5).toList()) + ")";
+        return base + " (you typed " + s.length() + ")";
+    }
     public Map<String, Object> register(JsonNode username, JsonNode password) {
-        if (username == null || !username.isTextual() || !USER.matcher(username.asText()).matches() || username.asText().length() < USERNAME_MIN || username.asText().length() > USERNAME_MAX) throw new Errors.Account(400, "bad_username", "3-16 letters, digits or underscore");
-        if (password == null || !password.isTextual() || password.asText().length() < PASSWORD_MIN || password.asText().length() > PASSWORD_MAX) throw new Errors.Account(400, "bad_password", "8-128 characters");
+        if (username == null || !username.isTextual() || !USER.matcher(username.asText()).matches() || username.asText().length() < USERNAME_MIN || username.asText().length() > USERNAME_MAX) throw new Errors.Account(400, "bad_username", usernameHint(username));
+        if (password == null || !password.isTextual() || password.asText().length() < PASSWORD_MIN || password.asText().length() > PASSWORD_MAX) throw new Errors.Account(400, "bad_password", password != null && password.isTextual() ? "Password must be " + PASSWORD_MIN + "-" + PASSWORD_MAX + " characters (you typed " + password.asText().length() + ")" : "Password must be 8-128 characters");
         String name = username.asText(), key = name.toLowerCase(); if (store.byKey(key) != null) throw new Errors.Account(409, "username_taken");
         Models.Account a = new Models.Account(); a.id = UUID.randomUUID().toString(); a.username = name; a.usernameKey = key; a.passwordHash = Scrypt.hash(password.asText()); a.createdAt = now.getAsLong();
         Profile p = a.profile; p.nickname = name.length() > NICK_MAX ? name.substring(0, NICK_MAX) : name; p.gems = 0L; p.inventory = new ArrayList<>(); p.loadout = new LinkedHashMap<>();

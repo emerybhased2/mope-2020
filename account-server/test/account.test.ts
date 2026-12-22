@@ -26,6 +26,8 @@ test("register, login, me, logout", async () => {
   assert.equal((await s.call("POST", "/api/register", { username: "Bob_1", password: "hunter22!" })).status, 201);
   assert.equal((await s.call("POST", "/api/register", { username: "bob_1", password: "hunter22!" })).status, 409);
   assert.equal((await s.call("POST", "/api/register", { username: "a", password: "hunter22!" })).json.error, "bad_username");
+  const hint = (await s.call("POST", "/api/register", { username: "my-name@x y", password: "hunter22!" })).json; assert.equal(hint.error, "bad_username"); assert.match(hint.message, /not allowed: - @ space/);
+  assert.match((await s.call("POST", "/api/register", { username: "okname", password: "short" })).json.message, /Password must be 8-128 characters \(you typed 5\)/);
   assert.equal((await s.call("POST", "/api/register", { username: "okname", password: "short" })).json.error, "bad_password");
   const bad = await s.call("POST", "/api/login", { username: "bob_1", password: "wrongpass" });
   assert.equal(bad.status, 401);

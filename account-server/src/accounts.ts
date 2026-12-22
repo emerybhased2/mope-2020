@@ -40,15 +40,24 @@ export function cleanNickname(s: unknown): string {
 export interface PublicAccount { id: string; username: string; createdAt: number; profile: Profile; }
 export const pub = (a: Account): PublicAccount => ({ id: a.id, username: a.username, createdAt: a.createdAt, profile: emptyEconomy(a) });
 
+/** Says which part of the username was rejected (the dialog shows this text), e.g. "Username: 3-16 letters, digits or underscore - not allowed: - @ space". */
+function usernameHint(u: unknown): string {
+  const base = `Username must be ${LIMITS.usernameMin}-${LIMITS.usernameMax} letters, digits or underscore`;
+  if (typeof u !== "string") return base;
+  const bad = [...new Set([...u].filter(c => !/[A-Za-z0-9_]/.test(c)))].slice(0, 5).map(c => c === " " ? "space" : c);
+  if (bad.length) return `${base} (not allowed: ${bad.join(" ")})`;
+  return `${base} (you typed ${u.length})`;
+}
+
 export class Accounts {
   constructor(private store: Store, private now: () => number = Date.now, public shop: Shop | null = null) {}
 
   async register(username: unknown, password: unknown): Promise<PublicAccount> {
     if (typeof username !== "string" || !/^[A-Za-z0-9_]+$/.test(username) ||
         username.length < LIMITS.usernameMin || username.length > LIMITS.usernameMax)
-      throw new AccountError(400, "bad_username", "3-16 letters, digits or underscore");
+      throw new AccountError(400, "bad_username", usernameHint(username));
     if (typeof password !== "string" || password.length < LIMITS.passwordMin || password.length > LIMITS.passwordMax)
-      throw new AccountError(400, "bad_password", "8-128 characters");
+      throw new AccountError(400, "bad_password", typeof password === "string" ? `Password must be ${LIMITS.passwordMin}-${LIMITS.passwordMax} characters (you typed ${password.length})` : "Password must be 8-128 characters");
     const key = username.toLowerCase();
     if (this.store.byKey(key)) throw new AccountError(409, "username_taken");
     const a: Account = {

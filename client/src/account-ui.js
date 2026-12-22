@@ -38,15 +38,15 @@
     var f = document.createElement("form");
     f.style.cssText = "background:#2a6f2a;color:#fff;padding:18px;border-radius:8px;font:14px sans-serif;display:flex;flex-direction:column;gap:8px;min-width:240px";
     f.innerHTML = "<b>" + (mode === "register" ? "Register" : "Log in") + "</b>" +
-      "<input name=u placeholder=Username maxlength=16 autocomplete=username required>" +
+      "<input name=u placeholder=Username maxlength=16 autocomplete=username autocapitalize=off autocorrect=off spellcheck=false required>" +
       "<input name=p type=password placeholder=Password maxlength=128 autocomplete=" + (mode === "register" ? "new-password" : "current-password") + " required>" +
-      "<span class=err style='color:#ffd0d0;min-height:1em'></span>" +
+      "<span class=err style='color:#ffd0d0;min-height:1em;max-width:260px'></span>" +
       "<div><button type=submit>OK</button> <button type=button class=x>Cancel</button></div>";
     d.appendChild(f); document.body.appendChild(d);
     f.querySelector(".x").onclick = function () { d.remove(); };
     f.onsubmit = function (e) {
       e.preventDefault();
-      var u = f.u.value, p = f.p.value, err = f.querySelector(".err");
+      var u = f.u.value.trim(), p = f.p.value, err = f.querySelector(".err");
       var go = mode === "register" ? api("POST", "/api/register", { username: u, password: p }).then(function () { return api("POST", "/api/login", { username: u, password: p }); })
                                    : api("POST", "/api/login", { username: u, password: p });
       go.then(function (r) { token = r.token; try { localStorage.setItem(KEY, token); } catch (e) {} d.remove(); render(r.account); },
