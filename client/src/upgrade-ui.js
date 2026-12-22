@@ -4,7 +4,12 @@
 // with the same c2s 24 <index> packet the canvas menu sends. It never touches client.js. Touch devices only (or ?upgradeui=1 to force it).
 (function () {
   var touch = ("ontouchstart" in window) || (navigator.maxTouchPoints || 0) > 0;
-  if (!touch && !/[?&]upgradeui=1\b/.test(location.search)) return;
+  if (!touch && !/[?&]upgradeui=(1|debug)\b/.test(location.search)) return;
+  var debug = /[?&]upgradeui=debug\b/.test(location.search), stats = { sockets: 0, messages: 0, menus: 0, shown: 0, last: "-" }, badge = null;
+  function paintBadge() {
+    if (!debug) return; if (!badge) { badge = document.createElement("div"); badge.style.cssText = "position:fixed;left:4px;bottom:4px;z-index:100000;background:rgba(0,0,0,.75);color:#0f0;font:11px monospace;padding:4px 6px;border-radius:4px;pointer-events:none"; (document.body || document.documentElement).appendChild(badge); }
+    badge.textContent = "upgrade-ui on | touch=" + touch + " | sockets=" + stats.sockets + " msgs=" + stats.messages + " menus=" + stats.menus + " shown=" + stats.shown + " last=" + stats.last;
+  }
   var Native = window.WebSocket, names = window.MOPE_ANIMAL_NAMES || {}, box = null, sock = null;
   var COLOURS = ["#2e9e3e", "#2a79c9", "#8a8f98"];   // button variant byte: land / ocean / arctic (same as the canvas menu)
 
@@ -39,14 +44,17 @@
       });
       row.appendChild(bt);
     });
-    (document.body || document.documentElement).appendChild(box);
+    (document.body || document.documentElement).appendChild(box); stats.shown++; paintBadge();
   }
-  function onMessage(ws, data) { var m = parse(data); if (!m) return; if (m.close) { if (sock === ws) hide(); } else show(m, ws); }
+  function onMessage(ws, data) {
+    stats.messages++; var m = parse(data); if (!m) { if (debug && data && !(data instanceof ArrayBuffer)) stats.last = "non-arraybuffer:" + Object.prototype.toString.call(data).slice(8, -1); paintBadge(); return; }
+    stats.menus++; stats.last = m.close ? "close" : "menu x" + m.list.length; paintBadge(); if (m.close) { if (sock === ws) hide(); } else show(m, ws); }
 
   window.WebSocket = class extends Native {
     constructor(url, protocols) {
-      super(url, protocols);
-      this.addEventListener("message", function (ev) { try { onMessage(this, ev.data); } catch (e) {} });
+      if (protocols === undefined) super(url); else super(url, protocols);   // Safari must never see an explicit "undefined" sub-protocol
+      stats.sockets++; paintBadge();
+      this.addEventListener("message", function (ev) { try { onMessage(this, ev.data); } catch (e) { stats.last = "error:" + e.message; paintBadge(); } });
       this.addEventListener("close", function () { if (sock === this) hide(); });
     }
   };
